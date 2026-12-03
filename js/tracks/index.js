@@ -72,4 +72,9 @@ export const built = new Set([
   '2EIEJ1zpvjpHuL6eWKGDZ8', // Modern Man
   '05CwKXfxViGloskFJbdPe0', // La Mar (The Ocean)
   '7qCZgvV98j6RjUULW1s1it', // Inside Out
+  '0x6SwN9z7Zv61LZLB35mkq', // Skyscrapers
+  '6jJsg1sgUYNcPVJVX16Ooe', // Sunshine
+  '1ZczOoLuCyDO5dKUPndxf5', // Say a Little Prayer - Live
+  '2PHY2L4f6bn4p3112ltUaq', // One By One
+  '451GvHwY99NKV4zdKPRWmv', // Banana Pancakes
 ]);

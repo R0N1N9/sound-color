@@ -98,7 +98,7 @@ h1, h2 {
   text-wrap: balance;
 }
 
-h1 { font-size: clamp(5rem, 19vw, 15rem); margin-left: -0.05em; }
+h1 { font-size: clamp(3.4rem, 11vw, 10rem); margin-left: -0.05em; }
 h2 { font-size: clamp(2.6rem, 7.5vw, 5.75rem); }
 
 .lede, .note {
@@ -590,3 +590,17 @@ body[data-fx="felt"] #fx {
     repeating-linear-gradient(-45deg, rgb(0 0 0 / 0.06) 0 2px, transparent 2px 5px);
 }
 body[data-fx="felt"] #fx::before { display: block; background: var(--noise); background-size: 300px; mix-blend-mode: soft-light; opacity: 0.15; }
+
+@media (max-width: 640px) {
+  h1 { font-size: clamp(3rem, 17vw, 4.5rem); }
+  .intro .kanji { font-size: clamp(3rem, 9vh, 4.5rem); }
+}
+
+.subtitle {
+  margin: 0.6rem 0 0;
+  font-family: var(--display);
+  font-weight: 500;
+  font-size: clamp(1.25rem, 2.6vw, 2rem);
+  letter-spacing: 0.02em;
+  color: var(--gold);
+}

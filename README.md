@@ -1,4 +1,4 @@
-# Rōnin
+# Sound+Color
 
 A scroll-driven walk through a Spotify playlist. Every track is a chapter with
 its own generative world, and the official Spotify player plays the song.

@@ -56,8 +56,8 @@ const tracks = playlist.tracks.map((t) => {
   };
 });
 
-$('#title').textContent = playlist.name;
-document.title = playlist.name;
+// the site's own name; the playlist keeps its name in Spotify
+const TITLE = 'Sound+Color';
 if (playlist.url) {
   const a = $('#playlist-link');
   a.href = playlist.url;
@@ -614,7 +614,7 @@ function lobbyStep(now) {
     vr.hud.position.copy(vr.hover.userData.home).multiplyScalar(0.55).add(vr.ball.position);
     vr.hud.position.y -= 0.55;
   } else {
-    hudWrite(playlist.name, 'Point at a film. Trigger to step inside.', SHELL.fg);
+    hudWrite(TITLE, 'Point at a film. Trigger to step inside.', SHELL.fg);
     vr.hud.position.set(0, -0.9, -3.2).add(vr.ball.position);
   }
   vr.lobbyScene.add(vr.hud);
