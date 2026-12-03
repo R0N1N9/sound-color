@@ -1,0 +1,284 @@
+:root {
+  --indigo: #141b33;
+  --paper: #e9e4d4;
+  --gold: #c9a24b;
+  --fg: var(--paper);
+  --accent: var(--gold);
+  --scrim: var(--indigo);
+  --display: "Shippori Mincho", "Hiragino Mincho ProN", "Yu Mincho", Georgia, serif;
+  --body: "Familjen Grotesk", "Helvetica Neue", Arial, sans-serif;
+  --gutter: clamp(20px, 5vw, 72px);
+  --rail: 44px;
+}
+
+* { box-sizing: border-box; }
+
+html { background: var(--indigo); }
+
+body {
+  margin: 0;
+  color: var(--paper);
+  font-family: var(--body);
+  font-size: 1.0625rem;
+  line-height: 1.5;
+  -webkit-font-smoothing: antialiased;
+}
+
+#stage {
+  position: fixed;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  z-index: 0;
+}
+
+main { position: relative; z-index: 1; }
+
+/* ---------- stops (intro, chapters, outro) ---------- */
+
+.stop {
+  position: relative;
+  padding-left: calc(var(--rail) + var(--gutter));
+  padding-right: var(--gutter);
+  color: var(--fg);
+}
+
+.intro { height: 170vh; }
+.outro { height: 130vh; }
+.chapter { height: 190vh; }
+
+.intro-text,
+.outro-text,
+.chapter-card {
+  position: sticky;
+  top: 0;
+  height: 100vh;
+  height: 100svh;
+  display: flex;
+  flex-direction: column;
+  justify-content: flex-end;
+  align-items: flex-start;
+  padding-bottom: clamp(88px, 16vh, 150px);
+  max-width: 34rem;
+}
+
+/* soft pool of the scene's own darkest colour behind the words */
+.intro-text::before,
+.outro-text::before,
+.chapter-card::before {
+  content: "";
+  position: absolute;
+  left: -30%;
+  right: -30%;
+  bottom: 0;
+  height: 75%;
+  background: radial-gradient(ellipse at 35% 75%, var(--scrim) 0%, transparent 68%);
+  opacity: 0.72;
+  z-index: -1;
+  pointer-events: none;
+}
+
+h1, h2 {
+  font-family: var(--display);
+  font-weight: 800;
+  margin: 0;
+  line-height: 0.95;
+  letter-spacing: -0.02em;
+  text-wrap: balance;
+}
+
+h1 { font-size: clamp(5rem, 19vw, 15rem); margin-left: -0.05em; }
+h2 { font-size: clamp(2.6rem, 7.5vw, 5.75rem); }
+
+.lede, .note {
+  max-width: 30rem;
+  margin: 1.25rem 0 0;
+  text-wrap: pretty;
+}
+
+.count {
+  font-family: var(--display);
+  font-weight: 500;
+  font-size: 1.125rem;
+  margin: 0 0 0.75rem;
+  color: var(--accent);
+}
+
+.light .count { color: var(--fg); }
+.light .chapter-card::before { opacity: 0.88; }
+
+.artist {
+  font-family: var(--display);
+  font-weight: 500;
+  font-size: clamp(1.25rem, 2.4vw, 1.75rem);
+  margin: 0.75rem 0 0;
+}
+
+.kanji {
+  position: sticky;
+  top: 8vh;
+  float: right;
+  margin: 8vh 0 0;
+  writing-mode: vertical-rl;
+  font-family: var(--display);
+  font-weight: 800;
+  font-size: clamp(5rem, 17vh, 11rem);
+  line-height: 1;
+  letter-spacing: 0.08em;
+  color: var(--gold);
+}
+
+/* ---------- buttons ---------- */
+
+.go {
+  display: inline-block;
+  margin-top: 1.75rem;
+  padding: 0.8rem 1.4rem;
+  font: 600 1rem/1.2 var(--body);
+  color: var(--scrim);
+  background: var(--fg);
+  border: 2px solid var(--fg);
+  border-radius: 999px;
+  cursor: pointer;
+  text-decoration: none;
+}
+
+.go.quiet { background: transparent; color: var(--fg); }
+
+.go:hover { background: var(--accent); border-color: var(--accent); color: var(--scrim); }
+
+.outro-actions { display: flex; flex-wrap: wrap; gap: 0.75rem; margin: 0; }
+
+:focus-visible { outline: 3px solid var(--accent); outline-offset: 3px; }
+
+/* ---------- the road (position and jumping) ---------- */
+
+#rail {
+  position: fixed;
+  z-index: 3;
+  left: max(4px, calc(var(--gutter) - 34px));
+  top: 0;
+  width: var(--rail);
+  height: 100vh;
+  height: 100svh;
+  cursor: pointer;
+}
+
+#rail svg { position: absolute; inset: 0; width: 100%; height: 100%; overflow: visible; }
+
+#rail path {
+  fill: none;
+  stroke: var(--fg);
+  stroke-width: 1.5;
+  stroke-linecap: round;
+  vector-effect: non-scaling-stroke;
+}
+
+#rail .road { opacity: 0.3; }
+#rail .walked path { stroke: var(--accent); stroke-width: 2.5; }
+
+#rail .here {
+  position: absolute;
+  width: 12px;
+  height: 12px;
+  margin: -6px 0 0 -6px;
+  border-radius: 50%;
+  background: var(--accent);
+  box-shadow: 0 0 0 3px color-mix(in srgb, var(--accent) 30%, transparent);
+}
+
+#rail .tip {
+  position: absolute;
+  left: calc(100% + 6px);
+  transform: translateY(-50%);
+  padding: 4px 10px;
+  white-space: nowrap;
+  font-size: 0.875rem;
+  color: var(--paper);
+  background: rgb(0 0 0 / 0.75);
+  border-radius: 6px;
+  pointer-events: none;
+}
+
+#open-list {
+  position: fixed;
+  z-index: 3;
+  top: 16px;
+  right: 16px;
+  margin: 0;
+  padding: 0.5rem 1rem;
+  font-size: 0.9375rem;
+  color: var(--fg);
+  border-color: var(--fg);
+  background: color-mix(in srgb, var(--scrim) 55%, transparent);
+}
+
+#list {
+  width: min(34rem, calc(100vw - 32px));
+  max-height: min(80vh, 46rem);
+  padding: 1.25rem;
+  color: var(--paper);
+  background: var(--indigo);
+  border: 1px solid rgb(233 228 212 / 0.25);
+  border-radius: 14px;
+  --fg: var(--paper);
+  --accent: var(--gold);
+  --scrim: var(--indigo);
+}
+
+#list::backdrop { background: rgb(5 7 15 / 0.7); }
+#list form { display: flex; justify-content: flex-end; }
+#list form .go { margin: 0; padding: 0.4rem 0.9rem; }
+#list ol { margin: 0.75rem 0 0; padding: 0; list-style: none; }
+
+#list li button {
+  display: grid;
+  grid-template-columns: 2.5rem 1fr;
+  width: 100%;
+  padding: 0.5rem 0.25rem;
+  text-align: left;
+  font: inherit;
+  color: inherit;
+  background: none;
+  border: 0;
+  border-bottom: 1px solid rgb(233 228 212 / 0.12);
+  cursor: pointer;
+}
+
+#list li button:hover { color: var(--gold); }
+#list li .n { font-family: var(--display); color: var(--gold); }
+#list li .by { grid-column: 2; font-size: 0.875rem; opacity: 0.7; }
+
+/* ---------- player ---------- */
+
+#dock {
+  position: fixed;
+  z-index: 4;
+  right: 16px;
+  bottom: 16px;
+  width: min(380px, calc(100vw - 32px));
+}
+
+#dock iframe { display: block; border: 0; border-radius: 12px; }
+
+#dock-close {
+  display: block;
+  margin: 6px 0 0 auto;
+  padding: 4px 10px;
+  font: 400 0.875rem/1.2 var(--body);
+  color: var(--paper);
+  background: rgb(0 0 0 / 0.55);
+  border: 0;
+  border-radius: 999px;
+  cursor: pointer;
+}
+
+@media (max-width: 640px) {
+  :root { --rail: 30px; }
+  .kanji { font-size: clamp(4rem, 13vh, 7rem); }
+  .intro-text, .outro-text, .chapter-card { padding-bottom: 150px; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html { scroll-behavior: auto; }
+}

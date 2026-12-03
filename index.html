@@ -1,0 +1,53 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Ronin</title>
+  <meta name="description" content="A walk through a playlist, one world per track.">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Familjen+Grotesk:wght@400;600&family=Shippori+Mincho:wght@500;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <canvas id="stage" aria-hidden="true"></canvas>
+
+  <div id="rail" aria-hidden="true"></div>
+  <button id="open-list" class="go quiet" type="button">All tracks</button>
+  <dialog id="list" aria-label="All tracks">
+    <form method="dialog"><button class="go quiet" type="submit">Close</button></form>
+    <ol id="list-items"></ol>
+  </dialog>
+
+  <main id="journey">
+    <header class="stop intro" data-stop="intro">
+      <p class="kanji" aria-hidden="true">浪人</p>
+      <div class="intro-text">
+        <h1 id="title">Rōnin</h1>
+        <p class="lede">A walk through the songs that matter to me. Each track is its own world. Scroll to travel, and play a track to hear the world it came from.</p>
+        <button class="go" id="begin" type="button">Begin the walk</button>
+      </div>
+    </header>
+    <!-- chapters are built from data/playlist.json -->
+    <footer class="stop outro" data-stop="outro">
+      <div class="outro-text">
+        <h2>The road goes on</h2>
+        <p class="lede">That was every track, for now. New songs join the road as they join the playlist.</p>
+        <p class="outro-actions">
+          <button class="go" id="again" type="button">Walk it again</button>
+          <a class="go quiet" id="playlist-link" hidden>Open the playlist in Spotify</a>
+        </p>
+      </div>
+    </footer>
+  </main>
+
+  <aside id="dock" hidden aria-label="Music player">
+    <div id="embed"></div>
+    <button id="dock-close" type="button">Stop the music</button>
+  </aside>
+
+  <script src="https://open.spotify.com/embed/iframe-api/v1" async></script>
+  <script type="module" src="js/main.js"></script>
+</body>
+</html>

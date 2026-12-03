@@ -1,0 +1,607 @@
+{
+ "id": "6UX24aPJiytChk13qMyCUN",
+ "name": "Rōnin",
+ "url": "https://open.spotify.com/playlist/6UX24aPJiytChk13qMyCUN",
+ "tracks": [
+  {
+   "id": "5naBxlfM61rL6tE42fQiL9",
+   "title": "Instantané",
+   "artist": "Paradis",
+   "ms": 381706
+  },
+  {
+   "id": "7wUlXpbFSTtBQZabNd5i5o",
+   "title": "Beam",
+   "artist": "Petit Biscuit",
+   "ms": 226400
+  },
+  {
+   "id": "6oGTmUCzggmGfsYrSi7qhI",
+   "title": "BTSTU (Demo)",
+   "artist": "Jai Paul",
+   "ms": 211292
+  },
+  {
+   "id": "56Z7hbyMrndw1naxb6I5Oi",
+   "title": "Reckoner",
+   "artist": "Radiohead",
+   "ms": 290213
+  },
+  {
+   "id": "0p5eZCY0R7uNCZS1YDtIYI",
+   "title": "Hey",
+   "artist": "Pixies",
+   "ms": 210906
+  },
+  {
+   "id": "6gtNiLJNLBcV0P6Juenstp",
+   "title": "Biking (Solo)",
+   "artist": "Frank Ocean",
+   "ms": 212494
+  },
+  {
+   "id": "2s9C5THb9llwyVXtjveV4E",
+   "title": "Firefly",
+   "artist": "Mura Masa, Nao",
+   "ms": 228000
+  },
+  {
+   "id": "1VGzxJnVQND7Cg5H5wGj14",
+   "title": "YEAH RIGHT",
+   "artist": "Joji",
+   "ms": 174357
+  },
+  {
+   "id": "3uvcUOtJTPBJb1CFBIawMt",
+   "title": "Odd Look",
+   "artist": "Kavinsky",
+   "ms": 290093
+  },
+  {
+   "id": "3kxfsdsCpFgN412fpnW85Y",
+   "title": "Redbone",
+   "artist": "Childish Gambino",
+   "ms": 326933
+  },
+  {
+   "id": "6pdip6qgVJOI5JxqgbAlu6",
+   "title": "JA ARA E",
+   "artist": "Burna Boy",
+   "ms": 190108
+  },
+  {
+   "id": "72nAHrq1bR6iDvng3qMpVf",
+   "title": "Stop the Dams",
+   "artist": "Gorillaz",
+   "ms": 339280
+  },
+  {
+   "id": "47sP9utcdOeL1zD6mEeFiU",
+   "title": "I Love You - Acoustic",
+   "artist": "Woodkid",
+   "ms": 288439
+  },
+  {
+   "id": "7t7SLzJtQzD8wdJqwYD3XM",
+   "title": "Meridian",
+   "artist": "ODESZA",
+   "ms": 235860
+  },
+  {
+   "id": "2cyBc8gvS8oEshJ5ehOhon",
+   "title": "Move Me",
+   "artist": "98.morelo, Mura Masa, Sweet sweet",
+   "ms": 211606
+  },
+  {
+   "id": "3D0pmiK3zyF9PudyJ8mkor",
+   "title": "Ma Belle",
+   "artist": "AP Dhillon, Amari",
+   "ms": 160824
+  },
+  {
+   "id": "7FR1HYWJCeiKTEGrcfGbem",
+   "title": "Gaia",
+   "artist": "Nariaki, 5lack",
+   "ms": 308778
+  },
+  {
+   "id": "6Mvcq6hzXQvDyruJZYdDJm",
+   "title": "Sukidakara",
+   "artist": "UMI",
+   "ms": 159666
+  },
+  {
+   "id": "4AaxQoxiMKoei9qQ4iN2pl",
+   "title": "Milkshake",
+   "artist": "Lalo Ebratt",
+   "ms": 241787
+  },
+  {
+   "id": "4gT8lyyMbQGPl7DXZCq5Pn",
+   "title": "Modern Guilt",
+   "artist": "Beck",
+   "ms": 192466
+  },
+  {
+   "id": "26yoPdmJ5K44quYeTzxcsT",
+   "title": "Middle Distance Runner",
+   "artist": "Sea Wolf",
+   "ms": 207666
+  },
+  {
+   "id": "5bICqYTxNBwSq1QM0WjvDj",
+   "title": "Our Special Place",
+   "artist": "The Heavy",
+   "ms": 217506
+  },
+  {
+   "id": "2IqjKEBiz0CdLKdkXhxw84",
+   "title": "Retrograde",
+   "artist": "James Blake",
+   "ms": 223600
+  },
+  {
+   "id": "5jnp8E61wcoF6qIEtDHQnJ",
+   "title": "All We Need",
+   "artist": "ODESZA, Shy Girls",
+   "ms": 211200
+  },
+  {
+   "id": "2EIEJ1zpvjpHuL6eWKGDZ8",
+   "title": "Modern Man",
+   "artist": "Arcade Fire",
+   "ms": 279760
+  },
+  {
+   "id": "05CwKXfxViGloskFJbdPe0",
+   "title": "La Mar (The Ocean)",
+   "artist": "The Beautiful Girls",
+   "ms": 237840
+  },
+  {
+   "id": "7qCZgvV98j6RjUULW1s1it",
+   "title": "Inside Out",
+   "artist": "Spoon",
+   "ms": 301960
+  },
+  {
+   "id": "0x6SwN9z7Zv61LZLB35mkq",
+   "title": "Skyscrapers",
+   "artist": "OK Go",
+   "ms": 278173
+  },
+  {
+   "id": "6jJsg1sgUYNcPVJVX16Ooe",
+   "title": "Sunshine",
+   "artist": "Atmosphere, Slug, Ant",
+   "ms": 216546
+  },
+  {
+   "id": "1ZczOoLuCyDO5dKUPndxf5",
+   "title": "Say a Little Prayer - Live",
+   "artist": "Lianne La Havas",
+   "ms": 203574
+  },
+  {
+   "id": "26HaY4D7AV0gVxmkz11bIz",
+   "title": "Sound & Color",
+   "artist": "Alabama Shakes",
+   "ms": 182466
+  },
+  {
+   "id": "2PHY2L4f6bn4p3112ltUaq",
+   "title": "One By One",
+   "artist": "The Black Seeds",
+   "ms": 232920
+  },
+  {
+   "id": "451GvHwY99NKV4zdKPRWmv",
+   "title": "Banana Pancakes",
+   "artist": "Jack Johnson",
+   "ms": 191906
+  },
+  {
+   "id": "118kolZnbJBQvbOl0D4C71",
+   "title": "Daydream In Blue",
+   "artist": "I Monster",
+   "ms": 223666
+  },
+  {
+   "id": "3xqxETvPg43KWP0HOGiOmu",
+   "title": "Something Good",
+   "artist": "alt-J",
+   "ms": 217320
+  },
+  {
+   "id": "2kD52Y5m7LRNkZElb3LiK8",
+   "title": "Cosmopolitan",
+   "artist": "Møme, Larry Lynch, Saphira",
+   "ms": 256000
+  },
+  {
+   "id": "1gk3FhAV07q9Jg77UxnVjX",
+   "title": "Gooey",
+   "artist": "Glass Animals",
+   "ms": 289306
+  },
+  {
+   "id": "0djLkFyFVazsZQBcw9HeDj",
+   "title": "Heart it Races - As Played By Dr Dog",
+   "artist": "Architecture In Helsinki",
+   "ms": 231880
+  },
+  {
+   "id": "6dU5RxthbuaN31bRbEDlNw",
+   "title": "Everlasting Light",
+   "artist": "The Black Keys",
+   "ms": 203773
+  },
+  {
+   "id": "5K6aw4nyMAOvQwHYk6Bq9b",
+   "title": "Station",
+   "artist": "Låpsley",
+   "ms": 194428
+  },
+  {
+   "id": "6oSDWNEKKYzazhMOaPRuD4",
+   "title": "Best Light",
+   "artist": "Elliot Moss",
+   "ms": 324400
+  },
+  {
+   "id": "63Ly2sEzloc9s0yAXlMi6r",
+   "title": "Warm Water - Snakehips Remix",
+   "artist": "BANKS, Snakehips",
+   "ms": 253584
+  },
+  {
+   "id": "6PGoSes0D9eUDeeAafB2As",
+   "title": "LOVE. FEAT. ZACARI.",
+   "artist": "Kendrick Lamar, Zacari",
+   "ms": 213400
+  },
+  {
+   "id": "3JOVTQ5h8HGFnDdp4VT3MP",
+   "title": "Mad World",
+   "artist": "Gary Jules, Michael Andrews",
+   "ms": 189506
+  },
+  {
+   "id": "27oi47jn6mLnyFkQ7S9qH5",
+   "title": "Pound Cake / Paris Morton Music 2",
+   "artist": "Drake, JAŸ-Z",
+   "ms": 432853
+  },
+  {
+   "id": "05nB8pRwwbKA2fsKK1nOyE",
+   "title": "Perkys Calling",
+   "artist": "Future",
+   "ms": 246360
+  },
+  {
+   "id": "2DgMxFMUQRPthW4ROhjen1",
+   "title": "SWEET",
+   "artist": "BROCKHAMPTON",
+   "ms": 274274
+  },
+  {
+   "id": "2BZYVqGyL1L1adBbq2ClVv",
+   "title": "Dust",
+   "artist": "M|O|O|N",
+   "ms": 302400
+  },
+  {
+   "id": "3cMuGOGSaTWbwOurTS4b3Y",
+   "title": "Talk Show Host",
+   "artist": "Radiohead",
+   "ms": 281000
+  },
+  {
+   "id": "38YNwLmEvFPQEEx4ZXA9La",
+   "title": "Silver and Gold",
+   "artist": "City and Colour",
+   "ms": 279826
+  },
+  {
+   "id": "2fXLhLA7cPYEmQ1NbeAtBD",
+   "title": "Badfish",
+   "artist": "Sublime",
+   "ms": 185440
+  },
+  {
+   "id": "2YkIDPL5lGhRhomCq4S2RO",
+   "title": "My Way - 2008 Remastered",
+   "artist": "Frank Sinatra",
+   "ms": 276253
+  },
+  {
+   "id": "3AJwUDP919kvQ9QcozQPxg",
+   "title": "Yellow",
+   "artist": "Coldplay",
+   "ms": 266773
+  },
+  {
+   "id": "5UVBumEwdUnzvqxrXOYLFA",
+   "title": "17",
+   "artist": "Youth Lagoon",
+   "ms": 236000
+  },
+  {
+   "id": "5cwN1htZyoWqZCc33f3RfE",
+   "title": "The High Road",
+   "artist": "Broken Bells, Danger Mouse, James Mercer",
+   "ms": 232200
+  },
+  {
+   "id": "28cnXtME493VX9NOw9cIUh",
+   "title": "Hurt",
+   "artist": "Johnny Cash",
+   "ms": 216533
+  },
+  {
+   "id": "5CMjjywI0eZMixPeqNd75R",
+   "title": "Lose Yourself to Dance (feat. Pharrell Williams)",
+   "artist": "Daft Punk, Pharrell Williams",
+   "ms": 353893
+  },
+  {
+   "id": "0ULEBRTLZhgKisTpgKzAuB",
+   "title": "Insane feat. Moon Holiday",
+   "artist": "Flume",
+   "ms": 213883
+  },
+  {
+   "id": "4y5fj1zKH6zZctj3kzwEmq",
+   "title": "Dreamcatcher",
+   "artist": "Vanilla",
+   "ms": 253104
+  },
+  {
+   "id": "7dn6thYyX37Cm4y0IJl80C",
+   "title": "Night Out",
+   "artist": "Nariaki",
+   "ms": 195623
+  },
+  {
+   "id": "6nYJaQMAbU66vlZOWXy6Q4",
+   "title": "Fais rien (Petit Biscuit Remix)",
+   "artist": "Moi Je, Petit Biscuit",
+   "ms": 227697
+  },
+  {
+   "id": "3PgSXQcRzf2CpMXOxGESst",
+   "title": "Tokyo Family Restaurant",
+   "artist": "んoon",
+   "ms": 230204
+  },
+  {
+   "id": "422DpFauJ15LX4Eo9HXSjR",
+   "title": "From the Gutter",
+   "artist": "Sevn Alias",
+   "ms": 149389
+  },
+  {
+   "id": "3KM0368RZYg0MPr0wHDeqS",
+   "title": "Mutombo",
+   "artist": "Dwn2earth",
+   "ms": 221806
+  },
+  {
+   "id": "1vlt1z8Ez6SueIfCE2pm9A",
+   "title": "Going Home",
+   "artist": "Ásgeir",
+   "ms": 290890
+  },
+  {
+   "id": "0E0DRHf5PfMeor0ZCwB3oT",
+   "title": "Otro Atardecer",
+   "artist": "Bad Bunny, The Marías",
+   "ms": 244444
+  },
+  {
+   "id": "1tUWvv0HotBCDNtQsSoLtP",
+   "title": "Iceland",
+   "artist": "Petit Biscuit",
+   "ms": 281714
+  },
+  {
+   "id": "0A2g7e4FUHJ5YJq83uyLRF",
+   "title": "Hookah & Sheridan's (Bachata Version)",
+   "artist": "DJ Khalid, Mr. Don",
+   "ms": 207272
+  },
+  {
+   "id": "4LLHvfvE21JQFD9ZKVCbd0",
+   "title": "Lost",
+   "artist": "T-Dre, Delux, Cali Life Style",
+   "ms": 288156
+  },
+  {
+   "id": "0AAMnNeIc6CdnfNU85GwCH",
+   "title": "Self Love (Spider-Man: Across the Spider-Verse) (Metro Boomin & Coi Leray)",
+   "artist": "Metro Boomin, Coi Leray",
+   "ms": 189466
+  },
+  {
+   "id": "1vBpwxsLVwaR4evBIaFmqD",
+   "title": "Drinkin' Problem",
+   "artist": "Midland",
+   "ms": 220800
+  },
+  {
+   "id": "2B1eofigUKahpBFh8CBKFl",
+   "title": "Cactus Flower",
+   "artist": "The Panhandlers, Flatland Cavalry",
+   "ms": 193764
+  },
+  {
+   "id": "0wlthEk3CG3El0Nu0VdZL9",
+   "title": "everything's worth it",
+   "artist": "iogi",
+   "ms": 275925
+  },
+  {
+   "id": "3AqXknt2P2FDcgasp4VVNI",
+   "title": "Something About Us (instrumental)",
+   "artist": "Kaminsky",
+   "ms": 261381
+  },
+  {
+   "id": "3zBhihYUHBmGd2bcQIobrF",
+   "title": "(Sittin' On) the Dock of the Bay - Mono",
+   "artist": "Otis Redding",
+   "ms": 163755
+  },
+  {
+   "id": "72cq3rZCIEYaq1TM8y5LBQ",
+   "title": "Your Dog Loves You (Feat. Crush)",
+   "artist": "Colde, Crush",
+   "ms": 273000
+  },
+  {
+   "id": "3FskQrDXcY24ur2fCvz35O",
+   "title": "Ye",
+   "artist": "Burna Boy",
+   "ms": 231618
+  },
+  {
+   "id": "4jNQkWhuzqrbqQuqanFFJ6",
+   "title": "Where Is My Mind",
+   "artist": "Maxence Cyrin",
+   "ms": 165160
+  },
+  {
+   "id": "0ytvsZOerGzUWfHXVT2Sgy",
+   "title": "Eternal Youth",
+   "artist": "RŮDE",
+   "ms": 205766
+  },
+  {
+   "id": "7JMGbQSEcoEzQ3hCFGEis6",
+   "title": "Station - 2014",
+   "artist": "Låpsley",
+   "ms": 194428
+  },
+  {
+   "id": "5T6COyasyPc2CCEJ9dKIIm",
+   "title": "I Don't Know",
+   "artist": "Kat Edmonson",
+   "ms": 200373
+  },
+  {
+   "id": "0dWOFwdXrbBUYqD9DLsoyK",
+   "title": "BLEACH",
+   "artist": "BROCKHAMPTON",
+   "ms": 273151
+  },
+  {
+   "id": "63bAGRSSX2V1hhPSP2NpBC",
+   "title": "North Face",
+   "artist": "ODIE",
+   "ms": 196799
+  },
+  {
+   "id": "6xetFi399audH6OFTpaQU5",
+   "title": "In My Life",
+   "artist": "Jake Shimabukuro",
+   "ms": 209146
+  },
+  {
+   "id": "5GA7lb2ezcO3K8YAuJ2eq6",
+   "title": "ruminate",
+   "artist": "slenderbodies",
+   "ms": 193773
+  },
+  {
+   "id": "03SXU2fYsqJRpiOGbff1s9",
+   "title": "Only Fan",
+   "artist": "Jonna Fraser",
+   "ms": 189520
+  },
+  {
+   "id": "16XFa7HH3SxIyx3YsbiCOq",
+   "title": "Candela",
+   "artist": "The Change",
+   "ms": 217731
+  },
+  {
+   "id": "7wKkk89AGirS0158vpCaCY",
+   "title": "Inheritance",
+   "artist": "Lord Of The Isles, Ellen Renton",
+   "ms": 375643
+  },
+  {
+   "id": "6zEGOVxDlKdv7kauGS20X8",
+   "title": "Miami - Original Mix",
+   "artist": "Jasper Byrne",
+   "ms": 271384
+  },
+  {
+   "id": "6RhxYLOkMAtey3heJBcUVp",
+   "title": "Going Home",
+   "artist": "Ásgeir",
+   "ms": 290890
+  },
+  {
+   "id": "02FqLr03JjNEzjX2ysgcze",
+   "title": "Trust",
+   "artist": "Ane Brun",
+   "ms": 250840
+  },
+  {
+   "id": "28u4Zni1lBiTjUteOrSd0C",
+   "title": "XO",
+   "artist": "JayO",
+   "ms": 168250
+  },
+  {
+   "id": "5rUQxOEjRKajsf7B9iADdJ",
+   "title": "Ohemaa (feat. taves)",
+   "artist": "melvitto, taves",
+   "ms": 239008
+  },
+  {
+   "id": "517F3SkllxVqC3fI2GviyY",
+   "title": "Wat Ik Like",
+   "artist": "Idaly",
+   "ms": 132455
+  },
+  {
+   "id": "33BUpxoqNBc0QsEDli1edw",
+   "title": "Crème De La Crème",
+   "artist": "Mayinbito",
+   "ms": 207110
+  },
+  {
+   "id": "4lfwM9i07jPYy2iHyBmHTP",
+   "title": "Te Soñé - Bonus Track",
+   "artist": "Vicente Garcia",
+   "ms": 205973
+  },
+  {
+   "id": "3W7KwglhgkvB6C6geMbdG0",
+   "title": "Canaima",
+   "artist": "Jambene",
+   "ms": 149997
+  },
+  {
+   "id": "06EgH8BdWW9QRrlI6ZVQhW",
+   "title": "El Amor Que Perdimos",
+   "artist": "Prince Royce",
+   "ms": 245640
+  },
+  {
+   "id": "4BWvp7busK5ngl4Icr1UqH",
+   "title": "Amore",
+   "artist": "Huey Daze",
+   "ms": 127305
+  },
+  {
+   "id": "3sBpopPCelPx9fmxaNdMZb",
+   "title": "muse",
+   "artist": "cliffe",
+   "ms": 117366
+  }
+ ]
+}

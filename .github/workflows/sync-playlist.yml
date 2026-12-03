@@ -1,0 +1,29 @@
+name: Sync playlist
+
+# Checks Spotify for added, removed or reordered tracks and commits the new
+# track list. The site reads data/playlist.json, so it updates on its own.
+on:
+  schedule:
+    - cron: '17 */6 * * *'
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+jobs:
+  sync:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+      - run: node scripts/sync-playlist.mjs
+      - name: Commit if the playlist changed
+        run: |
+          if [ -n "$(git status --porcelain data/playlist.json)" ]; then
+            git config user.name "playlist-sync"
+            git config user.email "playlist-sync@users.noreply.github.com"
+            git commit -m "Sync playlist from Spotify" data/playlist.json
+            git push
+          fi
