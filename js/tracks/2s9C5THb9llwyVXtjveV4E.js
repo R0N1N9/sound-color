@@ -4,7 +4,7 @@
 // there too; the lights fall into time; one is held, then let go; they become
 // the stars over two small figures.
 //   0 alone in the field (title)   1 low in the grass, the field wakes
-//   2 wide: a second figure across the field   3 close: cupped hands, one light
+//   2 wide: a second figure across the field   3 through their eyes: cupped hands, one light
 //   4 letting go, the lights rise   5 two figures under the stars
 const MARKS = [0, 0.16, 0.32, 0.5, 0.68, 0.84];
 
@@ -79,21 +79,38 @@ export default {
     truck.userData.gate.rotation.x = 1.2;
     scene.add(truck);
 
-    // a cupped pair of hands drawn in white line, and the light they hold
+    // the ronin's own cupped hands, seen through their eyes, lit from inside by the light they hold
     const W = new THREE.Vector3(0, 3.0, -6.3), L = new THREE.Vector3(0, 1.75, -6);
     const hands = new THREE.Group();
-    const handMat = new THREE.LineBasicMaterial({ color: '#e8efe0', transparent: true, opacity: 0 });
+    const skin = new THREE.MeshBasicMaterial({ color: '#b07a4a' }), shade = new THREE.MeshBasicMaterial({ color: '#5a3820' });
+    const sleeve = new THREE.MeshBasicMaterial({ color: '#0d1410' });
+    const box = (bw, bh, bd, x, y, z, mat) => {
+      const b = new THREE.Mesh(new THREE.BoxGeometry(bw, bh, bd), mat);
+      b.position.set(x, y, z);
+      return b;
+    };
     for (const side of [-1, 1]) {
-      for (let s = 0; s < 3; s++) {
-        const pts = [];
-        for (let i = 0; i <= 24; i++) {
-          const u = i / 24, a = Math.PI * (side < 0 ? 1.05 + u * 0.55 : 1.95 - u * 0.55);
-          const r = 1.05 + s * 0.12 + Math.sin(u * Math.PI) * 0.1;
-          pts.push(new THREE.Vector3(L.x + Math.cos(a) * r + side * 0.05, L.y + Math.sin(a) * r * 0.75 + 0.15, L.z + s * 0.05));
-        }
-        hands.add(new THREE.Line(new THREE.BufferGeometry().setFromPoints(pts), handMat));
+      const g = new THREE.Group();
+      g.position.set(side * 0.27, -0.12, 0.05);
+      g.rotation.z = side * 0.55; // palms tilt in to make a bowl
+      g.add(box(0.36, 0.3, 1.6, side * 0.02, -0.12, 0.95, sleeve));
+      g.add(box(0.32, 0.07, 0.36, 0, 0, 0, skin)); // palm, facing up
+      for (let n = 0; n < 4; n++) {
+        const f = new THREE.Group();
+        f.position.set(side * (0.12 - n * 0.075), 0.01, -0.18);
+        f.rotation.x = 0.9 + n * 0.05; // fingers curl up around the light
+        f.add(box(0.06, 0.06, 0.26 - Math.abs(n - 1.3) * 0.03, 0, 0, -0.13, n % 2 ? shade : skin));
+        g.add(f);
       }
+      const th = new THREE.Group();
+      th.position.set(side * 0.17, 0.02, -0.02);
+      th.rotation.set(0.6, side * 0.5, 0);
+      th.add(box(0.07, 0.07, 0.22, 0, 0, -0.11, skin));
+      g.add(th);
+      hands.add(g);
     }
+    hands.position.copy(L);
+    hands.scale.setScalar(1.7);
     scene.add(hands);
     const light = kit.glow(THREE, '#fff1a8', 3.2);
     light.position.copy(L);
@@ -145,13 +162,13 @@ export default {
         B.userData.cam.visible = shot === 2;
 
         const held = shot === 3 ? 1 : 0;
-        handMat.opacity = held * 0.95;
+        hands.visible = held > 0;
         light.visible = shot >= 3;
         const up = shot === 4 ? smooth(0, 0.9, u) : shot === 5 ? 1 : 0;
         light.position.set(L.x, L.y + up * up * 16, L.z);
         light.material.opacity = (0.65 + 0.35 * beat) * (shot === 5 ? 0.8 : 1);
-        light.scale.setScalar((shot === 3 ? 1.1 : 1.4) + 0.4 * beat);
-        hands.position.y = shot === 3 ? Math.sin(t * 1.2) * 0.03 : 0;
+        light.scale.setScalar((shot === 3 ? 0.45 : 1.4) + (shot === 3 ? 0.12 : 0.4) * beat);
+        hands.position.y = L.y - 0.05 + Math.sin(t * 1.2) * 0.03;
 
         // one camera set-up per shot
         camera.fov = [52, 60, 48, 40, 62, 72][shot];

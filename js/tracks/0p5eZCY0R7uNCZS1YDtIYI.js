@@ -3,13 +3,44 @@
 // STORY: someone draws a careful diagram alone, sees another figure across a
 // gap and shouts, runs at the gap and it tears wider, sits back down, and
 // finds a chain of ink has been laid across from the other side.
-//   0 a blank page, a first circle (title)   1 the careful diagram
+//   0 a blank page, a first circle (title)   1 through their eyes: hand and pen, the careful diagram
 //   2 the other one; the shout               3 the gap tears wider
-//   4 sitting down, quiet again              5 the chain, held at both ends
+//   4 sitting down, quiet again; then through their eyes, their own feet over the edge
+//   5 the chain, held at both ends
 import { rnd, clamp, walker, TAU, smooth, lerp, cut } from '../kit.js';
 
 const INK = '#1c1410', PAGE = '#d9c9a3', RED = '#8e2a1c';
 const MARKS = [0, 0.16, 0.32, 0.5, 0.66, 0.83];
+
+// a hand as cut shapes: wrist at (x, y), fingers pointing along ang; s is the palm's width.
+// curl folds the fingers back toward the palm (0 open, 1 a loose fist); side mirrors left/right.
+// returns { shapes (sleeve first, then palm, fingers, thumb), pinch: where index finger and thumb meet }
+function handShapes(x, y, ang, s, { curl = 0, side = 1, sleeve = 3 } = {}) {
+  const c = Math.cos(ang), n = Math.sin(ang);
+  const P = (a, b) => [x + (a * c - b * side * n) * s, y + (a * n + b * side * c) * s];
+  const capsule = (a0, b0, a1, b1, wd) => {
+    const th = Math.atan2(b1 - b0, a1 - a0), pts = [];
+    for (let q = 0; q <= 6; q++) { const g = th - Math.PI / 2 + (q / 6) * Math.PI; pts.push(P(a1 + Math.cos(g) * wd / 2, b1 + Math.sin(g) * wd / 2)); }
+    for (let q = 0; q <= 6; q++) { const g = th + Math.PI / 2 + (q / 6) * Math.PI; pts.push(P(a0 + Math.cos(g) * wd / 2, b0 + Math.sin(g) * wd / 2)); }
+    return pts;
+  };
+  const shapes = [[P(-sleeve, -0.55), P(-0.12, -0.52), P(-0.12, 0.52), P(-sleeve, 0.55)]];
+  shapes.push([[0, -0.36], [0.45, -0.47], [0.84, -0.45], [0.92, -0.15], [0.92, 0.15], [0.86, 0.42], [0.5, 0.52], [0.08, 0.42]].map(([a, b]) => P(a, b)));
+  let pinch;
+  [[-0.33, 0.5], [-0.11, 0.7], [0.11, 0.78], [0.33, 0.7]].forEach(([b, len], q) => {
+    const k = len * (1 - 0.55 * curl * (q === 3 ? 0.6 : 1)), a1 = 0.84 + k;
+    shapes.push(capsule(0.8, b, a1, b * 1.08, 0.2));
+    if (q === 3) pinch = P(a1, b * 1.08 + 0.06);
+  });
+  const ph = 0.8 - 0.55 * curl, tl = 0.62;
+  shapes.push(capsule(0.3, 0.4, 0.3 + Math.cos(ph) * tl, 0.4 + Math.sin(ph) * tl, 0.25)); // thumb
+  return { shapes, pinch };
+}
+// the same hand, moved so its pinch lands on (px, py)
+function handAt(px, py, ang, s, opts) {
+  const { shapes, pinch } = handShapes(0, 0, ang, s, opts);
+  return shapes.map((pts) => pts.map(([a, b]) => [a + px - pinch[0], b + py - pinch[1]]));
+}
 
 export default {
   kind: '2d',
@@ -100,9 +131,34 @@ export default {
       }
       line([[w * 0.1, h * 0.8], [w * 0.9, h * 0.8]], 500);
       // the pen hand follows the newest mark
-      const a = d * 4 * TAU - 1.6, tip = d < 0.25 ? [cx + Math.cos(a) * R, cy + Math.sin(a) * R] : [cx - R * 0.9, cy + R * 0.9];
-      fig(w * 0.24, h * 0.8, m * 0.06, 0.06);
-      line([[w * 0.27, h * 0.68], tip], 520, 0.5);
+      const a = d * 4 * TAU - 1.6;
+      let tip = d < 0.25 ? [cx + Math.cos(a) * R, cy + Math.sin(a) * R] : [cx - R * 0.9, cy + R * 0.9];
+      if (shot === 0) {
+        fig(w * 0.24, h * 0.8, m * 0.06, 0.06);
+        line([[w * 0.27, h * 0.68], tip], 520, 0.5);
+      } else {
+        // through their eyes: their own hand on the page, the pen at the newest mark
+        const ia = (d - 0.25) * 4 * TAU - 1.6, sp = (Math.floor(clamp((d - 0.6) / 0.3) * 11.99) / 12) * TAU;
+        tip = d < 0.4 ? [cx + Math.cos(ia) * R * 0.62, cy + Math.sin(ia) * R * 0.62]
+          : d < 0.5 ? [cx - R * 1.25 + R * 2.5 * clamp((d - 0.4) * 5), cy]
+          : d < 0.6 ? [cx, cy - R * 1.25 + R * 2.5 * clamp((d - 0.5) * 5)]
+          : [cx + Math.cos(sp) * R, cy + Math.sin(sp) * R];
+        // the pen leans back over the hand; fingers and thumb pinch it a little above the nib
+        const hs = m * 0.17, pen = [tip[0] + m * 0.26, tip[1] - m * 0.1];
+        const grip = [lerp(tip[0], pen[0], 0.22), lerp(tip[1], pen[1], 0.22)];
+        const wx = grip[0] + m * 0.2, wy = grip[1] + m * 0.2;
+        line([tip, pen], 560, 2.8); // the pen
+        handAt(grip[0], grip[1], -2.3, hs, { curl: 0.6, side: 1, sleeve: 4 }).forEach((pts, q) => {
+          ctx.fillStyle = q ? '#e8dcbc' : '#6b5440';
+          ctx.beginPath();
+          pts.forEach(([x, y], z) => ctx[z ? 'lineTo' : 'moveTo'](x, y));
+          ctx.closePath();
+          ctx.fill();
+          line([...pts, pts[0]], 1500 + q * 13, 0.9);
+        });
+        line([grip, pen], 561, 2.8); // the pen shows again above the grip
+        hatch(wx - m * 0.04, wy + m * 0.02, m * 0.12, m * 0.08, 580, 6); // the shadow of the hand on the page
+      }
       blot(tip[0], tip[1], m * 0.006, 3);
     }
 
@@ -144,7 +200,45 @@ export default {
       fig(gx + gw / 2 + m * 0.08, ground, m * lerp(0.07, 0.035, wide), 0);
     }
 
-    if (shot === 4) {
+    if (shot === 4 && u > 0.55) {
+      // through their eyes: sitting on the edge, legs over it, the far side across the drop
+      const near = h * 0.8, far = h * 0.24;
+      ctx.fillStyle = '#2a1f17';
+      ctx.fillRect(0, far, w, near - far);
+      hatch(0, far, w, near - far, 2000, 40);
+      line([[0, far], [w * 0.55, far + m * 0.01], [w, far - m * 0.005]], 2100, 1.4);
+      ctx.globalAlpha = 0.45;
+      fig(w * 0.7, far, m * 0.035);
+      ctx.globalAlpha = 1;
+      ctx.globalAlpha = 0.6;
+      for (let n = 0; n < 50; n++) {
+        const x = rnd(n, 1) * w, y = far + ((rnd(n, 2) + k * 0.03 * (0.5 + rnd(n, 3))) % 1) * (near - far);
+        line([[x, y], [x - m * 0.006, y + m * 0.03]], 1000 + n * 3, 0.4, PAGE);
+      }
+      ctx.globalAlpha = 1;
+      ctx.fillStyle = PAGE;
+      ctx.fillRect(0, near, w, h - near);
+      line([[0, near], [w * 0.4, near + m * 0.008], [w, near - m * 0.004]], 2200, 1.8);
+      const shape = (pts, fill, seed, wd = 1.1) => {
+        ctx.fillStyle = fill;
+        ctx.beginPath();
+        pts.forEach(([x, y], z) => ctx[z ? 'lineTo' : 'moveTo'](x, y));
+        ctx.closePath();
+        ctx.fill();
+        line([...pts, pts[0]], seed, wd);
+      };
+      for (const sd of [-1, 1]) {
+        const kx = w * 0.5 + sd * m * 0.13, sw = Math.sin(t * 1.4 + sd * 1.3) * m * 0.02;
+        // thigh from the bottom of the frame to the knee at the edge, then the shin hanging beyond it
+        shape([[kx - m * 0.1 + sd * m * 0.03, h + 4], [kx - m * 0.07, near], [kx + m * 0.07, near], [kx + m * 0.1 + sd * m * 0.03, h + 4]], '#8a7254', 2300 + sd * 20);
+        const ax = kx + sw, ay = h * 0.6;
+        shape([[kx - m * 0.065, near], [ax - m * 0.045, ay], [ax + m * 0.045, ay], [kx + m * 0.065, near]], '#a88d68', 2340 + sd * 20);
+        // the foot, toes out over the drop, a red sandal strap across it
+        shape([[ax - m * 0.042, ay + m * 0.01], [ax - m * 0.05, ay - m * 0.06], [ax - m * 0.032, ay - m * 0.105], [ax + m * 0.032, ay - m * 0.105], [ax + m * 0.05, ay - m * 0.06], [ax + m * 0.042, ay + m * 0.01]], '#e8dcbc', 2400 + sd * 20);
+        for (let q = 0; q < 5; q++) ring(ax - m * 0.032 + q * m * 0.016, ay - m * 0.1, m * 0.007, 2500 + q + sd * 9, 1, 0.6);
+        line([[ax - m * 0.046, ay - m * 0.035], [ax + m * 0.046, ay - m * 0.035]], 2600 + sd, 1.6, RED);
+      }
+    } else if (shot === 4) {
       // alone at the edge, sitting; a ring of light, fine rain, the far side barely there
       const ground = h * 0.74;
       gap(w * 0.66, w * 0.5, ground);

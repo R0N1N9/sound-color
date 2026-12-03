@@ -3,12 +3,42 @@
 // STORY: someone records a song alone in a bedroom, marks their line across
 // the city, and holds it when the noise comes.
 //   0 the X closes in (title)      1 the bedroom, tape rolling
-//   2 the demo spins               3 pasting the mark along a wall
+//   2 through their eyes: the needle down   3 pasting the mark along a wall
 //   4 the towers shout over it     5 seen from above: the crossing is theirs
 import { rnd, clamp, walker, TAU, smooth, lerp, cut } from '../kit.js';
 
 const INK = '#0a0a0a', PAPER = '#e9e7e1', MID = '#9b9a96';
 const MARKS = [0, 0.16, 0.32, 0.48, 0.64, 0.82];
+
+// a hand as cut shapes: wrist at (x, y), fingers pointing along ang; s is the palm's width.
+// curl folds the fingers back toward the palm (0 open, 1 a loose fist); side mirrors left/right.
+// returns { shapes (sleeve first, then palm, fingers, thumb), pinch: where index finger and thumb meet }
+function handShapes(x, y, ang, s, { curl = 0, side = 1, sleeve = 3 } = {}) {
+  const c = Math.cos(ang), n = Math.sin(ang);
+  const P = (a, b) => [x + (a * c - b * side * n) * s, y + (a * n + b * side * c) * s];
+  const capsule = (a0, b0, a1, b1, wd) => {
+    const th = Math.atan2(b1 - b0, a1 - a0), pts = [];
+    for (let q = 0; q <= 6; q++) { const g = th - Math.PI / 2 + (q / 6) * Math.PI; pts.push(P(a1 + Math.cos(g) * wd / 2, b1 + Math.sin(g) * wd / 2)); }
+    for (let q = 0; q <= 6; q++) { const g = th + Math.PI / 2 + (q / 6) * Math.PI; pts.push(P(a0 + Math.cos(g) * wd / 2, b0 + Math.sin(g) * wd / 2)); }
+    return pts;
+  };
+  const shapes = [[P(-sleeve, -0.55), P(-0.12, -0.52), P(-0.12, 0.52), P(-sleeve, 0.55)]];
+  shapes.push([[0, -0.36], [0.45, -0.47], [0.84, -0.45], [0.92, -0.15], [0.92, 0.15], [0.86, 0.42], [0.5, 0.52], [0.08, 0.42]].map(([a, b]) => P(a, b)));
+  let pinch;
+  [[-0.33, 0.5], [-0.11, 0.7], [0.11, 0.78], [0.33, 0.7]].forEach(([b, len], q) => {
+    const k = len * (1 - 0.55 * curl * (q === 3 ? 0.6 : 1)), a1 = 0.84 + k;
+    shapes.push(capsule(0.8, b, a1, b * 1.08, 0.2));
+    if (q === 3) pinch = P(a1, b * 1.08 + 0.06);
+  });
+  const ph = 0.8 - 0.55 * curl, tl = 0.62;
+  shapes.push(capsule(0.3, 0.4, 0.3 + Math.cos(ph) * tl, 0.4 + Math.sin(ph) * tl, 0.25)); // thumb
+  return { shapes, pinch };
+}
+// the same hand, moved so its pinch lands on (px, py)
+function handAt(px, py, ang, s, opts) {
+  const { shapes, pinch } = handShapes(0, 0, ang, s, opts);
+  return shapes.map((pts) => pts.map(([a, b]) => [a + px - pinch[0], b + py - pinch[1]]));
+}
 
 export default {
   kind: '2d',
@@ -136,9 +166,17 @@ export default {
       ctx.arc(0, 0, R * 0.03, 0, TAU);
       ctx.fill();
       ctx.restore();
-      // the needle drops in
-      const drop = smooth(0, 0.25, u);
-      paper([[w * 0.94, -10], [w * 0.97, -10], [cx + R * (1.5 - 0.6 * drop), cy - R * 0.1], [cx + R * (1.42 - 0.6 * drop), cy - R * 0.14]], PAPER, 30);
+      // through their eyes: their own hand carries the needle in and lets it down
+      const drop = smooth(0.05, 0.4, u), away = smooth(0.5, 0.85, u);
+      const hx = cx + R * (1.5 - 0.6 * drop), hy = cy - R * 0.12;
+      paper([[w * 0.94, -10], [w * 0.97, -10], [hx, hy + R * 0.02], [hx - R * 0.08, hy - R * 0.02]], PAPER, 30);
+      const hs = m * 0.15;
+      handAt(hx + away * m * 0.5, hy + R * 0.02 + away * m * 0.45, -2.45, hs, { curl: 0.45, side: -1, sleeve: 2.4 }).forEach((pts, n) => {
+        paper(pts, n ? PAPER : MID, 200 + n * 6);
+        ctx.strokeStyle = INK; // each piece cut separately, so the fingers never merge
+        ctx.lineWidth = m * 0.005;
+        ctx.stroke();
+      });
     }
 
     if (shot === 3) {

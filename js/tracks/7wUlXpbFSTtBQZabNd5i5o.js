@@ -99,6 +99,34 @@ export default {
     flash.renderOrder = 998;
     camera.add(flash);
 
+    // the traveller's own hands, seen from their eyes as they reach for the light
+    const handMat = new THREE.MeshBasicMaterial({ color: '#02060c' });
+    const box = (bw, bh, bd, x, y, z, mat = handMat) => {
+      const b = new THREE.Mesh(new THREE.BoxGeometry(bw, bh, bd), mat);
+      b.position.set(x, y, z);
+      return b;
+    };
+    const hands = [-1, 1].map((side) => {
+      const g = new THREE.Group();
+      g.add(box(0.3, 0.26, 1.4, 0, -0.05, 0.72)); // sleeve
+      g.add(box(0.34, 0.08, 0.4, 0, 0, -0.18)); // the back of the hand
+      g.fingers = [0, 1, 2, 3].map((n) => {
+        const pivot = new THREE.Group();
+        pivot.position.set(side * (-0.135 + n * 0.09), 0, -0.36);
+        pivot.add(box(0.048, 0.055, 0.3 - Math.abs(n - 1.4) * 0.04, 0, 0, -0.14));
+        g.add(pivot);
+        return pivot;
+      });
+      const thumb = new THREE.Group();
+      thumb.position.set(-side * 0.17, 0, -0.16);
+      thumb.rotation.y = side * 0.5;
+      thumb.add(box(0.065, 0.06, 0.2, 0, 0, -0.1));
+      g.add(thumb);
+      g.side = side;
+      camera.add(g);
+      return g;
+    });
+
     return {
       scene,
       camera,
@@ -136,6 +164,14 @@ export default {
         doorGlow.material.opacity = (0.35 + 0.25 * beat) * (shot === 4 ? 0.4 : shot === 3 ? 0.55 : 1);
         path.visible = shot === 2;
         path.material.opacity = 0.35 + 0.3 * beat;
+        // shot 4 is through their eyes: two hands rise into frame and reach for the opening
+        const reach = shot === 4 ? smooth(0, 0.35, u) : 0;
+        for (const g of hands) {
+          g.visible = reach > 0;
+          g.position.set(g.side * lerp(0.7, 0.3, reach), lerp(-1.1, -0.55, reach) + Math.sin(t * 3 + g.side) * 0.015, -1.3 - 0.25 * smooth(0.3, 0.9, u));
+          g.rotation.set(lerp(0.4, 1.45, reach), 0, -g.side * 0.18); // palms up to the light
+          g.fingers.forEach((f, n) => { f.rotation.y = g.side * (n - 1.5) * 0.1 * (1 + smooth(0.3, 0.8, u)); f.rotation.x = -0.1 + 0.08 * Math.sin(t * 2 + n); });
+        }
         flash.material.opacity = shot === 4 ? smooth(0.45, 0.95, u) : out ? 1 - smooth(0, 0.3, u) : 0;
 
         camera.fov = 58;
