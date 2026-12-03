@@ -40,4 +40,8 @@ export const built = new Set([
   '26HaY4D7AV0gVxmkz11bIz', // Sound & Color
   '3AJwUDP919kvQ9QcozQPxg', // Yellow
   '28cnXtME493VX9NOw9cIUh', // Hurt
+  '4AaxQoxiMKoei9qQ4iN2pl', // Milkshake
+  '4gT8lyyMbQGPl7DXZCq5Pn', // Modern Guilt
+  '26yoPdmJ5K44quYeTzxcsT', // Middle Distance Runner
+  '5bICqYTxNBwSq1QM0WjvDj', // Our Special Place
 ]);

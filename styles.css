@@ -589,4 +589,4 @@ body[data-fx="felt"] #fx {
     repeating-linear-gradient(45deg, rgb(255 255 255 / 0.04) 0 2px, transparent 2px 5px),
     repeating-linear-gradient(-45deg, rgb(0 0 0 / 0.06) 0 2px, transparent 2px 5px);
 }
-body[data-fx="felt"] #fx::before { display: block; background: var(--noise); background-size: 300px; mix-blend-mode: soft-light; opacity: 0.35; }
+body[data-fx="felt"] #fx::before { display: block; background: var(--noise); background-size: 300px; mix-blend-mode: soft-light; opacity: 0.15; }
