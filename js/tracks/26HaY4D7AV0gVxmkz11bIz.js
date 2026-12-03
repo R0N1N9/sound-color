@@ -1,6 +1,9 @@
 // Sound & Color — waking in the dark, and colour arriving one struck note at a time.
 //   1 a grey room and one pale window   2 notes strike; colour climbs the spiral
 //   3 rising through the middle of it   4 the bars open into a ring of light around you
+// Shots 2 and 4 are seen through the ronin's own eyes: a hand reaching up into
+// the spiral, then both hands opening inside the ring.
+const MARKS = [0, 0.34, 0.56, 0.8];
 export default {
   kind: '3d',
   look: { fg: '#f5ecf0', accent: '#ff9ec4', scrim: '#0b090a' },
@@ -67,7 +70,30 @@ export default {
     floor.position.y = -5.45;
     const figure = kit.walker3d(THREE, 0x2e282b);
     figure.position.y = -5.44;
+    figure.traverse((o) => o.material && (o.material.fog = false));
     scene.add(floor, figure);
+
+    // the ronin's own hands and sleeves, carried in front of the eye for the first-person shots
+    const skin = new THREE.MeshBasicMaterial({ color: '#3e2f34', fog: false, depthTest: false, transparent: true });
+    const cloth = new THREE.MeshBasicMaterial({ color: '#1d1719', fog: false, depthTest: false, transparent: true });
+    const part = (w, h, d, m, x, y, z, rz = 0) => {
+      const b = new THREE.Mesh(new THREE.BoxGeometry(w, h, d), m);
+      b.position.set(x, y, z);
+      b.rotation.z = rz;
+      b.renderOrder = 10;
+      return b;
+    };
+    const makeHand = (side) => {
+      const g = new THREE.Group();
+      g.add(part(0.085, 0.09, 0.022, skin, 0, 0, 0));
+      [-0.03, -0.01, 0.01, 0.03].forEach((x, n) => g.add(part(0.017, n === 0 || n === 3 ? 0.06 : 0.075, 0.018, skin, x, 0.075 - (n === 0 || n === 3 ? 0.008 : 0), 0, -x * 2.5)));
+      g.add(part(0.018, 0.055, 0.018, skin, side * 0.055, 0.005, 0.004, side * -0.9));
+      g.add(part(0.1, 0.36, 0.07, cloth, 0, -0.22, 0.01)); // sleeve
+      return g;
+    };
+    const hands = [makeHand(-1), makeHand(1)];
+    hands.forEach((hd) => camera.add(hd));
+    scene.add(camera);
 
     const c = new THREE.Color(), look = new THREE.Vector3(), eye = new THREE.Vector3();
     return {
@@ -100,16 +126,45 @@ export default {
         motes.rotation.y = t * 0.02;
         motes.material.opacity = 0.2 + 0.5 * wake;
 
-        // orbit up the spiral, then stand in the middle of the ring
+        const { i: shot, u } = kit.cut(p, MARKS);
         const a = p * TAU * 1.15 + t * 0.03 + 2.2 + px * 0.25;
         const y = lerp(-4.7, TOP - 1, smooth(0.12, 0.72, p));
-        const r = lerp(8.5, 5.5, smooth(0.3, 0.72, p));
-        eye.set(Math.cos(a) * r, y + 1.4 - py * 0.8, Math.sin(a) * r);
-        look.set(0, y + 0.2, 0);
-        const b2 = a * 0.5 + t * 0.05;
-        camera.position.copy(eye).lerp(new THREE.Vector3(Math.cos(b2) * 1.5, TOP + 1.2, Math.sin(b2) * 1.5), open);
-        look.lerp(new THREE.Vector3(-Math.cos(b2) * 10, TOP + 2.6 - py * 2, -Math.sin(b2) * 10), open);
-        camera.lookAt(look);
+        // the ronin rides the floor up through the spiral
+        const lift = shot >= 2 ? y - 1.0 : -5.44;
+        figure.position.y = lift;
+        floor.position.y = lift - 0.01;
+        figure.rotation.y = -a + Math.PI / 2;
+        figure.visible = floor.visible = shot === 0 || shot === 2;
+        hands.forEach((hd) => (hd.visible = shot === 1 || shot === 3));
+
+        if (shot === 0 || shot === 2) {
+          // third person: orbit the ronin as the spiral climbs
+          // inside the spiral, close on the ronin, the bars a wall of colour behind
+          const fy = figure.position.y;
+          eye.set(Math.cos(a) * 2.7, fy + 1.6 - py * 0.6, Math.sin(a) * 2.7);
+          camera.position.copy(eye);
+          camera.lookAt(look.set(0, fy + 1.1, 0));
+        } else if (shot === 1) {
+          // first person: on the floor, looking up the spiral, a hand reaching for the note that just rang
+          camera.position.set(0, -5.44 + 1.5, 0);
+          camera.lookAt(look.set(Math.cos(t * 0.1) * 2.4 + px * 2, -5.44 + 1.5 + 6 - py * 2, Math.sin(t * 0.1) * 2.4));
+          const reach = smooth(0, 0.3, u) + beat * 0.15;
+          hands[0].position.set(-0.4, -0.5, -0.8);
+          hands[1].position.set(0.03 - px * 0.04, lerp(-0.3, -0.06, reach), -0.32);
+          hands[1].rotation.set(-0.3, 0, -0.25);
+          hands[0].visible = false;
+        } else {
+          // first person: standing inside the ring, both hands opening toward the light
+          const b2 = 2.2 + t * 0.05 + px * 0.3;
+          camera.position.set(Math.cos(b2) * 1.5, TOP + 1.2, Math.sin(b2) * 1.5);
+          camera.lookAt(look.set(-Math.cos(b2) * 10, TOP + 2.6 - py * 2, -Math.sin(b2) * 10));
+          const spread = smooth(0, 0.5, u);
+          hands.forEach((hd, n) => {
+            const side = n ? 1 : -1;
+            hd.position.set(side * lerp(0.08, 0.19, spread), -0.17 + beat * 0.01, -0.5);
+            hd.rotation.set(-0.5, 0, side * lerp(-0.1, -0.45, spread));
+          });
+        }
       },
     };
   },

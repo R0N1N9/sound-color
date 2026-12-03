@@ -7,6 +7,8 @@
 //   0 empty pavement, the light (title)   1 a stranger's long shadow, caught
 //   2 a crossing full of shadows          3 contact sheet: frames in a row
 //   4 the shadows have turned around      5 the ronin's own shadow, photographed
+// First person: shot 1 is through the ronin's viewfinder; shot 5 cuts from the ronin on
+// the pavement to their own eyes, looking down past their feet at their shadow, and shoots.
 import { rnd, walker, shooter, TAU, smooth, lerp, cut } from '../kit.js';
 
 const PALE = '#e9e6df', MID = '#8e8880', DARK = '#151313';
@@ -69,6 +71,42 @@ export default {
       for (let n = 0; n < 5; n++) ctx.fillRect(w * (0.58 + n * 0.09), y1 * 0.2, w * 0.05, y1 * 0.5);
     };
 
+    // looking through the camera: dark eyepiece around the frame, corner marks, focus ring, a meter
+    const viewfinder = (fire = 0) => {
+      const x0 = w * 0.17, y0 = h * 0.17, fw = w * 0.66, fh = h * 0.62;
+      ctx.fillStyle = 'rgb(0 0 0 / 0.72)';
+      ctx.fillRect(0, 0, w, y0);
+      ctx.fillRect(0, y0 + fh, w, h - y0 - fh);
+      ctx.fillRect(0, y0, x0, fh);
+      ctx.fillRect(x0 + fw, y0, w - x0 - fw, fh);
+      ctx.strokeStyle = 'rgb(255 255 255 / 0.85)';
+      ctx.lineWidth = 2;
+      const k = m * 0.05;
+      for (const [cx, cy, sx, sy] of [[x0, y0, 1, 1], [x0 + fw, y0, -1, 1], [x0, y0 + fh, 1, -1], [x0 + fw, y0 + fh, -1, -1]]) {
+        ctx.beginPath();
+        ctx.moveTo(cx + sx * k, cy);
+        ctx.lineTo(cx, cy);
+        ctx.lineTo(cx, cy + sy * k);
+        ctx.stroke();
+      }
+      ctx.beginPath();
+      ctx.arc(w / 2, h / 2, m * 0.06, 0, TAU);
+      ctx.stroke();
+      ctx.beginPath();
+      ctx.moveTo(w / 2 - m * 0.06, h / 2);
+      ctx.lineTo(w / 2 + m * 0.06, h / 2);
+      ctx.stroke();
+      // light meter under the frame: ticks and a needle that settles
+      const my = y0 + fh + h * 0.045;
+      ctx.fillStyle = 'rgb(255 255 255 / 0.8)';
+      for (let n = -4; n <= 4; n++) ctx.fillRect(w / 2 + n * m * 0.03 - 1, my, 2, n === 0 ? m * 0.022 : m * 0.012);
+      ctx.fillRect(w / 2 + Math.sin(t * 3) * m * 0.03 * (1 - u) - 2, my - m * 0.012, 4, m * 0.012);
+      if (fire > 0.05) {
+        ctx.fillStyle = `rgba(255,255,255,${fire * 0.85})`;
+        ctx.fillRect(0, 0, w, h);
+      }
+    };
+
     ctx.fillStyle = PALE;
     ctx.fillRect(0, 0, w, h);
 
@@ -97,10 +135,7 @@ export default {
       // a briefcase
       ctx.fillStyle = DARK;
       ctx.fillRect(x + m * 0.04, h * 0.78 - m * 0.09, m * 0.05, m * 0.035);
-      // the frame lines of the ronin's viewfinder
-      ctx.strokeStyle = 'rgb(255 255 255 / 0.7)';
-      ctx.lineWidth = 2;
-      ctx.strokeRect(w * 0.18, h * 0.16, w * 0.64, h * 0.68);
+      viewfinder(u > 0.8 ? Math.exp(-(u - 0.8) * 40) : 0);
     }
 
     if (shot === 2) {
@@ -190,19 +225,51 @@ export default {
       ctx.fillRect(0, 0, w, h);
     }
 
-    if (shot === 5) {
-      // the ronin alone, camera pointed down at their own long shadow; flash on the last beat
-      ctx.fillStyle = PALE;
-      ctx.fillRect(0, 0, w, h);
+    if (shot === 5 && u < 0.45) {
+      // the ronin alone on the pavement, turning the camera down at their own long shadow
       pavement(0);
       const x = w * 0.62, y = h * 0.5, s = m * 0.08;
       shadow(x, y, s, 1.1, -1.3, 0.95, shooter);
-      const flash = u > 0.6 ? Math.exp(-((u - 0.6) * 60)) : 0;
-      shooter(ctx, x, y, s, '#000000', { dir: -1, flash });
-      if (flash > 0.3) {
-        ctx.fillStyle = `rgba(255,255,255,${flash * 0.8})`;
-        ctx.fillRect(0, 0, w, h);
+      shooter(ctx, x, y, s, '#000000', { dir: -1 });
+    }
+
+    if (shot === 5 && u >= 0.45) {
+      // first person, looking down: paving running away, the shadow stretching from your own feet
+      ctx.fillStyle = PALE;
+      ctx.fillRect(0, 0, w, h);
+      ctx.strokeStyle = 'rgb(0 0 0 / 0.14)';
+      ctx.lineWidth = 1;
+      for (let n = 0; n < 12; n++) {
+        const y = h * Math.pow(n / 12, 1.5);
+        ctx.beginPath();
+        ctx.moveTo(0, y);
+        ctx.lineTo(w, y);
+        ctx.stroke();
       }
+      for (let n = -6; n <= 6; n++) {
+        ctx.beginPath();
+        ctx.moveTo(w / 2 + n * w * 0.05, 0);
+        ctx.lineTo(w / 2 + n * w * 0.16, h);
+        ctx.stroke();
+      }
+      // the shadow: hat, cloak, the camera held up, thrown long ahead of you
+      const fx = w * 0.5, fy = h * 0.66;
+      shadow(fx, fy, m * 0.11, -0.12, 0.95, 0.95, shooter);
+      // your own two feet in sandals, toes toward the shadow, trouser hems at the edge
+      for (const side of [-1, 1]) {
+        const x = fx + side * m * 0.085, y = fy + m * 0.05;
+        ctx.fillStyle = '#6d6863';
+        ctx.beginPath();
+        ctx.ellipse(x, y, m * 0.05, m * 0.09, side * 0.08, 0, TAU);
+        ctx.fill();
+        ctx.fillStyle = DARK;
+        ctx.fillRect(x - m * 0.052, y - m * 0.02, m * 0.104, m * 0.016); // strap
+        ctx.fillRect(x - m * 0.008, y - m * 0.07, m * 0.016, m * 0.05); // thong
+        ctx.fillStyle = '#2a2725';
+        ctx.fillRect(x - m * 0.065, y + m * 0.07, m * 0.13, h); // hem
+      }
+      const fire = u > 0.85 ? Math.exp(-(u - 0.85) * 50) : 0;
+      viewfinder(fire);
     }
 
     // the shutter blades
