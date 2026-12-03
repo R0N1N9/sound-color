@@ -436,16 +436,33 @@ async function enterVR() {
   } catch (err) {
     console.warn('VR unavailable', err);
     $('#vr-hint').hidden = false;
-    $('#vr-hint').textContent = 'VR could not start on this device. Open this page in a headset browser and try again.';
+    $('#vr-hint').textContent = 'VR could not start on this device.';
+    vrHelp();
   }
 }
 
+// With a headset available the button starts VR; without one it shows how to get there.
+let vrReady = false;
+$('#vr').addEventListener('click', () => (vrReady ? enterVR() : vrHelp()));
 navigator.xr?.isSessionSupported('immersive-vr').then((ok) => {
   if (!ok) return;
-  $('#vr').hidden = false;
+  vrReady = true;
+  $('#vr').textContent = 'Begin in VR';
   $('#vr-hint').hidden = false;
-  $('#vr').addEventListener('click', enterVR);
 }).catch(() => {});
+
+function vrHelp() {
+  const url = location.origin + location.pathname;
+  for (const n of document.querySelectorAll('.here-url')) n.textContent = url.replace(/^https?:\/\//, '');
+  $('#send-quest').href = `https://www.oculus.com/open_url/?url=${encodeURIComponent(url)}`;
+  if (window.qrcode && !$('#qr').firstChild) {
+    const q = window.qrcode(0, 'M');
+    q.addData(url);
+    q.make();
+    $('#qr').innerHTML = q.createSvgTag({ cellSize: 4, margin: 0, scalable: true });
+  }
+  $('#vr-help').showModal();
+}
 
 function release(s) {
   s.live.scene.traverse((o) => {

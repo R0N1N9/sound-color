@@ -29,6 +29,36 @@
     <ol id="list-items"></ol>
   </dialog>
 
+  <dialog id="vr-help" aria-labelledby="vr-help-title">
+    <form method="dialog"><button class="go quiet" type="submit">Close</button></form>
+    <h2 id="vr-help-title">Watch in VR</h2>
+    <p>This device has no headset connected. Pick whichever you have.</p>
+
+    <h3>A Quest headset</h3>
+    <ol>
+      <li>Put the headset on and open the Browser app.</li>
+      <li>Go to <strong class="here-url"></strong></li>
+      <li>Press Begin in VR.</li>
+    </ol>
+    <p><a id="send-quest" target="_blank" rel="noopener">Send this page to my Quest</a> (opens Meta's site; sign in with the headset's account).</p>
+
+    <h3>A phone</h3>
+    <div class="qr-row">
+      <div id="qr" role="img" aria-label="QR code for this page"></div>
+      <ul>
+        <li>Scan with the phone's camera to open this page.</li>
+        <li>Android with Chrome: press Begin in VR and slot the phone into a cardboard viewer.</li>
+        <li>iPhone: press Begin, then tilt the phone to look around.</li>
+      </ul>
+    </div>
+
+    <h3>This computer, with a Quest plugged in</h3>
+    <ol>
+      <li>Windows only. Install <a href="https://www.meta.com/quest/setup/" target="_blank" rel="noopener">Meta Quest Link</a> and connect the headset by cable or Air Link.</li>
+      <li>Reload this page in Chrome or Edge. This button becomes Begin in VR.</li>
+    </ol>
+  </dialog>
+
   <main id="journey">
     <header class="stop intro" data-stop="intro">
       <p class="kanji" aria-hidden="true">浪人</p>
@@ -37,7 +67,7 @@
         <p class="lede">A walk through the songs that matter to me. Press begin and each song carries you through its own world. Scroll whenever you want to set your own pace.</p>
         <p class="intro-actions">
           <button class="go" id="begin-music" type="button">Begin</button>
-          <button class="go quiet" id="vr" type="button" hidden>Begin in VR</button>
+          <button class="go quiet" id="vr" type="button">Watch in VR</button>
         </p>
         <p class="hint"><button class="plain" id="begin" type="button">Or walk it in silence</button></p>
         <p class="hint" id="vr-hint" hidden>In the headset, the trigger skips to the next track and the grip goes back.</p>
@@ -62,6 +92,7 @@
   </aside>
 
   <script src="https://open.spotify.com/embed/iframe-api/v1" async></script>
+  <script src="vendor/qrcode.js"></script>
   <script type="module" src="js/main.js"></script>
 </body>
 </html>
