@@ -5,10 +5,10 @@ export default {
   look: { fg: '#dfe9ff', accent: '#ff4f8b', scrim: '#020206' },
   bloom: { strength: 0.55, radius: 0.6, threshold: 0.3 },
   acts: [
-    { at: 0.16, text: 'Before you move: where are the exits, and who is watching?' },
-    { at: 0.34, text: 'Speed is one kind of privacy.' },
-    { at: 0.56, text: 'There is always a window, and someone standing in it.' },
-    { at: 0.82, until: 0.97, text: 'Seen, then gone.' },
+    { at: 0.16, text: 'Late, and you know exactly where you are driving.' },
+    { at: 0.34, text: 'Speed feels like a decision. It is not.' },
+    { at: 0.56, text: 'There is always a window, and someone in it, watching back.' },
+    { at: 0.8, until: 0.97, text: 'Some looks you only survive by leaving.' },
   ],
   setup({ THREE, kit }) {
     const { rnd, smooth, lerp } = kit;

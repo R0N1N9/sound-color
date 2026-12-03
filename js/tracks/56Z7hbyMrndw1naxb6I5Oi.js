@@ -19,10 +19,10 @@ export default {
   kind: '2d',
   look: { fg: '#f4efe2', accent: '#f2c230', scrim: '#000000' },
   acts: [
-    { at: 0.16, text: 'Start at the edge of still water.' },
-    { at: 0.34, text: 'Every choice lands somewhere, and spreads.' },
-    { at: 0.56, text: 'Let the colour drain. Watch only the rings.' },
-    { at: 0.8, until: 0.97, text: 'Clarity is what is left when the surface settles.' },
+    { at: 0.16, text: 'You cannot take any of it with you.' },
+    { at: 0.34, text: 'Everything you throw spreads further than you meant.' },
+    { at: 0.56, text: 'Let the colour drain. Watch what is left.' },
+    { at: 0.8, until: 0.97, text: 'Let go, and the surface settles.' },
   ],
   draw(ctx, w, h, { t, p, beat, bar, px, py }) {
     ctx.fillStyle = '#040405';

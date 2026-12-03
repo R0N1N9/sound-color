@@ -41,7 +41,7 @@ export default {
     { at: 0.16, text: 'Nothing moves until you do.' },
     { at: 0.34, text: 'Then the world blurs, and only the wheel is sharp.' },
     { at: 0.56, text: 'From far enough away, you are one small thing crossing a large one.' },
-    { at: 0.8, until: 0.97, text: 'The road turns. So does everything above it.' },
+    { at: 0.8, until: 0.97, text: 'Round and round, and somehow still forward.' },
   ],
   draw(ctx, w, h, { t, p, beat, bar, px }) {
     const m = Math.min(w, h);

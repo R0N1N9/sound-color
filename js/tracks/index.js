@@ -1,4 +1,6 @@
 // Tracks that have a scene of their own in this folder (file name = Spotify id).
+// Each film follows the emotion the artist conveys (see "emotion" in
+// data/treatments.json); captions paraphrase themes and never quote lyrics.
 // Every other track falls back to an automatic world from js/worlds.js.
 //
 // A scene module's default export is one of:
@@ -19,6 +21,13 @@
 // Scenes must be pure functions of f: no state carried between frames.
 
 export const built = new Set([
+  '5naBxlfM61rL6tE42fQiL9', // Instantané
+  '7wUlXpbFSTtBQZabNd5i5o', // Beam
+  '6oGTmUCzggmGfsYrSi7qhI', // BTSTU (Demo)
+  '0p5eZCY0R7uNCZS1YDtIYI', // Hey
+  '2s9C5THb9llwyVXtjveV4E', // Firefly
+  '1VGzxJnVQND7Cg5H5wGj14', // YEAH RIGHT
+  '3kxfsdsCpFgN412fpnW85Y', // Redbone
   '56Z7hbyMrndw1naxb6I5Oi', // Reckoner
   '6gtNiLJNLBcV0P6Juenstp', // Biking (Solo)
   '3uvcUOtJTPBJb1CFBIawMt', // Odd Look
