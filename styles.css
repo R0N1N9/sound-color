@@ -527,7 +527,7 @@ body[data-fx="paper"] #fx::before { display: block; background: var(--noise); ba
 
 /* glass: paint on glass, lit from below */
 body[data-fx="glass"] #fx { background: radial-gradient(ellipse at 50% 60%, rgb(255 250 235 / 0.1), transparent 60%); mix-blend-mode: screen; }
-body[data-fx="glass"] #fx::before { display: block; background: var(--noise); background-size: 480px; mix-blend-mode: soft-light; opacity: 0.5; filter: blur(1.5px); }
+body[data-fx="glass"] #fx::before { display: block; background: var(--noise); background-size: 480px; mix-blend-mode: soft-light; opacity: 0.25; filter: blur(1.5px); }
 
 /* halftone: screenprint dots */
 body[data-fx="halftone"] #fx::before {
