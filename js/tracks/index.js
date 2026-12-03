@@ -82,4 +82,49 @@ export const built = new Set([
   '2kD52Y5m7LRNkZElb3LiK8', // Cosmopolitan
   '1gk3FhAV07q9Jg77UxnVjX', // Gooey
   '0djLkFyFVazsZQBcw9HeDj', // Heart it Races - As Played By Dr Dog
+  '6dU5RxthbuaN31bRbEDlNw', // Everlasting Light
+  '5K6aw4nyMAOvQwHYk6Bq9b', // Station
+  '6oSDWNEKKYzazhMOaPRuD4', // Best Light
+  '63Ly2sEzloc9s0yAXlMi6r', // Warm Water - Snakehips Remix
+  '6PGoSes0D9eUDeeAafB2As', // LOVE. FEAT. ZACARI.
+  '3cMuGOGSaTWbwOurTS4b3Y', // Talk Show Host
+  '38YNwLmEvFPQEEx4ZXA9La', // Silver and Gold
+  '2fXLhLA7cPYEmQ1NbeAtBD', // Badfish
+  '2YkIDPL5lGhRhomCq4S2RO', // My Way - 2008 Remastered
+  '5UVBumEwdUnzvqxrXOYLFA', // 17
+  '5cwN1htZyoWqZCc33f3RfE', // The High Road
+  '5CMjjywI0eZMixPeqNd75R', // Lose Yourself to Dance (feat. Pharrell Williams)
+  '0ULEBRTLZhgKisTpgKzAuB', // Insane feat. Moon Holiday
+  '4y5fj1zKH6zZctj3kzwEmq', // Dreamcatcher
+  '7dn6thYyX37Cm4y0IJl80C', // Night Out
+  '6nYJaQMAbU66vlZOWXy6Q4', // Fais rien (Petit Biscuit Remix)
+  '3PgSXQcRzf2CpMXOxGESst', // Tokyo Family Restaurant
+  '422DpFauJ15LX4Eo9HXSjR', // From the Gutter
+  '3KM0368RZYg0MPr0wHDeqS', // Mutombo
+  '1vlt1z8Ez6SueIfCE2pm9A', // Going Home
+  '0E0DRHf5PfMeor0ZCwB3oT', // Otro Atardecer
+  '1tUWvv0HotBCDNtQsSoLtP', // Iceland
+  '0A2g7e4FUHJ5YJq83uyLRF', // Hookah & Sheridan's (Bachata Version)
+  '4LLHvfvE21JQFD9ZKVCbd0', // Lost
+  '0AAMnNeIc6CdnfNU85GwCH', // Self Love (Spider-Man: Across the Spider-Verse) (Metro Boomin & Coi Leray)
+  '1vBpwxsLVwaR4evBIaFmqD', // Drinkin' Problem
+  '2B1eofigUKahpBFh8CBKFl', // Cactus Flower
+  '0wlthEk3CG3El0Nu0VdZL9', // everything's worth it
+  '3AqXknt2P2FDcgasp4VVNI', // Something About Us (instrumental)
+  '3zBhihYUHBmGd2bcQIobrF', // (Sittin' On) the Dock of the Bay - Mono
+  '5T6COyasyPc2CCEJ9dKIIm', // I Don't Know
+  '0dWOFwdXrbBUYqD9DLsoyK', // BLEACH
+  '63bAGRSSX2V1hhPSP2NpBC', // North Face
+  '6xetFi399audH6OFTpaQU5', // In My Life
+  '5GA7lb2ezcO3K8YAuJ2eq6', // ruminate
+  '4lfwM9i07jPYy2iHyBmHTP', // Te Soñé - Bonus Track
+  '3W7KwglhgkvB6C6geMbdG0', // Canaima
+  '06EgH8BdWW9QRrlI6ZVQhW', // El Amor Que Perdimos
+  '4BWvp7busK5ngl4Icr1UqH', // Amore
+  '3sBpopPCelPx9fmxaNdMZb', // muse
+  '03SXU2fYsqJRpiOGbff1s9', // Only Fan
+  '16XFa7HH3SxIyx3YsbiCOq', // Candela
+  '7wKkk89AGirS0158vpCaCY', // Inheritance
+  '6zEGOVxDlKdv7kauGS20X8', // Miami - Original Mix
+  '6RhxYLOkMAtey3heJBcUVp', // Going Home
 ]);
