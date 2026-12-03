@@ -20,8 +20,9 @@ npx serve .
 - **Or walk it in silence** runs the same reel without sound.
 - **On a phone**, tilting the device looks around.
 - **Begin in VR** appears in headset browsers (WebXR) and opens the
-  multiverse: every film playing at once on a wall that wraps around the
-  viewer (brass frames mark the hand-made ones). Point at a film and pull
+  multiverse: every film playing at once on a sphere of large panels that
+  surrounds the viewer above, below and all around; the playlist starts
+  straight ahead and spirals outward (brass frames mark the hand-made ones). Point at a film and pull
   the trigger to step inside; trigger again to come back out. Grip picks a
   film up off the wall (pull it to your face to enter), or skips ahead once
   inside. A thumbstick turns the wall. Inside, 3D films surround the viewer

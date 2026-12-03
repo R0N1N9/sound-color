@@ -455,7 +455,7 @@ function buildVR() {
       const pn = vr.held.panel;
       vr.held = null;
       const near = pn.getWorldPosition(new THREE.Vector3()).distanceTo(vr.lobbyCam.getWorldPosition(new THREE.Vector3())) < 0.8;
-      vr.lobbyScene.attach(pn);
+      vr.ball.attach(pn);
       pn.position.copy(pn.userData.home);
       pn.quaternion.copy(pn.userData.homeQ);
       if (near) enterFilm(pn.userData.i);
@@ -490,7 +490,19 @@ function buildLobby(v) {
   starGeo.setAttribute('position', new THREE.BufferAttribute(far, 3));
   scene.add(new THREE.Points(starGeo, new THREE.PointsMaterial({ color: SHELL.fg, size: 0.25, map: kit.dot(THREE), transparent: true, depthWrite: false })));
 
-  const COLS = 25, ROWS = Math.ceil(tracks.length / COLS), R = 7, geo = new THREE.PlaneGeometry(1.6, 0.9), edge = new THREE.PlaneGeometry(1.68, 0.98);
+  // a whole sphere of films: above, below and all around. The playlist starts
+  // straight ahead and spirals outward, so the last songs are behind you.
+  const R = 6, n = Math.max(tracks.length, 12);
+  const pw = Math.sqrt(((0.52 * 4 * Math.PI * R * R) / n) * (16 / 9)), ph = (pw * 9) / 16;
+  const geo = new THREE.PlaneGeometry(pw, ph), edge = new THREE.PlaneGeometry(pw * 1.05, ph * 1.09);
+  v.ball = new THREE.Group();
+  scene.add(v.ball);
+  const spots = tracks.map((_, i) => {
+    const y = 1 - (2 * (i + 0.5)) / tracks.length, r = Math.sqrt(1 - y * y), a = i * Math.PI * (3 - Math.sqrt(5));
+    return new THREE.Vector3(Math.cos(a) * r, y, Math.sin(a) * r);
+  }).sort((a, b) => a.z - b.z);
+  const ahead = new THREE.Quaternion().setFromUnitVectors(spots[0], new THREE.Vector3(0, 0, -1));
+  for (const sp of spots) sp.applyQuaternion(ahead); // the first song sits dead ahead
   v.panels = tracks.map((tr, i) => {
     const c = document.createElement('canvas');
     c.width = 256;
@@ -498,15 +510,14 @@ function buildLobby(v) {
     const tex = new THREE.CanvasTexture(c);
     tex.colorSpace = THREE.SRGBColorSpace;
     const pn = new THREE.Mesh(geo, new THREE.MeshBasicMaterial({ map: tex }));
-    const ang = (((i % COLS) - 2) / COLS) * kit.TAU, y = ((ROWS - 1) / 2 - Math.floor(i / COLS)) * 1.06;
-    pn.position.set(Math.sin(ang) * R, y, -Math.cos(ang) * R);
-    pn.lookAt(0, y, 0);
+    pn.position.copy(spots[i]).multiplyScalar(R);
+    pn.lookAt(0, 0, 0);
     // a brass frame marks a film made by hand; the rest are stand-ins
     const frame = new THREE.Mesh(edge, new THREE.MeshBasicMaterial({ color: built.has(tr.id) ? SHELL.accent : SHELL.mid }));
     frame.position.z = -0.01;
     pn.add(frame);
     pn.userData = { i, c, tex, x: c.getContext('2d'), home: pn.position.clone(), homeQ: pn.quaternion.clone(), stop: stops[i + 1] };
-    scene.add(pn);
+    v.ball.add(pn);
     prepare(i + 1);
     return pn;
   });
@@ -516,6 +527,7 @@ function buildLobby(v) {
   v.caster = new THREE.Raycaster();
   v.cursor = 0;
   v.mat = new THREE.Matrix4();
+  v.reach = new THREE.Vector3();
 }
 
 // the camera of a 3D film rides in a rig: scenes steer the rig, a headset turns the head
@@ -566,6 +578,11 @@ function lobbyStep(now) {
     const ax = src.gamepad?.axes?.[2] || 0;
     if (Math.abs(ax) > 0.3) vr.lobbyRig.rotation.y -= ax * dt * 1.6;
   }
+  // the sphere centres on the viewer's head, wherever the headset puts it
+  if (vr.settle > 0 && --vr.settle === 0) {
+    vr.lobbyCam.getWorldPosition(vr.ball.position);
+    vr.ball.updateMatrixWorld(true);
+  }
   // what is being pointed at: a controller if there is one, otherwise the centre of view
   let hit = null;
   if (!vr.held) {
@@ -579,9 +596,13 @@ function lobbyStep(now) {
     }
   }
   vr.hover = vr.held?.panel || hit;
+  // the film you point at comes forward off the sphere
   for (const pn of vr.panels) {
-    const want = pn === vr.hover ? 1.18 : 1;
-    pn.scale.setScalar(pn.scale.x + (want - pn.scale.x) * 0.2);
+    if (pn === vr.held?.panel) continue;
+    const on = pn === vr.hover;
+    pn.scale.setScalar(pn.scale.x + ((on ? 1.25 : 1) - pn.scale.x) * 0.2);
+    vr.reach.copy(pn.userData.home).multiplyScalar(on ? 0.72 : 1);
+    pn.position.lerp(vr.reach, 0.2);
   }
   // every film keeps playing: a few panels a frame, and the one in hand every frame
   for (let n = 0; n < 4; n++) paintPanel(vr.panels[vr.cursor++ % vr.panels.length], now);
@@ -590,11 +611,11 @@ function lobbyStep(now) {
   if (vr.hover) {
     const tr = tracks[vr.hover.userData.i];
     hudWrite(tr.title, `${tr.artist}  ·  trigger to enter`, SHELL.fg);
-    vr.hud.position.copy(vr.hover.userData.home).multiplyScalar(0.8);
-    vr.hud.position.y -= 0.75;
+    vr.hud.position.copy(vr.hover.userData.home).multiplyScalar(0.55).add(vr.ball.position);
+    vr.hud.position.y -= 0.55;
   } else {
     hudWrite(playlist.name, 'Point at a film. Trigger to step inside.', SHELL.fg);
-    vr.hud.position.set(0, -2.3, -6);
+    vr.hud.position.set(0, -0.9, -3.2).add(vr.ball.position);
   }
   vr.lobbyScene.add(vr.hud);
   canvas3.style.visibility = 'visible';
@@ -654,6 +675,7 @@ async function enterVR() {
     await ensureThree();
     vr ||= buildVR();
     vr.lobby = true; // every visit starts in the multiverse
+    vr.settle = 3;
     const session = await navigator.xr.requestSession('immersive-vr', { optionalFeatures: ['local-floor'] });
     renderer.xr.setReferenceSpaceType('local');
     await renderer.xr.setSession(session);
