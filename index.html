@@ -94,6 +94,8 @@
     <button id="dock-close" type="button">Stop the music</button>
   </aside>
 
+  <!-- catch Spotify's ready call even if it arrives before js/main.js has loaded -->
+  <script>window.onSpotifyIframeApiReady = (api) => { window.spotifyAPI = api; dispatchEvent(new Event('spotify-ready')); };</script>
   <script src="https://open.spotify.com/embed/iframe-api/v1" async></script>
   <script src="vendor/qrcode.js"></script>
   <script type="module" src="js/main.js"></script>

@@ -236,7 +236,25 @@ let songPos = 0, songStamp = 0, songLen = 0, ended = false;
 // without sound. A full song sets the pace; otherwise each film has a runtime.
 let rolling = false, paused = false, wantMusic = true, playStamp = 0, rollY = 0;
 
-window.onSpotifyIframeApiReady = (IFrameAPI) => { api = IFrameAPI; };
+// Spotify's loader may finish before or after this module runs: take it either way.
+// A tap that comes before it is ready waits for it; if it never comes (a content
+// blocker, a slow network), a plain Spotify player stands in after a few seconds.
+let waiting = -1, fallback = null;
+const ready = (a) => {
+  if (api || !a) return;
+  api = a;
+  if (waiting >= 0 && !fallback) play(waiting);
+};
+ready(window.spotifyAPI);
+addEventListener('spotify-ready', () => ready(window.spotifyAPI));
+window.onSpotifyIframeApiReady = (a) => ready(a);
+
+function plainPlayer(i) {
+  fallback ||= Object.assign(document.createElement('iframe'), { width: '100%', height: 80, allow: 'autoplay; encrypted-media; clipboard-write; fullscreen' });
+  fallback.title = `${tracks[i].title} on Spotify`;
+  fallback.src = `https://open.spotify.com/embed/track/${tracks[i].id}?utm_source=generator`;
+  $('#embed').replaceChildren(fallback);
+}
 
 function play(i) {
   const uri = tracks[i]?.uri;
@@ -252,10 +270,22 @@ function play(i) {
     controller.play();
     return;
   }
+  if (fallback) return plainPlayer(i); // the film plays on at its own pace; press play in the player
   if (!api) {
-    $('#embed').textContent = 'The Spotify player could not load. Check your connection or content blocker, then try again.';
+    waiting = i;
+    $('#embed').textContent = 'Loading the Spotify player…';
+    clearTimeout(play.late);
+    play.late = setTimeout(() => {
+      if (api) return;
+      plainPlayer(waiting);
+      const note = document.createElement('p');
+      note.className = 'embed-note';
+      note.textContent = 'Press play in the player to hear the song. If it stays blank, a content blocker may be stopping open.spotify.com.';
+      $('#embed').append(note);
+    }, 6000);
     return;
   }
+  waiting = -1;
   api.createController($('#embed'), { uri, width: '100%', height: 80 }, (c) => {
     controller = c;
     c.addListener('playback_update', (e) => {

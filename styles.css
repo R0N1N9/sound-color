@@ -448,11 +448,9 @@ body.film #caption {
   text-align: center;
   font-size: clamp(1.1rem, 2.2vw, 1.6rem);
   line-height: 1.3;
-  padding: 0.15em 0.6em;
   color: #fff;
-  background: rgb(0 0 0 / 0.5);
-  border-radius: 4px;
-  text-shadow: 0 1px 2px #000;
+  /* no bar: a soft dark halo keeps white text readable on bright frames */
+  text-shadow: 0 1px 2px rgb(0 0 0 / 0.9), 0 0 10px rgb(0 0 0 / 0.75), 0 0 22px rgb(0 0 0 / 0.5);
 }
 body.film #caption:empty { background: none; }
 #caption[data-type="mono"] { font-family: ui-monospace, "SF Mono", Menlo, Consolas, monospace; font-size: clamp(0.95rem, 1.8vw, 1.25rem); text-transform: uppercase; letter-spacing: 0.04em; }
@@ -604,3 +602,6 @@ body[data-fx="felt"] #fx::before { display: block; background: var(--noise); bac
   letter-spacing: 0.02em;
   color: var(--gold);
 }
+
+.embed-note { margin: 6px 0 0; padding: 6px 10px; font-size: 0.8125rem; line-height: 1.35; color: var(--paper); background: rgb(0 0 0 / 0.6); border-radius: 8px; }
+#embed:not(:has(iframe)) { padding: 10px 12px; font-size: 0.875rem; color: var(--paper); background: rgb(0 0 0 / 0.6); border-radius: 12px; }
