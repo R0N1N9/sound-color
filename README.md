@@ -27,6 +27,10 @@ tracks of a playlist.
 
 ## Shaping the worlds
 
+- Tracks with a scene of their own are "films": a long chapter in four acts,
+  with captions that replace the title card, pointer response, and bloom on
+  the 3D ones. While a song plays, it scrolls the viewer through its own
+  chapter and walks on to the next track when it ends.
 - `js/tracks/<spotify id>.js` is a track's own scene, 2D canvas or 3D
   (three.js). The contract is described in `js/tracks/index.js`, which also
   lists the tracks that have one.

@@ -9,6 +9,7 @@
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Familjen+Grotesk:wght@400;600&family=Shippori+Mincho:wght@500;800&display=swap" rel="stylesheet">
   <link rel="stylesheet" href="styles.css">
+  <script type="importmap">{ "imports": { "three": "./vendor/three.module.min.js" } }</script>
 </head>
 <body>
   <canvas id="stage" aria-hidden="true"></canvas>
@@ -16,6 +17,11 @@
   <div id="veil" aria-hidden="true"></div>
 
   <div id="rail" aria-hidden="true"></div>
+  <div id="now" hidden>
+    <span id="now-title"></span>
+    <button id="now-play" class="go" type="button">Play</button>
+  </div>
+  <p id="caption" aria-live="polite"></p>
   <button id="open-list" class="go quiet" type="button">All tracks</button>
   <dialog id="list" aria-label="All tracks">
     <form method="dialog"><button class="go quiet" type="submit">Close</button></form>

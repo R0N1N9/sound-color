@@ -16,7 +16,9 @@ export const rnd = (i, s = 0) => {
 
 export const clamp = (v, a = 0, b = 1) => Math.min(b, Math.max(a, v));
 
+// accepts '#rrggbb' or the 'rgb(r g b / a)' strings mix() returns, so mixes can nest
 const rgb = (hex) => {
+  if (hex[0] !== '#') return hex.match(/[\d.]+/g).slice(0, 3).map(Number);
   const n = parseInt(hex.slice(1), 16);
   return [n >> 16, (n >> 8) & 255, n & 255];
 };

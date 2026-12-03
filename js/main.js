@@ -83,6 +83,7 @@ tracks.forEach((tr, i) => {
   b.type = 'button';
   b.addEventListener('click', () => play(i));
   card.append(b);
+  if (built.has(tr.id)) s.classList.add('film');
   s.append(card);
   outro.before(s);
 });
@@ -101,6 +102,8 @@ const stops = [...document.querySelectorAll('.stop')].map((node) => {
     energy: tr?.energy ?? 0.5,
     cover: tr?.palette || [SHELL.bg, SHELL.mid, SHELL.accent, SHELL.ink, SHELL.fg, SHELL.mid],
     id: tr?.id,
+    title: tr?.title,
+    card: node.querySelector('.chapter-card'),
     mod: null,
     live: null,
     label: tr ? `${i + 1}. ${tr.title}` : last ? 'The end' : 'The start',
@@ -120,7 +123,23 @@ stops.forEach((s) => {
   paintLook(s.el, lookOf(s));
 });
 
-const goTo = (i) => stops[clamp(i, 0, N - 1)].el.scrollIntoView({ behavior: reduced.matches ? 'auto' : 'smooth' });
+let handsOn = 0; // when the viewer last scrolled by hand
+const goTo = (i) => {
+  handsOn = performance.now();
+  stops[clamp(i, 0, N - 1)].el.scrollIntoView({ behavior: reduced.matches ? 'auto' : 'smooth' });
+};
+for (const type of ['wheel', 'touchstart', 'touchmove', 'keydown']) {
+  addEventListener(type, () => { handsOn = performance.now(); }, { passive: true });
+}
+
+// pointer position, -1..1 from the centre of the screen, eased
+const aim = { x: 0, y: 0 }, pointer = { x: 0, y: 0 };
+addEventListener('pointermove', (e) => {
+  aim.x = (e.clientX / innerWidth) * 2 - 1;
+  aim.y = (e.clientY / innerHeight) * 2 - 1;
+}, { passive: true });
+// deep links such as #track-31 land after the chapters exist
+if (location.hash) document.getElementById(location.hash.slice(1))?.scrollIntoView();
 $('#begin').addEventListener('click', () => goTo(1));
 $('#again').addEventListener('click', () => goTo(0));
 
@@ -174,7 +193,7 @@ $('#open-list').addEventListener('click', () => list.showModal());
 
 const dock = $('#dock');
 let api = null, controller = null, playing = false, loaded = -1, follow = 0;
-let songPos = 0, songStamp = 0, ended = false;
+let songPos = 0, songStamp = 0, songLen = 0, ended = false;
 
 window.onSpotifyIframeApiReady = (IFrameAPI) => { api = IFrameAPI; };
 
@@ -198,6 +217,8 @@ function play(i) {
     c.addListener('playback_update', (e) => {
       const { isPaused, position, duration } = e.data;
       playing = !isPaused;
+      songLen = duration / 1000;
+      document.documentElement.dataset.playing = playing;
       songPos = position / 1000;
       songStamp = performance.now();
       // when a song finishes, walk on to the next one
@@ -213,6 +234,12 @@ function play(i) {
   });
 }
 
+$('#now-play').addEventListener('click', () => {
+  const tr = stops[current]?.track;
+  if (controller && tr === loaded) controller.togglePlay();
+  else play(tr);
+});
+
 $('#dock-close').addEventListener('click', () => {
   controller?.pause();
   playing = false;
@@ -226,7 +253,7 @@ const ctx = canvas.getContext('2d');
 const canvas3 = $('#stage3');
 const veil = $('#veil');
 let W = 0, H = 0, dpr = 1;
-let THREE = null, renderer = null, threeFailed = false;
+let THREE = null, renderer = null, threeFailed = false, post = null;
 
 function resize() {
   dpr = Math.min(devicePixelRatio || 1, 2);
@@ -236,6 +263,7 @@ function resize() {
   canvas.height = H * dpr;
   renderer?.setPixelRatio(dpr);
   renderer?.setSize(W, H, false);
+  post?.composer.setSize(W, H);
 }
 addEventListener('resize', resize);
 resize();
@@ -251,7 +279,20 @@ async function prepare(i) {
       if (threeFailed) return;
       THREE ||= await import('../vendor/three.module.min.js');
       if (!renderer) {
+        const [{ EffectComposer }, { RenderPass }, { UnrealBloomPass }, { OutputPass }] = await Promise.all([
+          import('../vendor/addons/postprocessing/EffectComposer.js'),
+          import('../vendor/addons/postprocessing/RenderPass.js'),
+          import('../vendor/addons/postprocessing/UnrealBloomPass.js'),
+          import('../vendor/addons/postprocessing/OutputPass.js'),
+        ]);
         renderer = new THREE.WebGLRenderer({ canvas: canvas3, antialias: true });
+        const composer = new EffectComposer(renderer);
+        const render = new RenderPass(new THREE.Scene(), new THREE.PerspectiveCamera());
+        const bloom = new UnrealBloomPass(new THREE.Vector2(W, H), 1, 0.5, 0.2);
+        composer.addPass(render);
+        composer.addPass(bloom);
+        composer.addPass(new OutputPass());
+        post = { composer, render, bloom };
         resize();
       }
     }
@@ -277,15 +318,30 @@ function release(s) {
   s.live = null;
 }
 
-let current = -1;
+let current = -1, captionTimer = 0;
+const caption = $('#caption');
 
 function paintChrome() {
   const look = lookOf(stops[current]);
   paintLook(rail, look);
   paintLook($('#open-list'), look);
+  paintLook($('#now'), look);
+  paintLook(caption, look);
+  $('#now').hidden = stops[current].track < 0;
+  $('#now-title').textContent = stops[current].title || '';
 }
 
 function frame(now) {
+  // one bad frame in one scene must never stop the whole walk
+  try {
+    step(now);
+  } catch (err) {
+    console.warn(err);
+  }
+  requestAnimationFrame(frame);
+}
+
+function step(now) {
   const mid = innerHeight / 2;
   const y = scrollY + mid;
   let a = N - 1, p = 1;
@@ -297,6 +353,8 @@ function frame(now) {
   if (a !== current) {
     current = a;
     paintChrome();
+    // only the chapter you are in shows its title card
+    stops.forEach((st, i) => { if (st.card && i !== a) st.card.style.visibility = 'hidden'; });
     for (const i of [a, a + 1, a - 1]) prepare(i);
     stops.forEach((s, i) => { if (s.live && Math.abs(i - a) > 1) release(s); });
     // keep the music with the walker, once they settle on a chapter
@@ -314,10 +372,38 @@ function frame(now) {
 
   const s = stops[a];
   const clock = now / 1000;
-  const t = reduced.matches ? p * 12 : playing && s.track === loaded ? songPos + (now - songStamp) / 1000 : clock;
+  const t = reduced.matches ? p * 12 : playing && s.track === loaded ? Math.max(0, songPos + (now - songStamp) / 1000) : clock;
   const bar = (t * s.bpm) / 60;
   const beat = reduced.matches ? 0 : Math.exp(-4 * (bar - Math.floor(bar)));
-  const f = { t, p, beat, bar, bpm: s.bpm, energy: s.energy, cover: s.cover, pal: s.pal };
+  pointer.x += (aim.x - pointer.x) * 0.06;
+  pointer.y += (aim.y - pointer.y) * 0.06;
+  const f = { t, p, beat, bar, bpm: s.bpm, energy: s.energy, cover: s.cover, pal: s.pal, px: pointer.x, py: pointer.y };
+
+  // films: the title card gives way to captions that walk the viewer through
+  const acts = s.mod?.acts;
+  const fade = acts ? clamp((p - 0.1) / 0.06) : 0;
+  if (s.card) {
+    s.card.style.opacity = 1 - fade;
+    s.card.style.visibility = fade >= 1 ? 'hidden' : 'visible';
+  }
+  let line = '';
+  if (acts && fade > 0) for (const act of acts) if (p >= act.at && p < (act.until ?? act.at + 0.16)) line = act.text;
+  if (line !== caption.dataset.line) {
+    caption.dataset.line = line;
+    caption.classList.remove('on');
+    clearTimeout(captionTimer);
+    captionTimer = setTimeout(() => {
+      caption.textContent = line;
+      caption.classList.toggle('on', !!line);
+    }, reduced.matches || !caption.textContent ? 0 : 500);
+  }
+
+  // while a song plays, it walks the viewer through its own chapter
+  if (playing && s.track === loaded && songLen > 0 && !reduced.matches && now - handsOn > 2500) {
+    const at = clamp((songPos + (now - songStamp) / 1000) / songLen, 0, 0.995);
+    const want = s.el.offsetTop + at * s.el.offsetHeight - mid;
+    if (Math.abs(want - scrollY) > 1) scrollTo(0, scrollY + (want - scrollY) * 0.05);
+  }
 
   const is3d = s.mod?.kind === '3d';
   canvas3.style.visibility = is3d ? 'visible' : 'hidden';
@@ -326,7 +412,17 @@ function frame(now) {
     s.live.camera.aspect = W / H;
     s.live.camera.updateProjectionMatrix();
     s.live.update(f);
-    renderer.render(s.live.scene, s.live.camera);
+    const b = s.mod.bloom;
+    if (b) {
+      post.render.scene = s.live.scene;
+      post.render.camera = s.live.camera;
+      post.bloom.strength = b.strength * (1 + 0.25 * beat);
+      post.bloom.radius = b.radius;
+      post.bloom.threshold = b.threshold;
+      post.composer.render();
+    } else {
+      renderer.render(s.live.scene, s.live.camera);
+    }
   } else {
     ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
     ctx.globalAlpha = 1;
@@ -337,8 +433,7 @@ function frame(now) {
   // dip to black between worlds, like the cut between two short films
   const edge = 0.06;
   const near = Math.min(a > 0 ? p : 1, a < N - 1 ? 1 - p : 1);
-  veil.style.opacity = clamp(1 - near / edge);
-
-  requestAnimationFrame(frame);
+  veil.style.opacity = clamp(1 - near / (s.mod?.acts ? 0.025 : edge));
+  $('#now-play').textContent = playing && s.track === loaded ? 'Pause' : 'Play';
 }
 requestAnimationFrame(frame);
