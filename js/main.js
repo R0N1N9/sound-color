@@ -2,6 +2,7 @@ import { worldFor } from './worlds.js';
 import { scenes } from './scenes.js';
 import { built } from './tracks/index.js';
 import * as kit from './kit.js';
+import { autoFilm } from './autofilm.js';
 
 const $ = (s) => document.querySelector(s);
 const clamp = (v, a = 0, b = 1) => Math.min(b, Math.max(a, v));
@@ -83,7 +84,7 @@ tracks.forEach((tr, i) => {
   b.type = 'button';
   b.addEventListener('click', () => play(i));
   card.append(b);
-  if (built.has(tr.id)) s.classList.add('film');
+  s.classList.add('film');
   s.append(card);
   outro.before(s);
 });
@@ -104,7 +105,9 @@ const stops = [...document.querySelectorAll('.stop')].map((node) => {
     id: tr?.id,
     title: tr?.title,
     card: node.querySelector('.chapter-card'),
-    mod: null,
+    // until a track has a film of its own, one is assembled for it on the spot
+    auto: tr ? autoFilm(tr) : null,
+    mod: tr && !built.has(tr.id) ? autoFilm(tr) : null,
     live: null,
     label: tr ? `${i + 1}. ${tr.title}` : last ? 'The end' : 'The start',
   };
@@ -216,7 +219,7 @@ const list = $('#list');
 tracks.forEach((tr, i) => {
   const b = el('button');
   b.type = 'button';
-  b.append(el('span', 'n', i + 1), el('span', '', tr.title), el('span', 'by', tr.artist));
+  b.append(el('span', 'n', i + 1), el('span', '', tr.title), el('span', 'by', tr.artist + (built.has(tr.id) ? ' · own film' : '')));
   b.addEventListener('click', () => { list.close(); goTo(i + 1); });
   const li = el('li');
   li.append(b);
@@ -368,6 +371,7 @@ async function prepare(i) {
   } catch (err) {
     // no WebGL, or the scene failed to load: the automatic world stays
     if (!renderer) threeFailed = true;
+    s.mod ||= s.auto;
     console.warn('Scene unavailable for', s.label, err);
   }
 }

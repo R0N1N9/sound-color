@@ -56,7 +56,12 @@ tracks of a playlist.
 - `data/analysis.json` holds what was measured from each track's 30-second
   preview (tempo, energy) and its cover (six colours). `scripts/analyze.py`
   fills it in.
-- Tracks without a scene of their own get an automatic world from
-  `js/worlds.js` and `js/scenes.js`.
+- Tracks without a film of their own, including any song added to the
+  playlist later, get a stand-in film assembled on the spot by
+  `js/autofilm.js`: the same six-shot journey, with the style, landscape,
+  colours, weather and subtitles drawn from the song's world
+  (`js/worlds.js`), cover colours, tempo, energy and value. Adding
+  `js/tracks/<spotify id>.js` and listing it in `js/tracks/index.js`
+  replaces the stand-in. The track list marks which songs have their own.
 - `data/notes.json` holds an optional line of your own per track, keyed by
   track title or Spotify id: `{ "Sound & Color": "Why this one matters." }`
