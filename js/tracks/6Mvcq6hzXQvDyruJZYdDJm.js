@@ -103,6 +103,43 @@ export default {
     const petals = new THREE.Points(petalGeo, new THREE.PointsMaterial({ size: 0.09, vertexColors: true, map: kit.dot(THREE), transparent: true, depthWrite: false }));
     scene.add(petals);
 
+    // the ronin's own body, for the shots seen through their eyes: lit (the rest of the film is flat
+    // gouache) so knuckles and fingers read; it rides on the camera
+    scene.add(camera);
+    scene.add(new THREE.HemisphereLight('#fff1d8', '#6b5030', 1.6));
+    const sunLight = new THREE.DirectionalLight('#ffe2b8', 1.6);
+    sunLight.position.set(-3, 5, 3);
+    scene.add(sunLight);
+    const skin = new THREE.MeshLambertMaterial({ color: '#c99470' }), sleeve = new THREE.MeshLambertMaterial({ color: '#4a3826' });
+    const box = (sx, sy, sz, mat, x, y, z) => { const b = new THREE.Mesh(new THREE.BoxGeometry(sx, sy, sz), mat); b.position.set(x, y, z); return b; };
+    const makeHand = (side) => {
+      const g = new THREE.Group();
+      g.add(box(0.085, 0.026, 0.09, skin, 0, 0, 0)); // palm
+      for (let n = 0; n < 4; n++) {
+        const len = 0.07 - Math.abs(n - 1.4) * 0.009;
+        const f = box(0.017, 0.018, len, skin, (n - 1.5) * 0.022, 0.004, -0.045 - len / 2);
+        f.rotation.x = 0.12; // a little cupped
+        g.add(f);
+      }
+      const th = box(0.022, 0.02, 0.055, skin, side * 0.055, 0.006, -0.015);
+      th.rotation.y = side * 0.7;
+      g.add(th);
+      const arm = new THREE.Mesh(new THREE.CylinderGeometry(0.045, 0.055, 0.42, 10), sleeve);
+      arm.rotation.x = Math.PI / 2;
+      arm.position.set(0, -0.005, 0.25);
+      g.add(arm);
+      return g;
+    };
+    const hands = new THREE.Group(), handL = makeHand(-1), handR = makeHand(1);
+    hands.add(handL, handR);
+    const knees = new THREE.Group();
+    for (const sd of [-1, 1]) {
+      const k = new THREE.Mesh(new THREE.CapsuleGeometry(0.075, 0.42, 4, 10), sleeve);
+      k.rotation.x = Math.PI / 2 - 0.35;
+      k.position.set(sd * 0.14, -0.27, -0.7);
+      knees.add(k);
+    }
+    camera.add(hands, knees);
     const look = new THREE.Vector3(), top = new THREE.Color(), bot = new THREE.Color();
     const SEAT = new THREE.Vector3(-0.4, 0, -1.2);
 
@@ -176,20 +213,52 @@ export default {
         if (shot === 3) {
           const q = smooth(0, 0.92, u);
           them.scale.set(1, 1, 1);
-          them.position.set(lerp(-14, SEAT.x - 1.0, q), Math.abs(Math.sin(u * 40)) * 0.03, lerp(-16, SEAT.z - 0.3, q));
-          them.rotation.set(0, Math.atan2(SEAT.x + 14, SEAT.z + 16) + Math.PI, 0);
-          if (q > 0.98) sitting(them);
+          // seen from where the ronin sits, so they stop a couple of steps off rather than walk into the lens
+          const end = [SEAT.x - 2.0, SEAT.z - 2.2];
+          them.position.set(lerp(-14, end[0], q), Math.abs(Math.sin(u * 40)) * 0.03 * (1 - q), lerp(-16, end[1], q));
+          them.rotation.set(0, Math.atan2(end[0] + 14, end[1] + 16) + Math.PI, 0);
         } else if (shot > 3) {
           sitting(them);
           them.position.set(SEAT.x - 0.95, 0, SEAT.z - 0.25);
           them.rotation.y = 0.4;
         }
 
-        camera.fov = [42, 40, 34, 46, 32, 50][shot];
+        // first person: shot 2's second half looks down into the ronin's own open hands as the petals lift;
+        // shot 3 is seen from where they sit, knees up, watching someone come through the field
+        const pov = (shot === 2 && u >= 0.45) || shot === 3;
+        me.visible = !pov;
+        hands.visible = pov;
+        knees.visible = shot === 3;
+        if (shot === 2) {
+          // palms up, cupped, held out low in front; the breeze rocks them a touch
+          const rock = Math.sin(t * 0.9) * 0.03;
+          handL.position.set(-0.08, -0.11, -0.4); handL.rotation.set(0.55, 0.25, -0.35 + rock);
+          handR.position.set(0.08, -0.11, -0.4); handR.rotation.set(0.55, -0.25, 0.35 - rock);
+        } else {
+          // resting on the knees, palms down, fingers over the kneecaps
+          handL.position.set(-0.14, -0.15, -0.78); handL.rotation.set(0.35, 0.15, 0);
+          handR.position.set(0.14, -0.15, -0.78); handR.rotation.set(0.35, -0.15, 0);
+        }
+        // palms up shows the palm's underside: flip the hand over so the palm face is the lit one
+        if (shot === 2) { handL.rotation.z += Math.PI; handR.rotation.z -= Math.PI; }
+
+        camera.fov = pov ? 62 : [42, 40, 34, 46, 32, 50][shot];
         if (shot === 0) { camera.position.set(lerp(-16, -13, u), 3.2, 16); look.set(0, 0.6, -2); }
         if (shot === 1) { camera.position.set(lerp(-4.6, -3.8, u), 1.25, 3.4); look.set(SEAT.x + 0.8, 0.55, SEAT.z - 0.4); }
-        if (shot === 2) { camera.position.set(SEAT.x - 1.6, 0.9, SEAT.z + 2.4); look.set(SEAT.x, lerp(0.6, 1.6, u), SEAT.z - 0.5); }
-        if (shot === 3) { camera.position.set(SEAT.x + 1.6, 1.3, SEAT.z + 1.6); look.set(lerp(-6, SEAT.x - 1, u), 0.8, lerp(-8, SEAT.z, u)); }
+        const EYE = new THREE.Vector3(SEAT.x, 0.98, SEAT.z);
+        if (shot === 2 && !pov) { camera.position.set(SEAT.x - 1.6, 0.9, SEAT.z + 2.4); look.set(SEAT.x, lerp(0.6, 1.2, u / 0.45), SEAT.z - 0.5); }
+        if (shot === 2 && pov) {
+          // eyes down at the hands, then lifting to follow the petals up
+          const up = smooth(0.6, 1, u);
+          camera.position.copy(EYE);
+          look.set(SEAT.x - 0.6, lerp(0.2, 1.6, up), SEAT.z - 1.4);
+        }
+        if (shot === 3) {
+          // the head turns slowly as they come closer
+          const q = smooth(0, 0.92, u);
+          camera.position.copy(EYE);
+          look.set(lerp(-9, SEAT.x - 2.0, q), lerp(0.75, 0.85, q), lerp(-11, SEAT.z - 2.2, q));
+        }
         if (shot === 4) { camera.position.set(SEAT.x - 0.4 + Math.sin(t * 0.2) * 0.1, 1.15, SEAT.z + lerp(2.6, 2.2, u)); look.set(SEAT.x - 0.5, 0.55, SEAT.z); }
         if (shot === 5) { camera.position.set(lerp(-6, -7, u), lerp(6, 8, u), lerp(9, 11, u)); look.set(0, 0.4, -2); }
         camera.updateProjectionMatrix();

@@ -117,6 +117,47 @@ export default {
         ctx.fill();
       }
     };
+    // a hand seen from its back: knuckles, four fingers and a thumb, flat colour with an ink line
+    const SKIN = '#e2b08f';
+    const hand = (x, y, s, rot, flip = 1) => {
+      ctx.save();
+      ctx.translate(x, y);
+      ctx.rotate(rot);
+      ctx.scale(flip, 1);
+      ctx.fillStyle = SKIN;
+      ctx.strokeStyle = mix(INK, INK, 0, 0.75);
+      ctx.lineWidth = Math.max(1.2, s * 0.05);
+      // sleeve
+      ctx.fillStyle = mix(PLUM, INK, 0.4);
+      ctx.beginPath();
+      ctx.roundRect(-0.62 * s, 0.55 * s, 1.24 * s, 1.6 * s, 0.2 * s);
+      ctx.fill();
+      ctx.stroke();
+      ctx.fillStyle = SKIN;
+      // fingers, curled forward over whatever they hold
+      for (let n = 0; n < 4; n++) {
+        const fl = s * (0.78 - Math.abs(n - 1.3) * 0.12);
+        ctx.beginPath();
+        ctx.roundRect(-0.5 * s + n * 0.26 * s, -fl, 0.22 * s, fl + 0.2 * s, 0.11 * s);
+        ctx.fill();
+        ctx.stroke();
+      }
+      // the back of the hand
+      ctx.beginPath();
+      ctx.roundRect(-0.55 * s, -0.12 * s, 1.08 * s, 0.85 * s, 0.3 * s);
+      ctx.fill();
+      ctx.stroke();
+      // thumb, out to the side
+      ctx.beginPath();
+      ctx.ellipse(0.62 * s, 0.1 * s, 0.16 * s, 0.4 * s, -0.6, 0, TAU);
+      ctx.fill();
+      ctx.stroke();
+      // knuckle marks
+      ctx.beginPath();
+      for (let n = 0; n < 4; n++) { ctx.moveTo(-0.44 * s + n * 0.26 * s, 0.02 * s); ctx.lineTo(-0.34 * s + n * 0.26 * s, 0.02 * s); }
+      ctx.stroke();
+      ctx.restore();
+    };
     const fog = (amt, seed) => {
       for (let n = 0; n < 9; n++) {
         const x = ((rnd(n, seed) * 1.6 + t * 0.012 * (1 + rnd(n, 2))) % 1.6 - 0.3) * w;
@@ -160,12 +201,69 @@ export default {
       }
     }
 
-    if (shot === 3) {
-      // the photograph: the ronin steps back, frames them, waits for the wind, and shoots
+    if (shot === 3 && u >= 0.34) {
+      // the ronin's own eyes: the camera comes up in two hands, then the world through its finder
+      const v = (u - 0.34) / 0.66, finder = v > 0.3;
+      sky('#f8e2db', '#efc2b8');
+      hill(h * 0.8, mix(ROSE, PLUM, 0.2), 6, 0.55, 1.8);
+      fog(0.7, 61);
+      const z = finder ? 1.9 : 1;
+      belle(w * 0.52, h * (finder ? 1.12 : 0.86), m * 0.11 * z, mix(RUST, INK, 0.25), Math.sin(t * 1.1) * 0.06);
+      if (!finder) {
+        // the back of the camera held out at arm's length, a little screen showing them
+        const cw = m * 0.46, ch = m * 0.3, cx = w * 0.5, cy = h * 0.64;
+        ctx.fillStyle = mix(INK, PLUM, 0.2);
+        ctx.strokeStyle = INK;
+        ctx.lineWidth = 2;
+        ctx.beginPath();
+        ctx.roundRect(cx - cw / 2, cy - ch / 2, cw, ch, m * 0.03);
+        ctx.fill();
+        ctx.stroke();
+        ctx.fillStyle = '#f1c9c4';
+        ctx.fillRect(cx - cw * 0.3, cy - ch * 0.32, cw * 0.48, ch * 0.5);
+        belle(cx - cw * 0.06, cy + ch * 0.17, ch * 0.1, mix(RUST, INK, 0.3));
+        ctx.fillStyle = mix(PAPER, INK, 0.5);
+        ctx.beginPath();
+        ctx.arc(cx + cw * 0.32, cy - ch * 0.5 - m * 0.008, m * 0.016, Math.PI, TAU); // shutter button, on top
+        ctx.fill();
+        hand(cx - cw / 2 + m * 0.02, cy + ch * 0.2, m * 0.1, 0.75, -1);
+        hand(cx + cw / 2 - m * 0.02, cy + ch * 0.2, m * 0.1, -0.75, 1);
+      } else {
+        // through the finder: dark surround, frame lines, the focus ring; wait for the wind, then shoot
+        const flash = v > 0.62 ? Math.exp(-(v - 0.62) * 22) : 0;
+        const fw = w * 0.8, fh = h * 0.76, fx = (w - fw) / 2, fy = (h - fh) / 2;
+        ctx.fillStyle = mix(INK, INK, 0, 0.88);
+        ctx.beginPath();
+        ctx.rect(0, 0, w, h);
+        ctx.roundRect(fx, fy, fw, fh, m * 0.04);
+        ctx.fill('evenodd');
+        ctx.strokeStyle = 'rgba(255,248,240,0.75)';
+        ctx.lineWidth = 1.5;
+        const c = m * 0.05;
+        for (const [sx, sy] of [[0, 0], [1, 0], [1, 1], [0, 1]]) {
+          const x0 = fx + m * 0.03 + sx * (fw - m * 0.06), y0 = fy + m * 0.03 + sy * (fh - m * 0.06);
+          ctx.beginPath();
+          ctx.moveTo(x0, y0 + (sy ? -c : c));
+          ctx.lineTo(x0, y0);
+          ctx.lineTo(x0 + (sx ? -c : c), y0);
+          ctx.stroke();
+        }
+        ctx.beginPath();
+        ctx.arc(w * 0.5, h * 0.5, m * 0.05, 0, TAU);
+        ctx.stroke();
+        if (flash > 0) {
+          ctx.fillStyle = `rgba(255,250,246,${flash})`;
+          ctx.fillRect(0, 0, w, h);
+        }
+      }
+    }
+
+    if (shot === 3 && u < 0.34) {
+      // the photograph: the ronin steps back, frames them, waits for the wind
       sky('#f8e2db', '#efc2b8');
       hill(h * 0.74, mix(ROSE, PLUM, 0.2), 6, 0.55, 1.8);
       fog(0.8, 60);
-      const click = smooth(0.55, 0.6, u), flash = u > 0.55 ? Math.exp(-(u - 0.55) * 30) : 0;
+      const click = 0, flash = 0;
       belle(w * 0.68, h * 0.75, m * 0.075, mix(RUST, INK, 0.25), Math.sin(t * 1.1) * 0.06);
       shooter(ctx, w * 0.3, h * 0.79, m * 0.08, INK, { dir: 1, flash });
       // the viewfinder, drawn in pencil
@@ -218,7 +316,44 @@ export default {
       }
     }
 
-    if (shot === 5) {
+    if (shot === 5 && u < 0.42) {
+      // the ronin's own eyes, sitting in the open back of the SUV: the gate overhead, boots over the bumper
+      const late = smooth(0, 1, u);
+      sky(mix('#c86a78', '#4a3150', late), mix('#f3b49a', '#d78a7a', late));
+      wash(w * 0.3, h * 0.5, m * 0.16, '#ffd3a8', 501, 0.4);
+      for (let n = 0; n < 5; n++) wash(w * (0.1 + n * 0.2), h * (0.22 + rnd(n, 3) * 0.12), m * 0.16, '#f0a3a0', 530 + n * 9, 0.18, 3);
+      hill(h * 0.56, mix(PLUM, INK, 0.3), 9, 0.4, 1.5);
+      seated(w * 0.6, h * 0.6, m * 0.05, mix(RUST, INK, 0.3), false);
+      fog(0.4, 81);
+      const frame = mix(PLUM, INK, 0.7);
+      ctx.fillStyle = frame;
+      ctx.beginPath(); // the raised gate and roof edge, the two pillars
+      ctx.moveTo(0, 0); ctx.lineTo(w, 0); ctx.lineTo(w, h);
+      ctx.lineTo(w * 0.9, h); ctx.lineTo(w * 0.92, h * 0.17); ctx.quadraticCurveTo(w * 0.5, h * 0.11, w * 0.08, h * 0.17);
+      ctx.lineTo(w * 0.1, h); ctx.lineTo(0, h); ctx.fill();
+      ctx.strokeStyle = mix(ROSE, INK, 0.4, 0.8);
+      ctx.lineWidth = m * 0.008;
+      ctx.beginPath(); ctx.moveTo(w * 0.09, h * 0.19); ctx.quadraticCurveTo(w * 0.5, h * 0.13, w * 0.91, h * 0.19); ctx.stroke();
+      // the cargo floor's edge and the bumper
+      ctx.fillStyle = mix(RUST, PAPER, 0.25);
+      ctx.fillRect(w * 0.1, h * 0.72, w * 0.8, h * 0.28);
+      ctx.fillStyle = mix(RUST, INK, 0.55);
+      ctx.fillRect(w * 0.1, h * 0.72, w * 0.8, m * 0.012);
+      // own knees and boots, swinging a little over the bumper
+      for (const sd of [-1, 1]) {
+        const sw = Math.sin(t * 1.4 + sd) * m * 0.01, bx = w * 0.5 + sd * m * 0.13;
+        ctx.fillStyle = INK;
+        ctx.beginPath();
+        ctx.roundRect(bx - m * 0.06, h * 0.7, m * 0.12, h * 0.3, m * 0.04);
+        ctx.fill();
+        ctx.fillStyle = mix(RUST, INK, 0.6);
+        ctx.beginPath();
+        ctx.ellipse(bx + sw, h * 0.7, m * 0.075, m * 0.05, 0, Math.PI, TAU);
+        ctx.fill();
+      }
+    }
+
+    if (shot === 5 && u >= 0.42) {
       // dusk: the SUV on the crest, the two of them sitting against it, the sky going from rose to plum
       const late = smooth(0, 1, u);
       sky(mix('#c86a78', '#4a3150', late), mix('#f3b49a', '#d78a7a', late));

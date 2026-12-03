@@ -119,14 +119,65 @@ export default {
         ctx.fillRect(sx - s * m * 0.008, sy + sh / 2, s * m * 0.016, (vy - sy) + s * m * 0.4);
         type(SIGNS[((idx % SIGNS.length) + SIGNS.length) % SIGNS.length], sx, sy + sh * 0.25, sh * 0.6, { align: 'center', color: PAPER, ghost: false });
       }
-      // the dash and the hands on the wheel
+      // the cabin around you: roof edge, pillars, the mirror with the road behind in it
       ctx.fillStyle = INK;
-      ctx.fillRect(0, h * 0.86, w, h * 0.14);
-      ctx.lineWidth = m * 0.02;
-      ctx.strokeStyle = INK;
       ctx.beginPath();
-      ctx.arc(w * 0.32, h * 0.98, m * 0.16, Math.PI * 1.05, Math.PI * 1.95);
-      ctx.stroke();
+      ctx.moveTo(0, 0); ctx.lineTo(w, 0); ctx.lineTo(w, h * 0.7); ctx.lineTo(w * 0.93, h * 0.08);
+      ctx.lineTo(w * 0.07, h * 0.08); ctx.lineTo(0, h * 0.7); ctx.fill();
+      const mw = m * 0.3, mh = m * 0.08, mx = w * 0.56, my = h * 0.13;
+      ctx.fillRect(mx - m * 0.006, h * 0.06, m * 0.012, my - h * 0.06);
+      ctx.beginPath();
+      ctx.roundRect(mx - mw / 2, my, mw, mh, mh * 0.4);
+      ctx.fill();
+      ctx.fillStyle = PAPER;
+      ctx.beginPath();
+      ctx.roundRect(mx - mw / 2 + m * 0.008, my + m * 0.008, mw - m * 0.016, mh - m * 0.016, mh * 0.3);
+      ctx.fill();
+      ctx.fillStyle = INK; // the road shrinking away behind, in the glass
+      ctx.beginPath();
+      ctx.moveTo(mx - mw * 0.3, my + mh - m * 0.008); ctx.lineTo(mx, my + mh * 0.35); ctx.lineTo(mx + mw * 0.3, my + mh - m * 0.008); ctx.fill();
+      // the dash, the wheel, two hands at ten and two, steering with the beat
+      ctx.fillRect(0, h * 0.74, w, h * 0.26);
+      type('SELF MADE', w * 0.7, h * 0.8, m * 0.03, { color: PAPER, ghost: false });
+      const wx = w * 0.36, wy = h * 0.92, wr = m * 0.25, steer = Math.sin(t * 0.7) * 0.06 + (beat - 0.5) * 0.02;
+      ctx.save();
+      ctx.translate(wx, wy);
+      ctx.rotate(steer);
+      for (const [lw, c] of [[m * 0.05, PAPER], [m * 0.032, INK]]) {
+        // the rim, printed black over a yellow edge so it reads against the dark road
+        ctx.lineWidth = lw;
+        ctx.strokeStyle = c;
+        ctx.beginPath();
+        ctx.arc(0, 0, wr, Math.PI * 1.02, Math.PI * 1.98);
+        ctx.stroke();
+        ctx.beginPath();
+        ctx.moveTo(-wr * 0.97, 0); ctx.lineTo(-wr * 0.2, 0); ctx.moveTo(wr * 0.2, 0); ctx.lineTo(wr * 0.97, 0);
+        ctx.stroke();
+        ctx.beginPath();
+        ctx.arc(0, 0, wr * 0.2, Math.PI, TAU);
+        ctx.stroke();
+      }
+      for (const a of [Math.PI * 1.22, Math.PI * 1.78]) {
+        // a fist round the rim: sleeve, back of hand, three finger creases
+        const hx = Math.cos(a) * wr, hy = Math.sin(a) * wr, hs = m * 0.065;
+        ctx.save();
+        ctx.translate(hx, hy);
+        ctx.rotate(a + Math.PI / 2);
+        ctx.fillStyle = INK;
+        ctx.fillRect(-hs * 0.55, hs * 0.5, hs * 1.1, hs * 2.2);
+        ctx.fillStyle = PAPER;
+        ctx.strokeStyle = INK;
+        ctx.lineWidth = m * 0.006;
+        ctx.beginPath();
+        ctx.roundRect(-hs * 0.75, -hs * 0.6, hs * 1.5, hs * 1.3, hs * 0.45);
+        ctx.fill();
+        ctx.stroke();
+        ctx.beginPath();
+        for (let n = 1; n < 4; n++) { ctx.moveTo(-hs * 0.75 + n * hs * 0.375, -hs * 0.6); ctx.lineTo(-hs * 0.75 + n * hs * 0.375, -hs * 0.1); }
+        ctx.stroke();
+        ctx.restore();
+      }
+      ctx.restore();
     }
 
     if (shot === 4) {
@@ -141,13 +192,58 @@ export default {
       // the fire escape: a zigzag of letters Z down the side
       for (let n = 0; n < 11; n++) type('Z', w * 0.72, h * 0.9 - n * floor, floor * 0.95, { ghost: true });
       const fy = h * 0.9 - climb * 10.5 * floor, fx = w * 0.735 + (Math.floor(climb * 10.5) % 2 ? m * 0.03 : 0);
-      walker(ctx, fx, fy, m * 0.022, INK);
-      suv(ctx, w * 0.16, h * 0.9, m * 0.022, INK, { glass: PAPER });
+      walker(ctx, fx, fy, m * 0.04, INK);
+      suv(ctx, w * 0.15, h * 0.9, m * 0.04, INK, { glass: PAPER });
       ctx.fillStyle = INK;
       ctx.fillRect(0, h * 0.9, w, h * 0.1);
     }
 
-    if (shot === 5) {
+    if (shot === 5 && u < 0.4) {
+      // the ronin's own eyes at the roof edge: boots on the parapet, the street of words far below, swaying
+      const sway = Math.sin(bar * Math.PI) * m * 0.02;
+      for (let n = 0; n < 16; n++) {
+        const x = w * (0.04 + (n / 16) * 0.92), size = m * (0.035 + 0.03 * rnd(n, 7));
+        ctx.globalAlpha = 0.45 + 0.55 * rnd(n, 8);
+        type(WORDS[(n + 5) % WORDS.length], x, h * (0.16 + 0.2 * rnd(n, 9)), size, { align: 'center' });
+      }
+      ctx.globalAlpha = 1;
+      // the street: a thin yellow strip, cars as dots running along it
+      ctx.fillStyle = Y;
+      ctx.fillRect(0, h * 0.42, w, m * 0.035);
+      for (let n = 0; n < 8; n++) {
+        ctx.fillStyle = K;
+        ctx.fillRect(((t * 0.06 + n / 8) % 1) * w, h * 0.42 + m * 0.01, m * 0.02, m * 0.015);
+      }
+      // the parapet, in yellow, and two boots on it nudging to the beat
+      ctx.fillStyle = Y;
+      ctx.fillRect(0, h * 0.56, w, h * 0.44);
+      for (const sd of [-1, 1]) {
+        const bx = w * 0.5 + sd * m * 0.12 + sway, by = h * 0.54;
+        ctx.fillStyle = K;
+        ctx.beginPath();
+        ctx.roundRect(bx - m * 0.06, by - m * 0.02, m * 0.12, m * 0.3, m * 0.05); // boot, toe up the frame
+        ctx.fill();
+        ctx.beginPath();
+        ctx.ellipse(bx, by, m * 0.075, m * 0.055, 0, 0, TAU); // the toe cap, wider than the shin
+        ctx.fill();
+        ctx.strokeStyle = Y;
+        ctx.lineWidth = m * 0.005;
+        ctx.beginPath();
+        ctx.ellipse(bx, by + m * 0.005, m * 0.05, m * 0.03, 0, Math.PI * 1.1, Math.PI * 1.9);
+        ctx.stroke();
+        ctx.fillRect(bx - m * 0.05, by + m * 0.18, m * 0.1, h); // shin out of frame
+        ctx.strokeStyle = Y;
+        ctx.lineWidth = m * 0.006;
+        ctx.beginPath(); // laces
+        for (let q = 0; q < 3; q++) { ctx.moveTo(bx - m * 0.025, by + m * (0.1 + q * 0.03)); ctx.lineTo(bx + m * 0.025, by + m * (0.1 + q * 0.03)); }
+        ctx.stroke();
+      }
+      ctx.fillStyle = K;
+      ctx.beginPath(); // the scabbard tip at the edge
+      ctx.moveTo(w * 0.76, h); ctx.lineTo(w * 0.8, h * 0.64); ctx.lineTo(w * 0.84, h); ctx.fill();
+    }
+
+    if (shot === 5 && u >= 0.4) {
       // the rooftop: a city of words below, the moon a big yellow O, the ronin swaying at the edge
       const moonR = m * lerp(0.16, 0.19, u);
       ctx.fillStyle = Y;
