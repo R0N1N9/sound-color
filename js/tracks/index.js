@@ -77,4 +77,9 @@ export const built = new Set([
   '1ZczOoLuCyDO5dKUPndxf5', // Say a Little Prayer - Live
   '2PHY2L4f6bn4p3112ltUaq', // One By One
   '451GvHwY99NKV4zdKPRWmv', // Banana Pancakes
+  '118kolZnbJBQvbOl0D4C71', // Daydream In Blue
+  '3xqxETvPg43KWP0HOGiOmu', // Something Good
+  '2kD52Y5m7LRNkZElb3LiK8', // Cosmopolitan
+  '1gk3FhAV07q9Jg77UxnVjX', // Gooey
+  '0djLkFyFVazsZQBcw9HeDj', // Heart it Races - As Played By Dr Dog
 ]);
