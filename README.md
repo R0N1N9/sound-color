@@ -60,7 +60,7 @@ tracks of a playlist.
 - Each film has its own animation style, set by `style` in its module:
   `fps` (drawn on twos, sixes, eights), `pixel` (chunky pixels), `overlay`
   (film stock from `styles.css`: grain, super8, flash, photocopy, paper,
-  glass, halftone, vhs, pixel), `grade` (a CSS filter) and `type` (subtitle
+  glass, halftone, vhs, pixel, chalk, watercolor, riso, cel, felt), `grade` (a CSS filter) and `type` (subtitle
   lettering).
 - `js/tracks/<spotify id>.js` is a track's own scene, 2D canvas or 3D
   (three.js). The contract is described in `js/tracks/index.js`, which also
