@@ -7,7 +7,7 @@
 // To replace it with a real film, add js/tracks/<spotify id>.js and list it
 // in js/tracks/index.js.
 import { scenes, rnd, clamp, mix, walker } from './scenes.js';
-import { TAU, smooth, lerp, cut } from './kit.js';
+import { TAU, smooth, lerp, cut, suv, dancer, shooter } from './kit.js';
 
 const MARKS = [0, 0.16, 0.32, 0.48, 0.64, 0.82];
 
@@ -59,6 +59,10 @@ export function autoFilm({ id, scene, value, energy = 0.6 }) {
   const world = scenes[scene] || scenes.moon;
   const loud = energy >= 0.62;
   const shape = seed % 3; // what stands along the road: peaks, posts or hills
+  // how the ronin travels in this one: 0 on foot, 1 driving, 2 camping out of the SUV, 3 sitting beside it
+  const mode = (seed >>> 9) % 4;
+  // what the ronin does when the sign appears: 0 stands and looks, 1 photographs it, 2 dances under it
+  const doing = (seed >>> 13) % 3;
   const texts = [
     pick(LINES[1], 1), pick(LINES[2], 2), pick(loud ? TRIAL.loud : TRIAL.quiet, 3),
     SIGN[value] || 'Something here is worth keeping.', pick(LINES[5], 5),
@@ -74,6 +78,7 @@ export function autoFilm({ id, scene, value, energy = 0.6 }) {
       const { t, p, beat, bar, pal, cover } = f;
       const m = Math.min(w, h), { i: shot, u } = cut(p, MARKS);
       const ground = h * 0.74;
+      const dark = mix(pal.ink, '#000000', 0.5), glass = mix(pal.mid, pal.bg, 0.4), spin = t * (3 + energy * 6);
       const backdrop = (lift = 0) => {
         const g = ctx.createLinearGradient(0, 0, 0, h);
         g.addColorStop(0, mix(pal.bg, pal.ink, 0.25 - lift * 0.25));
@@ -117,7 +122,13 @@ export function autoFilm({ id, scene, value, energy = 0.6 }) {
           ctx.fillStyle = mix(pal.ink, pal.mid, 0.5);
           ctx.fillRect(x, ground + h * (0.04 + rnd(n, 2) * 0.2), m * (0.05 + rnd(n, 3) * 0.1), 2);
         }
-        walker(ctx, w * 0.36, h * 0.96 + step * m * 0.006, m * 0.2, mix(pal.ink, '#000000', 0.4));
+        if (mode === 1) {
+          // behind the wheel: the SUV fills the frame, lamps on
+          suv(ctx, w * 0.42, h * 0.9 + step * m * 0.004, m * 0.085, dark, { glass, lights: 1, spin });
+        } else {
+          if (mode) suv(ctx, w * 0.74, ground + h * 0.03, m * 0.028, dark, { glass, dir: -1, open: mode === 2 ? 1 : 0 });
+          walker(ctx, w * 0.36, h * 0.96 + step * m * 0.006, m * 0.2, mix(pal.ink, '#000000', 0.4));
+        }
       }
 
       if (shot === 2) {
@@ -145,7 +156,8 @@ export function autoFilm({ id, scene, value, energy = 0.6 }) {
           ctx.fillRect(0, base + h * 0.06, w, h);
         }
         land(ground + h * 0.08);
-        walker(ctx, w * 0.5, ground + h * 0.09 + Math.sin(bar * Math.PI) * m * 0.004, m * 0.055, mix(pal.ink, '#000000', 0.5));
+        if (mode === 1 || mode === 2) suv(ctx, w * 0.5, ground + h * 0.09 + Math.sin(bar * Math.PI) * m * 0.002, m * 0.03, dark, { glass, lights: 1, spin });
+        else walker(ctx, w * 0.5, ground + h * 0.09 + Math.sin(bar * Math.PI) * m * 0.004, m * 0.055, dark);
       }
 
       if (shot === 3 && loud) {
@@ -164,11 +176,16 @@ export function autoFilm({ id, scene, value, energy = 0.6 }) {
           ctx.lineTo(x + len, y - len * 0.12);
           ctx.stroke();
         }
-        ctx.save();
-        ctx.translate(w * 0.4, ground);
-        ctx.rotate(lean);
-        walker(ctx, 0, 0, m * 0.08, mix(pal.ink, '#000000', 0.5));
-        ctx.restore();
+        if (mode === 1) {
+          suv(ctx, w * 0.42, ground + beat * m * 0.003, m * 0.045, dark, { glass, lights: 1, spin });
+        } else {
+          if (mode) suv(ctx, w * 0.2, ground, m * 0.04, dark, { glass });
+          ctx.save();
+          ctx.translate(w * 0.46, ground);
+          ctx.rotate(lean);
+          walker(ctx, 0, 0, m * 0.08, dark);
+          ctx.restore();
+        }
       }
 
       if (shot === 3 && !loud) {
@@ -194,7 +211,10 @@ export function autoFilm({ id, scene, value, energy = 0.6 }) {
         ctx.beginPath();
         ctx.arc(fx, fy - m * 0.012, m * 0.014 * (1 + 0.25 * beat), 0, TAU);
         ctx.fill();
-        walker(ctx, fx - m * 0.16, fy, m * 0.045, '#000000');
+        // camp: the SUV parked by the fire, tailgate up, its windows catching the light
+        if (mode) suv(ctx, fx - m * 0.52, fy, m * 0.05, '#000000', { glass: mix(pal.accent, pal.ink, 0.7), open: 1 });
+        if (doing === 2) dancer(ctx, fx - m * 0.16, fy, m * 0.045, '#000000', bar / 2);
+        else walker(ctx, fx - m * 0.16, fy, m * 0.045, '#000000');
       }
 
       if (shot === 4) {
@@ -215,7 +235,28 @@ export function autoFilm({ id, scene, value, energy = 0.6 }) {
         ctx.moveTo(0, h);
         ctx.quadraticCurveTo(cx, h * lerp(0.62, 0.56, u), w, h);
         ctx.fill();
-        walker(ctx, cx, h * lerp(0.81, 0.78, u), m * 0.035, '#000000');
+        if (mode) suv(ctx, cx - m * 0.22, h * lerp(0.835, 0.805, u), m * 0.032, '#000000', { glass: mix(pal.bg, pal.ink, 0.6), open: mode === 2 ? 1 : 0 });
+        const fy = h * lerp(0.81, 0.78, u);
+        if (doing === 1) {
+          // the photographer: step back, frame it, wait, take it
+          const click = (bar / 8) % 1, flash = Math.exp(-click * 14);
+          shooter(ctx, cx + m * 0.3, fy + h * 0.035, m * 0.05, '#000000', { dir: -1, flash });
+          const r = m * 0.42, c = m * 0.05;
+          ctx.strokeStyle = mix(pal.fg, '#ffffff', 0.5, 0.5 + 0.5 * flash);
+          ctx.lineWidth = Math.max(1.5, m * 0.004);
+          for (const [sx, sy] of [[-1, -1], [1, -1], [1, 1], [-1, 1]]) {
+            ctx.beginPath();
+            ctx.moveTo(cx + sx * r, cy + sy * (r * 0.72 - c));
+            ctx.lineTo(cx + sx * r, cy + sy * r * 0.72);
+            ctx.lineTo(cx + sx * (r - c), cy + sy * r * 0.72);
+            ctx.stroke();
+          }
+          if (flash > 0.5) {
+            ctx.fillStyle = `rgba(255,255,255,${(flash - 0.5) * 0.9})`;
+            ctx.fillRect(0, 0, w, h);
+          }
+        } else if (doing === 2) dancer(ctx, cx, fy, m * 0.05, '#000000', bar / 2);
+        else walker(ctx, cx, fy, m * 0.035, '#000000');
       }
     },
   };

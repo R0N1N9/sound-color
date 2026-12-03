@@ -113,7 +113,11 @@ export default {
       f.position.set(-1.6 + (i % 2) * 0.3, 0.24, 7.6 + i * 0.7);
       prints.add(f);
     }
-    scene.add(sand, wet, figure, prints);
+    // home on wheels, parked up the beach
+    const truck = kit.suv3d(THREE, { paint: 0x2a170e, glass: 0x4a3524, lights: false });
+    truck.position.set(-4.4, 0.22, 6.6);
+    truck.rotation.y = -1.25;
+    scene.add(sand, wet, figure, prints, truck);
     const burn = new THREE.Mesh(new THREE.PlaneGeometry(6, 6), new THREE.MeshBasicMaterial({
       color: '#fff3dc', transparent: true, depthTest: false, opacity: 0, fog: false,
     }));
@@ -217,11 +221,14 @@ export default {
         disc.material.opacity = 1 - under * 0.4;
         sun.visible = disc.visible = shot !== 3 && !under;
 
-        sand.visible = wet.visible = figure.visible = shore;
+        sand.visible = wet.visible = figure.visible = truck.visible = shore;
+        truck.userData.gate.rotation.x = dusk ? 1.2 : 0; // tailgate up for the evening
         prints.visible = dusk > 0;
         // morning: walking down to the water. dusk: standing still, further back
         const fz = dusk ? 7.2 : lerp(9.5, 5.2, smooth(0, 0.9, u));
         figure.position.set(dusk ? -1.45 : -1.2, 0.22 + (dusk ? 0 : Math.abs(Math.sin(u * 26)) * 0.05), fz);
+        if (dusk) kit.dance3d(figure, bar / 2); // one last dance on the sand before the light goes
+        else figure.rotation.set(0, 0, 0);
         burn.material.opacity = dusk ? smooth(0.55, 0.98, u) : shot === 0 ? 1 - smooth(0, 0.12, u) : 0;
 
         // splashes, alternating arms on each beat

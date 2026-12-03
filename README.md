@@ -23,6 +23,15 @@ npx serve .
   viewer; 2D films play on a tall curved screen. Trigger = next track, grip =
   previous.
 
+## Who is in the films
+
+The ronin (straw hat, cloak, sword) is in every film. Sometimes on foot,
+sometimes driving the SUV, sometimes camped out of it with the tailgate up,
+sometimes sitting beside it. Sometimes dancing, sometimes taking a
+photograph. `js/kit.js` has all of these for both kinds of film: `walker`,
+`suv`, `dancer`, `shooter` for 2D and `walker3d`, `suv3d`, `dance3d`,
+`shoot3d` for 3D.
+
 ## How it stays current
 
 `data/playlist.json` is the track list. The "Sync playlist" GitHub Action

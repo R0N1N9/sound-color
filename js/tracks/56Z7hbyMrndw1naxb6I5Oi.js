@@ -6,7 +6,7 @@
 //   0 the walk to the water (title)   1 the weight on their back
 //   2 thrown, one at a time           3 drained to bone
 //   4 the tide returns it             5 standing in it, at peace
-import { rnd, clamp, mix, walker, TAU, smooth, lerp, cut } from '../kit.js';
+import { rnd, clamp, mix, walker, suv, TAU, smooth, lerp, cut } from '../kit.js';
 
 const WAX = ['#e63b2e', '#f28a1e', '#f2c230', '#3fae5a', '#2f8fd0', '#d94fa0'];
 const BONE = '#e9e4d4', DEEP = '#07080d';
@@ -68,6 +68,8 @@ export default {
       wash('#141a2e', '#3a2a3e', 0, hor, 10);
       wash('#0b1020', '#05060b', hor, h, 500);
       stroke(0, hor, w, hor, m * 0.012, '#8c7a8e', 900, 0.35);
+      // parked where the road ran out; the rest is on foot
+      if (!close) suv(ctx, w * 0.8 + (rnd(k, 3) - 0.5) * 2, h * 0.8, m * 0.04, '#2b3050', { glass: '#5b4a66', dir: -1 });
       const s = close ? m * 0.085 : m * 0.04;
       const fx = close ? w * (0.4 + 0.12 * u) : w * (0.12 + 0.3 * u), fy = close ? h * 0.86 : h * 0.8;
       // the burden: every colour, stacked and trailing behind

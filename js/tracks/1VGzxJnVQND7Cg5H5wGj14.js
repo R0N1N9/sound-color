@@ -6,7 +6,7 @@
 //   0 the queue outside (title)    1 inside: the crowd under flash
 //   2 everyone poses; one stands at the edge   3 late: smears and afterimages
 //   4 the negatives on a lightbox  5 dawn outside; the camera turned around
-import { rnd, mix, walker, TAU, smooth, lerp, cut } from '../kit.js';
+import { rnd, mix, walker, suv, TAU, smooth, lerp, cut } from '../kit.js';
 
 function crowd(ctx, w, h, k, I, ox, sx, m) {
   const n = 3 + Math.floor(rnd(k, 1) * 4);
@@ -215,6 +215,8 @@ export default {
       for (let n = 0; n < 14; n++) ctx.fillRect(w * (-0.1 + n * 0.09), h * (0.62 - rnd(n, 4) * 0.14), w * 0.08, h * 0.5);
       ctx.fillStyle = '#17161c';
       ctx.fillRect(-w * 0.2, h * 0.74, w * 1.4, h * 0.5);
+      // the SUV at the kerb: the one thing that was waiting
+      suv(ctx, w * 0.8, h * 0.76, m * 0.042, '#141015', { dir: -1, glass: '#c99f93' });
       const close = lerp(0.2, 0.27, Math.min(1, Math.floor(u * 4) / 3));
       // the arm reaching for the lens
       ctx.strokeStyle = '#141015';

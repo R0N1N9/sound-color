@@ -72,6 +72,12 @@ export default {
     const A = kit.walker3d(THREE, 0x010201), B = kit.walker3d(THREE, 0x010201);
     B.rotation.y = Math.PI;
     scene.add(A, B);
+    // the SUV, parked at the edge of the field: this is camp for the night
+    const truck = kit.suv3d(THREE, { paint: 0x010201, glass: 0x0a1410, lights: false });
+    truck.position.set(-6.5, 0, -10);
+    truck.rotation.y = 1.1;
+    truck.userData.gate.rotation.x = 1.2;
+    scene.add(truck);
 
     // a cupped pair of hands drawn in white line, and the light they hold
     const W = new THREE.Vector3(0, 3.0, -6.3), L = new THREE.Vector3(0, 1.75, -6);
@@ -130,10 +136,13 @@ export default {
         A.position.set(-1.3, 0, -6);
         A.rotation.y = shot >= 3 ? Math.PI / 2 : 0;
         B.visible = shot >= 2 && shot !== 3;
-        A.visible = shot !== 3;
+        A.visible = truck.visible = shot !== 3;
         const come = shot === 2 ? smooth(0, 1, u) : 1;
         B.position.set(lerp(9, 1.3, come * (shot === 2 ? 0.65 : 1)), 0, lerp(-13, -6, come * (shot === 2 ? 0.65 : 1)));
         B.rotation.y = shot >= 4 ? -Math.PI / 2 : Math.PI;
+        // the newcomer came out here with a camera: a flash now and then across the field
+        kit.shoot3d(THREE, B, bar);
+        B.userData.cam.visible = shot === 2;
 
         const held = shot === 3 ? 1 : 0;
         handMat.opacity = held * 0.95;

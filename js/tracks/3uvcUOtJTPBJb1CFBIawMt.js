@@ -124,31 +124,11 @@ export default {
     scene.add(moon, stars, traveller);
 
 
-    // the car, seen from outside: low, boxy, lit at both ends
-    const car = new THREE.Group();
-    const paint = new THREE.MeshBasicMaterial({ color: '#11142c', fog: false });
-    const glass = new THREE.MeshBasicMaterial({ color: '#141f3c', fog: false });
-    const body = new THREE.Mesh(new THREE.BoxGeometry(1.9, 0.55, 4.6), paint);
-    body.position.y = 0.6;
-    const cabin = new THREE.Mesh(new THREE.BoxGeometry(1.6, 0.5, 2.1), glass);
-    cabin.position.set(0, 1.1, 0.3);
-    const roof = new THREE.Mesh(new THREE.BoxGeometry(1.66, 0.08, 2.0), paint);
-    roof.position.set(0, 1.38, 0.3);
-    const under = new THREE.Mesh(new THREE.BoxGeometry(2.0, 0.04, 4.7), new THREE.MeshBasicMaterial({ color: '#ff4f8b', fog: false }));
-    under.position.y = 0.3;
-    car.add(body, cabin, roof, under);
-    const wheelGeo = new THREE.CylinderGeometry(0.36, 0.36, 0.3, 14), wheelMat = new THREE.MeshBasicMaterial({ color: '#020203', fog: false });
-    for (const sx of [-1, 1]) for (const sz of [-1.45, 1.45]) {
-      const wh = new THREE.Mesh(wheelGeo, wheelMat);
-      wh.rotation.z = Math.PI / 2;
-      wh.position.set(sx * 0.95, 0.36, sz);
-      car.add(wh);
-      const lamp = new THREE.Mesh(new THREE.BoxGeometry(0.42, 0.14, 0.06), new THREE.MeshBasicMaterial({ color: sz < 0 ? '#fff6d0' : '#ff2a3a', fog: false }));
-      lamp.position.set(sx * 0.62, 0.68, sz < 0 ? -2.32 : 2.32);
-      const halo = kit.glow(THREE, sz < 0 ? '#bcd8ff' : '#ff2a3a', sz < 0 ? 1.3 : 0.9);
-      halo.position.copy(lamp.position);
-      car.add(lamp, halo);
-    }
+    // the SUV, seen from outside: tall, boxy, racked, lit at both ends
+    const car = kit.suv3d(THREE, { paint: '#11142c', glass: '#141f3c', head: '#fff6d0' });
+    const under = new THREE.Mesh(new THREE.BoxGeometry(2.05, 0.04, 4.9), new THREE.MeshBasicMaterial({ color: '#ff4f8b', fog: false }));
+    under.position.y = 0.42;
+    car.add(under);
     const beam = new THREE.Mesh(new THREE.PlaneGeometry(4.5, 16), new THREE.MeshBasicMaterial({
       color: '#3a5a9a', transparent: true, opacity: 0.14, blending: THREE.AdditiveBlending, depthWrite: false, fog: false,
     }));
@@ -200,6 +180,7 @@ export default {
         stars.material.opacity = shot === 5 ? 0.6 + 0.4 * beat : 0;
         traveller.visible = shot === 5;
         traveller.position.set(-0.75, 0, 5);
+        kit.dance3d(traveller, (t * bpm) / 120); // out of the SUV and dancing where nobody can see
 
         // who is in frame
         const pov = shot === 2 || shot === 3;
