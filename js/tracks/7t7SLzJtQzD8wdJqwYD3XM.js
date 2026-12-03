@@ -5,9 +5,43 @@
 // breaks along one orange line, a crystal turns in the sky, and the ronin
 // steps out of the SUV to photograph it.
 //   0 night over the rocks (title)       1 alongside the SUV in the dark
-//   2 behind it, the line starts to glow    3 dawn: the crystal turns, everything gets edges
-//   4 out of the SUV, a photograph         5 wide, full morning, light fanning from the crystal
+//   2 the driver's seat: hands on the wheel, the line glowing through the glass
+//   3 dawn: the crystal turns, everything gets edges
+//   4 out of the SUV, a photograph: over the shoulder, then their own hands raising
+//     the camera, then the viewfinder itself      5 wide, full morning, light fanning from the crystal
 const MARKS = [0, 0.16, 0.32, 0.48, 0.64, 0.82];
+
+// a hand, palm down, fingers forward along -z; curl bends the fingers under (radians)
+function hand(THREE, mat, curl = 0.3, side = 1) {
+  const g = new THREE.Group();
+  const palm = new THREE.Mesh(new THREE.BoxGeometry(0.075, 0.026, 0.085), mat);
+  g.add(palm);
+  for (let n = 0; n < 4; n++) {
+    const len = [0.048, 0.056, 0.053, 0.042][n];
+    const k = new THREE.Group();
+    k.position.set((n - 1.5) * 0.019 * side, 0, -0.042);
+    k.rotation.x = -curl;
+    const a = new THREE.Mesh(new THREE.BoxGeometry(0.016, 0.017, len * 0.55), mat);
+    a.position.z = -len * 0.27;
+    const j = new THREE.Group();
+    j.position.z = -len * 0.55;
+    j.rotation.x = -curl * 1.3;
+    const b = new THREE.Mesh(new THREE.BoxGeometry(0.015, 0.016, len * 0.5), mat);
+    b.position.z = -len * 0.24;
+    j.add(b);
+    k.add(a, j);
+    g.add(k);
+  }
+  const th = new THREE.Mesh(new THREE.BoxGeometry(0.018, 0.018, 0.05), mat);
+  th.position.set(-0.045 * side, -0.008, -0.02);
+  th.rotation.set(-0.3, 0.6 * side, 0);
+  g.add(th);
+  const cuff = new THREE.Mesh(new THREE.CylinderGeometry(0.05, 0.06, 0.3, 10), new THREE.MeshLambertMaterial({ color: '#0b1218' }));
+  cuff.rotation.x = Math.PI / 2;
+  cuff.position.z = 0.19;
+  g.add(cuff);
+  return g;
+}
 
 export default {
   kind: '3d',
@@ -116,6 +150,122 @@ export default {
     const perch = new THREE.Mesh(new THREE.CylinderGeometry(1.1, 1.5, 1.4, 7), new THREE.MeshLambertMaterial({ color: '#2b3d4c', flatShading: true }));
     perch.position.set(-1.8, 0.7, -155);
     scene.add(ronin, perch);
+    // ---- first person kit, carried on the camera ----
+    const skin = new THREE.MeshLambertMaterial({ color: '#8a6450', emissive: '#2a1810' });
+    const shade = new THREE.MeshLambertMaterial({ color: '#0a1118' });
+    // the cab: dash, hood, pillars, mirror, the wheel and two hands on it
+    const cab = new THREE.Group();
+    const dash = new THREE.Mesh(new THREE.BoxGeometry(2.4, 0.3, 0.7), shade);
+    dash.position.set(0.25, -0.42, -0.85);
+    const hood = new THREE.Mesh(new THREE.BoxGeometry(2.2, 0.1, 1.6), new THREE.MeshLambertMaterial({ color: '#0c141c' }));
+    hood.position.set(0.25, -0.62, -2.1);
+    const gauges = new THREE.Group();
+    for (let n = 0; n < 2; n++) {
+      const gg = new THREE.Mesh(new THREE.RingGeometry(0.035, 0.045, 24), new THREE.MeshBasicMaterial({ color: '#f08a3a' }));
+      gg.position.set(-0.06 + n * 0.12, -0.33, -0.5);
+      gauges.add(gg);
+    }
+    const pillarL = new THREE.Mesh(new THREE.BoxGeometry(0.09, 1.6, 0.09), shade);
+    pillarL.position.set(-0.78, 0.0, -0.95);
+    pillarL.rotation.z = -0.35;
+    const pillarR = pillarL.clone();
+    pillarR.position.x = 1.35;
+    pillarR.rotation.z = 0.35;
+    const roof = new THREE.Mesh(new THREE.BoxGeometry(2.6, 0.16, 0.5), shade);
+    roof.position.set(0.25, 0.42, -0.8);
+    const mirrorBox = new THREE.Mesh(new THREE.BoxGeometry(0.3, 0.09, 0.03), shade);
+    mirrorBox.position.set(0.3, 0.26, -0.7);
+    const mirrorGlass = new THREE.Mesh(new THREE.PlaneGeometry(0.27, 0.065), new THREE.MeshBasicMaterial({ color: '#16283a' }));
+    mirrorGlass.position.set(0.3, 0.26, -0.684);
+    const wheel = new THREE.Group();
+    wheel.position.set(0, -0.2, -0.5);
+    wheel.rotation.x = -0.35;
+    const rim = new THREE.Mesh(new THREE.TorusGeometry(0.19, 0.022, 10, 40), new THREE.MeshLambertMaterial({ color: '#141b22' }));
+    const hub = new THREE.Mesh(new THREE.CylinderGeometry(0.05, 0.05, 0.04, 16), shade);
+    hub.rotation.x = Math.PI / 2;
+    wheel.add(rim, hub);
+    for (const a of [0, Math.PI * 0.75, Math.PI * 1.25]) {
+      const sp = new THREE.Mesh(new THREE.BoxGeometry(0.02, 0.17, 0.015), shade);
+      sp.position.set(Math.sin(a) * 0.09, -Math.cos(a) * 0.09, 0);
+      sp.rotation.z = a;
+      wheel.add(sp);
+    }
+    // hands at ten and two, fingers wrapping the rim
+    const wheelHands = [-1, 1].map((d) => {
+      const hnd = hand(THREE, skin, 1.0, -d);
+      hnd.position.set(d * 0.165, 0.1, 0.03);
+      hnd.rotation.set(Math.PI / 2 - 0.3, 0, d * 0.9);
+      wheel.add(hnd);
+      return hnd;
+    });
+    const dashLight = new THREE.PointLight('#ffb070', 0.25, 1.2, 2);
+    dashLight.position.set(0, -0.2, -0.3);
+    cab.add(dash, hood, gauges, pillarL, pillarR, roof, mirrorBox, mirrorGlass, wheel, dashLight);
+    camera.add(cab);
+
+    // the camera in their hands, raised toward the crystal
+    const rig = new THREE.Group();
+    const body = new THREE.Mesh(new THREE.BoxGeometry(0.15, 0.09, 0.06), new THREE.MeshLambertMaterial({ color: '#39434d' }));
+    const top = new THREE.Mesh(new THREE.BoxGeometry(0.05, 0.03, 0.045), new THREE.MeshLambertMaterial({ color: '#1a2128' }));
+    top.position.y = 0.058;
+    const lens = new THREE.Mesh(new THREE.CylinderGeometry(0.034, 0.038, 0.07, 20), new THREE.MeshLambertMaterial({ color: '#0d1116' }));
+    lens.rotation.x = Math.PI / 2;
+    lens.position.set(0, -0.005, -0.065);
+    const ring = new THREE.Mesh(new THREE.TorusGeometry(0.035, 0.005, 6, 20), new THREE.MeshBasicMaterial({ color: '#bfe6ff' }));
+    ring.position.set(0, -0.005, -0.1);
+    // its back screen already shows the crystal: that is how you know it is a camera
+    const lcd = new THREE.Mesh(new THREE.PlaneGeometry(0.1, 0.062), new THREE.MeshBasicMaterial({ color: '#6f9bb3' }));
+    lcd.position.set(-0.012, -0.004, 0.0305);
+    const lcdGem = new THREE.Mesh(new THREE.CircleGeometry(0.012, 4), new THREE.MeshBasicMaterial({ color: '#e6f4ff' }));
+    lcdGem.scale.y = 1.6;
+    lcdGem.position.set(-0.012, 0.004, 0.031);
+    const lcdLine = new THREE.Mesh(new THREE.PlaneGeometry(0.1, 0.006), new THREE.MeshBasicMaterial({ color: '#f39a4a' }));
+    lcdLine.position.set(-0.012, -0.02, 0.031);
+    const dial = new THREE.Mesh(new THREE.CylinderGeometry(0.012, 0.012, 0.012, 16), new THREE.MeshLambertMaterial({ color: '#8a96a2' }));
+    dial.position.set(0.05, 0.05, 0);
+    rig.add(lcd, lcdGem, lcdLine, dial);
+    const camL = hand(THREE, skin, 1.1, 1);
+    camL.position.set(-0.088, -0.005, -0.005);
+    camL.rotation.set(0, 0, Math.PI / 2);
+    const camR = hand(THREE, skin, 1.1, -1);
+    camR.position.set(0.088, -0.005, -0.005);
+    camR.rotation.set(0, 0, -Math.PI / 2);
+    [camL, camR].forEach((hh) => { hh.children[hh.children.length - 1].visible = false; }); // no sleeves this close
+    const fill = new THREE.PointLight('#ffd2a8', 0.6, 0.8, 2);
+    fill.position.set(0, 0.08, 0.22);
+    rig.add(body, top, lens, ring, camL, camR, fill);
+    camera.add(rig);
+
+    // the viewfinder: black all round a 3:2 window, corner marks, a focus circle
+    const vf = new THREE.Group();
+    const blk = new THREE.MeshBasicMaterial({ color: '#000000', depthTest: false });
+    const wW = 0.12, wH = 0.08;
+    [[0, wH + 1, 4, 2], [0, -wH - 1, 4, 2], [-wW - 1, 0, 2, wH * 2], [wW + 1, 0, 2, wH * 2]].forEach(([x, y, sw, sh]) => {
+      const q = new THREE.Mesh(new THREE.PlaneGeometry(sw, sh), blk);
+      q.position.set(x, y, 0);
+      q.renderOrder = 10;
+      vf.add(q);
+    });
+    const wht = new THREE.MeshBasicMaterial({ color: '#ffffff', depthTest: false, transparent: true, opacity: 0.85 });
+    for (const sx of [-1, 1]) for (const sy of [-1, 1]) {
+      const a = new THREE.Mesh(new THREE.PlaneGeometry(0.018, 0.0016), wht);
+      a.position.set(sx * (wW - 0.012), sy * (wH - 0.004), 0.001);
+      const b2 = new THREE.Mesh(new THREE.PlaneGeometry(0.0016, 0.018), wht);
+      b2.position.set(sx * (wW - 0.004), sy * (wH - 0.012), 0.001);
+      vf.add(a, b2);
+    }
+    const focus = new THREE.Mesh(new THREE.RingGeometry(0.011, 0.0125, 32), wht.clone());
+    focus.position.z = 0.001;
+    const meter = new THREE.Mesh(new THREE.PlaneGeometry(0.05, 0.004), new THREE.MeshBasicMaterial({ color: '#f08a3a', depthTest: false }));
+    meter.position.set(0, -wH - 0.012, 0.001);
+    const fl = new THREE.Mesh(new THREE.PlaneGeometry(wW * 2, wH * 2), new THREE.MeshBasicMaterial({ color: '#ffffff', transparent: true, depthTest: false }));
+    fl.position.z = 0.002;
+    fl.renderOrder = 12;
+    vf.add(focus, meter, fl);
+    vf.children.forEach((o) => { o.renderOrder ||= 11; });
+    vf.position.z = -0.3;
+    camera.add(vf);
+
     const look = new THREE.Vector3(), c = new THREE.Color();
     const PARK = -150;
 
@@ -190,6 +340,32 @@ export default {
         if (shot === 4) {
           // over the shoulder, tilting up from the ronin to the crystal
           look.set(-1.9, lerp(2.6, 9, smooth(0.1, 0.8, u)), lerp(PARK - 10, PARK - 40, smooth(0.1, 0.8, u)));
+        }
+        // first person: the driver's seat, then their own hands and the viewfinder
+        const drive = shot === 2, raise = shot === 4 && u >= 0.4 && u < 0.62, finder = shot === 4 && u >= 0.62;
+        cab.visible = drive;
+        rig.visible = raise;
+        vf.visible = finder;
+        if (drive) {
+          truck.visible = false;
+          camera.fov = 62;
+          camera.position.set(T.x - 0.38 + Math.sin(t * 7) * 0.004, 1.5 + beat * 0.01, T.z + 0.1);
+          look.set(T.x - 0.38 + Math.sin(t * 0.3) * 0.6, 0.4, T.z - 60);
+          wheel.rotation.z = Math.sin(t * 0.3) * 0.08;
+          mirrorGlass.material.color.set('#16283a').lerp(new THREE.Color('#f08a3a'), 0.1 * beat);
+        } else truck.visible = true;
+        if (raise || finder) {
+          ronin.visible = false;
+          const lift = smooth(0, 1, (u - 0.4) / 0.22);
+          camera.fov = 50;
+          camera.position.set(-1.8, 2.95, PARK - 5.2);
+          look.set(lerp(-1.4, 0, raise ? lift : 1), lerp(8, 73, raise ? lift * 0.6 : 1), lerp(PARK - 40, -420, raise ? lift * 0.6 : 1));
+          rig.position.set(0.0, lerp(-0.2, -0.1, lift), -0.46);
+          rig.rotation.x = lerp(-0.4, 0.22, lift);
+          // the shutter goes once, near the end
+          fl.material.opacity = finder ? Math.max(0, 1 - Math.abs(u - 0.78) * 30) : 0;
+          focus.material.opacity = finder ? 0.5 + 0.4 * Math.sin(t * 6) : 0;
+          hemi.intensity += finder ? fl.material.opacity * 0.8 : 0;
         }
         camera.updateProjectionMatrix();
         camera.lookAt(look);

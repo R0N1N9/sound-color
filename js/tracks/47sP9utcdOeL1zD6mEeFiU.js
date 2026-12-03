@@ -7,7 +7,8 @@
 // the outline.
 //   0 a horizon is drawn (title)        1 together inside one chalk circle
 //   2 the chase: both running, apart     3 the eraser takes them, stride by stride
-//   4 alone, running huge through strings of chalk   5 beside the SUV, their outline in the stars
+//   4 through the ronin's eyes: own feet and fists, running on   5 first their own knees and hands
+//     against the SUV, the outline above; then wide, beside the SUV, their outline in the stars
 import { rnd, clamp, suv, TAU, smooth, lerp, cut } from '../kit.js';
 
 const MARKS = [0, 0.16, 0.32, 0.48, 0.64, 0.82];
@@ -174,7 +175,68 @@ export default {
       }
     }
 
-    if (shot === 4) {
+    // first person: a chalk fist, knuckles and thumb, seen at the edge of the eye
+    const fist = (x, y, s, d, seed) => {
+      poly([[x - s * 0.5, y - s * 0.4], [x + s * 0.5, y - s * 0.45], [x + s * 0.55, y + s * 0.35], [x - s * 0.45, y + s * 0.45], [x - s * 0.5, y - s * 0.4]], 1.3, seed);
+      for (let n = 0; n < 4; n++) circle(x - s * 0.38 + n * s * 0.26, y - s * 0.42, s * 0.13, 0.8, seed + 7 + n, 0.8, Math.PI, TAU);
+      for (let n = 1; n < 4; n++) line(x - s * 0.5 + n * s * 0.26, y - s * 0.3, x - s * 0.5 + n * s * 0.26, y - s * 0.05, 0.6, seed + 12 + n, 0.6);
+      line(x - d * s * 0.45, y + s * 0.05, x + d * s * 0.2, y + s * 0.15, 1, seed + 20); // thumb across
+    };
+    // first person: a bare foot in a sandal, pointing up the board (forward)
+    const foot = (x, y, s, seed) => {
+      const pts = [];
+      for (let n = 0; n <= 24; n++) {
+        const an = (n / 24) * TAU, wd = an < Math.PI ? 0.42 : 0.34;
+        pts.push([x + Math.cos(an) * s * wd, y + Math.sin(an) * s * 0.85]);
+      }
+      poly(pts, 1.2, seed);
+      [0.13, 0.1, 0.085, 0.07, 0.06].forEach((r, n) => circle(x - s * 0.28 + n * s * 0.14, y - s * 0.95 + Math.abs(n - 1) * s * 0.04, s * r, 0.8, seed + 30 + n, 0.85));
+      line(x - s * 0.45, y - s * 0.1, x + s * 0.45, y - s * 0.25, 1.4, seed + 40); // strap
+      line(x - s * 0.05, y - s * 0.75, x, y - s * 0.2, 0.8, seed + 41, 0.6);
+    };
+    // first person: an open hand resting, fingers hanging over a knee
+    const hand = (x, y, s, d, seed) => {
+      poly([[x - s * 0.45, y - s * 0.5], [x + s * 0.45, y - s * 0.5], [x + s * 0.5, y + s * 0.3], [x - s * 0.5, y + s * 0.3], [x - s * 0.45, y - s * 0.5]], 1.2, seed);
+      for (let n = 0; n < 4; n++) {
+        // each finger as two sides and a rounded tip, so it reads as a finger
+        const fx = x - s * 0.36 + n * s * 0.24, len = s * (0.75 + (n === 1 || n === 2 ? 0.15 : 0) - (n === 3 ? 0.12 : 0));
+        line(fx - s * 0.08, y + s * 0.3, fx - s * 0.07, y + s * 0.3 + len, 0.9, seed + 3 + n);
+        line(fx + s * 0.08, y + s * 0.3, fx + s * 0.07, y + s * 0.3 + len, 0.9, seed + 13 + n);
+        circle(fx, y + s * 0.3 + len, s * 0.075, 0.9, seed + 23 + n, 0.85, 0, Math.PI);
+      }
+      poly([[x + d * s * 0.5, y - s * 0.1], [x + d * s * 0.8, y + s * 0.2], [x + d * s * 0.85, y + s * 0.45]], 1.1, seed + 9);
+    };
+
+    if (shot === 4 && u < 0.5) {
+      // through their own eyes: the board rushes underfoot, fists pump at the edges,
+      // the strings pass overhead
+      const run = t * 2.6 * Math.PI, hz = h * 0.3;
+      line(0, hz, w, hz, 1.2, 1, 0.6);
+      bow(-w * 0.1, h * 0.06, w * 1.1, h * 0.2, m * 0.15 * Math.sin(t * 0.6), 400, 0.35);
+      bow(-w * 0.1, h * 0.22, w * 1.1, h * 0.04, -m * 0.12, 440, 0.25);
+      for (let n = 0; n < 9; n++) {
+        const z = ((n - t * 4) % 9 + 9) % 9 + 0.7, y = hz + (h * 0.55) / z;
+        if (y < h) line(0, y, w, y, 0.8 + 0.6 / z, 500 + n, 0.25 + 0.4 / z);
+      }
+      line(w * 0.5, hz, w * 0.1, h, 1, 520, 0.4);
+      line(w * 0.5, hz, w * 0.9, h, 1, 521, 0.4);
+      const sw = Math.sin(run);
+      for (const d of [-1, 1]) {
+        const f = sw * d, q = (f + 1) / 2;
+        const fx = w * 0.5 + d * m * 0.15, fy = lerp(h * 0.8, h * 0.52, q), fs = m * lerp(0.17, 0.11, q);
+        poly([[w * 0.5 + d * m * 0.08, h + 4], [fx - d * fs * 0.3, fy + fs * 0.7]], 1.3, 600 + d * 5, 0.7);
+        poly([[w * 0.5 + d * m * 0.3, h + 4], [fx + d * fs * 0.4, fy + fs * 0.6]], 1.3, 610 + d * 5, 0.7);
+        foot(fx, fy, fs, 620 + d * 50);
+        if (q > 0.85) for (let n = 0; n < 10; n++) {
+          const a = rnd(n, k) * TAU, r = m * 0.05 * rnd(n, k + 1);
+          ctx.fillStyle = 'rgb(235 233 222 / 0.5)';
+          ctx.fillRect(fx + Math.cos(a) * r, fy + fs + Math.sin(a) * r * 0.4, m * 0.004, m * 0.004);
+        }
+        const g2 = (-f + 1) / 2, hx = w * 0.5 + d * w * 0.33, hy = lerp(h * 0.86, h * 0.58, g2), hs = m * lerp(0.15, 0.11, g2);
+        line(w * 0.5 + d * w * 0.56, h + 10, hx + d * hs * 0.3, hy + hs * 0.4, 2.2, 700 + d * 5, 0.7);
+        fist(hx, hy, hs, d, 720 + d * 40);
+      }
+    } else if (shot === 4) {
       // close and low: the runner fills the board, chalk dust flies off every step
       const run = t * 2.6;
       const sx = w * 0.45, sy = h * 0.84, s = m * 0.16;
@@ -190,7 +252,25 @@ export default {
       smudge(w * 0.15, h * 0.7, m * 0.3, m * 0.12, 0.1);
     }
 
-    if (shot === 5) {
+    if (shot === 5 && u < 0.45) {
+      // through their eyes: back against the wheel, knees up, hands hanging loose,
+      // and above the knees their outline in the stars
+      for (let n = 0; n < 60; n++) {
+        ctx.fillStyle = `rgb(240 238 228 / ${0.3 + 0.5 * rnd(n, k % 3)})`;
+        ctx.fillRect(rnd(n, 7) * w, rnd(n, 8) * h * 0.6, m * 0.003, m * 0.003);
+      }
+      const ox = w * 0.5, oy = h * 0.34, os = m * 0.07, gone = 0.45 + 0.15 * Math.sin(t * 0.7);
+      other(ox, oy, os, 0, 0, 60, gone);
+      circle(ox, oy - os * 1.3, os * 2.2, 0.6, 77, gone * 0.5);
+      line(0, h * 0.5, w, h * 0.49, 1.2, 1, 0.5);
+      for (const d of [-1, 1]) {
+        const kx = w * 0.5 + d * m * 0.34, ky = h * 0.6;
+        circle(kx, ky + m * 0.12, m * 0.18, 1.6, 800 + d * 9, 0.85, Math.PI * 1.05, Math.PI * 1.95);
+        line(kx - m * 0.18, ky + m * 0.15, kx - m * 0.24 - d * m * 0.04, h + 4, 1.4, 820 + d * 9);
+        line(kx + m * 0.18, ky + m * 0.15, kx + m * 0.24 - d * m * 0.04, h + 4, 1.4, 830 + d * 9);
+        hand(kx + d * m * 0.02 + Math.sin(t * 0.8 + d) * m * 0.004, ky - m * 0.02, m * 0.12, -d, 840 + d * 30);
+      }
+    } else if (shot === 5) {
       // night on the board. The SUV in thick chalk; the ronin sits against it.
       // Up in the stars, their outline, kept.
       line(0, gy, w, gy, 1.5, 1);

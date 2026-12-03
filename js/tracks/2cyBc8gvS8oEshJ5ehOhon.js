@@ -4,8 +4,10 @@
 // STORY: the ronin parks outside a club, stands at the edge, gets taken by the
 // beat, and is still dancing after the lights come up.
 //   0 the SUV parks under the sign (title)   1 from the SUV to the door
-//   2 at the edge of the floor, only watching   3 taken: ribbons wrap the dancer
-//   4 from above: the whole room as one thing   5 lights up, floor empty, still moving
+//   2 at the edge of the floor, only watching; then through their eyes, a gold foot
+//     that will not keep still          3 taken: ribbons wrap the dancer
+//   4 from above: the whole room as one thing   5 lights up, floor empty, still moving;
+//     then looking down at their own feet and hands, still going
 const MARKS = [0, 0.16, 0.32, 0.48, 0.64, 0.82];
 
 // a matcap: a little sphere painted with the sky and floor it pretends to reflect
@@ -35,6 +37,66 @@ function matcap(THREE, [top, horizon, glint, bottom]) {
   const tex = new THREE.CanvasTexture(c);
   tex.colorSpace = THREE.SRGBColorSpace;
   return tex;
+}
+
+// a hand, palm down, fingers forward along -z; curl bends the fingers under (radians)
+function hand(THREE, mat, curl = 0.3, side = 1) {
+  const g = new THREE.Group();
+  g.add(new THREE.Mesh(new THREE.BoxGeometry(0.075, 0.026, 0.085), mat));
+  for (let n = 0; n < 4; n++) {
+    const len = [0.05, 0.058, 0.055, 0.044][n];
+    const k = new THREE.Group();
+    k.position.set((n - 1.5) * 0.019 * side, 0, -0.042);
+    k.rotation.x = -curl;
+    const a = new THREE.Mesh(new THREE.BoxGeometry(0.016, 0.017, len * 0.55), mat);
+    a.position.z = -len * 0.27;
+    const j = new THREE.Group();
+    j.position.z = -len * 0.55;
+    j.rotation.x = -curl * 1.2;
+    const b = new THREE.Mesh(new THREE.BoxGeometry(0.015, 0.016, len * 0.5), mat);
+    b.position.z = -len * 0.24;
+    j.add(b);
+    k.add(a, j);
+    g.add(k);
+  }
+  const th = new THREE.Mesh(new THREE.BoxGeometry(0.018, 0.018, 0.05), mat);
+  th.position.set(-0.048 * side, -0.006, -0.015);
+  th.rotation.set(0, 0.7 * side, 0);
+  g.add(th);
+  const wrist = new THREE.Mesh(new THREE.CylinderGeometry(0.028, 0.034, 0.16, 10), mat);
+  wrist.rotation.x = Math.PI / 2;
+  wrist.position.z = 0.11;
+  g.add(wrist);
+  return g;
+}
+
+// two legs from the shin down, feet pointing along -z: what you see looking down
+function legs(THREE, mat, cloth = mat) {
+  const g = new THREE.Group();
+  g.userData.feet = [-1, 1].map((d) => {
+    const leg = new THREE.Group();
+    leg.position.x = d * 0.13;
+    // the leg runs from the ankle back and up toward the hip, under the eye
+    const shin = new THREE.Mesh(new THREE.CylinderGeometry(0.1, 0.065, 0.85, 12, 1, true), cloth);
+    shin.position.set(0, 0.45, 0.275);
+    shin.rotation.x = 0.7;
+    const shoe = new THREE.Group();
+    shoe.position.set(0, 0.05, 0.04); // pivot at the heel
+    shoe.scale.setScalar(1.5);
+    const sole = new THREE.Mesh(new THREE.BoxGeometry(0.12, 0.08, 0.26), mat);
+    sole.position.z = -0.1;
+    const toe = new THREE.Mesh(new THREE.SphereGeometry(0.06, 14, 10), mat);
+    toe.scale.set(1, 0.7, 1.2);
+    toe.position.set(0, -0.005, -0.24);
+    const lace = new THREE.Mesh(new THREE.BoxGeometry(0.07, 0.012, 0.1), new THREE.MeshBasicMaterial({ color: '#1a1206' }));
+    lace.position.set(0, 0.045, -0.1);
+    shoe.add(lace);
+    shoe.add(sole, toe);
+    leg.add(shin, shoe);
+    g.add(leg);
+    return { leg, shoe, d };
+  });
+  return g;
 }
 
 export default {
@@ -148,6 +210,16 @@ export default {
     mirror.traverse((o) => { if (o.material) o.material = gold; });
     mirror.scale.y = -1;
     scene.add(me, mirror);
+    // first person: their own legs on the floor (and under it, reflected), their hands on the camera
+    const myLegs = legs(THREE, gold, dark), myLegsUnder = legs(THREE, gold, dark);
+    myLegsUnder.scale.y = -1;
+    scene.add(myLegs, myLegsUnder);
+    const myHands = [-1, 1].map((d) => {
+      const hh = hand(THREE, gold, 0.25, -d);
+      camera.add(hh);
+      return hh;
+    });
+    scene.add(camera);
     const look = new THREE.Vector3();
 
     return {
@@ -217,7 +289,7 @@ export default {
         // ribbons: they find the dancer once the dancer gives in
         const wrap = shot === 3 ? smooth(0, 0.4, u) : shot === 4 || shot === 5 ? 1 : 0;
         ribbons.forEach((r, k) => {
-          r.visible = wrap > 0;
+          r.visible = wrap > 0 && !(shot === 5 && u >= 0.5);
           for (let s = 0; s < SEG; s++) {
             const q = s / SEG;
             const a = q * TAU * 2.2 + t * (1.4 + k * 0.3) * (k ? -1 : 1) + k * Math.PI;
@@ -244,6 +316,49 @@ export default {
         }
         if (shot === 4) { camera.position.set(C.x + Math.sin(t * 0.2) * 0.5, lerp(11, 13, u), C.z + 0.6); look.copy(C); }
         if (shot === 5) { camera.position.set(C.x + lerp(1.5, 0.8, u), lerp(0.6, 0.9, u), C.z + lerp(6.5, 4.8, u)); look.set(C.x, 0.9, C.z); }
+        // first person: at the edge, looking down at a foot that taps anyway; at the end,
+        // looking down at both feet and hands, still dancing on the dim floor
+        const edgeEyes = shot === 2 && u >= 0.5, endEyes = shot === 5 && u >= 0.5;
+        const eyes = edgeEyes || endEyes;
+        myLegs.visible = myLegsUnder.visible = eyes;
+        myHands.forEach((hh) => { hh.visible = endEyes; });
+        if (eyes) {
+          me.visible = false;
+          mirror.visible = false;
+          const pos = edgeEyes ? new THREE.Vector3(C.x - 6.2, 0, C.z + 4.2) : C.clone();
+          const face = edgeEyes ? Math.atan2(C.x - pos.x, C.z - pos.z) + Math.PI : 0.6 + t * 0.15;
+          const fwd = new THREE.Vector3(-Math.sin(face), 0, -Math.cos(face));
+          const bounce = endEyes ? Math.abs(Math.sin(bar * Math.PI)) * 0.05 : 0;
+          myLegs.position.copy(pos).addScaledVector(fwd, 0.55);
+          myLegs.rotation.set(0, face, 0);
+          myLegs.userData.feet.forEach(({ leg, shoe, d }, n) => {
+            leg.position.z = 0;
+            leg.position.y = 0;
+            shoe.rotation.x = 0;
+            if (edgeEyes && d > 0) shoe.rotation.x = 0.35 * Math.max(0, Math.sin(bar * Math.PI * 2)) * smooth(0.5, 0.7, u); // the toe taps
+            if (endEyes) {
+              const st = Math.sin(bar * Math.PI + n * Math.PI);
+              leg.position.z = -st * 0.16;
+              leg.position.y = Math.max(0, st) * 0.07;
+              shoe.rotation.x = Math.max(0, st) * 0.25;
+            }
+          });
+          myLegsUnder.position.set(myLegs.position.x, 0, myLegs.position.z);
+          myLegsUnder.rotation.copy(myLegs.rotation);
+          myLegsUnder.userData.feet.forEach((f, n) => {
+            const src = myLegs.userData.feet[n];
+            f.leg.position.copy(src.leg.position).setY(src.leg.position.y);
+            f.shoe.rotation.x = src.shoe.rotation.x;
+          });
+          camera.fov = 75;
+          camera.position.copy(pos).addScaledVector(fwd, -0.05).setY(1.6 + bounce);
+          look.copy(pos).addScaledVector(fwd, edgeEyes ? 1.0 : 0.9);
+          myHands.forEach((hh, n) => {
+            const d = n ? 1 : -1, sw = Math.sin(bar * Math.PI + n * Math.PI);
+            hh.position.set(d * (0.17 + 0.02 * sw), -0.11 + sw * 0.03, -0.34);
+            hh.rotation.set(0.7 + sw * 0.25, d * -0.2, d * 0.25);
+          });
+        }
         camera.updateProjectionMatrix();
         camera.lookAt(look);
       },
