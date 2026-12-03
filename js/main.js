@@ -140,11 +140,18 @@ addEventListener('pointermove', (e) => {
 }, { passive: true });
 // deep links such as #track-31 land after the chapters exist
 if (location.hash) document.getElementById(location.hash.slice(1))?.scrollIntoView();
-$('#begin').addEventListener('click', () => { tilt(); goTo(1); });
+$('#begin').addEventListener('click', () => {
+  tilt();
+  wantMusic = false;
+  paused = false;
+  rolling = true;
+  goTo(1);
+});
 $('#begin-music').addEventListener('click', () => {
   tilt();
   // fill the screen; Esc leaves it
   document.documentElement.requestFullscreen?.().catch(() => {});
+  wantMusic = true;
   goTo(1);
   play(0);
 });
@@ -222,6 +229,9 @@ $('#open-list').addEventListener('click', () => list.showModal());
 const dock = $('#dock');
 let api = null, controller = null, playing = false, loaded = -1, follow = 0;
 let songPos = 0, songStamp = 0, songLen = 0, ended = false;
+// The reel: once rolling, every chapter plays by itself like a film, with or
+// without sound. A full song sets the pace; otherwise each film has a runtime.
+let rolling = false, paused = false, wantMusic = true, playStamp = 0, rollY = 0;
 
 window.onSpotifyIframeApiReady = (IFrameAPI) => { api = IFrameAPI; };
 
@@ -231,6 +241,9 @@ function play(i) {
   dock.hidden = false;
   loaded = i;
   ended = false;
+  rolling = wantMusic = true;
+  paused = false;
+  playStamp = performance.now();
   if (controller) {
     controller.loadUri(uri);
     controller.play();
@@ -244,15 +257,20 @@ function play(i) {
     controller = c;
     c.addListener('playback_update', (e) => {
       const { isPaused, position, duration } = e.data;
+      const was = playing, since = performance.now() - playStamp;
       playing = !isPaused;
       songLen = duration / 1000;
+      // pausing or starting the song in Spotify's own player holds or rolls the film too
+      if (was && !playing && since > 1500 && position > 500 && position < duration - 1500) { rolling = false; paused = true; }
+      if (!was && playing) { rolling = true; paused = false; }
       document.documentElement.dataset.playing = playing;
       songPos = position / 1000;
       songStamp = performance.now();
       // when a song finishes, walk on to the next one
       if (!ended && duration > 0 && position >= duration - 600) {
         ended = true;
-        if (loaded + 1 < tracks.length) {
+        // a short preview ends long before its film does; only a whole song turns the page
+        if (duration > 60000 && rolling && loaded + 1 < tracks.length) {
           goTo(loaded + 2);
           play(loaded + 1);
         }
@@ -262,35 +280,70 @@ function play(i) {
   });
 }
 
-$('#now-play').addEventListener('click', () => {
+function toggleRoll() {
   const tr = stops[current]?.track;
-  if (controller && tr === loaded) controller.togglePlay();
-  else play(tr);
+  handsOn = 0;
+  if (rolling) {
+    rolling = false;
+    paused = true;
+    playStamp = performance.now();
+    controller?.pause();
+    return;
+  }
+  paused = false;
+  rolling = true;
+  if (tr >= 0 && wantMusic) {
+    if (controller && tr === loaded && !ended) controller.resume();
+    else play(tr);
+  }
+}
+$('#now-play').addEventListener('click', toggleRoll);
+addEventListener('keydown', (e) => {
+  if (e.key !== ' ' || e.target.closest?.('button, a, input, dialog')) return;
+  e.preventDefault();
+  toggleRoll();
 });
 
 $('#dock-close').addEventListener('click', () => {
+  playStamp = performance.now();
   controller?.pause();
   playing = false;
+  wantMusic = false;
   dock.hidden = true;
 });
 
 // ---------- drawing ----------
 
+// a tile of film grain, shared by the texture overlays in styles.css
+{
+  const c = document.createElement('canvas');
+  c.width = c.height = 160;
+  const x = c.getContext('2d'), img = x.createImageData(160, 160);
+  for (let i = 0; i < img.data.length; i += 4) {
+    const v = Math.random() * 255;
+    img.data[i] = img.data[i + 1] = img.data[i + 2] = v;
+    img.data[i + 3] = 255;
+  }
+  x.putImageData(img, 0, 0);
+  document.documentElement.style.setProperty('--noise', `url(${c.toDataURL()})`);
+}
+
 const canvas = $('#stage');
 const ctx = canvas.getContext('2d');
 const canvas3 = $('#stage3');
 const veil = $('#veil');
-let W = 0, H = 0, dpr = 1;
+let W = 0, H = 0, dpr = 1, coarse = 1, scale = 1;
 let THREE = null, renderer = null, threeFailed = false, post = null;
 
 function resize() {
   dpr = Math.min(devicePixelRatio || 1, 2);
   W = innerWidth;
   H = innerHeight;
-  canvas.width = W * dpr;
-  canvas.height = H * dpr;
+  scale = dpr / coarse; // a film may ask for chunky pixels
+  canvas.width = Math.round(W * scale);
+  canvas.height = Math.round(H * scale);
   if (renderer?.xr.isPresenting) return; // the headset owns the size
-  renderer?.setPixelRatio(dpr);
+  renderer?.setPixelRatio(scale);
   renderer?.setSize(W, H, false);
   post?.composer.setSize(W, H);
 }
@@ -475,7 +528,7 @@ function release(s) {
   s.live = null;
 }
 
-let current = -1, captionTimer = 0;
+let current = -1, captionTimer = 0, tOff = 0, tPrev = 0, tSong = false, lastNow = 0;
 const caption = $('#caption');
 
 function paintChrome() {
@@ -485,6 +538,19 @@ function paintChrome() {
   paintLook($('#now'), look);
   paintLook(caption, look);
   $('#now').hidden = stops[current].track < 0;
+  // each film brings its own stock: frame rate, resolution, texture, grade
+  const style = stops[current].mod?.style || {};
+  document.body.classList.toggle('film', !!stops[current].mod?.acts);
+  document.body.dataset.fx = style.overlay || '';
+  caption.dataset.type = style.type || '';
+  for (const c of [canvas, canvas3]) {
+    c.style.filter = style.grade || '';
+    c.style.imageRendering = style.pixel ? 'pixelated' : '';
+  }
+  if ((style.pixel || 1) !== coarse) {
+    coarse = style.pixel || 1;
+    resize();
+  }
   $('#now-title').textContent = stops[current].title || '';
 }
 
@@ -507,8 +573,12 @@ function step(now) {
     if (y < top + hgt) { a = i; p = clamp((y - top) / hgt); break; }
   }
 
+  const clock = now / 1000;
+  const dt = Math.min(0.1, (now - (lastNow || now)) / 1000);
+  lastNow = now;
   if (a !== current) {
     current = a;
+    tOff = -clock; // every film starts its own clock
     paintChrome();
     // only the chapter you are in shows its title card
     stops.forEach((st, i) => { if (st.card && i !== a) st.card.style.visibility = 'hidden'; });
@@ -518,7 +588,7 @@ function step(now) {
     clearTimeout(follow);
     follow = setTimeout(() => {
       const tr = stops[current].track;
-      if (playing && tr >= 0 && tr !== loaded) play(tr);
+      if (wantMusic && rolling && tr >= 0 && tr !== loaded) play(tr);
     }, 700);
   }
   const frac = clamp((a + p) / (N - 1));
@@ -528,13 +598,25 @@ function step(now) {
   walked.style.clipPath = `inset(0 -20px ${100 - pt.y}% -20px)`;
 
   const s = stops[a];
-  const clock = now / 1000;
-  const t = reduced.matches ? p * 12 : playing && s.track === loaded ? Math.max(0, songPos + (now - songStamp) / 1000) : clock;
+  const song = playing && s.track === loaded;
+  if (tSong && !song) tOff = tPrev - clock; // the song stopped: carry on from the same moment
+  if (paused && !song) tOff -= dt; // a held film holds its frame
+  tSong = song;
+  let t = reduced.matches ? p * 12 : song ? Math.max(0, songPos + (now - songStamp) / 1000) : clock + tOff;
+  tPrev = t;
+  const style = s.mod?.style || {};
+  const runtime = s.mod?.acts ? s.mod.runtime || 84 : 22;
+  let fp = p;
+  if (style.fps && !reduced.matches) {
+    // drawn on twos or threes: time and the camera both move in steps
+    t = Math.floor(t * style.fps) / style.fps;
+    fp = Math.floor(p * runtime * style.fps) / (runtime * style.fps);
+  }
   const bar = (t * s.bpm) / 60;
   const beat = reduced.matches ? 0 : Math.exp(-4 * (bar - Math.floor(bar)));
   pointer.x += (aim.x - pointer.x) * 0.06;
   pointer.y += (aim.y - pointer.y) * 0.06;
-  const f = { t, p, beat, bar, bpm: s.bpm, energy: s.energy, cover: s.cover, pal: s.pal, px: pointer.x, py: pointer.y };
+  const f = { t, p: fp, beat, bar, bpm: s.bpm, energy: s.energy, cover: s.cover, pal: s.pal, px: pointer.x, py: pointer.y };
 
   // films: the title card gives way to captions that walk the viewer through
   const acts = s.mod?.acts;
@@ -555,24 +637,27 @@ function step(now) {
     }, reduced.matches || !caption.textContent ? 0 : 500);
   }
 
-  // while a song plays, it walks the viewer through its own chapter
-  if (playing && s.track === loaded && songLen > 0 && !reduced.matches && now - handsOn > 2500) {
-    const at = clamp((songPos + (now - songStamp) / 1000) / songLen, 0, 0.995);
-    const want = s.el.offsetTop + at * s.el.offsetHeight - mid;
-    if (Math.abs(want - scrollY) > 1) scrollTo(0, scrollY + (want - scrollY) * 0.05);
+  document.body.classList.toggle('cinema', !!acts && fade >= 1 && p < 0.985);
+
+  // the reel: a whole song sets the pace of its film; otherwise the film runs to its own length
+  const headset = inVR();
+  if (a === N - 1 && p > 0.5) rolling = false;
+  if (rolling && a > 0 && !reduced.matches && now - handsOn > (headset ? 1500 : 2500) && !document.querySelector('dialog[open]')) {
+    if (song && songLen > 60) {
+      const at = clamp((songPos + (now - songStamp) / 1000) / songLen, 0, 0.995);
+      const want = s.el.offsetTop + at * s.el.offsetHeight - mid;
+      if (Math.abs(want - scrollY) > 1) scrollTo(0, scrollY + (want - scrollY) * 0.05);
+    } else {
+      if (Math.abs(rollY - scrollY) > 4) rollY = scrollY;
+      rollY += (s.el.offsetHeight / runtime) * dt;
+      scrollTo(0, rollY);
+    }
   }
 
-  // controls step back while the music is carrying the viewer
-  if ((playing || document.fullscreenElement) && now - awake > 3500) document.body.classList.add('idle');
+  // controls step back while the film is running
+  if ((rolling || document.fullscreenElement) && now - awake > 3500) document.body.classList.add('idle');
 
-  const headset = inVR();
   if (headset) {
-    // in silence, walk at a steady pace; a film takes about ninety seconds
-    const dt = Math.min(0.1, (now - (vr.last || now)) / 1000);
-    vr.last = now;
-    if (!(playing && s.track === loaded) && now - handsOn > 1500) {
-      scrollTo(0, scrollY + (s.el.offsetHeight / (acts ? 90 : 25)) * dt);
-    }
     const look = lookOf(s);
     if (line) hudWrite(line, '', look.fg);
     else if (s.title && p < 0.14) hudWrite(s.title, tracks[s.track].artist, look.fg);
@@ -619,7 +704,7 @@ function step(now) {
       renderer.render(s.live.scene, s.live.camera);
     }
   } else {
-    ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+    ctx.setTransform(canvas.width / W, 0, 0, canvas.height / H, 0, 0);
     ctx.globalAlpha = 1;
     ctx.globalCompositeOperation = 'source-over';
     (s.mod?.draw || s.scene)(ctx, W, H, f);
@@ -634,6 +719,6 @@ function step(now) {
   const edge = 0.06;
   const near = Math.min(a > 0 ? p : 1, a < N - 1 ? 1 - p : 1);
   veil.style.opacity = clamp(1 - near / (s.mod?.acts ? 0.025 : edge));
-  $('#now-play').textContent = playing && s.track === loaded ? 'Pause' : 'Play';
+  $('#now-play').textContent = rolling ? 'Pause' : 'Play';
 }
 requestAnimationFrame(frame);

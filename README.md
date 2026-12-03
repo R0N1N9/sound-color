@@ -13,9 +13,11 @@ npx serve .
 
 ## Ways in
 
-- **Begin** fills the screen, starts the first song and lets the music carry
-  the viewer from track to track. Controls fade until the mouse moves.
-  Scrolling takes over at any time.
+- **Begin** fills the screen, starts the first song and runs the reel: each
+  track plays by itself as a short film, then the next one starts. Controls
+  fade until the mouse moves. Space (or the Pause button) holds the frame;
+  scrolling winds the reel by hand at any time.
+- **Or walk it in silence** runs the same reel without sound.
 - **On a phone**, tilting the device looks around.
 - **Begin in VR** appears in headset browsers (WebXR). 3D films surround the
   viewer; 2D films play on a tall curved screen. Trigger = next track, grip =
@@ -37,10 +39,15 @@ tracks of a playlist.
 
 ## Shaping the worlds
 
-- Tracks with a scene of their own are "films": a long chapter in four acts,
-  with captions that replace the title card, pointer response, and bloom on
-  the 3D ones. While a song plays, it scrolls the viewer through its own
-  chapter and walks on to the next track when it ends.
+- Tracks with a scene of their own are "films": a story told in five or six
+  shots that cut hard from one to the next (`cut()` in `js/kit.js`), shown in
+  a letterbox with subtitles. A whole song sets the pace of its film; with a
+  30-second preview or in silence a film runs about 84 seconds (`runtime`).
+- Each film has its own animation style, set by `style` in its module:
+  `fps` (drawn on twos, sixes, eights), `pixel` (chunky pixels), `overlay`
+  (film stock from `styles.css`: grain, super8, flash, photocopy, paper,
+  glass, halftone, vhs, pixel), `grade` (a CSS filter) and `type` (subtitle
+  lettering).
 - `js/tracks/<spotify id>.js` is a track's own scene, 2D canvas or 3D
   (three.js). The contract is described in `js/tracks/index.js`, which also
   lists the tracks that have one.

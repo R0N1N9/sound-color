@@ -1,138 +1,219 @@
-// BTSTU (Demo) — cool, unbothered defiance. A grey field, a hard X, a spinning
-// label, a signal that breaks up while the voice stays steady.
-//   1 the X closes in from the corners   2 the record spins   3 the signal stutters and drops   4 the X parts; one figure stands where it crossed
-import { rnd, clamp, mix, walker, TAU, smooth, lerp } from '../kit.js';
+// BTSTU (Demo) — cool, unbothered defiance.
+// STYLE: a photocopied zine, cut paper and toner, animated on eights.
+// STORY: someone records a song alone in a bedroom, marks their line across
+// the city, and holds it when the noise comes.
+//   0 the X closes in (title)      1 the bedroom, tape rolling
+//   2 the demo spins               3 pasting the mark along a wall
+//   4 the towers shout over it     5 seen from above: the crossing is theirs
+import { rnd, clamp, walker, TAU, smooth, lerp, cut } from '../kit.js';
+
+const INK = '#0a0a0a', PAPER = '#e9e7e1', MID = '#9b9a96';
+const MARKS = [0, 0.16, 0.32, 0.48, 0.64, 0.82];
 
 export default {
   kind: '2d',
   look: { fg: '#f9f9f9', accent: '#ffffff', scrim: '#1a1a1a' },
+  style: { fps: 8, overlay: 'photocopy', grade: 'grayscale(1) contrast(1.35)', type: 'mono' },
   acts: [
-    { at: 0.16, text: 'Quiet, until someone tests the line.' },
-    { at: 0.34, text: 'Know exactly where your edges are.' },
-    { at: 0.56, text: 'The signal breaks up. The voice does not.' },
-    { at: 0.82, until: 0.97, text: 'No one owns this but you.' },
+    { at: 0.16, until: 0.31, text: 'A song made in a bedroom. Nobody asked for it.' },
+    { at: 0.32, until: 0.47, text: 'One copy. It says what it means.' },
+    { at: 0.48, until: 0.63, text: 'Mark your line once, where everyone can see it.' },
+    { at: 0.64, until: 0.81, text: 'They will turn the noise up. Let them.' },
+    { at: 0.84, until: 0.97, text: 'This ground is yours. Nobody else signs for it.' },
   ],
-  draw(ctx, w, h, { t, p, beat, bar, px, py }) {
-    const m = Math.min(w, h);
-    const xin = smooth(0.06, 0.34, p);
-    const disc = smooth(0.32, 0.42, p) * (1 - smooth(0.8, 0.88, p));
-    const glitch = smooth(0.54, 0.6, p) * (1 - smooth(0.78, 0.82, p));
-    const part = smooth(0.8, 0.95, p);
-
-    // the tape catches: time freezes and jumps
-    let tt = t;
-    const k6 = Math.floor(t * 6);
-    if (glitch > 0 && rnd(k6, 3) < 0.4 * glitch) tt = k6 / 6 - rnd(k6, 4) * 0.4;
-
-    ctx.fillStyle = '#9e9e9e';
-    ctx.fillRect(0, 0, w, h);
-    const cx = w * 0.58 + px * 10, cy = h * 0.48 + py * 8;
-
-    // the X: four arms growing in from the corners, parting at the end
-    const hb = m * 0.16;
-    ctx.fillStyle = '#050505';
-    for (const [ex, ey] of [[0, 0], [w, 0], [w, h], [0, h]]) {
-      const dx = ex - cx, dy = ey - cy, D = Math.hypot(dx, dy) * 1.15;
-      const ux = dx / D * 1.15, uy = dy / D * 1.15;
-      const nx = -uy, ny = ux;
-      const shift = part * D * 0.75;
-      const a = D * (1 - xin) + shift, b = D * 1.2 + shift;
+  draw(ctx, w, h, { t, p, beat, bar }) {
+    const m = Math.min(w, h), k = Math.floor(t * 8);
+    const { i: shot, u } = cut(p, MARKS);
+    // cut paper never sits still: every frame is laid down by hand again
+    const j = (n, amt = 1) => (rnd(n, k) - 0.5) * m * 0.006 * amt;
+    const paper = (pts, fill, seed = 0) => {
+      ctx.fillStyle = fill;
       ctx.beginPath();
-      ctx.moveTo(cx + ux * a + nx * hb, cy + uy * a + ny * hb);
-      ctx.lineTo(cx + ux * b + nx * hb, cy + uy * b + ny * hb);
-      ctx.lineTo(cx + ux * b - nx * hb, cy + uy * b - ny * hb);
-      ctx.lineTo(cx + ux * a - nx * hb, cy + uy * a - ny * hb);
+      pts.forEach(([x, y], n) => ctx[n ? 'lineTo' : 'moveTo'](x + j(seed + n * 2), y + j(seed + n * 2 + 1)));
+      ctx.closePath();
       ctx.fill();
+    };
+    const box = (x, y, bw, bh, fill, seed = 0) => paper([[x, y], [x + bw, y], [x + bw, y + bh], [x, y + bh]], fill, seed);
+    const cross = (cx, cy, r, th, fill, seed = 0) => {
+      for (const d of [1, -1]) {
+        const nx = -d * th * 0.7, ny = th * 0.7;
+        paper([[cx - r + nx, cy - d * r + ny], [cx + r + nx, cy + d * r + ny], [cx + r - nx, cy + d * r - ny], [cx - r - nx, cy - d * r - ny]], fill, seed + (d > 0 ? 0 : 9));
+      }
+    };
+
+    ctx.fillStyle = shot === 4 ? MID : PAPER;
+    ctx.fillRect(0, 0, w, h);
+
+    if (shot === 0) {
+      // four black arms slide in from the corners and meet
+      ctx.fillStyle = MID;
+      ctx.fillRect(0, 0, w, h);
+      const cx = w * 0.58, cy = h * 0.48, hb = m * 0.16, xin = smooth(0.1, 0.95, u);
+      [[0, 0], [w, 0], [w, h], [0, h]].forEach(([ex, ey], n) => {
+        const dx = ex - cx, dy = ey - cy, D = Math.hypot(dx, dy);
+        const ux = dx / D, uy = dy / D, a = D * 1.2 * (1 - xin), b = D * 1.4;
+        paper([[cx + ux * a - uy * hb, cy + uy * a + ux * hb], [cx + ux * b - uy * hb, cy + uy * b + ux * hb],
+          [cx + ux * b + uy * hb, cy + uy * b - ux * hb], [cx + ux * a + uy * hb, cy + uy * a - ux * hb]], INK, n * 10);
+      });
     }
 
-    // the record, at 33⅓
-    if (disc > 0) {
-      const R = m * 0.3 * (0.85 + 0.15 * disc), ang = tt * (100 / 3 / 60) * TAU;
+    if (shot === 1) {
+      // the bedroom: a window, a desk, a lamp, a reel-to-reel, one person leaning in
+      const push = 1 + u * 0.08;
       ctx.save();
-      ctx.globalAlpha = disc;
-      ctx.fillStyle = '#0b0b0b';
-      ctx.beginPath();
-      ctx.arc(cx, cy, R, 0, TAU);
-      ctx.fill();
-      for (let g = 0; g < 26; g++) {
-        ctx.strokeStyle = `rgb(60 60 60 / ${0.25 + 0.35 * rnd(g, 1)})`;
-        ctx.lineWidth = 0.8;
+      ctx.translate(w / 2, h / 2);
+      ctx.scale(push, push);
+      ctx.translate(-w / 2, -h / 2);
+      box(0, h * 0.72, w, h * 0.3, INK, 1);
+      box(w * 0.08, h * 0.12, w * 0.2, h * 0.34, MID, 5);
+      box(w * 0.085 + w * 0.098, h * 0.12, w * 0.006, h * 0.34, PAPER, 9);
+      box(w * 0.08, h * 0.285, w * 0.2, w * 0.006, PAPER, 13);
+      // lamp cone of light
+      paper([[w * 0.66, h * 0.2], [w * 0.38, h * 0.72], [w * 0.86, h * 0.72]], '#ffffff', 20);
+      paper([[w * 0.62, h * 0.14], [w * 0.7, h * 0.14], [w * 0.74, h * 0.22], [w * 0.58, h * 0.22]], INK, 26);
+      box(w * 0.655, 0, w * 0.008, h * 0.14, INK, 30);
+      // desk and the machine
+      box(w * 0.36, h * 0.62, w * 0.5, h * 0.03, INK, 34);
+      box(w * 0.4, h * 0.65, w * 0.02, h * 0.1, INK, 38);
+      box(w * 0.8, h * 0.65, w * 0.02, h * 0.1, INK, 42);
+      box(w * 0.6, h * 0.44, w * 0.2, h * 0.18, INK, 46);
+      for (const s of [0, 1]) {
+        const rx = w * (0.65 + s * 0.1), ry = h * 0.51, rr = m * 0.05;
+        ctx.fillStyle = PAPER;
         ctx.beginPath();
-        ctx.arc(cx, cy, R * (0.38 + g * 0.023), 0, TAU);
+        ctx.arc(rx + j(50 + s), ry + j(52 + s), rr, 0, TAU);
+        ctx.fill();
+        ctx.strokeStyle = INK;
+        ctx.lineWidth = m * 0.008;
+        for (let sp = 0; sp < 3; sp++) {
+          const a = k * 0.5 + (sp * TAU) / 3;
+          ctx.beginPath();
+          ctx.moveTo(rx, ry);
+          ctx.lineTo(rx + Math.cos(a) * rr * 0.85, ry + Math.sin(a) * rr * 0.85);
+          ctx.stroke();
+        }
+      }
+      // level lights tick with the beat
+      for (let n = 0; n < 6; n++) box(w * (0.615 + n * 0.028), h * 0.585, w * 0.018, h * 0.014, n / 6 < beat ? '#ffffff' : MID, 60 + n * 4);
+      // the figure, bent toward the work
+      ctx.save();
+      ctx.translate(w * 0.5, h * 0.72);
+      ctx.rotate(0.12 + 0.03 * Math.sin(bar * Math.PI));
+      walker(ctx, j(80, 2), 0, m * 0.075, INK);
+      ctx.restore();
+      ctx.restore();
+    }
+
+    if (shot === 2) {
+      // the record, close: a white label on black, turning
+      box(0, 0, w, h, INK, 3);
+      const cx = w * 0.5, cy = h * 0.5, R = m * (0.3 + 0.12 * u);
+      ctx.fillStyle = '#1c1c1c';
+      ctx.beginPath();
+      ctx.arc(cx + j(1), cy + j(2), R * 1.45, 0, TAU);
+      ctx.fill();
+      ctx.strokeStyle = '#4a4a4a';
+      ctx.lineWidth = 1;
+      for (let g = 0; g < 18; g++) {
+        ctx.beginPath();
+        ctx.arc(cx, cy, R * (0.5 + g * 0.052), rnd(g, k) * TAU, rnd(g, k) * TAU + 4.5);
         ctx.stroke();
       }
-      ctx.strokeStyle = 'rgb(255 255 255 / 0.12)';
-      ctx.lineWidth = R * 0.5;
-      for (const a0 of [-0.9, 2.25]) {
-        ctx.beginPath();
-        ctx.arc(cx, cy, R * 0.68, a0, a0 + 0.35);
-        ctx.stroke();
-      }
-      ctx.translate(cx, cy);
-      ctx.rotate(ang);
-      ctx.fillStyle = '#f4f4f4';
+      ctx.save();
+      ctx.translate(cx + j(5), cy + j(6));
+      ctx.rotate(k * (100 / 3 / 60 / 8) * TAU);
+      ctx.fillStyle = PAPER;
       ctx.beginPath();
-      ctx.arc(0, 0, R * 0.33, 0, TAU);
+      ctx.arc(0, 0, R * 0.42, 0, TAU);
       ctx.fill();
-      ctx.fillStyle = '#111';
-      ctx.font = `600 ${R * 0.09}px "Familjen Grotesk", Arial, sans-serif`;
+      ctx.fillStyle = INK;
+      ctx.font = `700 ${R * 0.13}px ui-monospace, Menlo, Consolas, monospace`;
       ctx.textAlign = 'center';
-      ctx.fillText('DEMO', 0, -R * 0.13);
-      ctx.fillRect(-R * 0.18, R * 0.1, R * 0.36, 1.5);
-      ctx.fillRect(-R * 0.12, R * 0.16, R * 0.24, 1.5);
+      ctx.fillText('DEMO', 0, -R * 0.14);
+      ctx.fillRect(-R * 0.22, R * 0.12, R * 0.44, R * 0.02);
+      ctx.fillRect(-R * 0.14, R * 0.2, R * 0.28, R * 0.02);
       ctx.beginPath();
-      ctx.arc(0, 0, R * 0.025, 0, TAU);
+      ctx.arc(0, 0, R * 0.03, 0, TAU);
       ctx.fill();
       ctx.restore();
-      // tonearm
-      ctx.strokeStyle = mix('#d8d8d8', '#d8d8d8', 0, disc);
-      ctx.lineWidth = m * 0.008;
-      ctx.lineCap = 'round';
-      ctx.beginPath();
-      ctx.moveTo(cx + R * 1.15, cy - R * 0.95);
-      ctx.lineTo(cx + R * 1.05, cy - R * 0.1);
-      ctx.lineTo(cx + R * 0.62, cy + R * 0.28);
-      ctx.stroke();
+      // the needle drops in
+      const drop = smooth(0, 0.25, u);
+      paper([[w * 0.94, -10], [w * 0.97, -10], [cx + R * (1.5 - 0.6 * drop), cy - R * 0.1], [cx + R * (1.42 - 0.6 * drop), cy - R * 0.14]], PAPER, 30);
     }
 
-    // signal meter, stuttering with the beat
-    const bars = 18, bw = m * 0.012, base = h - 24, mx = w - 24 - bars * bw * 1.8;
-    for (let i = 0; i < bars; i++) {
-      const dead = glitch > 0 && rnd(i, Math.floor(bar * 4)) < glitch * 0.5;
-      const v = dead ? 0.02 : 0.1 + 0.9 * beat * rnd(i, Math.floor(bar * 2)) * (0.3 + 0.7 * smooth(0.1, 0.3, p));
-      ctx.fillStyle = i / bars < v ? '#f9f9f9' : 'rgb(5 5 5 / 0.35)';
-      ctx.fillRect(mx + i * bw * 1.8, base - m * 0.06, bw, m * 0.06);
+    if (shot === 3) {
+      // a long wall tracks past; the figure pastes the same mark again and again
+      const scroll = u * w * 1.6;
+      box(0, h * 0.78, w, h * 0.25, INK, 2);
+      for (let b = 0; b < 12; b++) {
+        const x = b * w * 0.34 - scroll;
+        if (x < -w * 0.4 || x > w) continue;
+        box(x, h * 0.16, w * 0.3, h * 0.62, b % 2 ? MID : '#c9c7c1', b * 7);
+        // posters already pasted behind the walker
+        if (x + w * 0.15 < w * 0.52) {
+          box(x + w * 0.07, h * 0.3, w * 0.16, h * 0.34, '#ffffff', b * 7 + 3);
+          cross(x + w * 0.15, h * 0.47, m * 0.09, m * 0.035, INK, b * 7 + 40);
+        }
+      }
+      const step = Math.sin(k * 0.9) * m * 0.006;
+      walker(ctx, w * 0.56, h * 0.78 + step, m * 0.07, INK);
+      // the sheet in hand
+      box(w * 0.585 + j(90, 3), h * 0.55 + j(91, 3), w * 0.05, h * 0.1, '#ffffff', 92);
     }
 
-    // the breakup: slices slip, frames drop, scanlines
-    if (glitch > 0) {
+    if (shot === 4) {
+      // towers lean over the wall and broadcast; the picture tears, the mark stays
+      const loud = smooth(0, 0.5, u);
+      for (let n = 0; n < 5; n++) {
+        const x = w * (0.08 + n * 0.21), top = h * (0.5 - 0.3 * loud * (0.6 + 0.4 * rnd(n, 3)));
+        paper([[x - m * 0.02, h], [x - m * 0.006, top], [x + m * 0.006, top], [x + m * 0.02, h]], INK, n * 8);
+        ctx.strokeStyle = INK;
+        ctx.lineWidth = m * 0.006;
+        for (let r = 1; r < 5; r++) {
+          if ((k + r + n) % 4 > 1) continue;
+          ctx.beginPath();
+          ctx.arc(x, top, r * m * 0.07 * loud, -2.4, -0.74);
+          ctx.stroke();
+        }
+      }
+      // the poster holds the centre
+      box(w * 0.4, h * 0.3, w * 0.2, h * 0.44, '#ffffff', 60);
+      cross(w * 0.5, h * 0.52, m * 0.13, m * 0.05, INK, 70);
+      // slices of the frame slip sideways
       const C = ctx.canvas, sx = C.width / w;
       ctx.save();
       ctx.setTransform(1, 0, 0, 1, 0, 0);
-      const n = Math.floor(3 + 10 * glitch);
-      for (let i = 0; i < n; i++) {
-        if (rnd(i, k6 + 50) > glitch) continue;
-        const y = rnd(i, k6 + 60) * h, hh = (0.01 + rnd(i, k6 + 70) * 0.07) * h, dx = (rnd(i, k6 + 80) - 0.5) * m * 0.25;
+      for (let n = 0; n < 9; n++) {
+        if (rnd(n, k + 50) > loud * 0.8) continue;
+        const y = rnd(n, k + 60) * h, hh = (0.02 + rnd(n, k + 70) * 0.08) * h, dx = (rnd(n, k + 80) - 0.5) * m * 0.3;
+        if (y > h * 0.28 && y < h * 0.76) continue; // never across the mark
         ctx.drawImage(C, 0, y * sx, C.width, hh * sx, dx * sx, y * sx, C.width, hh * sx);
       }
       ctx.restore();
-      ctx.fillStyle = 'rgb(0 0 0 / 0.12)';
-      for (let y = 0; y < h; y += 3) ctx.fillRect(0, y, w, 1);
-      if (rnd(Math.floor(t * 10), 9) < 0.12 * glitch) {
-        ctx.fillStyle = 'rgb(0 0 0 / 0.9)';
-        ctx.fillRect(0, 0, w, h);
-        ctx.fillStyle = '#f9f9f9';
-        ctx.fillRect(0, cy, w, 2);
-      }
+      walker(ctx, w * 0.5, h * 0.9, m * 0.05, INK);
     }
 
-    // where the X crossed: one figure, one held line
-    if (part > 0) {
-      ctx.fillStyle = `rgb(5 5 5 / ${part * 0.6})`;
-      ctx.fillRect(0, cy + m * 0.16, w, 1.5);
-      ctx.globalAlpha = part;
-      walker(ctx, cx, cy + m * 0.16, m * 0.045, '#050505');
-      ctx.globalAlpha = 1;
+    if (shot === 5) {
+      // from above: two roads cross; everything else pulls away; one figure at the centre
+      const part = smooth(0.25, 0.9, u), cx = w * 0.5, cy = h * 0.5;
+      box(0, 0, w, h, PAPER, 1);
+      for (let n = 0; n < 40; n++) {
+        const a = rnd(n, 1) * TAU, d = m * (0.25 + rnd(n, 2) * 0.9) * (1 + part * 1.8);
+        const s = m * (0.04 + rnd(n, 3) * 0.08);
+        box(cx + Math.cos(a) * d - s / 2, cy + Math.sin(a) * d - s / 2, s, s, n % 3 ? MID : INK, n * 5);
+      }
+      cross(cx, cy, Math.max(w, h), m * lerp(0.16, 0.06, part), INK, 300);
+      ctx.fillStyle = PAPER;
+      ctx.beginPath();
+      ctx.arc(cx + j(7), cy + j(8), m * 0.085, 0, TAU);
+      ctx.fill();
+      walker(ctx, cx, cy + m * 0.05, m * 0.03, INK);
     }
+
+    // registration marks and a frame count, like the edge of a contact sheet
+    ctx.fillStyle = shot === 2 ? PAPER : INK;
+    ctx.font = `${m * 0.018}px ui-monospace, Menlo, Consolas, monospace`;
+    ctx.textAlign = 'left';
+    ctx.fillText(`DEMO  ${String(shot + 1).padStart(2, '0')}/06  ${String(k % 1000).padStart(3, '0')}`, w * 0.03, h * 0.14);
   },
 };

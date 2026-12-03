@@ -9,6 +9,16 @@ export const smooth = (a, b, x) => {
   return t * t * (3 - 2 * t);
 };
 
+// Which shot of a film is on screen. marks are the scroll positions where each
+// shot begins (the first is usually 0). Returns the shot number and how far
+// through it we are, so a film can cut hard between shots like a movie.
+export function cut(p, marks) {
+  let i = 0;
+  while (i < marks.length - 1 && p >= marks[i + 1]) i++;
+  const end = marks[i + 1] ?? 1;
+  return { i, u: clamp((p - marks[i]) / (end - marks[i])) };
+}
+
 // The walker in 3D: straw hat, cloak, sword. About 1.7 units tall, feet at y=0.
 export function walker3d(THREE, color = 0x050505) {
   const m = new THREE.MeshBasicMaterial({ color });

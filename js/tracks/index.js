@@ -5,8 +5,14 @@
 //
 // A scene module's default export is one of:
 //
-//   { kind: '2d', look, draw(ctx, w, h, f) }
-//   { kind: '3d', look, setup({ THREE, kit }) -> { scene, camera, update(f) } }
+//   { kind: '2d', look, style, acts, draw(ctx, w, h, f) }
+//   { kind: '3d', look, style, acts, setup({ THREE, kit }) -> { scene, camera, update(f) } }
+//
+// A film tells a story in shots: kit.cut(f.p, MARKS) says which shot is on
+// screen and how far through it is; acts are its subtitles ({ at, until, text }).
+// style = { fps, pixel, overlay, grade, type }: the film's own animation
+// style (frame rate, chunky pixels, film stock from styles.css, CSS filter,
+// subtitle lettering). runtime = seconds the film takes without a whole song.
 //
 // look = { fg, accent, scrim }: text colour, highlight colour, and the colour
 // pooled behind the text.
