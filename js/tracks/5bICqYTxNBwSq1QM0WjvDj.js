@@ -6,8 +6,10 @@
 // match; the ronin struts and stomps and the whole scene stomps along;
 // trouble is blown out, and the camp is lit up and safe.
 //   0 iris in on the camp (title)        1 camp: SUV, tent, a sleepy fire, all bobbing
-//   2 trouble marches in, match lit       3 the ronin stands up and struts
-//   4 the stomp: everything jumps, trouble's match blows out
+//   2 trouble marches in, match lit
+//   3 first person: the ronin's own gloves swinging as they strut up to trouble
+//   4 the stomp, first through the ronin's eyes (own boots slamming down), then wide:
+//     everything jumps, trouble's match blows out
 //   5 camp lit with lanterns, the SUV winks; iris out
 import { rnd, suv, TAU, smooth, lerp, cut } from '../kit.js';
 
@@ -266,17 +268,90 @@ export default {
     }
 
     if (shot === 3) {
-      // the ronin stands up slow and struts toward trouble; the camp leans in to watch
+      // first person: through the ronin's eyes, strutting up to trouble; the hat brim
+      // across the top, the ronin's own noodle arms and white gloves swinging on the beat
+      const sw = Math.sin(bar * Math.PI), near = smooth(0, 1, u);
+      ctx.save();
+      ctx.translate(0, Math.abs(sw) * m * 0.012);
       stars(2);
-      groundLine(gy);
-      truck(w * 0.14, gy + bob(1), m * 0.04, 0);
-      tent(w * 0.28, gy + bob(2), m * 0.1, 1);
-      const x = lerp(w * 0.38, w * 0.54, smooth(0, 1, u));
-      ronin(x, gy, m * 0.075, 'strut');
-      trouble(w * 0.78, gy + bob(), m * 0.075, 1, smooth(0.5, 1, u) * 0.4);
+      groundLine(h * 0.86);
+      trouble(w * 0.55, h * 0.86, m * lerp(0.1, 0.15, near), 1, smooth(0.45, 1, u) * 0.6);
+      ctx.restore();
+      // own arms: from the bottom corners, swinging in opposition, gloves big and close
+      for (const d of [-1, 1]) {
+        const swing = sw * d, gx = w * 0.5 + d * w * (0.27 - 0.06 * swing), gyy = h * (0.66 - 0.12 * swing);
+        noodle(w * 0.5 + d * w * 0.42, h + m * 0.05, gx, gyy, d * m * 0.08, 'glove', 3.2);
+        // glove cuff and three finger lines, so the hands read as hands
+        line(0.004);
+        ctx.beginPath();
+        for (let f2 = -1; f2 <= 1; f2++) { ctx.moveTo(gx + f2 * m * 0.022, gyy - m * 0.05); ctx.lineTo(gx + f2 * m * 0.022, gyy - m * 0.02); }
+        ctx.stroke();
+        ctx.fillStyle = '#fff';
+        ctx.fillRect(gx - m * 0.05, gyy + m * 0.04, m * 0.1, m * 0.025);
+        ctx.strokeRect(gx - m * 0.05, gyy + m * 0.04, m * 0.1, m * 0.025);
+      }
+      // the underside of the straw hat's brim, with its pink band, framing the top
+      ctx.fillStyle = INK;
+      ctx.beginPath();
+      ctx.moveTo(-10, -10);
+      ctx.lineTo(w + 10, -10);
+      ctx.lineTo(w + 10, h * 0.3);
+      ctx.quadraticCurveTo(w * 0.5, h * 0.1, -10, h * 0.3);
+      ctx.fill();
+      ctx.strokeStyle = PINK;
+      ctx.lineWidth = m * 0.01;
+      ctx.beginPath();
+      ctx.moveTo(w * 0.04, h * 0.22);
+      ctx.quadraticCurveTo(w * 0.5, h * 0.04, w * 0.96, h * 0.22);
+      ctx.stroke();
     }
 
-    if (shot === 4) {
+    if (shot === 4 && u < 0.4) {
+      // first person, looking down: the ronin's own boots stamping the ground in turn
+      ctx.fillStyle = '#e6d6b2';
+      ctx.fillRect(0, 0, w, h);
+      const sw = Math.sin(bar * Math.PI);
+      // cracks spreading from where the last boot landed
+      line(0.005);
+      for (const d of [-1, 1]) {
+        const hit = Math.max(0, -sw * d);
+        for (let n = 0; n < 5; n++) {
+          const a = (n / 5) * TAU + d, r = m * (0.08 + 0.12 * beat);
+          ctx.beginPath();
+          ctx.moveTo(w * 0.5 + d * w * 0.13, h * 0.5);
+          ctx.lineTo(w * 0.5 + d * w * 0.13 + Math.cos(a) * r * 0.6, h * 0.5 + Math.sin(a) * r * 0.4);
+          ctx.lineTo(w * 0.5 + d * w * 0.13 + Math.cos(a + 0.3) * r, h * 0.5 + Math.sin(a + 0.3) * r * 0.6);
+          ctx.globalAlpha = 0.3 + 0.7 * (1 - hit);
+          ctx.stroke();
+        }
+        ctx.globalAlpha = 1;
+      }
+      for (const d of [-1, 1]) {
+        const lift = Math.max(0, sw * d), bx = w * 0.5 + d * w * 0.13, by = h * 0.5 - lift * h * 0.06, sc = 1 + lift * 0.35;
+        // noodle leg rising out of the cloak to the boot
+        line(0.045);
+        ctx.beginPath(); ctx.moveTo(w * 0.5 + d * w * 0.06, h + 10); ctx.quadraticCurveTo(bx + d * m * 0.06, h * 0.75, bx, by + m * 0.06); ctx.stroke();
+        // the boot, toe pointing up the frame, with a pink lace and a white sole edge
+        ctx.fillStyle = INK;
+        ctx.beginPath(); ctx.ellipse(bx, by, m * 0.075 * sc, m * 0.12 * sc, 0, 0, TAU); ctx.fill();
+        ctx.strokeStyle = '#fff'; ctx.lineWidth = m * 0.005; ctx.stroke();
+        ctx.strokeStyle = PINK; ctx.lineWidth = m * 0.008;
+        ctx.beginPath(); ctx.moveTo(bx - m * 0.03 * sc, by + m * 0.03 * sc); ctx.lineTo(bx + m * 0.03 * sc, by + m * 0.05 * sc); ctx.moveTo(bx + m * 0.03 * sc, by + m * 0.03 * sc); ctx.lineTo(bx - m * 0.03 * sc, by + m * 0.05 * sc); ctx.stroke();
+      }
+      // pink impact stars on every beat
+      if (beat > 0.5) {
+        ctx.fillStyle = PINK;
+        for (let n = 0; n < 8; n++) {
+          const a = (n / 8) * TAU, r = m * 0.22 * beat;
+          ctx.beginPath(); ctx.arc(w * 0.5 + Math.cos(a) * r * 1.4, h * 0.5 + Math.sin(a) * r * 0.7, m * 0.012, 0, TAU); ctx.fill();
+        }
+      }
+      // the cloak's bell hem across the bottom of the view
+      ctx.fillStyle = INK;
+      ctx.beginPath(); ctx.moveTo(-10, h + 10); ctx.lineTo(-10, h * 0.84); ctx.quadraticCurveTo(w * 0.5, h * 0.72, w + 10, h * 0.84); ctx.lineTo(w + 10, h + 10); ctx.fill();
+    }
+
+    if (shot === 4 && u >= 0.4) {
       // the stomp: everything jumps; the ground cracks; the match blows out on the big beat
       groundLine(gy);
       const quake = beat * m * 0.01;
@@ -286,8 +361,8 @@ export default {
       truck(w * 0.14, gy - Math.abs(bob(1)) * 3, m * 0.04, 0);
       tent(w * 0.27, gy - Math.abs(bob(2)) * 3, m * 0.1, 1);
       ronin(w * 0.47, gy, m * 0.085, 'stomp');
-      const out = u > 0.5;
-      trouble(lerp(w * 0.76, w * 0.95, smooth(0.55, 1, u)), gy - Math.abs(bob()) * 2, m * 0.07, out ? 0 : 1, 1);
+      const out = u > 0.62;
+      trouble(lerp(w * 0.76, w * 0.95, smooth(0.65, 1, u)), gy - Math.abs(bob()) * 2, m * 0.07, out ? 0 : 1, 1);
       // impact stars at the boots
       if (beat > 0.6) {
         ctx.fillStyle = PINK;

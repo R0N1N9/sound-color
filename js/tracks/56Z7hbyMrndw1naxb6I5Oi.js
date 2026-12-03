@@ -4,8 +4,8 @@
 // STORY: someone carries every colour they own to the water, throws them in
 // one by one, is left with nothing, and then the tide brings it all back.
 //   0 the walk to the water (title)   1 the weight on their back
-//   2 thrown, one at a time           3 drained to bone
-//   4 the tide returns it             5 standing in it, at peace
+//   2 thrown, one at a time           3 drained to bone: their own empty hands
+//   4 the tide returns it, round their own feet   5 standing in it, at peace
 import { rnd, clamp, mix, walker, suv, TAU, smooth, lerp, cut } from '../kit.js';
 
 const WAX = ['#e63b2e', '#f28a1e', '#f2c230', '#3fae5a', '#2f8fd0', '#d94fa0'];
@@ -57,6 +57,28 @@ export default {
         ctx.ellipse(x + (rnd(seed + j, k) - 0.5) * 3, y, R * q + 3, R * q * 0.28 + 1, 0, 0, TAU);
         ctx.stroke();
       }
+    };
+
+    // through their own eyes: an open hand, palm up, fingers toward the horizon (dir -1 left, 1 right)
+    const palm = (x, y, s, dir, col, seed) => {
+      stroke(x, y + s * 1.4, x + dir * s * 0.1, y + s * 0.3, s * 0.42, col, seed, 0.8);            // wrist
+      daub(x, y, s * 0.55, col, seed + 3, 0.9);
+      daub(x, y - s * 0.2, s * 0.5, col, seed + 4, 0.9);
+      [-0.36, -0.12, 0.12, 0.36].forEach((fx, n) => {
+        const len = s * [0.8, 1.0, 0.95, 0.7][dir < 0 ? 3 - n : n];
+        const bx = x + fx * s, by = y - s * 0.55;
+        stroke(bx, by, bx + fx * s * 0.35, by - len, s * 0.1, col, seed + 10 + n * 7, 0.9);
+      });
+      stroke(x - dir * s * 0.45, y + s * 0.1, x - dir * s * 1.0, y - s * 0.35, s * 0.12, col, seed + 60, 0.9); // thumb, inside
+    };
+    // a bare foot seen from above, toes up the frame
+    const foot = (x, y, s, dir, col, seed) => {
+      stroke(x, y + s * 0.8, x + dir * s * 0.05, y - s * 0.45, s * 0.26, col, seed, 0.9);
+      daub(x + dir * s * 0.03, y - s * 0.6, s * 0.3, col, seed + 2, 0.9);
+      [0, 1, 2, 3, 4].forEach((n) => {
+        const tx = x + dir * s * (-0.3 + n * 0.15), ty = y - s * (1.1 - n * 0.07);
+        daub(tx, ty, s * (n === 0 ? 0.1 : 0.072 - n * 0.006), col, seed + 20 + n, 1);
+      });
     };
 
     ctx.fillStyle = shot === 3 ? BONE : DEEP;
@@ -119,35 +141,37 @@ export default {
     }
 
     if (shot === 3) {
-      // everything pale. only the shapes of rings, and one small dark figure
+      // through their eyes: everything pale; two open hands with nothing left in them
       wash('#f2eee2', '#d9d3c2', 0, h, 10);
-      for (let n = 0; n < 6; n++) rings(w * (0.2 + 0.13 * n), h * (0.4 + 0.3 * rnd(n, 4)), m * 0.3, '#b9b2a0', n * 11, 0.5);
-      const s = m * lerp(0.035, 0.022, u);
-      stroke(w * 0.3, h * 0.72, w * 0.7, h * 0.72, m * 0.006, '#8a8474', 700, 0.4);
-      ctx.save();
-      ctx.translate(w * 0.5, h * 0.72);
-      ctx.rotate(-0.04);
-      walker(ctx, 0, 0, s, '#2a2824');
-      ctx.restore();
+      for (let n = 0; n < 6; n++) rings(w * (0.15 + 0.14 * n), h * (0.2 + 0.25 * rnd(n, 4)), m * 0.3, '#b9b2a0', n * 11, 0.5);
+      const s = m * 0.2, open = smooth(0, 0.5, u) * 0.06;
+      palm(w * (0.36 - open), h * 0.78, s, -1, '#5a4e40', 300);
+      palm(w * (0.64 + open), h * 0.78, s, 1, '#5a4e40', 600);
+      // the last trace of colour, a smear on one palm, fading
+      daub(w * (0.64 + open), h * 0.76, s * 0.25, WAX[4], 900, 0.5 * (1 - smooth(0.2, 0.9, u)));
     }
 
     if (shot === 4) {
-      // a tide of colour rolls in from the horizon, band after band, unasked
-      const hor = h * 0.3;
-      wash('#141a2e', '#2a2238', 0, hor, 10);
-      wash('#0a0e1c', '#04050a', hor, h, 500);
+      // through their eyes again: looking down at bare feet in the shallows as the colour rolls in
+      wash('#0a0e1c', '#04050a', 0, h, 500);
       const reach = smooth(0, 0.9, u);
       for (let n = 0; n < 12; n++) {
         const q = reach * 1.3 - n * 0.08;
         if (q <= 0) continue;
-        const y = lerp(hor, h * 1.02, clamp(q) ** 1.6);
-        const r = m * lerp(0.008, 0.07, clamp(q) ** 1.6);
-        stroke(-w * 0.05, y + Math.sin(t + n) * r * 0.3, w * 1.05, y - Math.sin(t * 0.7 + n) * r * 0.3, r, WAX[n % 6], n * 70, 0.5);
+        const y = lerp(-h * 0.05, h * 1.05, clamp(q) ** 1.3);
+        const r = m * lerp(0.03, 0.08, clamp(q));
+        stroke(-w * 0.05, y + Math.sin(t + n) * r * 0.3, w * 1.05, y - Math.sin(t * 0.7 + n) * r * 0.3, r, WAX[n % 6], n * 70, 0.45);
       }
-      ctx.fillStyle = mix('#ffffff', WAX[2], 0.4, 0.12 * beat * reach);
+      const s = m * 0.24;
+      foot(w * 0.42, h * 0.74, s, -1, '#f0e6d2', 100);
+      foot(w * 0.58, h * 0.72, s, 1, '#f0e6d2', 200);
+      // the water closing round the ankles
+      rings(w * 0.42, h * 0.8, m * 0.22, BONE, 3, 0.5);
+      rings(w * 0.58, h * 0.78, m * 0.22, BONE, 4, 0.5);
+      // the hem of the cloak along the bottom of the view
+      stroke(-w * 0.05, h * 1.02, w * 1.05, h * 1.0, m * 0.05, '#1a1a26', 950, 0.9);
+      ctx.fillStyle = mix('#ffffff', WAX[2], 0.4, 0.1 * beat * reach);
       ctx.fillRect(0, 0, w, h);
-      walker(ctx, w * 0.5, h * 0.8, m * 0.045, '#f4efe2');
-      rings(w * 0.5, h * 0.8, m * 0.25, BONE, 3, 0.5 * reach);
     }
 
     if (shot === 5) {

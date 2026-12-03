@@ -4,7 +4,7 @@
 // STORY: a wheel starts turning, a rider leaves town, grinds up a long hill,
 // lets go down the far side, and stops at night under a sky that turns like the wheel.
 //   0 the wheel (title)       1 leaving the town of blocks
-//   2 the hill, rider tiny    3 the crest and the coast down
+//   2 the hill, rider tiny    3 the crest and the coast down, over the bars in their own hands
 //   4 night, bike laid down   5 the stars wheel overhead
 import { rnd, clamp, walker, TAU, smooth, lerp, cut } from '../kit.js';
 
@@ -138,29 +138,85 @@ export default {
     }
 
     if (shot === 3) {
-      // over the top: the slope tips the other way and the world goes to streaks
-      const crest = smooth(0, 0.22, u), a = lerp(-0.25, 0.3, crest);
-      const R = m * 0.085, x = w * lerp(0.2, 0.44, u), y = h * lerp(0.5, 0.62, crest);
-      const streak = (n, s) => {
-        const len = w * (0.1 + 0.5 * rnd(n, s)) * crest, yy = rnd(n, s + 1) * h * 0.9;
-        const xx = (((rnd(n, s + 2) - t * (0.6 + rnd(n, s + 3))) % 1) + 1) % 1 * (w + len) - len;
-        ctx.save();
-        ctx.translate(xx, yy + (xx - w / 2) * Math.tan(a));
-        ctx.rotate(a);
-        ctx.fillRect(0, 0, len, m * (0.006 + 0.02 * rnd(n, s + 4)));
-        ctx.restore();
-      };
-      pull(GOLD, 1, 1, () => { for (let n = 0; n < 16; n++) streak(n, 10); });
-      pull(ORANGE, -1, 1, () => { for (let n = 0; n < 16; n++) streak(n, 30); });
-      pull(TEAL, -1, 0, () => { for (let n = 0; n < 12; n++) streak(n, 50); });
+      // through the rider's eyes, over the bars: the crest, then the road drops away and the world streaks
+      const crest = smooth(0, 0.22, u), vy = h * lerp(0.62, 0.36, crest), vx = w * 0.5;
+      const lean = Math.sin(t * 1.3) * 0.04 * crest;
+      ctx.save();
+      ctx.translate(vx, h);
+      ctx.rotate(lean);
+      ctx.translate(-vx, -h);
+      // sky bands and the sun dropping behind as you tip over
+      pull(GOLD, 1, -1, () => { for (let n = 0; n < 5; n++) ctx.fillRect(-w * 0.1, vy - h * (0.08 + n * 0.07), w * 1.2, h * 0.012); });
+      pull(ORANGE, 1, 1, () => disc(w * 0.74, vy - h * lerp(0.05, 0.22, crest), m * 0.12));
+      // fields either side, teal, the road cutting down the middle
+      pull(TEAL, -1, 0, () => poly([[-w * 0.1, vy], [w * 1.1, vy], [w * 1.1, h * 1.1], [-w * 0.1, h * 1.1]]));
       pull(DARK, 0, 0, () => {
-        ctx.save();
-        ctx.translate(x, y);
-        ctx.rotate(a);
-        ctx.fillRect(-w, 0, w * 3, h * 2);
-        ctx.restore();
-        bike(x, y, R, t * 14, a);
+        poly([[vx - w * 0.01, vy], [vx + w * 0.01, vy], [w * 0.92, h * 1.05], [w * 0.08, h * 1.05]]);
+        // speed: streaks fly out from the vanishing point
+        for (let n = 0; n < 22; n++) {
+          const side = n % 2 ? 1 : -1, z = ((rnd(n, 7) + t * (0.5 + crest * 1.8)) % 1);
+          const ex = vx + side * w * (0.1 + 0.7 * rnd(n, 8)) * z ** 1.6, ey = vy + (h - vy) * (0.1 + 0.9 * rnd(n, 9)) * z ** 1.6 * 0.6;
+          const len = m * 0.25 * z * z * crest;
+          ctx.save();
+          ctx.translate(ex, ey);
+          ctx.rotate(Math.atan2(ey - vy, ex - vx));
+          ctx.fillRect(0, 0, len, m * 0.006 * (1 + z * 2));
+          ctx.restore();
+        }
       });
+      // the centre line rushing under the wheel
+      pull(CREAM, 0, 0, () => {
+        ctx.globalCompositeOperation = 'source-over';
+        for (let n = 0; n < 8; n++) {
+          const z = ((n / 8 + t * (0.4 + crest * 1.6)) % 1) ** 2;
+          const y = lerp(vy, h, z), hw = lerp(1, m * 0.018, z);
+          ctx.fillRect(vx - hw, y, hw * 2, lerp(2, h * 0.08, z));
+        }
+      });
+      ctx.restore();
+      // the bike under you: front wheel and fork, then the bars and both hands.
+      // knocked out of the colours in cream first (a fat outline), then printed in black
+      const by = h * 0.76, bw = w * 0.34, g = m * 0.012;
+      const bars = (pad) => {
+        ctx.lineCap = 'round';
+        ctx.lineJoin = 'round';
+        wheel(vx, h * 1.12, m * 0.24, t * 14, 16, 0.6 + pad * 40 / m);
+        ctx.lineWidth = m * 0.03 + pad * 2;
+        ctx.beginPath();
+        ctx.moveTo(vx - m * 0.05, h * 1.05); ctx.lineTo(vx - m * 0.02, by);
+        ctx.moveTo(vx + m * 0.05, h * 1.05); ctx.lineTo(vx + m * 0.02, by);
+        ctx.stroke();
+        ctx.lineWidth = m * 0.035 + pad * 2;
+        ctx.beginPath();
+        ctx.moveTo(vx - bw, by - m * 0.07);
+        ctx.quadraticCurveTo(vx - bw * 0.5, by + m * 0.01, vx, by);
+        ctx.quadraticCurveTo(vx + bw * 0.5, by + m * 0.01, vx + bw, by - m * 0.07);
+        ctx.stroke();
+        disc(vx, by, m * 0.045 + pad);
+        // hands on the grips: knuckles up, four fingers wrapped over, thumbs tucked under
+        for (const d of [-1, 1]) {
+          ctx.save();
+          ctx.translate(vx + d * bw * 0.86, by - m * 0.065);
+          ctx.rotate(d * 0.14);
+          ctx.fillRect(-m * 0.08 - pad, -m * 0.04 - pad, m * 0.16 + pad * 2, m * 0.08 + pad * 2);
+          for (let f = 0; f < 4; f++) ctx.fillRect(-m * 0.076 + f * m * 0.039 - pad, -m * 0.085 - pad, m * 0.032 + pad * 2, m * 0.06 + pad * 2);
+          ctx.fillRect(-d * m * 0.1 - m * 0.025 - pad, -m * 0.015 - pad, m * 0.05 + pad * 2, m * 0.035 + pad * 2);
+          ctx.fillRect(d * m * 0.02 - m * 0.06 - pad, m * 0.02, m * 0.12 + pad * 2, h);
+          ctx.restore();
+        }
+      };
+      ctx.fillStyle = ctx.strokeStyle = CREAM;
+      bars(g);
+      pull(DARK, 0, 0, () => bars(0));
+      // light catching each knuckle, cut back out of the black
+      ctx.fillStyle = CREAM;
+      for (const d of [-1, 1]) {
+        ctx.save();
+        ctx.translate(vx + d * bw * 0.86, by - m * 0.065);
+        ctx.rotate(d * 0.14);
+        for (let f = 0; f < 4; f++) ctx.fillRect(-m * 0.07 + f * m * 0.039, -m * 0.078, m * 0.018, m * 0.007);
+        ctx.restore();
+      }
     }
 
     if (shot === 4 || shot === 5) {

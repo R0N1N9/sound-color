@@ -63,6 +63,37 @@ export default {
     const menace = kit.glow(THREE, '#ff2a4a', 2.4);
     scene.add(figure, ember, shadow, menace);
 
+    // their own two hands, open on their knees, lit from below by the ember (seen only through their eyes)
+    const hands = new THREE.Group();
+    const skin = new THREE.MeshBasicMaterial({ color: '#8e4528' }), lit = new THREE.MeshBasicMaterial({ color: '#ffb27a' });
+    for (const sx of [-1, 1]) {
+      const hnd = new THREE.Group();
+      const palm = new THREE.Mesh(new THREE.BoxGeometry(0.2, 0.05, 0.22), skin);
+      hnd.add(palm);
+      [-0.075, -0.025, 0.025, 0.075].forEach((fx, f) => {
+        const len = [0.15, 0.19, 0.18, 0.13][f];
+        const finger = new THREE.Mesh(new THREE.BoxGeometry(0.036, 0.04, len), skin);
+        finger.position.set(fx * sx, 0, -0.11 - len / 2);
+        finger.rotation.x = 0.25; // curled a little, at rest
+        hnd.add(finger);
+        const tip = new THREE.Mesh(new THREE.BoxGeometry(0.03, 0.012, 0.03), lit);
+        tip.position.set(fx * sx, 0.022, -0.11 - len + 0.025);
+        hnd.add(tip);
+      });
+      const thumb = new THREE.Mesh(new THREE.BoxGeometry(0.045, 0.045, 0.13), skin);
+      thumb.position.set(-sx * 0.12, 0.005, -0.05);
+      thumb.rotation.y = sx * 0.6;
+      hnd.add(thumb);
+      const sleeve = new THREE.Mesh(new THREE.BoxGeometry(0.26, 0.12, 0.4), new THREE.MeshBasicMaterial({ color: '#3a1810' }));
+      sleeve.position.set(0, 0.02, 0.3);
+      hnd.add(sleeve);
+      hnd.position.set(sx * 0.3, -0.4, -1.45);
+      hnd.rotation.set(1.0, sx * 0.25, sx * 0.2);
+      hands.add(hnd);
+    }
+    camera.add(hands);
+    scene.add(camera);
+
     function drawEye(open, lookX, lookY, beat) {
       ex.clearRect(0, 0, 512, 256);
       ex.lineWidth = 5;
@@ -151,7 +182,12 @@ export default {
         figure.position.set(FX, FY, FZ);
         figure.scale.set(1, lerp(0.6, 1, up), 1);
         figure.rotation.z = lerp(0.22, 0, up) + (up ? 0 : Math.sin(t * 0.8) * 0.02);
-        figure.visible = ember.visible = shot > 0;
+        figure.visible = shot > 0 && shot !== 2;
+        ember.visible = shot > 0;
+        hands.visible = shot === 2;
+        // the hands stay at the bottom of the view as the eyes lift; they tighten a little at the end
+        hands.position.y = -0.04 * smooth(0.25, 0.75, u);
+        hands.children.forEach((hd, n) => { hd.rotation.x = 1.0 - 0.3 * smooth(0.6, 1, u) + Math.sin(t * 0.9 + n) * 0.02; });
         ember.material.opacity = 0.35 + 0.2 * Math.sin(t * 3.1) * Math.sin(t * 1.3) + 0.15 * beat;
 
         const m16 = bar % 16;
@@ -174,8 +210,11 @@ export default {
           camera.position.set(2.6 - u * 0.6, FY + 0.9, FZ + 6);
           camera.lookAt(FX + 0.3, FY + 0.8, FZ);
         } else if (shot === 2) {
-          camera.position.set(Math.sin(t * 0.2) * 0.3, -0.6, lerp(18, 15.5, u));
-          camera.lookAt(0, -0.4, 0);
+          // through their own eyes: waking, looking down at their hands, then up at the feathers
+          camera.fov = 62;
+          const lift = smooth(0.25, 0.75, u);
+          camera.position.set(FX, FY + 1.15 + Math.sin(t * 0.7) * 0.02, FZ + 0.25);
+          camera.lookAt(FX + Math.sin(t * 0.3) * 0.15, lerp(FY - 0.4, -0.4, lift), lerp(FZ - 1.5, 0, lift));
         } else if (shot === 3) {
           camera.position.set(Math.sin(t * 0.2) * 0.3, -1.2, lerp(13.5, 12, u));
           camera.lookAt(0, -1, 0);

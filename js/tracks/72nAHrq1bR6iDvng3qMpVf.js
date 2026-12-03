@@ -3,8 +3,10 @@
 // STORY: the ronin drives the SUV down into a valley of red stone heads,
 // photographs them, and climbs out ahead of the rising water to the last high
 // ground, where they sit and watch the heads go under.
-//   0 the valley from above (title)       1 the SUV winds down the side
-//   2 among the heads, a photograph       3 at water level: the surface breathes and rises
+//   0 the valley from above (title)
+//   1 the SUV winds down the side, then from the driver's seat: wheel, gloved hands, the road down
+//   2 among the heads, a photograph, then through the ronin's own viewfinder
+//   3 at water level: the surface breathes and rises
 //   4 climbing out, water behind          5 parked on the last high ground, sitting beside it
 const MARKS = [0, 0.16, 0.32, 0.48, 0.64, 0.82];
 
@@ -91,6 +93,63 @@ export default {
     scene.add(truck);
     const ronin = kit.walker3d(THREE, 0x1c0f0f);
     scene.add(ronin);
+
+    // first person, the driver's seat: built in camera space and carried by the camera
+    const cab = new THREE.Group();
+    camera.add(cab);
+    {
+      const dark = new THREE.MeshLambertMaterial({ color: '#241414', flatShading: true });
+      const cloak = new THREE.MeshLambertMaterial({ color: '#1c0f0f', flatShading: true });
+      const glove = new THREE.MeshLambertMaterial({ color: '#7a4632', flatShading: true });
+      const add = (geo, mat, x, y, z, par = cab) => { const mm = new THREE.Mesh(geo, mat); mm.position.set(x, y, z); par.add(mm); return mm; };
+      add(new THREE.BoxGeometry(3, 0.4, 0.6), dark, 0, -0.47, -1.0); // dashboard
+      add(new THREE.BoxGeometry(2.2, 0.08, 1.6), new THREE.MeshLambertMaterial({ color: '#2a1a1a', flatShading: true }), 0, -0.42, -2.1); // hood
+      add(new THREE.BoxGeometry(3.4, 0.25, 1.2), dark, 0, 0.5, -0.8); // roof liner
+      for (const sx of [-1, 1]) add(new THREE.BoxGeometry(0.06, 1.2, 0.06), dark, sx * 0.86, 0.05, -0.9).rotation.z = sx * 0.3; // pillars
+      add(new THREE.BoxGeometry(0.15, 0.045, 0.02), dark, 0.12, 0.27, -0.6); // mirror
+      add(new THREE.BoxGeometry(0.13, 0.03, 0.01), new THREE.MeshBasicMaterial({ color: '#7a5a5a', fog: false }), 0.12, 0.27, -0.588);
+      const wheel = new THREE.Group();
+      wheel.position.set(-0.02, -0.25, -0.62);
+      wheel.rotation.x = 0.25;
+      cab.add(wheel);
+      cab.userData.wheel = wheel;
+      add(new THREE.TorusGeometry(0.22, 0.022, 6, 24), dark, 0, 0, 0, wheel);
+      add(new THREE.BoxGeometry(0.42, 0.03, 0.02), dark, 0, -0.04, 0, wheel);
+      add(new THREE.CylinderGeometry(0.06, 0.06, 0.04, 10), dark, 0, -0.04, 0, wheel).rotation.x = Math.PI / 2;
+      // two gloved hands at ten and two: palm, four fingers curled over the rim, thumb, sleeve
+      for (const sx of [-1, 1]) {
+        const hand = new THREE.Group();
+        hand.position.set(sx * 0.19, 0.11, 0.02);
+        hand.rotation.z = -sx * 0.5;
+        wheel.add(hand);
+        add(new THREE.BoxGeometry(0.075, 0.085, 0.045), glove, 0, -0.01, 0.03, hand);
+        for (let f = 0; f < 4; f++) add(new THREE.BoxGeometry(0.017, 0.022, 0.06), glove, -0.027 + f * 0.018, 0.035, -0.0, hand);
+        add(new THREE.BoxGeometry(0.02, 0.05, 0.02), glove, -sx * 0.045, 0.02, 0.04, hand).rotation.z = sx * 0.6;
+        const sleeve = add(new THREE.CylinderGeometry(0.05, 0.08, 0.6, 7), cloak, sx * 0.08, -0.3, 0.2, hand);
+        sleeve.rotation.x = -0.9;
+        sleeve.rotation.z = -sx * 0.2;
+      }
+    }
+    cab.visible = false;
+
+    // the viewfinder: four corner brackets and a centre ring, laid over the lens
+    const finder = new THREE.Group();
+    camera.add(finder);
+    {
+      const fm = new THREE.MeshBasicMaterial({ color: '#f1dfd6', fog: false, depthTest: false, transparent: true, opacity: 0.85 });
+      const bar2 = (w2, h2, x, y) => { const mm = new THREE.Mesh(new THREE.PlaneGeometry(w2, h2), fm); mm.position.set(x, y, -0.5); mm.renderOrder = 10; finder.add(mm); };
+      const X = 0.2, Y = 0.105, L = 0.03, T2 = 0.0025;
+      for (const sx of [-1, 1]) for (const sy of [-1, 1]) {
+        bar2(L, T2, sx * (X - L / 2), sy * Y);
+        bar2(T2, L, sx * X, sy * (Y - L / 2));
+      }
+      const ring = new THREE.Mesh(new THREE.RingGeometry(0.008, 0.0095, 24), fm);
+      ring.position.z = -0.5;
+      ring.renderOrder = 10;
+      finder.add(ring);
+    }
+    finder.visible = false;
+    const OFF = new THREE.Vector3(), AHEAD = new THREE.Vector3();
 
     // rain for the last shot
     const RAIN = 500, rainGeo = new THREE.BufferGeometry(), rainPos = new Float32Array(RAIN * 6);
@@ -181,6 +240,26 @@ export default {
         if (shot === 3) { camera.position.set(Math.sin(t * 0.2) * 0.6, level + 0.45 + breath * 0.5, -18); look.set(0.5, level + 2.2, -50); }
         if (shot === 4) { camera.position.set(T.x - 14, T.y + 12, T.z + 10); look.copy(T); }
         if (shot === 5) { camera.position.set(lerp(27, 28, u), H(20, -6) + 2.6, lerp(3, 5, u)); look.set(2, 3, -45); }
+        // first-person cuts inside shots 1 and 2
+        const drive = shot === 1 && u >= 0.45, finderOn = shot === 2 && u >= 0.5;
+        cab.visible = drive;
+        finder.visible = finderOn;
+        if (drive) {
+          truck.visible = false;
+          truck.updateMatrixWorld();
+          camera.fov = 62;
+          camera.position.copy(truck.localToWorld(OFF.set(-0.45, 1.55, 0.2)));
+          look.copy(truck.localToWorld(AHEAD.set(-0.45, 0.6, -20)));
+          camera.position.y += Math.sin(t * 7) * 0.02 + beat * 0.015; // the road under the tyres
+          cab.userData.wheel.rotation.z = Math.sin(t * 0.7) * 0.18;
+        }
+        if (finderOn) {
+          ronin.visible = false;
+          camera.fov = 30;
+          camera.position.set(4.2, H(4.2, -27.5) + 1.45, -27.5);
+          const pan = smooth(0.5, 1, u);
+          look.set(lerp(0.5, 3.5, pan), 3.4, -45);
+        }
         camera.updateProjectionMatrix();
         camera.lookAt(look);
       },

@@ -5,7 +5,9 @@
 // see through the smiles and the lions, they dance in a ring of gold.
 //   0 a gold ring is drawn (title)          1 the elder points; an eye opens
 //   2 smiling masks circle; behind, teeth   3 two lions circle as one ring
-//   4 the ronin reads them; masks crack      5 dancing in the ring of gold
+//   4 first person: the ronin's own hands raise a camera; through the viewfinder
+//     each smile that crosses the frame shows its teeth and cracks
+//   5 dancing in the ring of gold
 import { rnd, clamp, walker, dancer, TAU, smooth, lerp, cut } from '../kit.js';
 
 const MARKS = [0, 0.16, 0.32, 0.48, 0.64, 0.82];
@@ -221,11 +223,11 @@ export default {
       eye(w * 0.7, h * 0.3, m * 0.09, smooth(0.15, 0.7, u) * (Math.floor(t * 12) % 37 === 0 ? 0.1 : 1));
     }
 
-    if (shot === 2 || shot === 4) {
+    if (shot === 2) {
       const cx = w * 0.5, cy = h * 0.55;
       ground(h * 0.82);
       // the ronin at the centre, turning to keep every face in view
-      const read = shot === 4 ? smooth(0, 0.5, u) : 0;
+      const read = 0;
       const items = [];
       for (let n = 0; n < 6; n++) {
         const a = t * 0.6 + (n * TAU) / 6;
@@ -254,9 +256,93 @@ export default {
       items.filter((it) => it.z < 0).forEach(drawMask);
       noGlow();
       walker(ctx, cx, h * 0.82, m * lerp(0.07, 0.09, read), gold);
-      if (shot === 4) eye(cx, h * 0.3, m * 0.07, smooth(0.1, 0.5, u));
       items.filter((it) => it.z >= 0).forEach(drawMask);
-      if (shot === 4) lionRing(cx, h * 0.58, m * 0.3, 1.1, 1); // the lions lie still now, facing in
+    }
+
+    if (shot === 4 && u < 0.42) {
+      // first person: the ronin's own hands lift a camera to the eye, seen from behind it
+      ground(h * 0.6);
+      for (let n = 0; n < 4; n++) {
+        const a = t * 0.6 + (n * TAU) / 4, x = w * 0.5 + Math.cos(a) * w * 0.4;
+        if (Math.sin(a) < 0) mask(x, h * 0.4, m * 0.05, false, n);
+      }
+      const rise = smooth(0, 0.25, u), cx = w * 0.5, cy = lerp(h * 1.15, h * 0.62, rise);
+      const bw = m * 0.46, bh = m * 0.26;
+      ctx.fillStyle = '#060504';
+      ctx.fillRect(cx - bw / 2 - m * 0.1, cy - bh / 2, bw + m * 0.2, h);
+      pen(m * 0.006, 6);
+      // the camera's back: body, viewfinder window, screen, shutter and dial on top
+      ctx.beginPath(); ctx.roundRect(cx - bw / 2, cy - bh / 2, bw, bh, m * 0.02); ctx.stroke();
+      ctx.beginPath(); ctx.roundRect(cx - bw * 0.36, cy - bh * 0.38, bw * 0.16, bh * 0.22, m * 0.006); ctx.stroke();
+      ctx.beginPath(); ctx.roundRect(cx - bw * 0.1, cy - bh * 0.25, bw * 0.38, bh * 0.55, m * 0.006); ctx.stroke();
+      ctx.beginPath(); ctx.roundRect(cx + bw * 0.28, cy - bh / 2 - m * 0.025, bw * 0.1, m * 0.025, 3); ctx.stroke();
+      ctx.beginPath(); ctx.ellipse(cx - bw * 0.1, cy - bh / 2 - m * 0.012, bw * 0.08, m * 0.012, 0, 0, TAU); ctx.stroke();
+      // two hands: wrists from the bottom of frame, palms on the sides, thumbs on the back,
+      // four fingers wrapped round the edge; the right forefinger rests on the shutter
+      for (const d of [-1, 1]) {
+        const ex = cx + d * bw / 2;
+        ctx.beginPath(); // forearm and palm outline
+        ctx.moveTo(ex + d * m * 0.1, h + 10);
+        ctx.quadraticCurveTo(ex + d * m * 0.09, cy + bh * 0.6, ex + d * m * 0.035, cy + bh * 0.3);
+        ctx.lineTo(ex + d * m * 0.03, cy - bh * 0.3);
+        ctx.moveTo(ex - d * m * 0.06, h + 10);
+        ctx.quadraticCurveTo(ex - d * m * 0.03, cy + bh * 0.75, ex - d * m * 0.07, cy + bh * 0.3);
+        ctx.stroke();
+        ctx.beginPath(); // thumb across the back
+        ctx.moveTo(ex - d * m * 0.07, cy + bh * 0.3);
+        ctx.quadraticCurveTo(ex - d * m * 0.1, cy + bh * 0.05, ex - d * m * 0.06, cy - bh * 0.1);
+        ctx.quadraticCurveTo(ex - d * m * 0.03, cy - bh * 0.15, ex - d * m * 0.02, cy - bh * 0.02);
+        ctx.stroke();
+        for (let f2 = 0; f2 < 4; f2++) { // fingertips curling over the side
+          if (d > 0 && f2 === 0) continue;
+          const fy = cy - bh * 0.28 + f2 * bh * 0.17;
+          ctx.beginPath(); ctx.ellipse(ex + d * m * 0.012, fy, m * 0.02, m * 0.016, 0, 0, TAU); ctx.stroke();
+        }
+      }
+      ctx.beginPath(); // right forefinger up on the shutter
+      ctx.moveTo(cx + bw / 2 + m * 0.03, cy - bh * 0.3);
+      ctx.quadraticCurveTo(cx + bw * 0.42, cy - bh / 2 - m * 0.05, cx + bw * 0.33, cy - bh / 2 - m * 0.03);
+      ctx.stroke();
+      noGlow();
+    }
+
+    if (shot === 4 && u >= 0.42) {
+      // through the viewfinder: smiles drift across; once one is framed and the shutter
+      // flashes, its teeth show and it splits
+      ground(h * 0.78);
+      let flash = 0;
+      for (let n = 0; n < 4; n++) {
+        const x = (((n * 0.3 + t * 0.09) % 1.2) - 0.1) * w, y = h * 0.46 + Math.sin(n * 2 + t) * m * 0.03, sz = m * 0.15;
+        const seen = x > w * 0.5;
+        flash = Math.max(flash, clamp(1 - Math.abs(x - w * 0.5) / (m * 0.04)));
+        if (!seen) { mask(x, y, sz, false, n); continue; }
+        const read = clamp((x - w * 0.5) / (m * 0.2));
+        for (const d of [-1, 1]) {
+          ctx.save();
+          ctx.beginPath();
+          ctx.rect(d < 0 ? x - sz : x, y - sz * 1.1, sz, sz * 2.2);
+          ctx.clip();
+          ctx.translate(x + d * read * sz * 0.4, y + read * sz * 0.5);
+          ctx.rotate(d * read * 0.5);
+          ctx.translate(-x, -y);
+          mask(x, y, sz, true, n);
+          ctx.restore();
+        }
+      }
+      // brackets, centre mark and a dark edge: the viewfinder
+      pen(m * 0.005, 7);
+      const ix = w * 0.12, iy = h * 0.14, L = m * 0.08;
+      for (const [x0, y0, sx, sy] of [[ix, iy, 1, 1], [w - ix, iy, -1, 1], [ix, h - iy, 1, -1], [w - ix, h - iy, -1, -1]]) {
+        ctx.beginPath(); ctx.moveTo(x0, y0 + sy * L); ctx.lineTo(x0, y0); ctx.lineTo(x0 + sx * L, y0); ctx.stroke();
+      }
+      ctx.beginPath(); ctx.arc(w * 0.5, h * 0.48, m * 0.03, 0, TAU); ctx.moveTo(w * 0.5 - m * 0.05, h * 0.48); ctx.lineTo(w * 0.5 - m * 0.015, h * 0.48); ctx.moveTo(w * 0.5 + m * 0.015, h * 0.48); ctx.lineTo(w * 0.5 + m * 0.05, h * 0.48); ctx.stroke();
+      noGlow();
+      const v = ctx.createRadialGradient(w / 2, h / 2, m * 0.45, w / 2, h / 2, Math.hypot(w, h) * 0.6);
+      v.addColorStop(0, 'rgb(0 0 0 / 0)');
+      v.addColorStop(1, 'rgb(0 0 0 / 0.85)');
+      ctx.fillStyle = v;
+      ctx.fillRect(0, 0, w, h);
+      if (flash > 0.3) { ctx.fillStyle = `rgb(255 236 190 / ${0.35 * flash})`; ctx.fillRect(0, 0, w, h); }
     }
 
     if (shot === 3) {

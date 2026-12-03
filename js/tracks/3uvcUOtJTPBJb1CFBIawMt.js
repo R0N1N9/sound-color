@@ -110,6 +110,61 @@ export default {
     hood.add(strip);
     scene.add(hood);
 
+    // the driver's seat, carried with the camera: pillars, mirror, wheel, two gloved hands
+    const cabin = new THREE.Group();
+    const flat = (c) => new THREE.MeshBasicMaterial({ color: c, fog: false });
+    const frameMat = flat('#03030a');
+    for (const sx of [-1, 1]) {
+      const pillar = new THREE.Mesh(new THREE.BoxGeometry(0.16, 1.6, 0.05), frameMat);
+      pillar.position.set(sx * 0.98, 0.05, -1);
+      pillar.rotation.z = sx * 0.42;
+      cabin.add(pillar);
+    }
+    const roof = new THREE.Mesh(new THREE.BoxGeometry(2.6, 0.22, 0.05), frameMat);
+    roof.position.set(0, 0.62, -1);
+    const dash = new THREE.Mesh(new THREE.BoxGeometry(2.6, 0.32, 0.05), frameMat);
+    dash.position.set(0, -0.6, -1);
+    const glow = new THREE.Mesh(new THREE.BoxGeometry(0.34, 0.05, 0.01), flat('#3f7fff'));
+    glow.position.set(0.45, -0.5, -0.97);
+    const mirror = new THREE.Mesh(new THREE.BoxGeometry(0.3, 0.09, 0.03), flat('#0a0a16'));
+    mirror.position.set(0.12, 0.5, -0.98);
+    const mirrorGlass = new THREE.Mesh(new THREE.PlaneGeometry(0.27, 0.06), flat('#4a1a3a'));
+    mirrorGlass.position.set(0.12, 0.5, -0.96);
+    cabin.add(roof, dash, glow, mirror, mirrorGlass);
+    const wheelG = new THREE.Group();
+    wheelG.position.set(-0.05, -0.43, -0.7);
+    wheelG.rotation.x = -0.5;
+    const rim = new THREE.Mesh(new THREE.TorusGeometry(0.3, 0.032, 8, 40), flat('#0b0c18'));
+    const rimLine = new THREE.Mesh(new THREE.TorusGeometry(0.3, 0.006, 4, 40, Math.PI * 0.7), flat('#ff4f8b'));
+    rimLine.position.z = 0.03;
+    rimLine.rotation.z = Math.PI * 0.15;
+    wheelG.add(rim, rimLine);
+    const gloveMat = flat('#4a5690'), knuckle = flat('#7a8ad0');
+    for (const sx of [-1, 1]) {
+      const hand = new THREE.Group();
+      const palm = new THREE.Mesh(new THREE.BoxGeometry(0.1, 0.12, 0.05), gloveMat);
+      hand.add(palm);
+      for (let f = 0; f < 4; f++) {
+        const finger = new THREE.Mesh(new THREE.BoxGeometry(0.022, 0.07, 0.03), knuckle);
+        finger.position.x = (f - 1.5) * 0.025;
+        finger.rotation.x = -0.9;
+        hand.add(finger);
+      }
+      const thumb = new THREE.Mesh(new THREE.BoxGeometry(0.024, 0.06, 0.03), knuckle);
+      thumb.position.set(sx * 0.055, 0.02, 0.03);
+      thumb.rotation.z = sx * -0.6;
+      hand.add(thumb);
+      const cuff = new THREE.Mesh(new THREE.BoxGeometry(0.12, 0.16, 0.06), flat('#151a33'));
+      cuff.position.set(sx * 0.03, -0.13, -0.01);
+      cuff.rotation.z = sx * 0.3;
+      hand.add(cuff);
+      hand.position.set(sx * 0.22, 0.19, 0.02);
+      hand.rotation.z = sx * -0.75;
+      wheelG.add(hand);
+    }
+    cabin.add(wheelG);
+    camera.add(cabin);
+
     // after the window: a moon, some stars, one traveller on the shoulder
     const moon = new THREE.Mesh(new THREE.CircleGeometry(26, 48), new THREE.MeshBasicMaterial({ color: '#cfdcff', fog: false, transparent: true }));
     moon.position.set(40, 70, -500);
@@ -185,6 +240,9 @@ export default {
         // who is in frame
         const pov = shot === 2 || shot === 3;
         hood.visible = pov;
+        cabin.visible = pov;
+        wheelG.rotation.z = Math.sin(t * 0.3) * 0.12; // small corrections, like a real hand on the wheel
+        glow.material.color.set('#3f7fff').multiplyScalar(0.5 + 0.4 * beat);
         car.visible = !pov;
         const idle = (1 - go) * Math.sin(t * 9) * 0.006;
         car.position.set(shot === 5 ? 3.4 : 0, idle + go * beat * 0.015, 5);

@@ -3,7 +3,7 @@
 // an orange date stamp in the corner.
 // STORY: a night out as a roll of film. Everyone is in the pictures. The one
 // holding the camera is at the edge of every frame, then in none of them.
-//   0 the queue outside (title)    1 inside: the crowd under flash
+//   0 the queue outside (title)    1 inside, through their own viewfinder: the crowd under flash
 //   2 everyone poses; one stands at the edge   3 late: smears and afterimages
 //   4 the negatives on a lightbox  5 dawn outside; the camera turned around
 import { rnd, mix, walker, suv, TAU, smooth, lerp, cut } from '../kit.js';
@@ -100,9 +100,6 @@ export default {
       wall('#4a2f2a');
       crowd(ctx, w, h, k, I, 0, 1, m);
       crowd(ctx, w, h * 1.18, k + 500, I * 0.9, w * 0.05, 1.3, m * 1.3);
-      // the one holding the camera only ever catches their own shadow, or half a hat
-      const side = rnd(k, 5) < 0.5 ? -1 : 1;
-      walker(ctx, w * (0.5 + side * 0.4), h * 0.99, m * 0.14, '#1d1210');
     }
 
     if (shot === 2) {
@@ -233,6 +230,54 @@ export default {
     }
     ctx.restore();
 
+    if (shot === 1) {
+      // through their own eye: the little plastic viewfinder, the crowd squeezed into it
+      const vw = Math.min(w * 0.5, h * 0.9), vh = vw / 1.5, x0 = w * 0.47 - vw / 2 + (rnd(k, 93) - 0.5) * m * 0.02, y0 = h * 0.5 - vh / 2;
+      const r = m * 0.05;
+      ctx.fillStyle = '#060404';
+      ctx.beginPath();
+      ctx.rect(0, 0, w, h);
+      ctx.roundRect(x0, y0, vw, vh, r);
+      ctx.fill('evenodd');
+      // the plastic rim round the window
+      ctx.strokeStyle = '#2a2422';
+      ctx.lineWidth = m * 0.02;
+      ctx.beginPath();
+      ctx.roundRect(x0 - m * 0.01, y0 - m * 0.01, vw + m * 0.02, vh + m * 0.02, r * 1.2);
+      ctx.stroke();
+      // bright-line frame marks, etched into the glass
+      ctx.strokeStyle = 'rgb(255 255 255 / 0.55)';
+      ctx.lineWidth = Math.max(1, m * 0.003);
+      const ix = x0 + vw * 0.08, iy = y0 + vh * 0.1, iw = vw * 0.84, ih = vh * 0.8, c = m * 0.04;
+      ctx.beginPath();
+      for (const [cx, cy, dx, dy] of [[ix, iy, 1, 1], [ix + iw, iy, -1, 1], [ix, iy + ih, 1, -1], [ix + iw, iy + ih, -1, -1]]) {
+        ctx.moveTo(cx + dx * c, cy); ctx.lineTo(cx, cy); ctx.lineTo(cx, cy + dy * c);
+      }
+      ctx.moveTo(x0 + vw / 2 - c * 0.3, y0 + vh / 2); ctx.lineTo(x0 + vw / 2 + c * 0.3, y0 + vh / 2);
+      ctx.moveTo(x0 + vw / 2, y0 + vh / 2 - c * 0.3); ctx.lineTo(x0 + vw / 2, y0 + vh / 2 + c * 0.3);
+      ctx.stroke();
+      // their right thumb on the wind-on wheel, lit by their own flash
+      const tx = w * 0.85, ty = h * 0.6;
+      ctx.fillStyle = '#1a1412';
+      ctx.fillRect(w * 0.78, h * 0.44, w * 0.25, h * 0.6);
+      for (let n = 0; n < 9; n++) { ctx.fillStyle = n % 2 ? '#4a3e38' : '#221a18'; ctx.fillRect(w * 0.79 + n * m * 0.018, h * 0.44, m * 0.012, m * 0.06); }
+      ctx.save();
+      ctx.translate(tx, ty);
+      ctx.rotate(-0.5 - (ph === 3 ? 0.18 : 0)); // the thumb pushes the wheel round between frames
+      const sk = ctx.createLinearGradient(0, -m * 0.12, 0, m * 0.1);
+      sk.addColorStop(0, mix('#8a5a48', '#f2c4a8', I, 1));
+      sk.addColorStop(1, '#3a2219');
+      ctx.fillStyle = sk;
+      ctx.beginPath();
+      ctx.ellipse(0, 0, m * 0.06, m * 0.14, 0, 0, TAU);
+      ctx.fill();
+      ctx.fillStyle = mix('#a07a68', '#fde2d2', I, 1);
+      ctx.beginPath();
+      ctx.ellipse(0, -m * 0.085, m * 0.035, m * 0.042, 0, 0, TAU); // the nail
+      ctx.fill();
+      ctx.restore();
+    }
+
     // the flash itself: the first frame of every still burns
     if (shot >= 1 && shot <= 3 && ph === 0) {
       ctx.fillStyle = 'rgb(255 244 235 / 0.42)';
@@ -240,7 +285,7 @@ export default {
     }
 
     // date stamp, burnt in bottom right
-    if (CLOCK[shot]) {
+    if (CLOCK[shot] && shot !== 1) { // no stamp in the viewfinder: that only shows on the prints
       ctx.font = `700 ${m * 0.04}px ui-monospace, Menlo, Consolas, monospace`;
       ctx.textAlign = 'right';
       ctx.shadowColor = '#ff5a00';

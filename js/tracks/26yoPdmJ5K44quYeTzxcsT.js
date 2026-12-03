@@ -6,13 +6,14 @@
 // drives the SUV down a long autumn road with the house's light held at the
 // same distance in the mirror, then pulls over and looks back.
 //   0 the house at dusk (title)          1 windows lighting, the ronin at the door
-//   2 walking away through falling leaves  3 the SUV on the long road
-//   4 the mirror: the light never shrinks  5 parked on the verge, looking back
+//   2 walking away through falling leaves  3 own boots on the leaf path (first person)
+//   4 the SUV on the long road              5 behind the wheel: the light never shrinks in the mirror
+//   6 parked on the verge, looking back
 import { rnd, mix, walker, suv, TAU, smooth, lerp, cut } from '../kit.js';
 
 const CLOTH = '#3a2c26', BRICK = '#b0866a', CREAM = '#e3d2b8', GOLD = '#ffd27a', THREAD = '#fff4e0';
 const LEAVES = ['#c2562b', '#d9893a', '#a8432a', '#e0b24e', '#7d3b22'];
-const MARKS = [0, 0.16, 0.32, 0.48, 0.64, 0.82];
+const MARKS = [0, 0.16, 0.32, 0.41, 0.5, 0.65, 0.82];
 
 export default {
   kind: '2d',
@@ -20,9 +21,10 @@ export default {
   style: { fps: 8, overlay: 'felt', type: 'hand' },
   acts: [
     { at: 0.16, until: 0.31, text: 'Every light on means someone is waiting.' },
-    { at: 0.32, until: 0.47, text: 'You love it. You go anyway.' },
-    { at: 0.48, until: 0.63, text: 'Not running away. Just not standing still.' },
-    { at: 0.64, until: 0.81, text: 'However far you drive, it stays the same size.' },
+    { at: 0.32, until: 0.4, text: 'You love it. You go anyway.' },
+    { at: 0.41, until: 0.49, text: 'One foot, then the other. Easy to keep going.' },
+    { at: 0.5, until: 0.64, text: 'Not running away. Just not standing still.' },
+    { at: 0.65, until: 0.81, text: 'However far you drive, it stays the same size.' },
     { at: 0.84, until: 0.97, text: 'Somewhere between leaving and coming home.' },
   ],
   draw(ctx, w, h, { t, p, beat }) {
@@ -139,6 +141,36 @@ export default {
     }
 
     if (shot === 3) {
+      // first person: looking down at the ronin's own boots on a path of felt leaves
+      felt([[-10, -10], [w + 10, -10], [w + 10, h + 10], [-10, h + 10]], '#5a4430', 950, null);
+      felt([[w * 0.22, -10], [w * 0.78, -10], [w * 0.86, h + 10], [w * 0.14, h + 10]], '#7a5a3a', 951);
+      const walk = t * 1.6, ground = (walk % 1) * h * 0.5;
+      for (let n = 0; n < 70; n++) {
+        const y = ((rnd(n, 31) * h * 1.5 + ground * 1.0) % (h * 1.5)) - h * 0.25;
+        leaf(rnd(n, 32) * w, y, m * (0.03 + rnd(n, 33) * 0.025), n * 1.7, LEAVES[n % 5], 3000 + n);
+      }
+      // two boots, stepping in turn, toes up the frame; the cloak's hem across the bottom
+      const boot = (bx, fwd, seed) => {
+        // seen from above: shin rising out of the bottom of frame, the foot reaching up, a rounded toe
+        const toe = h * 0.4 - fwd * h * 0.14, bw = m * 0.16;
+        const pts = [[bx - bw * 0.45, h + 10], [bx - bw * 0.5, toe + bw * 0.55]];
+        for (let q = 0; q <= 6; q++) { const a = Math.PI + (q / 6) * Math.PI; pts.push([bx + Math.cos(a) * bw * 0.5, toe + bw * 0.55 + Math.sin(a) * bw * 0.6]); }
+        pts.push([bx + bw * 0.5, toe + bw * 0.55], [bx + bw * 0.45, h + 10]);
+        felt(pts, '#2a1c14', seed);
+        // laces across the instep
+        ctx.strokeStyle = CREAM; ctx.lineWidth = Math.max(1.5, m * 0.004);
+        for (let q = 0; q < 4; q++) { const y = toe + bw * (1.0 + q * 0.32); ctx.beginPath(); ctx.moveTo(bx - bw * 0.2, y); ctx.lineTo(bx + bw * 0.2, y + bw * 0.12); ctx.moveTo(bx + bw * 0.2, y); ctx.lineTo(bx - bw * 0.2, y + bw * 0.12); ctx.stroke(); }
+      };
+      const ph = Math.sin(walk * Math.PI);
+      boot(w * 0.4, Math.max(0, ph), 960);
+      boot(w * 0.6, Math.max(0, -ph), 970);
+      felt([[-10, h * 0.86], [w * 0.3, h * 0.82], [w * 0.5, h * 0.85], [w * 0.7, h * 0.81], [w + 10, h * 0.86], [w + 10, h + 10], [-10, h + 10]], '#1e1612', 980);
+      // the scabbard's tip swinging at the left
+      felt([[w * 0.2 + ph * m * 0.01, h + 10], [w * 0.215, h * 0.7], [w * 0.235 + ph * m * 0.01, h * 0.7], [w * 0.25, h + 10]], '#120d0a', 990, GOLD);
+      falling(10, 6, 1);
+    }
+
+    if (shot === 4) {
       // the SUV on a long road; trees roll by in layers
       sky('#5a3e56', '#f0a05a');
       const scroll = t * m * 0.18;
@@ -165,12 +197,25 @@ export default {
       falling(14, 3, 3);
     }
 
-    if (shot === 4) {
+    if (shot === 5) {
       // inside the cab: a stitched mirror; in it, the house's gold light, never getting smaller
       // through the windscreen: dusk road, trees going by
       sky('#5a3e56', '#e8945a');
       const scroll = t * m * 0.3;
-      felt([[w * 0.45, h * 0.5], [w * 0.55, h * 0.5], [w * 1.1, h], [-w * 0.1, h]], '#4a3e3a', 56, null);
+      // fields to the horizon on both sides, so the road lies flat instead of rising like a hill
+      rect(-10, h * 0.5, w + 20, h * 0.5 + 10, '#5a3c26', 55, null);
+      ctx.strokeStyle = 'rgba(255,244,224,0.5)';
+      ctx.lineWidth = 2;
+      ctx.beginPath(); ctx.moveTo(0, h * 0.5); ctx.lineTo(w, h * 0.5); ctx.stroke();
+      felt([[w * 0.485, h * 0.5], [w * 0.515, h * 0.5], [w * 1.25, h], [-w * 0.25, h]], '#3a3230', 56, null);
+      // centre dashes running towards the cab
+      ctx.fillStyle = CREAM;
+      for (let n = 0; n < 7; n++) {
+        const d0 = ((n / 7 + t * 0.6) % 1), d1 = Math.min(1, d0 + 0.05);
+        const y0 = h * 0.5 + d0 * d0 * h * 0.5, y1 = h * 0.5 + d1 * d1 * h * 0.5;
+        const w0 = m * 0.002 + d0 * d0 * m * 0.02, w1 = m * 0.002 + d1 * d1 * m * 0.02;
+        ctx.beginPath(); ctx.moveTo(w * 0.5 - w0, y0); ctx.lineTo(w * 0.5 + w0, y0); ctx.lineTo(w * 0.5 + w1, y1); ctx.lineTo(w * 0.5 - w1, y1); ctx.fill();
+      }
       for (let n = 0; n < 8; n++) {
         const d = ((n / 8 + scroll / (w * 2)) % 1), sc = 0.2 + d * 2.2;
         for (const side of [-1, 1]) {
@@ -197,21 +242,31 @@ export default {
       ctx.fillRect(mx - mw / 2, my, mw, mh);
       // the wheel, and the ronin's gloved hands on it
       ctx.strokeStyle = '#120d0a';
-      ctx.lineWidth = m * 0.035;
+      ctx.lineWidth = m * 0.05;
       ctx.beginPath();
-      ctx.arc(w * 0.32, h * 1.02, m * 0.22, Math.PI * 1.1, Math.PI * 1.9);
+      ctx.arc(w * 0.32, h * 1.12, m * 0.4, Math.PI * 1.1, Math.PI * 1.9);
       ctx.stroke();
-      ctx.fillStyle = CREAM;
-      for (const a of [1.25, 1.75]) {
-        ctx.beginPath();
-        ctx.arc(w * 0.32 + Math.cos(Math.PI * a) * m * 0.22, h * 1.02 + Math.sin(Math.PI * a) * m * 0.22, m * 0.022, 0, TAU);
-        ctx.fill();
+      // gloved hands gripping the rim: cloak sleeve, a glove, four finger bars wrapped over the wheel
+      for (const [a, side] of [[1.27, -1], [1.73, 1]]) {
+        const g2 = 1.8, hx = w * 0.32 + Math.cos(Math.PI * a) * m * 0.4, hy = h * 1.12 + Math.sin(Math.PI * a) * m * 0.4;
+        felt([[hx - side * m * g2 * 0.02, hy + m * g2 * 0.03], [hx + side * m * g2 * 0.03, hy + m * g2 * 0.02], [hx + side * m * g2 * 0.12, h + 10], [hx - side * m * g2 * 0.06, h + 10]], '#1e1612', 80 + side, null);
+        felt([[hx - m * g2 * 0.03, hy - m * g2 * 0.012], [hx + m * g2 * 0.03, hy - m * g2 * 0.012], [hx + m * g2 * 0.033, hy + m * g2 * 0.035], [hx - m * g2 * 0.033, hy + m * g2 * 0.035]], '#8a5a3a', 84 + side);
+        ctx.fillStyle = '#a06a44';
+        for (let f2 = 0; f2 < 4; f2++) {
+          ctx.beginPath();
+          ctx.ellipse(hx - m * g2 * 0.022 + f2 * m * g2 * 0.0147, hy - m * g2 * 0.016, m * g2 * 0.0075, m * g2 * 0.013, 0, 0, TAU);
+          ctx.fill();
+        }
+        ctx.strokeStyle = THREAD; ctx.lineWidth = 1;
+        for (let f2 = 1; f2 < 4; f2++) {
+          ctx.beginPath(); ctx.moveTo(hx - m * g2 * 0.0295 + f2 * m * g2 * 0.0147, hy - m * g2 * 0.026); ctx.lineTo(hx - m * g2 * 0.0295 + f2 * m * g2 * 0.0147, hy - m * g2 * 0.006); ctx.stroke();
+        }
       }
       falling(6, 4, 2);
       void beat;
     }
 
-    if (shot === 5) {
+    if (shot === 6) {
       // pulled over on the verge at night, sitting on the bumper, the gold light far off
       sky('#1e2440', '#4a3a5a');
       for (let n = 0; n < 40; n++) {
