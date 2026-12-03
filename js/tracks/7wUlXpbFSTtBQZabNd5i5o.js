@@ -1,18 +1,25 @@
-// Beam — a head full of sky, and one lit doorway inside it.
-//   1 deep space; a vast hollow shape of stars, far off   2 drifting closer; it breathes with the synth
-//   3 inside: stars all around, the door ahead   4 through the door; the stars spread into a sky
+// Beam — looking inward until you find the way out.
+// STYLE: luminous particle CG; nothing solid but the door and the one who walks to it.
+// STORY: a traveller lost inside their own head finds the single lit doorway and goes through.
+//   0 a hollow head of stars, far off (title)   1 inside it: a traveller, small under their own thoughts
+//   2 across the dark, one blue door            3 at the threshold
+//   4 through it                                5 outside: the head is one small constellation among the moons
+const MARKS = [0, 0.16, 0.34, 0.5, 0.66, 0.82];
+
 export default {
   kind: '3d',
   look: { fg: '#eaf8ff', accent: '#7fd8ff', scrim: '#06182a' },
   bloom: { strength: 0.7, radius: 0.6, threshold: 0.2 },
+  style: { overlay: '', type: 'caps' },
   acts: [
-    { at: 0.16, text: 'Some places you can only reach by looking inward.' },
-    { at: 0.34, text: 'Come closer. It is larger inside than it looks.' },
-    { at: 0.56, text: 'Every light in here is something you once paid attention to.' },
-    { at: 0.82, until: 0.97, text: 'There is always a door. Walk through it.' },
+    { at: 0.17, until: 0.33, text: 'Every light in here is something you once paid attention to.' },
+    { at: 0.35, until: 0.49, text: 'It is easy to wander in here for years.' },
+    { at: 0.51, until: 0.65, text: 'But there is always a door.' },
+    { at: 0.67, until: 0.8, text: 'Walk through it.' },
+    { at: 0.85, until: 0.96, text: 'From outside, it was only ever one small sky among others.' },
   ],
   setup({ THREE, kit }) {
-    const { rnd, smooth, lerp, TAU } = kit;
+    const { rnd, smooth, lerp, TAU, cut } = kit;
     const scene = new THREE.Scene();
     scene.background = new THREE.Color('#040b17');
     const camera = new THREE.PerspectiveCamera(58, 1, 0.1, 1400);
@@ -73,9 +80,17 @@ export default {
     const doorGlow = kit.glow(THREE, '#9fe8ff', 7);
     doorGlow.position.z = -0.3;
     const figure = kit.walker3d(THREE, 0x02060c);
-    figure.scale.setScalar(1.05);
-    figure.position.set(0, -1.9, 0.35);
-    scene.add(door, doorGlow, figure);
+    const skin = figure.children[0].material; // shared by hat, cloak and sword
+    const lit = new THREE.Color('#4fa9d6'), shade = new THREE.Color('#02060c');
+    const halo = kit.glow(THREE, '#7fd8ff', 3.2);
+    scene.add(door, doorGlow, figure, halo);
+    // a faint path of lights from the traveller to the door
+    const pathGeo = new THREE.BufferGeometry();
+    const pp = new Float32Array(40 * 3);
+    for (let i = 0; i < 40; i++) pp.set([Math.sin(i * 1.7) * 0.25, -1.9, 1.5 + i * 0.7], i * 3);
+    pathGeo.setAttribute('position', new THREE.BufferAttribute(pp, 3));
+    const path = new THREE.Points(pathGeo, new THREE.PointsMaterial({ color: '#9fe8ff', size: 0.22, map: dot, transparent: true, depthWrite: false }));
+    scene.add(path);
 
     const flash = new THREE.Mesh(new THREE.PlaneGeometry(4, 4), new THREE.MeshBasicMaterial({
       color: '#e9fbff', transparent: true, depthTest: false, opacity: 0,
@@ -88,16 +103,13 @@ export default {
       scene,
       camera,
       update({ t, p, beat, px, py }) {
-        const approach = smooth(0.08, 0.56, p);
-        const toDoor = smooth(0.6, 0.84, p);
-        const through = smooth(0.82, 0.86, p);
-        const after = smooth(0.84, 0.96, p);
-        const inside = smooth(0.4, 0.56, p);
+        const { i: shot, u } = cut(p, MARKS);
+        const out = shot === 5;
 
         const breathe = 1 + 0.015 * Math.sin(t * 0.6) + 0.012 * beat;
-        shell.scale.setScalar(lerp(1, 7, after) * breathe);
+        shell.scale.setScalar(breathe);
         shell.rotation.y = Math.sin(t * 0.05) * 0.08;
-        shellMat.size = (0.45 + 0.25 * inside) * (1 + 0.35 * beat);
+        shellMat.size = (shot === 0 ? 0.45 : out ? 0.9 : 0.7) * (1 + 0.35 * beat);
         for (let i = 0; i < N; i++) {
           const b = 0.45 + 0.4 * Math.sin(t * tw[i] + ph[i]) + 0.4 * beat * (i % 7 === 0);
           col[i * 3] = base[i * 3] * b;
@@ -107,14 +119,51 @@ export default {
         geo.attributes.color.needsUpdate = true;
         stars.rotation.y = t * 0.004;
 
-        door.material.opacity = frameMat.opacity = 1 - after;
-        doorGlow.material.opacity = (0.35 + 0.25 * beat) * (0.3 + 0.7 * inside) * (1 - after) * (1 - 0.6 * toDoor);
-        figure.visible = after < 0.5;
-        flash.material.opacity = Math.sin(through * Math.PI);
+        // where the traveller is in each shot
+        const step = Math.abs(Math.sin(t * 3)) * 0.06;
+        const fz = [40, lerp(24, 19, u), lerp(15, 11, u), lerp(3.2, 1.1, u), 0.4, lerp(196, 201, u)][shot];
+        figure.position.set(shot === 1 ? -0.6 : out ? 2.2 : 0, -1.9 + (shot === 3 || out ? step * 0.5 : step), fz);
+        figure.visible = shot !== 0 && shot !== 4;
+        skin.color.copy(shot === 3 ? shade : lit);
+        halo.position.set(figure.position.x, -0.9, fz - 0.2);
+        halo.visible = shot === 1 || shot === 2 || out;
+        halo.material.opacity = 0.25 + 0.1 * beat;
 
-        const z = lerp(lerp(150, 12, approach), 0.4, toDoor) - after * 6;
-        camera.position.set(px * 1.2 * (1 - toDoor), 0.2 - py * 0.8 * (1 - toDoor), z);
-        camera.lookAt(px * 10, -py * 6, z - 30);
+        door.visible = !out;
+        door.material.opacity = frameMat.opacity = 1;
+        doorGlow.visible = !out && shot !== 0;
+        doorGlow.scale.setScalar(shot === 2 ? 9 : 7);
+        doorGlow.material.opacity = (0.35 + 0.25 * beat) * (shot === 4 ? 0.4 : shot === 3 ? 0.55 : 1);
+        path.visible = shot === 2;
+        path.material.opacity = 0.35 + 0.3 * beat;
+        flash.material.opacity = shot === 4 ? smooth(0.45, 0.95, u) : out ? 1 - smooth(0, 0.3, u) : 0;
+
+        camera.fov = 58;
+        if (shot === 0) {
+          camera.position.set(px * 1.2, 0.2 - py * 0.8, lerp(150, 105, u));
+          camera.lookAt(0, 0, 0);
+        } else if (shot === 1) {
+          // low, behind the traveller, looking up into the vault of their own thoughts
+          camera.position.set(1.8 + px * 0.4, -1.4, fz + 5.5);
+          camera.lookAt(-0.4, 5 - py, fz - 12);
+        } else if (shot === 2) {
+          // high and wide: the door is a long way off, and it is the only one
+          camera.fov = 46;
+          camera.position.set(9 - u * 2, 7, 29);
+          camera.lookAt(0, -0.6, 4);
+        } else if (shot === 3) {
+          camera.position.set(1.5 - u * 0.5, -0.5, lerp(7.5, 5.2, u));
+          camera.lookAt(0, -0.1, 0);
+        } else if (shot === 4) {
+          camera.position.set(0, 0.1, lerp(4.5, 0.25, smooth(0, 1, u)));
+          camera.lookAt(0, 0, -30);
+        } else {
+          // outside, looking back past the traveller
+          camera.fov = 50;
+          camera.position.set(px * 0.6, -0.4, lerp(207, 213, u));
+          camera.lookAt(-6, 5, 0);
+        }
+        camera.updateProjectionMatrix();
       },
     };
   },

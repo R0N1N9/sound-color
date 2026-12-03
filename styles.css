@@ -489,7 +489,7 @@ body[data-fx="flash"] #fx::before {
   display: block;
   background: var(--noise);
   mix-blend-mode: overlay;
-  opacity: 0.32;
+  opacity: 0.2;
   animation: grain 0.4s steps(4) infinite;
 }
 
@@ -505,7 +505,7 @@ body[data-fx="super8"] #stage, body[data-fx="super8"] #stage3 { animation: weave
 
 /* flash: disposable camera; hard falloff from an on-camera flash */
 body[data-fx="flash"] #fx { background: radial-gradient(ellipse at 50% 45%, transparent 30%, rgb(0 0 0 / 0.75) 100%); }
-body[data-fx="flash"] #fx::before { opacity: 0.45; }
+body[data-fx="flash"] #fx::before { opacity: 0.25; }
 
 /* photocopy: toner noise and streaks */
 body[data-fx="photocopy"] #fx::before {
@@ -547,7 +547,7 @@ body[data-fx="vhs"] #fx::before {
   background: linear-gradient(transparent, rgb(255 255 255 / 0.09) 40%, rgb(255 255 255 / 0.02) 60%, transparent), var(--noise);
   background-blend-mode: screen;
   mix-blend-mode: screen;
-  opacity: 0.5;
+  opacity: 0.15;
   animation: tracking 7s linear infinite;
 }
 

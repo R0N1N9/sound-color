@@ -1,7 +1,12 @@
-// YEAH RIGHT — a hollow, numb night behind the party. Flash photos in a black
-// room that smear and decay, like a night remembered through a camera roll.
-//   1 the first flashes   2 they smear into each other   3 the camera roll scrolls by   4 one last flash; then only grain, and you
-import { rnd, clamp, mix, walker, TAU, smooth, lerp } from '../kit.js';
+// YEAH RIGHT — a loud night with nobody home behind the eyes.
+// STYLE: a roll from a disposable camera: flash stills, three frames a second,
+// an orange date stamp in the corner.
+// STORY: a night out as a roll of film. Everyone is in the pictures. The one
+// holding the camera is at the edge of every frame, then in none of them.
+//   0 the queue outside (title)    1 inside: the crowd under flash
+//   2 everyone poses; one stands at the edge   3 late: smears and afterimages
+//   4 the negatives on a lightbox  5 dawn outside; the camera turned around
+import { rnd, mix, walker, TAU, smooth, lerp, cut } from '../kit.js';
 
 function crowd(ctx, w, h, k, I, ox, sx, m) {
   const n = 3 + Math.floor(rnd(k, 1) * 4);
@@ -25,103 +30,223 @@ function crowd(ctx, w, h, k, I, ox, sx, m) {
   }
 }
 
+const MARKS = [0, 0.16, 0.34, 0.5, 0.66, 0.84];
+const CLOCK = ['22:41', '23:58', '01:26', '03:40', '', '05:52'];
+const DARK = '#0b0605';
+
 export default {
   kind: '2d',
-  look: { fg: '#f3e2dd', accent: '#d0b9b7', scrim: '#050604' },
+  look: { fg: '#f3e2dd', accent: '#ff9a3c', scrim: '#050604' },
+  style: { fps: 3, overlay: 'flash', grade: 'contrast(1.2) saturate(1.2)', type: 'caps' },
   acts: [
-    { at: 0.16, text: 'The flash goes off. Everyone looks happy.' },
-    { at: 0.34, text: 'Nights blur into the same night.' },
-    { at: 0.56, text: 'The camera roll remembers more than you do.' },
-    { at: 0.84, until: 0.97, text: 'When the flash fades, you are still here.' },
+    { at: 0.16, until: 0.33, text: 'Flash. Everybody is having the best night.' },
+    { at: 0.34, until: 0.49, text: 'Say it loud enough and it sounds true.' },
+    { at: 0.5, until: 0.65, text: 'Later, the nights run into each other.' },
+    { at: 0.66, until: 0.83, text: 'A whole roll. You are not in one frame.' },
+    { at: 0.85, until: 0.97, text: 'Morning. One exposure left. Turn it around.' },
   ],
-  draw(ctx, w, h, { t, p, beat, bar, px, py }) {
+  draw(ctx, w, h, { t, p }) {
     const m = Math.min(w, h);
-    const flashes = smooth(0.1, 0.16, p) * (1 - smooth(0.54, 0.58, p));
-    const smear = smooth(0.3, 0.45, p);
-    const roll = smooth(0.56, 0.62, p) * (1 - smooth(0.78, 0.82, p));
-    const last = smooth(0.82, 0.835, p) * (1 - smooth(0.84, 0.9, p));
-    const alone = smooth(0.86, 0.94, p);
+    const { i: shot, u } = cut(p, MARKS);
+    const fr = Math.round(t * 3);
+    const k = Math.floor(fr / 4) + shot * 31, ph = fr % 4; // a new still every four frames
+    const I = [1, 0.85, 0.72, 0.68][ph];
 
-    ctx.fillStyle = '#050604';
+    ctx.fillStyle = '#050403';
     ctx.fillRect(0, 0, w, h);
 
-    const period = p < 0.34 ? 4 : 2;
-    const k = Math.floor(bar / period), ph = (bar / period) % 1;
-    const I = Math.exp(-ph * 4.5) * flashes;
-    const ox = px * m * 0.04;
-
-    if (flashes > 0) {
-      const g = ctx.createRadialGradient(w * 0.55, h * 0.45, 0, w * 0.55, h * 0.45, m * 0.95);
-      g.addColorStop(0, `rgb(255 227 220 / ${I * 0.45})`);
-      g.addColorStop(1, 'rgb(255 227 220 / 0)');
+    // every still is hand-held: a little crooked, never framed the same twice
+    const held = (amt) => {
+      ctx.translate(w / 2, h / 2);
+      ctx.rotate((rnd(k, 90) - 0.5) * amt);
+      ctx.scale(1.12, 1.12);
+      ctx.translate(-w / 2 + (rnd(k, 91) - 0.5) * m * 0.08, -h / 2 + (rnd(k, 92) - 0.5) * m * 0.05);
+    };
+    // the flash hits whatever is close and dies a few steps in
+    const wall = (tone, cx = 0.5, cy = 0.45, r = 0.85) => {
+      const g = ctx.createRadialGradient(w * cx, h * cy, 0, w * cx, h * cy, m * r);
+      g.addColorStop(0, mix(tone, '#000000', 1 - I, 1));
+      g.addColorStop(1, '#040302');
       ctx.fillStyle = g;
-      ctx.fillRect(0, 0, w, h);
-      // afterimages: earlier flashes, dragged sideways and fading
-      for (let b = 3; b >= 1; b--) {
-        const a = smear * flashes * (0.55 - b * 0.14);
-        if (a <= 0) continue;
-        for (let s = 0; s < 4; s++) crowd(ctx, w, h, k - b, a * (1 - s * 0.22), ox + (b * 0.06 + s * 0.02) * w * (b % 2 ? 1 : -1), 1 + s * 0.25 * smear, m);
-      }
-      crowd(ctx, w, h, k, I, ox, 1, m);
-    }
+      ctx.fillRect(-w * 0.2, -h * 0.2, w * 1.4, h * 1.4);
+    };
 
-    // the camera roll
-    if (roll > 0) {
-      const sh = m * 0.38, fw = sh * 1.3, sy = h * 0.44 - sh / 2 + py * 10;
-      const off = t * fw * 0.4;
-      ctx.save();
-      ctx.globalAlpha = roll;
-      ctx.fillStyle = '#2b140b';
-      ctx.fillRect(0, sy - sh * 0.16, w, sh * 1.32);
-      for (let j = Math.floor(off / fw) - 1; j * fw - off < w + fw; j++) {
-        const x = j * fw - off;
-        ctx.save();
+    ctx.save();
+    if (shot === 0) {
+      // outside: a lit doorway, a queue, one more at the back
+      held(0.05);
+      wall('#2a2030', 0.5, 0.6, 0.8);
+      ctx.fillStyle = '#ff4f6e';
+      ctx.fillRect(w * 0.66, h * 0.2, w * 0.14, h * 0.5);
+      ctx.fillStyle = '#ffd9c8';
+      ctx.fillRect(w * 0.675, h * 0.225, w * 0.11, h * 0.475);
+      ctx.fillStyle = DARK;
+      ctx.fillRect(0, h * 0.7, w, h * 0.4);
+      for (let n = 0; n < 6; n++) {
+        const x = w * (0.62 - n * 0.075), s = m * (0.07 + rnd(n, 2) * 0.02);
+        ctx.fillStyle = mix('#5a4038', '#c7a79f', I * 0.6, 1);
         ctx.beginPath();
-        ctx.rect(x + fw * 0.05, sy, fw * 0.9, sh);
-        ctx.clip();
-        ctx.fillStyle = '#0a0605';
-        ctx.fillRect(x, sy, fw, sh);
-        ctx.translate(x + fw * 0.05, sy);
-        ctx.scale((fw * 0.9) / w, sh / h);
-        const Ij = 0.45 + 0.55 * rnd(j, 5) * (0.7 + 0.3 * beat);
-        const g = ctx.createRadialGradient(w * 0.55, h * 0.45, 0, w * 0.55, h * 0.45, m);
-        g.addColorStop(0, `rgb(255 227 220 / ${Ij * 0.4})`);
-        g.addColorStop(1, 'rgb(255 227 220 / 0)');
-        ctx.fillStyle = g;
-        ctx.fillRect(0, 0, w, h);
-        crowd(ctx, w, h, j + 100, Ij, 0, 1, m);
-        ctx.restore();
-        ctx.fillStyle = '#050302';
-        for (let s = 0; s < 6; s++) {
-          ctx.fillRect(x + fw * (0.08 + s * 0.15), sy - sh * 0.11, fw * 0.07, sh * 0.06);
-          ctx.fillRect(x + fw * (0.08 + s * 0.15), sy + sh * 1.05, fw * 0.07, sh * 0.06);
-        }
+        ctx.ellipse(x, h * 0.7 - s * 2.2, s * 0.32, s * 0.4, 0, 0, TAU);
+        ctx.fill();
+        ctx.fillStyle = mix('#1c1210', '#6a4a42', I * 0.5, 1);
+        ctx.fillRect(x - s * 0.45, h * 0.7 - s * 1.8, s * 0.9, s * 1.8);
       }
-      ctx.restore();
+      walker(ctx, w * (0.12 + 0.03 * Math.min(3, Math.floor(u * 4))), h * 0.7, m * 0.06, '#0d0808');
     }
 
-    if (alone > 0) {
-      const g = ctx.createRadialGradient(w * 0.66, h * 0.8, 0, w * 0.66, h * 0.8, m * 0.4);
-      g.addColorStop(0, `rgb(199 167 159 / ${alone * 0.18})`);
-      g.addColorStop(1, 'rgb(199 167 159 / 0)');
-      ctx.fillStyle = g;
-      ctx.fillRect(0, 0, w, h);
-      ctx.fillStyle = `rgb(208 185 183 / ${alone * 0.3})`;
-      ctx.fillRect(w * 0.4, h * 0.8, w * 0.5, 1);
-      ctx.globalAlpha = alone;
-      walker(ctx, w * 0.66, h * 0.8, m * 0.03, '#c7a79f');
+    if (shot === 1) {
+      // inside: faces, shoulders, the flash flattening all of it
+      held(0.12);
+      wall('#4a2f2a');
+      crowd(ctx, w, h, k, I, 0, 1, m);
+      crowd(ctx, w, h * 1.18, k + 500, I * 0.9, w * 0.05, 1.3, m * 1.3);
+      // the one holding the camera only ever catches their own shadow, or half a hat
+      const side = rnd(k, 5) < 0.5 ? -1 : 1;
+      walker(ctx, w * (0.5 + side * 0.4), h * 0.99, m * 0.14, '#1d1210');
+    }
+
+    if (shot === 2) {
+      // the group shot: arms up, all teeth; one figure a step outside it
+      held(0.07);
+      wall('#5a3a30', 0.45, 0.45, 0.9);
+      const n = 5;
+      for (let q = 0; q < n; q++) {
+        const x = w * (0.22 + q * 0.11), s = m * 0.13, y = h * 0.66 + (q % 2) * m * 0.03;
+        const up = rnd(k + q, 7) < 0.6;
+        ctx.strokeStyle = mix('#906559', '#f0d2c8', I * 0.7, 1);
+        ctx.lineWidth = s * 0.16;
+        ctx.lineCap = 'round';
+        for (const d of [-1, 1]) {
+          ctx.beginPath();
+          ctx.moveTo(x + d * s * 0.55, y - s * 0.25);
+          ctx.lineTo(x + d * s * (up ? 0.85 : 1.0), y - s * (up ? 1.7 + rnd(k + q, d + 3) * 0.3 : -0.5));
+          ctx.stroke();
+        }
+        ctx.fillStyle = ['#b8336a', '#2f6f9a', '#d9a23a', '#5a8a4a', '#8a4ab8'][q];
+        ctx.beginPath();
+        ctx.ellipse(x, y + s * 0.5, s * 0.7, s * 0.85, 0, Math.PI, TAU);
+        ctx.fill();
+        ctx.fillRect(x - s * 0.7, y + s * 0.45, s * 1.4, h);
+        ctx.fillStyle = mix('#c7a79f', '#fff1ec', I * 0.8, 1);
+        ctx.beginPath();
+        ctx.ellipse(x, y - s * 0.75, s * 0.4, s * 0.5, 0, 0, TAU);
+        ctx.fill();
+        ctx.fillStyle = '#fff';
+        ctx.fillRect(x - s * 0.16, y - s * 0.62, s * 0.32, s * 0.07);
+        // red-eye
+        ctx.fillStyle = '#ff2a1a';
+        for (const d of [-1, 1]) ctx.fillRect(x + d * s * 0.15 - s * 0.03, y - s * 0.86, s * 0.06, s * 0.06);
+      }
+      walker(ctx, w * 0.88, h * 0.86, m * 0.095, '#120b0a');
+    }
+
+    if (shot === 3) {
+      // too late in the night: the shutter drags, every face has three ghosts
+      held(0.3);
+      wall('#3a1f2a', 0.5, 0.5, 0.7);
+      for (let b = 3; b >= 0; b--) {
+        ctx.globalAlpha = 1;
+        for (let sm = 0; sm < 4; sm++) crowd(ctx, w, h, k - b, I * (0.6 - b * 0.12) * (1 - sm * 0.2), (b * 0.07 + sm * 0.03) * w * (b % 2 ? 1 : -1), 1 + sm * 0.35, m * 1.2);
+      }
+      // lights pulled into streaks
+      ctx.lineCap = 'round';
+      for (let n = 0; n < 7; n++) {
+        ctx.strokeStyle = ['rgb(255 80 110 / 0.7)', 'rgb(120 190 255 / 0.6)', 'rgb(255 200 90 / 0.7)'][n % 3];
+        ctx.lineWidth = m * 0.008;
+        const x = rnd(n, k) * w, y = rnd(n, k + 1) * h * 0.4;
+        ctx.beginPath();
+        ctx.moveTo(x, y);
+        ctx.bezierCurveTo(x + m * 0.1, y + m * 0.05, x + m * 0.05, y + m * 0.12, x + m * 0.22 * (rnd(n, k + 2) - 0.3), y + m * 0.1);
+        ctx.stroke();
+      }
+      ctx.globalAlpha = 0.75;
+      walker(ctx, w * 0.14, h * 0.98, m * 0.15, '#120a0c');
       ctx.globalAlpha = 1;
     }
-    if (last > 0) {
-      ctx.fillStyle = `rgb(255 240 236 / ${last})`;
+
+    if (shot === 4) {
+      // the negatives on a lightbox, sliding past; a grease pencil hunts for one face
+      ctx.fillStyle = '#e9efe9';
+      ctx.fillRect(0, 0, w, h);
+      const sh = m * 0.42, fw = sh * 1.35, sy = h * 0.5 - sh / 2, off = u * fw * 2.6;
+      ctx.fillStyle = '#5a2c12';
+      ctx.fillRect(0, sy - sh * 0.17, w, sh * 1.34);
+      for (let q = Math.floor(off / fw) - 1; q * fw - off < w + fw; q++) {
+        const x = q * fw - off;
+        ctx.save();
+        ctx.beginPath();
+        ctx.rect(x + fw * 0.04, sy, fw * 0.92, sh);
+        ctx.clip();
+        // negative: the dark room prints pale orange, the lit faces print dark
+        ctx.fillStyle = '#d98a4a';
+        ctx.fillRect(x, sy, fw, sh);
+        ctx.translate(x + fw * 0.04, sy);
+        ctx.scale((fw * 0.92) / w, sh / h);
+        ctx.globalCompositeOperation = 'difference';
+        crowd(ctx, w, h, q + 100, 0.8, 0, 1, m);
+        ctx.restore();
+        ctx.fillStyle = '#e9efe9';
+        for (let n = 0; n < 7; n++) {
+          ctx.fillRect(x + fw * (0.05 + n * 0.135), sy - sh * 0.12, fw * 0.07, sh * 0.065);
+          ctx.fillRect(x + fw * (0.05 + n * 0.135), sy + sh * 1.055, fw * 0.07, sh * 0.065);
+        }
+        // circled in red: the place in each frame where they should have been
+        ctx.strokeStyle = '#d6201a';
+        ctx.lineWidth = m * 0.007;
+        ctx.beginPath();
+        ctx.ellipse(x + fw * (rnd(q, 3) < 0.5 ? 0.14 : 0.86), sy + sh * 0.66, sh * 0.13 + (ph % 2) * 1.5, sh * 0.2, 0.2, 0, TAU);
+        ctx.stroke();
+        ctx.fillStyle = '#d6201a';
+        ctx.font = `700 ${sh * 0.13}px "Familjen Grotesk", Arial, sans-serif`;
+        ctx.fillText('?', x + fw * (rnd(q, 3) < 0.5 ? 0.11 : 0.83), sy + sh * 0.71);
+      }
+    }
+
+    if (shot === 5) {
+      // outside, first light. Arm out, lens turned around: finally in the picture
+      held(0.04);
+      const sky = ctx.createLinearGradient(0, 0, 0, h * 0.75);
+      sky.addColorStop(0, '#6f86a8');
+      sky.addColorStop(0.7, '#e7b9a4');
+      sky.addColorStop(1, '#f6dcae');
+      ctx.fillStyle = sky;
+      ctx.fillRect(-w * 0.2, -h * 0.2, w * 1.4, h * 1.2);
+      ctx.fillStyle = '#2b2a33';
+      for (let n = 0; n < 14; n++) ctx.fillRect(w * (-0.1 + n * 0.09), h * (0.62 - rnd(n, 4) * 0.14), w * 0.08, h * 0.5);
+      ctx.fillStyle = '#17161c';
+      ctx.fillRect(-w * 0.2, h * 0.74, w * 1.4, h * 0.5);
+      const close = lerp(0.2, 0.27, Math.min(1, Math.floor(u * 4) / 3));
+      // the arm reaching for the lens
+      ctx.strokeStyle = '#141015';
+      ctx.lineWidth = m * 0.07;
+      ctx.lineCap = 'round';
+      ctx.beginPath();
+      ctx.moveTo(w * 0.5, h * 0.7);
+      ctx.lineTo(w * 0.95, h * 1.1);
+      ctx.stroke();
+      walker(ctx, w * 0.46, h * 0.99, m * close * 0.95, '#141015');
+      // the flash still goes off, with nobody else left to catch
+      ctx.fillStyle = `rgb(255 244 235 / ${ph === 0 ? 0.3 : 0})`;
+      ctx.fillRect(-w, -h, w * 3, h * 3);
+    }
+    ctx.restore();
+
+    // the flash itself: the first frame of every still burns
+    if (shot >= 1 && shot <= 3 && ph === 0) {
+      ctx.fillStyle = 'rgb(255 244 235 / 0.42)';
       ctx.fillRect(0, 0, w, h);
     }
 
-    // film grain over everything
-    const seed = Math.floor(t * 24);
-    for (let i = 0; i < 1500; i++) {
-      ctx.fillStyle = rnd(i, seed) > 0.5 ? `rgb(255 235 230 / ${0.03 + 0.07 * rnd(i, seed + 1)})` : 'rgb(0 0 0 / 0.18)';
-      ctx.fillRect(rnd(i, seed + 2) * w, rnd(i, seed + 3) * h, 1.6, 1.6);
+    // date stamp, burnt in bottom right
+    if (CLOCK[shot]) {
+      ctx.font = `700 ${m * 0.04}px ui-monospace, Menlo, Consolas, monospace`;
+      ctx.textAlign = 'right';
+      ctx.shadowColor = '#ff5a00';
+      ctx.shadowBlur = m * 0.015;
+      ctx.fillStyle = '#ffa23c';
+      ctx.fillText(`'03  7 19   ${CLOCK[shot]}`, w * 0.95, h * 0.82);
+      ctx.shadowBlur = 0;
+      ctx.textAlign = 'left';
     }
   },
 };

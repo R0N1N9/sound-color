@@ -1,19 +1,25 @@
-// Redbone — paranoid, simmering suspicion: you feel it before you see it.
-// A feathered ring of blue lights turning in the dark, and an eye at its centre.
-//   1 a faint ring of beads   2 they grow into feathers; light runs around the rings
-//   3 the eye opens, wider each bar, and follows you   4 pulled back: more rings, wider awareness
+// Redbone — unease, and the decision to keep your eyes open.
+// STYLE: featherwork on black velvet, glowing; twelve frames a second.
+// STORY: someone dozing by an ember wakes to the feeling of being circled, and chooses to keep watch.
+//   0 a faint ring in the dark (title)     1 a figure dozing by an ember
+//   2 the feathers wake around them        3 the eye opens and follows a shadow circling the sleeper
+//   4 the figure stands                    5 pulled back: the watch is kept
+const MARKS = [0, 0.16, 0.34, 0.52, 0.68, 0.84];
+
 export default {
   kind: '3d',
   look: { fg: '#e6f4ff', accent: '#52b4e0', scrim: '#060912' },
-  bloom: { strength: 1.0, radius: 0.55, threshold: 0.15 },
+  bloom: { strength: 0.75, radius: 0.55, threshold: 0.15 },
+  style: { fps: 12, overlay: 'grain', grade: 'saturate(1.25)', type: 'serif' },
   acts: [
-    { at: 0.16, text: 'Something is off. You feel it before you see it.' },
-    { at: 0.34, text: 'Stay awake. Learn how the room usually feels.' },
-    { at: 0.56, text: 'Watch for what does not belong.' },
-    { at: 0.82, until: 0.97, text: 'Once you have seen it, you cannot close your eyes again.' },
+    { at: 0.17, until: 0.33, text: 'It was warm, and it was late, and it was easy to drift.' },
+    { at: 0.35, until: 0.51, text: 'Something is off. You feel it before you see it.' },
+    { at: 0.53, until: 0.67, text: 'Something has been circling for a while.' },
+    { at: 0.69, until: 0.83, text: 'So get up. Learn how the room usually feels.' },
+    { at: 0.85, until: 0.96, text: 'Once you have seen it, you do not close your eyes again.' },
   ],
   setup({ THREE, kit }) {
-    const { rnd, smooth, lerp, clamp, TAU } = kit;
+    const { rnd, smooth, lerp, clamp, TAU, cut } = kit;
     const scene = new THREE.Scene();
     scene.background = new THREE.Color('#05070f');
     const camera = new THREE.PerspectiveCamera(55, 1, 0.1, 200);
@@ -48,6 +54,15 @@ export default {
     const dust = new THREE.Points(dg, new THREE.PointsMaterial({ color: '#3995cc', size: 0.15, map: dot, transparent: true, opacity: 0.5, depthWrite: false }));
     scene.add(dust);
 
+    // the sleeper, their ember, and the thing that circles
+    const FX = 0, FY = -3.1, FZ = 5;
+    const figure = kit.walker3d(THREE, 0x8a3c22);
+    const ember = kit.glow(THREE, '#ff8a4a', 1.6);
+    ember.position.set(FX + 0.9, FY + 0.15, FZ + 0.2);
+    const shadow = kit.walker3d(THREE, 0x8a1030);
+    const menace = kit.glow(THREE, '#ff2a4a', 2.4);
+    scene.add(figure, ember, shadow, menace);
+
     function drawEye(open, lookX, lookY, beat) {
       ex.clearRect(0, 0, 512, 256);
       ex.lineWidth = 5;
@@ -64,8 +79,8 @@ export default {
       ex.save();
       ex.clip();
       const s = ex.createRadialGradient(256, 128, 10, 256, 128, 260);
-      s.addColorStop(0, '#dcefff');
-      s.addColorStop(1, '#5e7fa3');
+      s.addColorStop(0, '#8fb4d2');
+      s.addColorStop(1, '#2b4566');
       ex.fillStyle = s;
       ex.fillRect(0, 0, 512, 256);
       const ix = 256 + lookX * 90, iy = 128 + lookY * 36;
@@ -94,11 +109,13 @@ export default {
       scene,
       camera,
       update({ t, p, beat, bar, px, py }) {
-        const grow = smooth(0.28, 0.44, p);
-        const wide = smooth(0.8, 0.98, p);
+        const { i: shot, u } = cut(p, MARKS);
+        const grow = shot < 2 ? 0 : shot === 2 ? smooth(0.05, 0.7, u) : 1;
         let i = 0;
         RINGS.forEach(([r, n], k) => {
-          const show = k < 4 ? smooth(0.12 + k * 0.05, 0.2 + k * 0.05, p) : smooth(0.8 + (k - 4) * 0.04, 0.86 + (k - 4) * 0.04, p);
+          const show = k < 2 ? (shot === 0 ? smooth(k * 0.3, 0.5 + k * 0.3, u) : 1)
+            : k < 4 ? (shot < 2 ? 0 : shot === 2 ? smooth((k - 2) * 0.2, 0.3 + (k - 2) * 0.2, u) : 1)
+              : shot === 5 ? smooth((k - 4) * 0.22, 0.3 + (k - 4) * 0.22, u) : 0;
           const dir = k % 2 ? 1 : -1;
           const spin = t * 0.04 * dir;
           const head = (bar / 8) * TAU * dir;
@@ -111,7 +128,7 @@ export default {
             dummy.updateMatrix();
             mesh.setMatrixAt(i, dummy.matrix);
             const dd = ((((a - head) * dir) % TAU) + TAU) % TAU;
-            const lit = 0.15 + 0.85 * Math.exp(-dd * 2.2) * grow + 0.2 * beat;
+            const lit = (shot === 1 ? 0.05 : 0.15) + 0.85 * Math.exp(-dd * 2.2) * grow + 0.2 * beat * (shot === 1 ? 0.3 : 1);
             c.copy(dark).lerp(mid, clamp(lit * 1.5)).lerp(blue, clamp(lit * 1.5 - 0.5)).lerp(ice, clamp(lit * 2 - 1.4));
             mesh.setColorAt(i, c);
           }
@@ -119,18 +136,59 @@ export default {
         mesh.instanceMatrix.needsUpdate = true;
         mesh.instanceColor.needsUpdate = true;
 
+        // the shadow circles the sleeper; it backs away once they stand
+        const oa = t * 0.9;
+        const orad = shot === 3 ? 2.4 : shot === 4 ? lerp(2.4, 6, smooth(0.3, 1, u)) : 7;
+        const sx = FX + Math.cos(oa) * orad, sz = FZ + Math.sin(oa) * orad * 0.6;
+        shadow.visible = menace.visible = shot === 3 || shot === 4;
+        shadow.position.set(sx, FY, sz);
+        shadow.scale.set(1, 1.25, 1);
+        menace.position.set(sx, FY + 1, sz - 0.2);
+        menace.material.opacity = 0.12 + 0.1 * beat;
+
+        // the sleeper: slumped, then upright
+        const up = shot < 4 ? 0 : shot === 4 ? smooth(0.1, 0.6, u) : 1;
+        figure.position.set(FX, FY, FZ);
+        figure.scale.set(1, lerp(0.6, 1, up), 1);
+        figure.rotation.z = lerp(0.22, 0, up) + (up ? 0 : Math.sin(t * 0.8) * 0.02);
+        figure.visible = ember.visible = shot > 0;
+        ember.material.opacity = 0.35 + 0.2 * Math.sin(t * 3.1) * Math.sin(t * 1.3) + 0.15 * beat;
+
         const m16 = bar % 16;
-        const blink = m16 < 0.35 ? Math.sin((m16 / 0.35) * Math.PI) : 0;
-        const open = smooth(0.48, 0.76, p) * (1 - blink) * (1 - 0.15 * Math.max(0, 1 - (bar % 1) * 4));
-        drawEye(open, px, py, beat);
+        const blink = shot === 5 && m16 < 0.35 ? Math.sin((m16 / 0.35) * Math.PI) : 0;
+        const open = (shot < 3 ? 0 : shot === 3 ? smooth(0.05, 0.5, u) : 1) * (1 - blink) * (1 - 0.15 * Math.max(0, 1 - (bar % 1) * 4));
+        const tracking = shot === 3 || shot === 4;
+        drawEye(open, tracking ? clamp((sx - FX) / 2.6, -1, 1) : px, tracking ? 0.9 : shot === 5 ? 0.7 : py, beat);
         etex.needsUpdate = true;
-        eye.material.opacity = smooth(0.3, 0.42, p);
-        eye.scale.setScalar(lerp(0.8, 1.15, smooth(0.5, 0.78, p)));
+        eye.material.opacity = shot < 2 ? 0 : shot === 2 ? smooth(0.6, 1, u) : 1;
+        eye.scale.setScalar(shot === 3 ? lerp(0.85, 1.15, u) : 1.15);
         dust.rotation.z = t * 0.01;
 
-        const z = lerp(lerp(17, 12.5, smooth(0.1, 0.7, p)), 34, wide);
-        camera.position.set(px * 1.6 + Math.sin(t * 0.2) * 0.3, -py * 1.2, z);
-        camera.lookAt(0, 0, 0);
+        camera.fov = 55;
+        if (shot === 0) {
+          camera.position.set(px * 1.6, -py * 1.2, 17);
+          camera.lookAt(0, 0, 0);
+        } else if (shot === 1) {
+          // close and low: only the ember lights them
+          camera.fov = 38;
+          camera.position.set(2.6 - u * 0.6, FY + 0.9, FZ + 6);
+          camera.lookAt(FX + 0.3, FY + 0.8, FZ);
+        } else if (shot === 2) {
+          camera.position.set(Math.sin(t * 0.2) * 0.3, -0.6, lerp(18, 15.5, u));
+          camera.lookAt(0, -0.4, 0);
+        } else if (shot === 3) {
+          camera.position.set(Math.sin(t * 0.2) * 0.3, -1.2, lerp(13.5, 12, u));
+          camera.lookAt(0, -1, 0);
+        } else if (shot === 4) {
+          // from the floor, looking up past the figure at the eye
+          camera.fov = 50;
+          camera.position.set(-2.6, FY + 0.3, FZ + 6.5);
+          camera.lookAt(FX + 0.3, FY + 2.1, FZ - 2);
+        } else {
+          camera.position.set(Math.sin(t * 0.2) * 0.3, -0.5, lerp(15, 34, smooth(0, 1, u)));
+          camera.lookAt(0, -0.3, 0);
+        }
+        camera.updateProjectionMatrix();
       },
     };
   },
