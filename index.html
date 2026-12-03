@@ -23,6 +23,7 @@
   </div>
   <p id="caption" aria-live="polite"></p>
   <button id="open-list" class="go quiet" type="button">All tracks</button>
+  <div id="vignette" aria-hidden="true"></div>
   <dialog id="list" aria-label="All tracks">
     <form method="dialog"><button class="go quiet" type="submit">Close</button></form>
     <ol id="list-items"></ol>
@@ -33,8 +34,13 @@
       <p class="kanji" aria-hidden="true">浪人</p>
       <div class="intro-text">
         <h1 id="title">Rōnin</h1>
-        <p class="lede">A walk through the songs that matter to me. Each track is its own world. Scroll to travel, and play a track to hear the world it came from.</p>
-        <button class="go" id="begin" type="button">Begin the walk</button>
+        <p class="lede">A walk through the songs that matter to me. Press begin and each song carries you through its own world. Scroll whenever you want to set your own pace.</p>
+        <p class="intro-actions">
+          <button class="go" id="begin-music" type="button">Begin</button>
+          <button class="go quiet" id="vr" type="button" hidden>Begin in VR</button>
+        </p>
+        <p class="hint"><button class="plain" id="begin" type="button">Or walk it in silence</button></p>
+        <p class="hint" id="vr-hint" hidden>In the headset, the trigger skips to the next track and the grip goes back.</p>
       </div>
     </header>
     <!-- chapters are built from data/playlist.json -->

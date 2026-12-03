@@ -11,6 +11,16 @@ Any static file server works:
 npx serve .
 ```
 
+## Ways in
+
+- **Begin** fills the screen, starts the first song and lets the music carry
+  the viewer from track to track. Controls fade until the mouse moves.
+  Scrolling takes over at any time.
+- **On a phone**, tilting the device looks around.
+- **Begin in VR** appears in headset browsers (WebXR). 3D films surround the
+  viewer; 2D films play on a tall curved screen. Trigger = next track, grip =
+  previous.
+
 ## How it stays current
 
 `data/playlist.json` is the track list. The "Sync playlist" GitHub Action

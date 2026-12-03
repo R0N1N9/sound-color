@@ -140,7 +140,35 @@ addEventListener('pointermove', (e) => {
 }, { passive: true });
 // deep links such as #track-31 land after the chapters exist
 if (location.hash) document.getElementById(location.hash.slice(1))?.scrollIntoView();
-$('#begin').addEventListener('click', () => goTo(1));
+$('#begin').addEventListener('click', () => { tilt(); goTo(1); });
+$('#begin-music').addEventListener('click', () => {
+  tilt();
+  // fill the screen; Esc leaves it
+  document.documentElement.requestFullscreen?.().catch(() => {});
+  goTo(1);
+  play(0);
+});
+
+// on a phone, tilting the device looks around instead of a pointer
+let tilting = false;
+async function tilt() {
+  if (tilting || !matchMedia('(pointer: coarse)').matches || !window.DeviceOrientationEvent) return;
+  try {
+    if (DeviceOrientationEvent.requestPermission && (await DeviceOrientationEvent.requestPermission()) !== 'granted') return;
+  } catch { return; }
+  tilting = true;
+  addEventListener('deviceorientation', (e) => {
+    if (e.gamma == null) return;
+    aim.x = clamp(e.gamma / 28, -1, 1);
+    aim.y = clamp((e.beta - 50) / 28, -1, 1);
+  });
+}
+
+// controls step back while nothing is being touched
+let awake = 0;
+for (const type of ['pointermove', 'pointerdown', 'keydown', 'wheel', 'touchstart']) {
+  addEventListener(type, () => { awake = performance.now(); document.body.classList.remove('idle'); }, { passive: true });
+}
 $('#again').addEventListener('click', () => goTo(0));
 
 // ---------- the road ----------
@@ -261,6 +289,7 @@ function resize() {
   H = innerHeight;
   canvas.width = W * dpr;
   canvas.height = H * dpr;
+  if (renderer?.xr.isPresenting) return; // the headset owns the size
   renderer?.setPixelRatio(dpr);
   renderer?.setSize(W, H, false);
   post?.composer.setSize(W, H);
@@ -277,6 +306,20 @@ async function prepare(i) {
     const mod = (await import(`./tracks/${s.id}.js`)).default;
     if (mod.kind === '3d') {
       if (threeFailed) return;
+      await ensureThree();
+    }
+    s.mod = mod;
+    s.el.classList.remove('light');
+    paintLook(s.el, mod.look);
+    if (i === current) paintChrome();
+  } catch (err) {
+    // no WebGL, or the scene failed to load: the automatic world stays
+    if (!renderer) threeFailed = true;
+    console.warn('Scene unavailable for', s.label, err);
+  }
+}
+
+async function ensureThree() {
       THREE ||= await import('../vendor/three.module.min.js');
       if (!renderer) {
         const [{ EffectComposer }, { RenderPass }, { UnrealBloomPass }, { OutputPass }] = await Promise.all([
@@ -293,19 +336,116 @@ async function prepare(i) {
         composer.addPass(bloom);
         composer.addPass(new OutputPass());
         post = { composer, render, bloom };
+        renderer.xr.enabled = true;
         resize();
       }
-    }
-    s.mod = mod;
-    s.el.classList.remove('light');
-    paintLook(s.el, mod.look);
-    if (i === current) paintChrome();
+}
+
+// ---------- VR ----------
+// 3D films surround the viewer. 2D films and automatic worlds play on a tall
+// curved screen that wraps most of the way around. The headset does the
+// looking; the song (or a steady walk, in silence) does the travelling.
+
+let vr = null;
+const inVR = () => !!renderer?.xr.isPresenting;
+
+function buildVR() {
+  const tex = new THREE.CanvasTexture(canvas);
+  tex.colorSpace = THREE.SRGBColorSpace;
+  tex.wrapS = THREE.RepeatWrapping;
+  tex.repeat.x = -1; // seen from inside the cylinder
+  const arc = 2.9, radius = 7;
+  const screen = new THREE.Mesh(
+    new THREE.CylinderGeometry(radius, radius, (radius * arc * H) / W, 72, 1, true, Math.PI - arc / 2, arc),
+    new THREE.MeshBasicMaterial({ map: tex, side: THREE.BackSide }),
+  );
+  const scene = new THREE.Scene();
+  scene.background = new THREE.Color('#000000');
+  const rig = new THREE.Group();
+  const camera = new THREE.PerspectiveCamera(70, 1, 0.05, 100);
+  rig.add(camera);
+  scene.add(screen, rig);
+
+  // captions and titles float in front of the viewer
+  const c = document.createElement('canvas');
+  c.width = 1280;
+  c.height = 384;
+  const hudTex = new THREE.CanvasTexture(c);
+  hudTex.colorSpace = THREE.SRGBColorSpace;
+  const hud = new THREE.Sprite(new THREE.SpriteMaterial({ map: hudTex, transparent: true, depthTest: false, fog: false }));
+  hud.scale.set(2.4, 0.72, 1);
+  hud.position.set(0, -0.62, -2.4);
+  hud.renderOrder = 999;
+
+  for (const i of [0, 1]) {
+    const hand = renderer.xr.getController(i);
+    hand.addEventListener('select', () => hop(1));
+    hand.addEventListener('squeeze', () => hop(-1));
+  }
+  return { tex, scene, rig, camera, hud, hudTex, hudCanvas: c, text: null, last: 0, dir: new THREE.Vector3() };
+}
+
+function hop(by) {
+  const to = stops[clamp(current + by, 0, N - 1)].el;
+  handsOn = performance.now();
+  scrollTo(0, to.offsetTop + to.offsetHeight * 0.02 - innerHeight / 2);
+}
+
+function hudWrite(text, sub, color) {
+  if (vr.text === text + sub) return;
+  vr.text = text + sub;
+  const c = vr.hudCanvas, x = c.getContext('2d');
+  x.clearRect(0, 0, c.width, c.height);
+  x.textAlign = 'center';
+  x.fillStyle = color;
+  x.shadowColor = 'rgba(0,0,0,0.9)';
+  x.shadowBlur = 18;
+  x.font = '500 64px "Shippori Mincho", Georgia, serif';
+  const words = text.split(' '), lines = [''];
+  for (const w of words) {
+    if (x.measureText(lines.at(-1) + ' ' + w).width > c.width - 80 && lines.at(-1)) lines.push(w);
+    else lines[lines.length - 1] = (lines.at(-1) + ' ' + w).trim();
+  }
+  lines.slice(0, 3).forEach((l, i) => x.fillText(l, c.width / 2, 90 + i * 78));
+  if (sub) {
+    x.font = '400 40px "Familjen Grotesk", Arial, sans-serif';
+    x.fillText(sub, c.width / 2, 90 + Math.min(lines.length, 3) * 78);
+  }
+  vr.hudTex.needsUpdate = true;
+}
+
+async function enterVR() {
+  try {
+    await ensureThree();
+    vr ||= buildVR();
+    // start the music from this tap; a headset cannot press Play later
+    const tr = Math.max(0, stops[current].track);
+    if (!playing) play(tr);
+    if (stops[current].track < 0) hop(1);
+    const session = await navigator.xr.requestSession('immersive-vr', { optionalFeatures: ['local-floor'] });
+    renderer.xr.setReferenceSpaceType('local');
+    await renderer.xr.setSession(session);
+    renderer.setAnimationLoop((now) => {
+      try { step(now); } catch (err) { console.warn(err); }
+    });
+    session.addEventListener('end', () => {
+      renderer.setAnimationLoop(null);
+      resize();
+      requestAnimationFrame(frame);
+    });
   } catch (err) {
-    // no WebGL, or the scene failed to load: the automatic world stays
-    if (!renderer) threeFailed = true;
-    console.warn('Scene unavailable for', s.label, err);
+    console.warn('VR unavailable', err);
+    $('#vr-hint').hidden = false;
+    $('#vr-hint').textContent = 'VR could not start on this device. Open this page in a headset browser and try again.';
   }
 }
+
+navigator.xr?.isSessionSupported('immersive-vr').then((ok) => {
+  if (!ok) return;
+  $('#vr').hidden = false;
+  $('#vr-hint').hidden = false;
+  $('#vr').addEventListener('click', enterVR);
+}).catch(() => {});
 
 function release(s) {
   s.live.scene.traverse((o) => {
@@ -338,7 +478,7 @@ function frame(now) {
   } catch (err) {
     console.warn(err);
   }
-  requestAnimationFrame(frame);
+  if (!inVR()) requestAnimationFrame(frame);
 }
 
 function step(now) {
@@ -405,15 +545,53 @@ function step(now) {
     if (Math.abs(want - scrollY) > 1) scrollTo(0, scrollY + (want - scrollY) * 0.05);
   }
 
+  // controls step back while the music is carrying the viewer
+  if ((playing || document.fullscreenElement) && now - awake > 3500) document.body.classList.add('idle');
+
+  const headset = inVR();
+  if (headset) {
+    // in silence, walk at a steady pace; a film takes about ninety seconds
+    const dt = Math.min(0.1, (now - (vr.last || now)) / 1000);
+    vr.last = now;
+    if (!(playing && s.track === loaded) && now - handsOn > 1500) {
+      scrollTo(0, scrollY + (s.el.offsetHeight / (acts ? 90 : 25)) * dt);
+    }
+    const look = lookOf(s);
+    if (line) hudWrite(line, '', look.fg);
+    else if (s.title && p < 0.14) hudWrite(s.title, tracks[s.track].artist, look.fg);
+    else hudWrite('', '', look.fg);
+  }
+
   const is3d = s.mod?.kind === '3d';
-  canvas3.style.visibility = is3d ? 'visible' : 'hidden';
+  canvas3.style.visibility = is3d || headset ? 'visible' : 'hidden';
   if (is3d) {
     s.live ||= s.mod.setup({ THREE, kit });
-    s.live.camera.aspect = W / H;
-    s.live.camera.updateProjectionMatrix();
+    const cam = s.live.camera;
+    if (!s.live.rig) {
+      // the camera rides in a rig: scenes steer the rig, a headset turns the head
+      s.live.rig = new THREE.Group();
+      s.live.scene.add(s.live.rig);
+      s.live.rig.add(cam);
+    }
+    const rig = s.live.rig;
+    rig.position.set(0, 0, 0);
+    rig.rotation.set(0, 0, 0);
+    if (!headset) {
+      cam.aspect = W / H;
+      cam.updateProjectionMatrix();
+    }
     s.live.update(f);
     const b = s.mod.bloom;
-    if (b) {
+    if (headset) {
+      cam.updateWorldMatrix(true, false);
+      cam.getWorldDirection(vr.dir);
+      rig.position.copy(cam.position);
+      rig.rotation.set(0, Math.atan2(-vr.dir.x, -vr.dir.z), 0);
+      cam.position.set(0, 0, 0);
+      cam.quaternion.identity();
+      rig.add(vr.hud);
+      renderer.render(s.live.scene, cam);
+    } else if (b) {
       post.render.scene = s.live.scene;
       post.render.camera = s.live.camera;
       post.bloom.strength = b.strength * (1 + 0.25 * beat);
@@ -428,6 +606,11 @@ function step(now) {
     ctx.globalAlpha = 1;
     ctx.globalCompositeOperation = 'source-over';
     (s.mod?.draw || s.scene)(ctx, W, H, f);
+    if (headset) {
+      vr.tex.needsUpdate = true;
+      vr.rig.add(vr.hud);
+      renderer.render(vr.scene, vr.camera);
+    }
   }
 
   // dip to black between worlds, like the cut between two short films

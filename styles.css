@@ -365,3 +365,39 @@ h2 { font-size: clamp(2.6rem, 7.5vw, 5.75rem); }
 @media (prefers-reduced-motion: reduce) {
   #caption { transition: none; }
 }
+
+/* ---------- immersion ---------- */
+
+.intro-actions { display: flex; flex-wrap: wrap; gap: 0.75rem; margin: 0; }
+.hint { margin: 0.9rem 0 0; font-size: 0.9375rem; opacity: 0.75; max-width: 30rem; }
+
+#vignette {
+  position: fixed;
+  inset: 0;
+  z-index: 0;
+  pointer-events: none;
+  background: radial-gradient(ellipse at 50% 50%, transparent 55%, rgb(0 0 0 / 0.5) 100%);
+}
+
+.plain {
+  padding: 0;
+  font: inherit;
+  color: inherit;
+  background: none;
+  border: 0;
+  text-decoration: underline;
+  text-underline-offset: 0.2em;
+  cursor: pointer;
+}
+
+/* while the music carries you, the controls step back until you move */
+#rail, #now, #open-list, #dock { transition: opacity 0.6s ease; }
+body.idle { cursor: none; }
+body.idle #rail,
+body.idle #now:not(:focus-within),
+body.idle #open-list:not(:focus-visible),
+body.idle #dock:not(:focus-within) { opacity: 0; }
+
+@media (prefers-reduced-motion: reduce) {
+  #rail, #now, #open-list, #dock { transition: none; }
+}
