@@ -4,7 +4,7 @@
 // STORY: the ronin parks the SUV in a seaside town with nowhere to be,
 // drinks a coffee too slowly, wanders the sea wall, dances for no one on the
 // promenade, and ends lying on the hood watching the water.
-//   0 the town from the hill (title)     1 the SUV pulls up on the front
+//   0 the town from the hill (title)     1 behind the wheel (POV), then the SUV pulls up
 //   2 a café table, the cup, the street   3 the sea wall, walking, jump cuts
 //   4 the promenade: a dance for no one   5 on the hood, the sea, the end card
 import { rnd, walker, suv, dancer, smooth, lerp, cut, TAU } from '../kit.js';
@@ -70,7 +70,59 @@ export default {
       }
     }
 
-    if (shot === 1) {
+    if (shot === 1 && u < 0.45) {
+      // through the ronin's own eyes: the windscreen, the wheel, the sea coming up
+      sky();
+      const near = u / 0.45;
+      sea(h * lerp(0.5, 0.46, near), 1.2);
+      ctx.fillStyle = G1;
+      ctx.beginPath();
+      ctx.moveTo(w * 0.5 - w * 0.06, h * 0.5);
+      ctx.lineTo(w * 0.5 + w * 0.06, h * 0.5);
+      ctx.lineTo(w * 1.1, h);
+      ctx.lineTo(-w * 0.1, h);
+      ctx.fill();
+      for (let n = 0; n < 4; n++) {
+        const z = ((n / 4 + t * 0.6) % 1) ** 2;
+        ctx.fillStyle = K;
+        ctx.fillRect(w * 0.5 - w * 0.06 - z * w * 0.55, h * (0.5 + z * 0.5) - h * 0.3 * z, m * (0.004 + z * 0.012), h * 0.3 * z);
+      }
+      // dash, pillars, mirror, wheel and two hands
+      ctx.fillStyle = K;
+      ctx.fillRect(-w * 0.1, h * 0.74, w * 1.2, h);
+      ctx.beginPath();
+      ctx.moveTo(-w * 0.1, -h * 0.1);
+      ctx.lineTo(w * 0.1, -h * 0.1);
+      ctx.lineTo(-w * 0.02, h * 0.74);
+      ctx.lineTo(-w * 0.1, h * 0.74);
+      ctx.moveTo(w * 1.1, -h * 0.1);
+      ctx.lineTo(w * 0.9, -h * 0.1);
+      ctx.lineTo(w * 1.02, h * 0.74);
+      ctx.lineTo(w * 1.1, h * 0.74);
+      ctx.fill();
+      ctx.fillRect(-w * 0.1, -h * 0.1, w * 1.2, h * 0.12);
+      ctx.fillRect(w * 0.44, h * 0.02, w * 0.12, h * 0.07);
+      ctx.fillStyle = G2;
+      ctx.fillRect(w * 0.45, h * 0.03, w * 0.1, h * 0.05);
+      const turn = Math.sin(t * 0.8) * 0.08;
+      ctx.save();
+      ctx.translate(w * 0.36, h * 1.02);
+      ctx.rotate(turn);
+      ctx.strokeStyle = G3;
+      ctx.lineWidth = m * 0.035;
+      ctx.beginPath();
+      ctx.arc(0, 0, m * 0.32, Math.PI * 1.1, Math.PI * 1.9);
+      ctx.stroke();
+      ctx.fillStyle = G1;
+      for (const a of [Math.PI * 1.22, Math.PI * 1.78]) {
+        ctx.beginPath();
+        ctx.ellipse(Math.cos(a) * m * 0.32, Math.sin(a) * m * 0.32, m * 0.035, m * 0.05, a, 0, TAU);
+        ctx.fill();
+      }
+      ctx.restore();
+    }
+
+    if (shot === 1 && u >= 0.45) {
       // the front: the SUV rolls in and stops, a lamppost, the sea behind
       sky();
       sea(h * 0.5);
@@ -85,9 +137,9 @@ export default {
         ctx.arc(x + m * 0.004, h * 0.28, m * 0.018, 0, TAU);
         ctx.fill();
       }
-      const stop = smooth(0, 0.55, u);
+      const stop = smooth(0.45, 0.8, u);
       suv(ctx, lerp(-w * 0.2, w * 0.48, stop), h * 0.82, m * 0.05, K, { glass: G2, spin: stop * 30 });
-      if (u > 0.65) walker(ctx, w * 0.48 + m * 0.3, h * 0.82, m * 0.05, K);
+      if (u > 0.85) walker(ctx, w * 0.48 + m * 0.3, h * 0.82, m * 0.05, K);
     }
 
     if (shot === 2) {
@@ -194,9 +246,9 @@ export default {
       ctx.fillRect(-w * 0.1, h * 0.78, w * 1.2, h);
       suv(ctx, w * 0.42, h * 0.9, m * 0.07, K, { glass: G2 });
       ctx.save();
-      ctx.translate(w * 0.62, h * 0.62);
-      ctx.rotate(-1.35); // lying back on the bonnet
-      walker(ctx, 0, 0, m * 0.06, K);
+      ctx.translate(w * 0.42 + m * 0.07 * 4.3, h * 0.9 - m * 0.07 * 2.35);
+      ctx.rotate(-1.5); // lying back on the bonnet, feet at the grille, hat over the eyes
+      walker(ctx, 0, 0, m * 0.05, G1);
       ctx.restore();
       const fin = smooth(0.78, 0.9, u);
       if (fin > 0) {

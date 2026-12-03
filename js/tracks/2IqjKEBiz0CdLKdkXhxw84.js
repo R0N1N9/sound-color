@@ -3,7 +3,7 @@
 // STORY: alone in a snowfield before a teal wall, the ronin waits by the SUV. Someone walks
 // out of the white. The ground leans and the wall comes apart; the two hold on and slow-dance
 // until it settles.
-//   0 the field and the wall (title)   1 alone before the wall   2 by the SUV, someone arrives
+//   0 the field and the wall (title)   1 through the ronin's eyes: the wall, alone   2 by the SUV, someone arrives
 //   3 the ground leans, the wall unravels   4 a slow dance while it turns   5 high and level again
 const MARKS = [0, 0.16, 0.32, 0.48, 0.64, 0.82];
 
@@ -113,6 +113,7 @@ export default {
         me.rotation.set(0, 0, 0);
         you.rotation.set(0, 0, 0);
         you.visible = shot >= 2;
+        me.visible = shot !== 1;
         if (shot <= 1) {
           me.position.set(0, gy(0, -12), -12);
           me.rotation.y = Math.PI;
@@ -145,7 +146,8 @@ export default {
 
         // the camera
         if (shot === 0) { camera.position.set(lerp(-4, 4, u), 5, 18); look.set(0, 4, -22); camera.fov = 45; }
-        if (shot === 1) { camera.position.set(0.8 + px * 0.3, 1.2, lerp(-4, -6, u)); look.set(0, 2.5, -22); camera.fov = 50; }
+        // first person: standing in the snow, looking up at the wall, breath-slow sway
+        if (shot === 1) { camera.position.set(Math.sin(t * 0.7) * 0.04, gy(0, -12) + 1.62, -12); look.set(px * 4, 3 + py * -2 + u * 2, -22); camera.fov = 62; }
         if (shot === 2) { camera.position.set(-6, 1.3, -2); look.set(0, 1, -12); camera.fov = 45; }
         if (shot === 3) { camera.position.set(Math.sin(t * 0.2) * 2, 2.2, -1); look.set(0, 3 + u * 3, -15); camera.fov = 58; }
         if (shot === 4) { const a = t * 0.25; camera.position.set(Math.sin(a) * 4.5, 1.6, -9 + Math.cos(a) * 4.5); look.set(0, 1.1, -9); camera.fov = 45; }

@@ -8,7 +8,7 @@
 // in the dark field follows the rays in; the two of them sway by the lamp;
 // morning comes up behind a light that never went out.
 //   0 a carved sun sets over hills (title)   1 night road, walking in the dark
-//   2 the lantern hung on the tailgate       3 a stranger in the field follows the rays
+//   2 the lantern hung on the tailgate       3 POV from inside the open tailgate: a stranger follows the rays
 //   4 two figures sway by the lamp           5 dawn behind a lamp still burning
 import { rnd, walker, suv, dancer, TAU, smooth, lerp, cut } from '../kit.js';
 
@@ -151,11 +151,11 @@ export default {
       const step = Math.sin(k * 0.9) * m * 0.004;
       // rim of paper around the figure, as if the cutter traced it
       ctx.fillStyle = PAPER;
-      walker(ctx, w * 0.44, h * 0.9 + step, m * 0.072, PAPER);
-      walker(ctx, w * 0.44, h * 0.9 + step, m * 0.066, INK);
+      walker(ctx, w * 0.44, h * 0.8 + step, m * 0.072, PAPER);
+      walker(ctx, w * 0.44, h * 0.8 + step, m * 0.066, INK);
     }
 
-    if (shot === 2 || shot === 3 || shot === 4) {
+    if (shot === 2 || shot === 4) {
       // the camp: the SUV with its tailgate up and one lantern
       night(shot === 2 ? 30 : 50);
       hills(h * 0.7, h * 0.08, 7, '#1d1718');
@@ -172,14 +172,6 @@ export default {
         walker(ctx, lx + ss * 1.6, sy, ss * 0.95, PAPER);
         walker(ctx, lx + ss * 1.6, sy, ss * 0.88, INK);
       }
-      if (shot === 3) {
-        // the stranger out in the field, turning toward the rays and coming in
-        const fx = lerp(w * 0.9, w * 0.62, smooth(0.1, 1, u)), fy = h * 0.8;
-        walker(ctx, fx, fy, m * 0.03, PAPER);
-        walker(ctx, fx, fy, m * 0.027, INK);
-        walker(ctx, lx + m * 0.05, sy, m * 0.035, PAPER);
-        walker(ctx, lx + m * 0.05, sy, m * 0.032, INK);
-      }
       if (shot === 4) {
         // close: two figures swaying by the lamp
         const cx = lx + m * 0.09;
@@ -194,6 +186,47 @@ export default {
       ctx.clip();
       carve(sy + m * 0.03, h, m * 0.03, m * 0.0035, 33 + shot);
       ctx.restore();
+    }
+
+    if (shot === 3) {
+      // through the ronin's eyes: sitting in the back of the SUV, looking out of the
+      // open tailgate. The lamp hangs from the gate above; someone comes in from the field.
+      night(70);
+      hills(h * 0.6, h * 0.07, 12, '#241d1e');
+      const fx = lerp(w * 0.8, w * 0.52, smooth(0.05, 1, u)), fs = lerp(m * 0.02, m * 0.05, smooth(0.05, 1, u));
+      lamp(w * 0.5, h * 0.2, m * 0.03, 1);
+      walker(ctx, fx, h * 0.62 + fs * 0.6, fs * 1.08, PAPER);
+      walker(ctx, fx, h * 0.62 + fs * 0.6, fs, INK);
+      // the frame of the open back: roof, pillars, the bed and the ronin's own boots
+      ctx.fillStyle = INK;
+      ctx.fillRect(0, 0, w, h * 0.1);
+      ctx.beginPath();
+      ctx.moveTo(0, 0); ctx.lineTo(w * 0.16, h * 0.1); ctx.lineTo(w * 0.12, h * 0.78); ctx.lineTo(0, h); ctx.fill();
+      ctx.beginPath();
+      ctx.moveTo(w, 0); ctx.lineTo(w * 0.84, h * 0.1); ctx.lineTo(w * 0.88, h * 0.78); ctx.lineTo(w, h); ctx.fill();
+      ctx.fillRect(0, h * 0.78, w, h * 0.22);
+      ctx.save();
+      ctx.beginPath();
+      ctx.rect(0, 0, w, h * 0.1);
+      ctx.rect(0, h * 0.8, w, h);
+      ctx.clip();
+      carve(h * 0.02, h, m * 0.028, m * 0.003, 77, 0.004);
+      ctx.restore();
+      // a lit edge where the lamp catches the gate and the bed
+      gouge(w * 0.12, h * 0.78, w * 0.88, h * 0.78, m * 0.004, PAPER, 300);
+      gouge(w * 0.16, h * 0.1, w * 0.84, h * 0.1, m * 0.003, PAPER, 301);
+      for (const d of [-1, 1]) {
+        // the ronin's boots, dangling over the edge, swinging a little on the beat
+        const bx = w * 0.5 + d * m * 0.09, by = h * 0.88 + Math.sin(bar * Math.PI + d) * m * 0.006;
+        ctx.fillStyle = PAPER;
+        ctx.beginPath();
+        ctx.ellipse(bx, by, m * 0.05, m * 0.085, d * 0.12, 0, TAU);
+        ctx.fill();
+        ctx.fillStyle = '#2a2223';
+        ctx.beginPath();
+        ctx.ellipse(bx, by, m * 0.044, m * 0.078, d * 0.12, 0, TAU);
+        ctx.fill();
+      }
     }
 
     if (shot === 5) {

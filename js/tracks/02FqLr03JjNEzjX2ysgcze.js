@@ -52,8 +52,7 @@ export default {
     }
     scene.add(stones);
 
-    const truck = kit.suv3d(THREE, { paint: '#1c1712', glass: '#3a3530', lights: false });
-    truck.rotation.y = Math.PI; // tailgate faces the camera side (+z becomes -z)
+    const truck = kit.suv3d(THREE, { paint: '#3a3128', glass: '#57504a', lights: false });
     truck.position.set(0, 0, -3.2);
     scene.add(truck);
 
@@ -70,7 +69,7 @@ export default {
     ghost.traverse((o) => { if (o.material) { o.material = o.material.clone(); o.material.transparent = true; o.material.opacity = 0.25; } });
     scene.add(ghost);
     const fire = kit.glow(THREE, '#ffcf8a', 2.2);
-    fire.position.set(2.2, 0.35, -0.4);
+    fire.position.set(-1.9, 0.35, 1.4);
     scene.add(fire);
 
     const look = new THREE.Vector3();
@@ -101,13 +100,13 @@ export default {
         veil.position.set(0, lerp(2.0, 2.6, roof), lerp(-0.6, -2.2, roof));
         veil.rotation.set(lerp(0, -Math.PI / 2 + 0.15, roof), 0, 0);
         truck.visible = shot !== 0;
-        truck.userData.gate.rotation.x = -1.2; // tailgate up (truck is turned around)
+        truck.userData.gate.rotation.x = 1.2; // tailgate up
 
         // the ronin
         me.visible = shot >= 1;
         me.rotation.set(0, 0, 0);
         ghost.visible = false;
-        if (shot === 1) { me.position.set(1.4, 0, 0.6); me.rotation.set(0, -0.6, 0); me.scale.set(1, 0.62, 1); }
+        if (shot === 1) { me.position.set(1.6, 0, 0.9); me.rotation.set(0, -0.6, 0); me.scale.set(1, 0.62, 1); }
         else me.scale.set(1, 1, 1);
         if (shot === 2) { me.position.set(0.3, 0, 1.6 - u * 0.4); me.rotation.y = Math.PI; }
         if (shot === 3) {
@@ -135,7 +134,7 @@ export default {
         // camera: a portrait photographer's setups, all slow
         camera.fov = [40, 42, 36, 32, 70, 46][shot];
         if (shot === 0) { camera.position.set(0, 1.9, lerp(5.5, 4.6, u)); look.set(0, 1.9, -1); }
-        if (shot === 1) { camera.position.set(5.5, 1.6, 6.5); look.set(0.5, 0.9, -1); }
+        if (shot === 1) { camera.position.set(4.2, 1.6, 6.2); look.set(0.4, 1.1, -1); }
         if (shot === 2) { camera.position.set(-1.2 + px * 0.2, 1.3, 5.5); look.set(0, 1.4, 0); }
         if (shot === 3) { camera.position.set(3.6, 1.2, 1.8); look.set(0, 0.9, 0.6); }
         if (shot === 4) { camera.position.set(0.05 + Math.sin(t * 0.5) * 0.04, 0.55, 0.35); look.set(px * 0.6, 2.6, -1.4); }

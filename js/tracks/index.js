@@ -52,4 +52,24 @@ export const built = new Set([
   '3D0pmiK3zyF9PudyJ8mkor', // Ma Belle
   '7FR1HYWJCeiKTEGrcfGbem', // Gaia
   '6Mvcq6hzXQvDyruJZYdDJm', // Sukidakara
+  '72cq3rZCIEYaq1TM8y5LBQ', // Your Dog Loves You (Feat. Crush)
+  '3FskQrDXcY24ur2fCvz35O', // Ye
+  '4jNQkWhuzqrbqQuqanFFJ6', // Where Is My Mind
+  '0ytvsZOerGzUWfHXVT2Sgy', // Eternal Youth
+  '7JMGbQSEcoEzQ3hCFGEis6', // Station - 2014
+  '3JOVTQ5h8HGFnDdp4VT3MP', // Mad World
+  '27oi47jn6mLnyFkQ7S9qH5', // Pound Cake / Paris Morton Music 2
+  '05nB8pRwwbKA2fsKK1nOyE', // Perkys Calling
+  '2DgMxFMUQRPthW4ROhjen1', // SWEET
+  '2BZYVqGyL1L1adBbq2ClVv', // Dust
+  '02FqLr03JjNEzjX2ysgcze', // Trust
+  '28u4Zni1lBiTjUteOrSd0C', // XO
+  '5rUQxOEjRKajsf7B9iADdJ', // Ohemaa (feat. taves)
+  '517F3SkllxVqC3fI2GviyY', // Wat Ik Like
+  '33BUpxoqNBc0QsEDli1edw', // Crème De La Crème
+  '2IqjKEBiz0CdLKdkXhxw84', // Retrograde
+  '5jnp8E61wcoF6qIEtDHQnJ', // All We Need
+  '2EIEJ1zpvjpHuL6eWKGDZ8', // Modern Man
+  '05CwKXfxViGloskFJbdPe0', // La Mar (The Ocean)
+  '7qCZgvV98j6RjUULW1s1it', // Inside Out
 ]);

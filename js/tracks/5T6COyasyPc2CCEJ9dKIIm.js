@@ -6,7 +6,7 @@
 // whether to cross the room, steps outside instead, leans on the SUV under a
 // streetlamp, and ends up dancing alone, which is its own answer.
 //   0 the club sign in smoke (title)   1 the singer in the spot
-//   2 the ronin at a table, a chair across it empty   3 the door, the street, the SUV
+//   2 their own hands round a glass, an empty chair across (first person)   3 the door, the street, the SUV
 //   4 leaning on the SUV under the lamp   5 dancing alone on the pavement
 import { rnd, mix, walker, suv, dancer, TAU, smooth, lerp, cut } from '../kit.js';
 
@@ -16,7 +16,7 @@ const CREAM = '#efe6d2', SEPIA = '#5a4330', INK = '#24180f', RED = '#b8432f';
 export default {
   kind: '2d',
   look: { fg: '#f6efe0', accent: '#d9734f', scrim: '#24180f' },
-  style: { fps: 10, overlay: 'paper', grade: 'sepia(0.3) contrast(1.05)', type: 'hand' },
+  style: { fps: 10, overlay: 'paper', grade: 'sepia(0.2) contrast(1.15) brightness(1.1)', type: 'hand' },
   acts: [
     { at: 0.16, until: 0.31, text: 'A song about not knowing. It sounds like you.' },
     { at: 0.32, until: 0.47, text: 'Cross the room, or don\'t. The drink goes warm deciding.' },
@@ -34,7 +34,7 @@ export default {
       ctx.fillRect(x, y, cw, ch);
       ctx.strokeStyle = mix(color, CREAM, 0.35, 0.35);
       ctx.lineWidth = 1;
-      const n = Math.floor((cw * ch) / 900 * density);
+      const n = Math.floor((cw * ch) / 2600 * density);
       for (let i = 0; i < n; i++) {
         const sx = x + rnd(i, seed + k) * cw, sy = y + rnd(i, seed + k + 7) * ch;
         ctx.beginPath();
@@ -87,7 +87,7 @@ export default {
 
     if (shot === 1) {
       // the singer, a silhouette in a soft spot, swaying with the brushes
-      crayon(0, 0, w, h, INK, 0.5, 2);
+      crayon(0, 0, w, h, '#4a3524', 0.5, 2);
       spot(w * 0.5, 0, h * 0.85, w * 0.22);
       crayon(0, h * 0.78, w, h * 0.22, SEPIA, 0.8, 3);
       const sway = Math.sin(bar * Math.PI * 0.5) * m * 0.01;
@@ -115,45 +115,57 @@ export default {
     }
 
     if (shot === 2) {
-      // a small round table, a glass going warm, an empty chair across from the ronin
-      crayon(0, 0, w, h, SEPIA, 0.7, 4);
-      spot(w * 0.5, 0, h, w * 0.3, 0.22);
-      crayon(0, h * 0.74, w, h * 0.26, INK, 0.6, 5);
+      // through the ronin's own eyes: hands round a glass going warm, the empty chair across
+      crayon(0, 0, w, h, '#8a6a4a', 0.7, 4);
+      spot(w * 0.62, 0, h * 0.55, w * 0.2, 0.2);
+      // across the room: the far side of the table, the empty chair, the singer's spot beyond
       ctx.fillStyle = INK;
-      ctx.beginPath();
-      ctx.ellipse(w * 0.5, h * 0.66, m * 0.2, m * 0.04, 0, 0, TAU);
-      ctx.fill();
-      ctx.fillRect(w * 0.5 - m * 0.01, h * 0.66, m * 0.02, h * 0.2);
-      // the glass, and how much is left in it as the minutes go
-      ctx.strokeStyle = CREAM;
-      ctx.lineWidth = m * 0.004;
-      ctx.strokeRect(w * 0.47, h * 0.57, m * 0.035, m * 0.07);
-      ctx.fillStyle = RED;
-      const level = lerp(0.85, 0.35, u);
-      ctx.fillRect(w * 0.47, h * 0.57 + m * 0.07 * (1 - level), m * 0.035, m * 0.07 * level);
-      // the empty chair
+      ctx.fillRect(w * 0.6, h * 0.24, m * 0.01, h * 0.24);
       ctx.strokeStyle = INK;
       ctx.lineWidth = m * 0.012;
       ctx.beginPath();
-      ctx.moveTo(w * 0.72, h * 0.45);
-      ctx.lineTo(w * 0.72, h * 0.86);
-      ctx.moveTo(w * 0.72, h * 0.66);
-      ctx.lineTo(w * 0.8, h * 0.66);
-      ctx.lineTo(w * 0.8, h * 0.86);
+      ctx.moveTo(w * 0.42, h * 0.22);
+      ctx.lineTo(w * 0.42, h * 0.5);
+      ctx.moveTo(w * 0.42, h * 0.38);
+      ctx.lineTo(w * 0.52, h * 0.38);
+      ctx.lineTo(w * 0.52, h * 0.5);
       ctx.stroke();
-      // the ronin, glancing up across the room and back down again
-      const look = Math.sin(t * 0.9) > 0.4 ? 0.12 : 0;
-      ctx.save();
-      ctx.translate(w * 0.28, h * 0.86);
-      ctx.rotate(-look);
-      walker(ctx, 0, 0, m * 0.085, INK);
-      ctx.restore();
-      smoke(w * 0.3, h * 0.35, m * 0.2, 0.1);
+      // the table top, seen from above and close
+      crayon(0, h * 0.5, w, h * 0.5, INK, 0.6, 5);
+      ctx.fillStyle = '#3a2a1c';
+      ctx.beginPath();
+      ctx.ellipse(w * 0.5, h * 0.95, w * 0.6, h * 0.42, 0, Math.PI, TAU);
+      ctx.fill();
+      // the glass, and how much is left in it as the minutes go
+      const gx = w * 0.5, gy = h * 0.62, gw = m * 0.12, gh = m * 0.2;
+      ctx.fillStyle = 'rgba(239,230,210,0.15)';
+      ctx.fillRect(gx - gw / 2, gy, gw, gh);
+      const level = lerp(0.85, 0.3, u);
+      ctx.fillStyle = RED;
+      ctx.fillRect(gx - gw / 2, gy + gh * (1 - level), gw, gh * level);
+      ctx.strokeStyle = CREAM;
+      ctx.lineWidth = m * 0.004;
+      ctx.strokeRect(gx - gw / 2, gy, gw, gh);
+      // two hands turning it, fingers drumming on the off-beat
+      for (const d of [-1, 1]) {
+        const tap = (Math.floor(bar * 2) % 2 === (d > 0 ? 1 : 0)) ? m * 0.006 : 0;
+        ctx.fillStyle = '#c99a72';
+        ctx.beginPath();
+        ctx.ellipse(gx + d * gw * 0.62, gy + gh * 0.6 - tap, m * 0.045, m * 0.06, d * 0.3, 0, TAU);
+        ctx.fill();
+        ctx.fillStyle = INK; // the cloak's sleeves running off the bottom of the frame
+        ctx.beginPath();
+        ctx.moveTo(gx + d * gw * 0.5, gy + gh * 0.85);
+        ctx.lineTo(gx + d * w * 0.35, h);
+        ctx.lineTo(gx + d * w * 0.15, h);
+        ctx.fill();
+      }
+      smoke(w * 0.5, h * 0.3, m * 0.25, 0.1);
     }
 
     if (shot === 3) {
       // the door swings open onto a wet street; the SUV waits at the kerb
-      crayon(0, 0, w, h, '#2e2419', 0.5, 6);
+      crayon(0, 0, w, h, '#6b5238', 0.5, 6);
       crayon(0, h * 0.72, w, h * 0.28, '#17110b', 0.6, 7);
       const open = smooth(0, 0.4, u);
       spot(w * 0.2, h * 0.2, h * 0.95, w * 0.18 * open, 0.28);
@@ -177,7 +189,7 @@ export default {
 
     if (shot === 4) {
       // under the streetlamp: leaning on the SUV, a little smoke from the vent
-      crayon(0, 0, w, h, '#1d160e', 0.5, 8);
+      crayon(0, 0, w, h, '#3c2d1e', 0.5, 8);
       spot(w * 0.55, h * 0.08, h * 0.9, w * 0.26, 0.4);
       ctx.fillStyle = INK;
       ctx.fillRect(w * 0.55 - m * 0.006, h * 0.06, m * 0.012, h * 0.84);
@@ -197,7 +209,7 @@ export default {
 
     if (shot === 5) {
       // a few steps on the empty pavement, then a whole dance, the lamp for a spotlight
-      crayon(0, 0, w, h, '#1d160e', 0.5, 10);
+      crayon(0, 0, w, h, '#4a3826', 0.5, 10);
       spot(w * 0.5, 0, h * 0.92, w * 0.3, 0.42);
       crayon(0, h * 0.82, w, h * 0.18, '#120d08', 0.6, 11);
       suv(ctx, w * 0.15, h * 0.84, m * 0.04, INK, { glass: '#8a7058' });

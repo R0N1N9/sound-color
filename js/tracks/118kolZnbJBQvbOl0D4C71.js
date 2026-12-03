@@ -7,7 +7,8 @@
 // print fades back to blue.
 //   0 the sheet exposes (title)        1 on the hood, looking up
 //   2 the plan of a house unfolds       3 a second figure drafted beside them
-//   4 a sky of measured clouds          5 the print fades, just the SUV and the ronin
+//   4 through their own eyes, looking up: the sky of measured clouds over the hat brim and folded hands
+//   5 the print fades, just the SUV and the ronin
 import { rnd, clamp, mix, walker, suv, TAU, smooth, lerp, cut } from '../kit.js';
 
 const MARKS = [0, 0.16, 0.32, 0.48, 0.64, 0.82];
@@ -191,11 +192,33 @@ export default {
         const x = ((rnd(n, 1) * w * 1.4 + t * m * 0.03 * (0.5 + rnd(n, 2))) % (w * 1.4)) - w * 0.2;
         cloud(x, h * (0.15 + rnd(n, 3) * 0.55), m * (0.04 + rnd(n, 4) * 0.07), 80 + n * 10);
       }
-      line([[0, h * 0.92], [w, h * 0.92]], 2, 0.6, 14);
-      ctx.save();
-      ctx.globalAlpha = 0.8;
-      suv(ctx, w * 0.5, h * 0.92, m * 0.018, DEEP, { glass: '#25508f' });
-      ctx.restore();
+      // first person: lying on the hood, the brim of the hat across the top,
+      // the windscreen's edge and their own folded hands at the bottom
+      ctx.fillStyle = DEEP;
+      ctx.beginPath();
+      ctx.moveTo(-10, h + 10);
+      ctx.lineTo(-10, h * 0.8);
+      ctx.quadraticCurveTo(w * 0.5, h * 0.72, w + 10, h * 0.8);
+      ctx.lineTo(w + 10, h + 10);
+      ctx.fill();
+      line([[-10, h * 0.8], [w * 0.5, h * 0.76], [w + 10, h * 0.8]], 2, 0.8, 14);
+      const breathe = Math.sin(t * 1.1) * m * 0.004;
+      for (const d of [-1, 1]) {
+        ctx.strokeStyle = ink(0.9);
+        ctx.lineWidth = 2;
+        ctx.beginPath();
+        ctx.ellipse(w * 0.5 + d * m * 0.07, h * 0.8 + breathe, m * 0.1, m * 0.045, d * 0.25, Math.PI, TAU);
+        ctx.stroke();
+        for (let f = 0; f < 4; f++) line([[w * 0.5 + d * m * (0.01 + f * 0.03), h * 0.76 + breathe], [w * 0.5 + d * m * (0.02 + f * 0.03), h * 0.8 + breathe]], 1.6, 0.8, 16 + f);
+      }
+      ctx.fillStyle = 'rgb(10 30 70 / 0.85)';
+      ctx.beginPath();
+      ctx.moveTo(-10, -10);
+      ctx.lineTo(w + 10, -10);
+      ctx.lineTo(w + 10, h * 0.1);
+      ctx.quadraticCurveTo(w * 0.5, h * 0.24, -10, h * 0.1);
+      ctx.fill();
+      line([[-10, h * 0.1], [w * 0.5, h * 0.17], [w + 10, h * 0.1]], 2, 0.7, 18);
       // the compass that drew them, sweeping
       const a = t * 0.6, cx = w * 0.5, cy = h * 0.45, r = m * 0.3;
       line([[cx, cy], [cx + Math.cos(a) * r, cy + Math.sin(a) * r]], 1, 0.35, 15);

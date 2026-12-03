@@ -4,7 +4,7 @@
 // STORY: the ronin falls asleep in the SUV by the sea and dreams the poster
 // awake: a beach, a partner, a dance. Morning comes, the partner was a dream,
 // and the ronin dances anyway.
-//   0 the poster at dusk, the SUV parked (title)   1 asleep in the back, tailgate up
+//   0 the poster at dusk, the SUV parked (title)   1 POV: lying in the back, the sea through the open tailgate
 //   2 the dream: the poster sun rises at night       3 dancing with someone on the sand
 //   4 the partner thins into the sunlight            5 morning, alone, dancing anyway
 import { rnd, mix, walker, suv, dancer, TAU, smooth, lerp, cut } from '../kit.js';
@@ -99,13 +99,38 @@ export default {
     const fig = mix(INK, '#0c1020', night);
     if (shot === 0) suv(ctx, w * 0.3, h * 0.79, m * 0.04, fig, { glass: mix('#f6c06a', '#3a3a6a', night) });
     if (shot === 1) {
-      // asleep in the back: the tailgate up, a lamp, a body curled under it
-      suv(ctx, w * 0.42, h * 0.86, m * 0.09, fig, { glass: '#f2c46a', open: 1 });
-      ctx.save();
-      ctx.translate(w * 0.42 - m * 0.33, h * 0.86 - m * 0.2);
-      ctx.rotate(-Math.PI / 2 + 0.05 * Math.sin(t * 0.8));
-      walker(ctx, 0, 0, m * 0.04, '#0c1020');
-      ctx.restore();
+      // through the ronin's eyes: lying in the back, the night sea framed by the open tailgate
+      const breathe = Math.sin(t * 0.9) * m * 0.004;
+      ctx.fillStyle = '#0a0d18';
+      const ix = w * 0.2, iy = h * 0.18 + breathe, iw = w * 0.6, ih = h * 0.5;
+      ctx.beginPath();
+      ctx.rect(0, 0, w, h);
+      ctx.moveTo(ix + m * 0.04, iy);
+      ctx.lineTo(ix + iw - m * 0.04, iy);
+      ctx.quadraticCurveTo(ix + iw, iy, ix + iw, iy + m * 0.04);
+      ctx.lineTo(ix + iw, iy + ih);
+      ctx.lineTo(ix, iy + ih);
+      ctx.lineTo(ix, iy + m * 0.04);
+      ctx.quadraticCurveTo(ix, iy, ix + m * 0.04, iy);
+      ctx.fill('evenodd');
+      // the tailgate's edge overhead and a lamp hanging from it
+      ctx.fillStyle = '#05070e';
+      ctx.fillRect(ix - m * 0.02, iy - m * 0.03, iw + m * 0.04, m * 0.04);
+      ctx.fillStyle = 'rgba(242,196,106,0.9)';
+      ctx.beginPath();
+      ctx.arc(ix + iw * 0.15, iy + m * 0.05 + Math.sin(t * 1.2) * m * 0.004, m * 0.012, 0, TAU);
+      ctx.fill();
+      // own feet in the sleeping bag, toes up at the bottom of the frame
+      ctx.fillStyle = '#3b2f4a';
+      ctx.beginPath();
+      ctx.ellipse(w * 0.5, h * 1.02 + breathe, w * 0.26, h * 0.2, 0, Math.PI, TAU);
+      ctx.fill();
+      ctx.fillStyle = '#4b3c5c';
+      for (const d of [-1, 1]) {
+        ctx.beginPath();
+        ctx.ellipse(w * 0.5 + d * w * 0.06, h * 0.86 + breathe, m * 0.05, m * 0.07, 0, 0, TAU);
+        ctx.fill();
+      }
       // a dream rising off the sleeper: little suns
       for (let n = 0; n < 5; n++) {
         const life = (t * 0.2 + n / 5) % 1;

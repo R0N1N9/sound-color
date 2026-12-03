@@ -144,7 +144,7 @@ export function suv(ctx, x, y, s, color, { dir = 1, glass, lights = 0, spin = 0,
 
 // The SUV in 3D: nose toward -z, wheels on y=0, about 4.8 long and 2 tall
 // (walker3d is 1.7). group.userData.wheels spin on x for driving;
-// group.userData.gate lifts (rotation.x) for camp; lights adds lamps and halos.
+// group.userData.gate lifts (positive rotation.x, about 1.2) for camp; lights adds lamps and halos.
 export function suv3d(THREE, { paint = 0x0a0a0a, glass = 0x1b2434, lights = true, head = 0xfff2cc, tail = 0xff2a3a } = {}) {
   const P = new THREE.MeshBasicMaterial({ color: paint, fog: false }), G = new THREE.MeshBasicMaterial({ color: glass, fog: false });
   const box = (w, h, d, m, x, y, z) => {
@@ -169,6 +169,9 @@ export function suv3d(THREE, { paint = 0x0a0a0a, glass = 0x1b2434, lights = true
   g.add(roll);
   const gate = new THREE.Group();
   gate.position.set(0, 1.98, 2.3);
+  // hinged so that a positive rotation.x lifts the gate up and out behind the car
+  gate.rotation.order = 'YXZ';
+  gate.rotation.y = Math.PI;
   gate.add(box(1.8, 0.7, 0.08, P, 0, -0.35, 0));
   g.add(gate);
   const wheels = [];
