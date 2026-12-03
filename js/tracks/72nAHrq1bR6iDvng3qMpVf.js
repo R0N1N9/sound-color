@@ -63,7 +63,7 @@ export default {
     water.rotateX(-Math.PI / 2);
     water.translate(0, 0, -55);
     const base = water.attributes.position.array.slice();
-    const sea = new THREE.Mesh(water, new THREE.MeshLambertMaterial({ color: '#3d2a33', flatShading: true, transparent: true, opacity: 0.88 }));
+    const sea = new THREE.Mesh(water, new THREE.MeshLambertMaterial({ color: '#9a6f78', emissive: '#2a1a22', flatShading: true, transparent: true, opacity: 0.82 }));
     scene.add(sea);
 
     // the heads: red stone, brow and nose and chin, standing in the river bed
@@ -75,7 +75,9 @@ export default {
       const part = (geo, x, y, z) => { const mm = new THREE.Mesh(geo, stone); mm.position.set(x, y, z); g.add(mm); };
       part(new THREE.CylinderGeometry(0.9, 1.1, 5.2, 6), 0, 2.6, 0);
       part(new THREE.BoxGeometry(1.9, 0.5, 0.7), 0, 4.1, 0.75);
-      part(new THREE.ConeGeometry(0.35, 1.6, 4), 0, 3.3, 1.05);
+      part(new THREE.ConeGeometry(0.42, 1.8, 4), 0, 3.25, 1.1);
+      const hollow = new THREE.MeshLambertMaterial({ color: '#2a1010', flatShading: true });
+      for (const ex of [-0.45, 0.45]) { const e = new THREE.Mesh(new THREE.BoxGeometry(0.5, 0.28, 0.2), hollow); e.position.set(ex, 3.75, 1.0); g.add(e); }
       part(new THREE.BoxGeometry(1.3, 0.8, 0.8), 0, 1.8, 0.7);
       part(new THREE.BoxGeometry(2.0, 0.6, 1.8), 0, 5.35, 0);
       g.position.set(hx + bend(hz), H(hx + bend(hz), hz) - 0.4, hz);
@@ -120,7 +122,7 @@ export default {
         const wp = water.attributes.position.array;
         for (let i = 0; i < wp.length; i += 3) {
           const x = base[i], z = base[i + 2];
-          wp[i + 1] = level + breath * (0.6 + 0.4 * Math.sin(z * 0.08)) + 0.12 * Math.sin(x * 0.9 + t * 1.7 + z * 0.4);
+          wp[i + 1] = level + breath * (0.6 + 0.4 * Math.sin(z * 0.08)) + 0.22 * Math.sin(x * 0.9 + t * 1.7 + z * 0.4) + 0.12 * Math.sin(z * 1.3 - t * 1.1);
         }
         water.attributes.position.needsUpdate = true;
         water.computeVertexNormals();
@@ -142,7 +144,7 @@ export default {
         if (shot === 5) {
           place(up, 1);
           truck.rotation.y = Math.PI / 2 + 0.3; // nose out over the valley
-          const x = 19.2, z = -3.6;
+          const x = 21.5, z = -3.7;
           ronin.position.set(x, H(x, z), z);
           ronin.rotation.y = Math.PI / 2 + 0.3;
           ronin.scale.set(1, 0.62, 1); // sitting against the wheel

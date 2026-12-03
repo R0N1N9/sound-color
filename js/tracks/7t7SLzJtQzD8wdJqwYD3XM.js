@@ -112,7 +112,10 @@ export default {
     const truck = kit.suv3d(THREE, { paint: 0x0c141c, glass: 0x23384a, head: 0xfff0d8 });
     scene.add(truck);
     const ronin = kit.walker3d(THREE, 0x05080c);
-    scene.add(ronin);
+    // a flat-topped stone to stand on, so the ronin stands against the sky
+    const perch = new THREE.Mesh(new THREE.CylinderGeometry(1.1, 1.5, 1.4, 7), new THREE.MeshLambertMaterial({ color: '#2b3d4c', flatShading: true }));
+    perch.position.set(-1.8, 0.7, -155);
+    scene.add(ronin, perch);
     const look = new THREE.Vector3(), c = new THREE.Color();
     const PARK = -150;
 
@@ -168,7 +171,7 @@ export default {
         truck.userData.gate.rotation.x = shot >= 4 ? 1.1 : 0;
 
         ronin.visible = shot >= 4;
-        ronin.position.set(-2.4, 0, PARK - 3);
+        ronin.position.set(-1.8, 1.4, PARK - 5);
         ronin.rotation.set(0, 0, 0);
         let flash = 0;
         if (shot >= 4) flash = kit.shoot3d(THREE, ronin, bar);
@@ -180,13 +183,13 @@ export default {
         const T = truck.position;
         if (shot === 0) { camera.position.set(0, 6, lerp(40, 30, u)); look.set(0, 14, -400); }
         if (shot === 1) { camera.position.set(-9, 1.4, T.z + lerp(1, -1, u)); look.set(T.x, 1, T.z - 1.5); }
-        if (shot === 2) { camera.position.set(2.4 + Math.sin(t * 0.4) * 0.2, 1.3, T.z + 9); look.set(0, 2, T.z - 60); }
+        if (shot === 2) { camera.position.set(3 + Math.sin(t * 0.4) * 0.2, 2.2, T.z + 17); look.set(0, 3, T.z - 60); }
         if (shot === 3) { camera.position.set(lerp(14, 10, u), lerp(9, 7, u), PARK + 22); look.set(0, 22 + 10 * u, -420); }
-        if (shot === 4) { camera.position.set(-1.2 + px * 0.3, 1.5, PARK + 2.5); look.set(-2.5, 3.4, PARK - 12); camera.position.x = -0.6; }
-        if (shot === 5) { camera.position.set(-22, 4.5, lerp(PARK + 26, PARK + 32, u)); look.set(0, 18, -420); }
+        if (shot === 4) camera.position.set(-1.5 + px * 0.2, 1.2, PARK + 4.5);
+        if (shot === 5) { camera.position.set(-2.2, 2.4, lerp(PARK + 16, PARK + 22, u)); look.set(0, 20, -420); }
         if (shot === 4) {
           // over the shoulder, tilting up from the ronin to the crystal
-          look.set(-2.4, lerp(1.6, 9, smooth(0.1, 0.8, u)), lerp(PARK - 8, PARK - 40, smooth(0.1, 0.8, u)));
+          look.set(-1.9, lerp(2.6, 9, smooth(0.1, 0.8, u)), lerp(PARK - 10, PARK - 40, smooth(0.1, 0.8, u)));
         }
         camera.updateProjectionMatrix();
         camera.lookAt(look);

@@ -44,4 +44,12 @@ export const built = new Set([
   '4gT8lyyMbQGPl7DXZCq5Pn', // Modern Guilt
   '26yoPdmJ5K44quYeTzxcsT', // Middle Distance Runner
   '5bICqYTxNBwSq1QM0WjvDj', // Our Special Place
+  '6pdip6qgVJOI5JxqgbAlu6', // JA ARA E
+  '72nAHrq1bR6iDvng3qMpVf', // Stop the Dams
+  '47sP9utcdOeL1zD6mEeFiU', // I Love You - Acoustic
+  '7t7SLzJtQzD8wdJqwYD3XM', // Meridian
+  '2cyBc8gvS8oEshJ5ehOhon', // Move Me
+  '3D0pmiK3zyF9PudyJ8mkor', // Ma Belle
+  '7FR1HYWJCeiKTEGrcfGbem', // Gaia
+  '6Mvcq6hzXQvDyruJZYdDJm', // Sukidakara
 ]);

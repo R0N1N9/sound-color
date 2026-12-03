@@ -66,7 +66,7 @@ export default {
     street.position.z = 12;
     const kerb = new THREE.Mesh(new THREE.BoxGeometry(60, 0.15, 0.4), chrome);
     kerb.position.set(0, 0.07, 3.2);
-    const facade = new THREE.Mesh(new THREE.BoxGeometry(30, 10, 1), dark);
+    const facade = new THREE.Mesh(new THREE.BoxGeometry(30, 10, 1), new THREE.MeshBasicMaterial({ color: '#0d0d13' }));
     facade.position.set(0, 5, -0.5);
     const door = new THREE.Mesh(new THREE.PlaneGeometry(1.6, 2.6), new THREE.MeshBasicMaterial({ color: '#ffd889' }));
     door.position.set(0, 1.3, 0.02);
@@ -234,8 +234,8 @@ export default {
         });
 
         camera.fov = [40, 48, 44, 55, 60, 46][shot];
-        if (shot === 0) { camera.position.set(lerp(11, 9, u), 1.6, lerp(13, 11.5, u)); look.set(1.5, 2.2, 1); }
-        if (shot === 1) { camera.position.set(lerp(8.5, 6.5, u), 1.3, lerp(9, 7.5, u)); look.set(lerp(2.4, 0.4, u), 1.4, lerp(3.5, 1, u)); }
+        if (shot === 0) { camera.position.set(lerp(-6, -4.5, u), 1.5, lerp(14, 12.5, u)); look.set(2, 1.8, 2); }
+        if (shot === 1) { camera.position.set(lerp(-4.5, -3.6, u), 1.2, lerp(7.5, 6.5, u)); look.set(lerp(2.6, 0.6, u), 1.2, lerp(3.6, 1.2, u)); }
         if (shot === 2) { camera.position.set(C.x - 9.6, 2.0, C.z + 8.4); look.set(C.x - 3, 1.0 + u * 0.3, C.z + 1.5); }
         if (shot === 3) {
           const a = t * 0.35 + 0.8;

@@ -256,11 +256,11 @@ export default {
       walker(ctx, cx, h * 0.82, m * lerp(0.07, 0.09, read), gold);
       if (shot === 4) eye(cx, h * 0.3, m * 0.07, smooth(0.1, 0.5, u));
       items.filter((it) => it.z >= 0).forEach(drawMask);
-      if (shot === 4) lionRing(cx, h * 0.62, m * 0.36, 1.1, 1); // the lions lie still now, facing in
+      if (shot === 4) lionRing(cx, h * 0.58, m * 0.3, 1.1, 1); // the lions lie still now, facing in
     }
 
     if (shot === 3) {
-      const cx = w * 0.5, cy = h * 0.56, R = m * 0.33 * (1 + 0.04 * beat);
+      const cx = w * 0.5, cy = h * 0.52, R = m * 0.28 * (1 + 0.04 * beat);
       // the drums: rings that push out on each beat
       for (let n = 0; n < 3; n++) {
         const age = ((bar % 1) + n) / 3;
@@ -276,7 +276,7 @@ export default {
     }
 
     if (shot === 5) {
-      const cx = w * 0.5, cy = h * 0.52, R = m * 0.4;
+      const cx = w * 0.5, cy = h * 0.5, R = m * 0.31;
       pen(m * 0.01, 5);
       ctx.beginPath();
       ctx.arc(cx, cy, R, 0, TAU);
@@ -299,7 +299,7 @@ export default {
       ctx.globalAlpha = 1;
       noGlow();
       ground(cy + R * 0.55);
-      dancer(ctx, cx, cy + R * 0.55, m * 0.065, gold, bar / 2);
+      dancer(ctx, cx, cy + R * 0.55, m * 0.075, gold, bar / 2);
     }
     noGlow();
   },

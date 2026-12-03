@@ -159,14 +159,14 @@ export default {
       if (shot === 2) other(ox, gy, m * 0.07, run * Math.PI + 1, 1, 60);
       else {
         // the eraser sweeps through, stride by stride: less of them every beat
-        const left = 1 - smooth(0, 0.9, Math.floor(u * 8) / 8);
+        const left = 1 - smooth(0.05, 0.85, Math.floor(u * 10) / 10);
         ctx.save();
         ctx.beginPath();
-        ctx.rect(ox - m * 0.2, 0, m * 0.4 * left, h);
+        ctx.rect(ox - m * 0.09, 0, m * 0.18 * left, h);
         ctx.clip();
         other(ox, gy, m * 0.07, run * Math.PI + 1, 1, 60, 0.9 * (0.3 + 0.7 * left));
         ctx.restore();
-        const ex = ox - m * 0.2 + m * 0.4 * left;
+        const ex = ox - m * 0.09 + m * 0.18 * left;
         smudge(ex + m * 0.06, gy - m * 0.12, m * 0.14, m * 0.2, 0.18);
         smudge(ex + m * 0.25, gy - m * 0.1, m * 0.2, m * 0.08, 0.08);
         // an arm reaches toward where they were
@@ -177,7 +177,7 @@ export default {
     if (shot === 4) {
       // close and low: the runner fills the board, chalk dust flies off every step
       const run = t * 2.6;
-      const sx = w * 0.45, sy = h * 0.95, s = m * 0.2;
+      const sx = w * 0.45, sy = h * 0.84, s = m * 0.16;
       bow(-w * 0.1, h * 0.15, w * 1.1, h * 0.35, m * 0.3 * Math.sin(t * 0.6), 400, 0.4);
       bow(-w * 0.1, h * 0.55, w * 1.1, h * 0.1, -m * 0.25, 440, 0.3);
       bow(-w * 0.1, h * 0.05, w * 1.1, h * 0.6, m * 0.15, 480, 0.25);

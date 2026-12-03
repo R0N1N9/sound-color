@@ -234,8 +234,8 @@ export default {
       const base = h * 0.73;
       suv(ctx, w * 0.6, base, m * 0.06, mix(PLUM, INK, 0.75), { glass: mix('#f3b49a', PLUM, 0.5 + 0.3 * late), dir: -1, open: 1 });
       const sway = Math.sin(bar * Math.PI * 0.5) * m * 0.002;
-      seated(w * 0.4 + sway, base, m * 0.05, INK, true);
-      seated(w * 0.47 - sway, base, m * 0.048, mix(RUST, INK, 0.45), false);
+      seated(w * 0.36 + sway, base, m * 0.065, INK, true);
+      seated(w * 0.44 - sway, base, m * 0.062, mix(RUST, INK, 0.3), false);
       fog(0.5 * (1 - late), 80);
     }
   },
