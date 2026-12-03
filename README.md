@@ -19,9 +19,13 @@ npx serve .
   scrolling winds the reel by hand at any time.
 - **Or walk it in silence** runs the same reel without sound.
 - **On a phone**, tilting the device looks around.
-- **Begin in VR** appears in headset browsers (WebXR). 3D films surround the
-  viewer; 2D films play on a tall curved screen. Trigger = next track, grip =
-  previous.
+- **Begin in VR** appears in headset browsers (WebXR) and opens the
+  multiverse: every film playing at once on a wall that wraps around the
+  viewer (brass frames mark the hand-made ones). Point at a film and pull
+  the trigger to step inside; trigger again to come back out. Grip picks a
+  film up off the wall (pull it to your face to enter), or skips ahead once
+  inside. A thumbstick turns the wall. Inside, 3D films surround the viewer
+  and 2D films play on a tall curved screen.
 
 ## Who is in the films
 

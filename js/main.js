@@ -434,12 +434,190 @@ function buildVR() {
   hud.position.set(0, -0.62, -2.4);
   hud.renderOrder = 999;
 
-  for (const i of [0, 1]) {
+  const hands = [0, 1].map((i) => {
     const hand = renderer.xr.getController(i);
-    hand.addEventListener('select', () => hop(1));
-    hand.addEventListener('squeeze', () => hop(-1));
+    hand.addEventListener('connected', () => { hand.userData.on = true; });
+    hand.addEventListener('disconnected', () => { hand.userData.on = false; });
+    // trigger: enter the film you point at; inside a film, come back out
+    hand.addEventListener('select', () => {
+      if (!vr.lobby) toLobby();
+      else if (vr.hover) enterFilm(vr.hover.userData.i);
+    });
+    // grip: pick a film up off the wall (pull it to your face to step in); inside a film, skip ahead
+    hand.addEventListener('squeezestart', () => {
+      if (!vr.lobby) return hop(1);
+      if (!vr.hover || vr.held) return;
+      vr.held = { panel: vr.hover, hand };
+      hand.attach(vr.hover);
+    });
+    hand.addEventListener('squeezeend', () => {
+      if (!vr.held || vr.held.hand !== hand) return;
+      const pn = vr.held.panel;
+      vr.held = null;
+      const near = pn.getWorldPosition(new THREE.Vector3()).distanceTo(vr.lobbyCam.getWorldPosition(new THREE.Vector3())) < 0.8;
+      vr.lobbyScene.attach(pn);
+      pn.position.copy(pn.userData.home);
+      pn.quaternion.copy(pn.userData.homeQ);
+      if (near) enterFilm(pn.userData.i);
+    });
+    const ray = new THREE.Line(
+      new THREE.BufferGeometry().setFromPoints([new THREE.Vector3(), new THREE.Vector3(0, 0, -9)]),
+      new THREE.LineBasicMaterial({ color: SHELL.accent, transparent: true, opacity: 0.6 }),
+    );
+    hand.add(ray);
+    return hand;
+  });
+  const v = { tex, scene, rig, camera, hud, hudTex, hudCanvas: c, text: null, last: 0, dir: new THREE.Vector3(), hands, lobby: true, hover: null, held: null };
+  buildLobby(v);
+  return v;
+}
+
+// The multiverse: every film playing at once on a wall that wraps around the
+// viewer. Point at one and pull the trigger to step inside it.
+function buildLobby(v) {
+  const scene = new THREE.Scene();
+  scene.background = new THREE.Color('#040504');
+  const rig = new THREE.Group();
+  const cam = new THREE.PerspectiveCamera(70, 1, 0.05, 200);
+  rig.add(cam, ...v.hands);
+  scene.add(rig);
+  const far = new Float32Array(900 * 3);
+  for (let i = 0; i < 900; i++) {
+    const a = kit.rnd(i, 1) * kit.TAU, e = (kit.rnd(i, 2) - 0.5) * Math.PI, r = 40 + kit.rnd(i, 3) * 60;
+    far.set([Math.cos(a) * Math.cos(e) * r, Math.sin(e) * r, Math.sin(a) * Math.cos(e) * r], i * 3);
   }
-  return { tex, scene, rig, camera, hud, hudTex, hudCanvas: c, text: null, last: 0, dir: new THREE.Vector3() };
+  const starGeo = new THREE.BufferGeometry();
+  starGeo.setAttribute('position', new THREE.BufferAttribute(far, 3));
+  scene.add(new THREE.Points(starGeo, new THREE.PointsMaterial({ color: SHELL.fg, size: 0.25, map: kit.dot(THREE), transparent: true, depthWrite: false })));
+
+  const COLS = 25, ROWS = Math.ceil(tracks.length / COLS), R = 7, geo = new THREE.PlaneGeometry(1.6, 0.9), edge = new THREE.PlaneGeometry(1.68, 0.98);
+  v.panels = tracks.map((tr, i) => {
+    const c = document.createElement('canvas');
+    c.width = 256;
+    c.height = 144;
+    const tex = new THREE.CanvasTexture(c);
+    tex.colorSpace = THREE.SRGBColorSpace;
+    const pn = new THREE.Mesh(geo, new THREE.MeshBasicMaterial({ map: tex }));
+    const ang = (((i % COLS) - 2) / COLS) * kit.TAU, y = ((ROWS - 1) / 2 - Math.floor(i / COLS)) * 1.06;
+    pn.position.set(Math.sin(ang) * R, y, -Math.cos(ang) * R);
+    pn.lookAt(0, y, 0);
+    // a brass frame marks a film made by hand; the rest are stand-ins
+    const frame = new THREE.Mesh(edge, new THREE.MeshBasicMaterial({ color: built.has(tr.id) ? SHELL.accent : SHELL.mid }));
+    frame.position.z = -0.01;
+    pn.add(frame);
+    pn.userData = { i, c, tex, x: c.getContext('2d'), home: pn.position.clone(), homeQ: pn.quaternion.clone(), stop: stops[i + 1] };
+    scene.add(pn);
+    prepare(i + 1);
+    return pn;
+  });
+  v.lobbyScene = scene;
+  v.lobbyCam = cam;
+  v.lobbyRig = rig;
+  v.caster = new THREE.Raycaster();
+  v.cursor = 0;
+  v.mat = new THREE.Matrix4();
+}
+
+// the camera of a 3D film rides in a rig: scenes steer the rig, a headset turns the head
+function liveOf(s) {
+  s.live ||= s.mod.setup({ THREE, kit });
+  if (!s.live.rig) {
+    s.live.rig = new THREE.Group();
+    s.live.scene.add(s.live.rig);
+    s.live.rig.add(s.live.camera);
+  }
+  return s.live;
+}
+
+// one frame of one film, small, onto its panel
+function paintPanel(pn, now) {
+  const { i, x, c, tex, stop: s } = pn.userData;
+  const t = now / 1000, bar = (t * s.bpm) / 60;
+  const f = { t, p: 0.18 + ((t / 45 + i * 0.137) % 1) * 0.78, beat: Math.exp(-4 * (bar % 1)), bar, bpm: s.bpm, energy: s.energy, cover: s.cover, pal: s.pal, px: 0, py: 0 };
+  if (s.mod?.kind === '3d') {
+    const live = liveOf(s), cam = live.camera;
+    pn.userData.rt ||= new THREE.WebGLRenderTarget(384, 216);
+    pn.material.map = pn.userData.rt.texture;
+    live.rig.position.set(0, 0, 0);
+    live.rig.rotation.set(0, 0, 0);
+    cam.aspect = 16 / 9;
+    cam.updateProjectionMatrix();
+    live.update(f);
+    const was = renderer.getRenderTarget(), xr = renderer.xr.enabled;
+    renderer.xr.enabled = false;
+    renderer.setRenderTarget(pn.userData.rt);
+    renderer.render(live.scene, cam);
+    renderer.setRenderTarget(was);
+    renderer.xr.enabled = xr;
+    return;
+  }
+  x.setTransform(1, 0, 0, 1, 0, 0);
+  x.globalAlpha = 1;
+  x.globalCompositeOperation = 'source-over';
+  (s.mod?.draw || s.scene)(x, c.width, c.height, f);
+  tex.needsUpdate = true;
+}
+
+function lobbyStep(now) {
+  const dt = Math.min(0.1, (now - (lastNow || now)) / 1000);
+  lastNow = now;
+  // a thumbstick turns the wall, for anyone who cannot turn around
+  for (const src of renderer.xr.getSession()?.inputSources || []) {
+    const ax = src.gamepad?.axes?.[2] || 0;
+    if (Math.abs(ax) > 0.3) vr.lobbyRig.rotation.y -= ax * dt * 1.6;
+  }
+  // what is being pointed at: a controller if there is one, otherwise the centre of view
+  let hit = null;
+  if (!vr.held) {
+    const aims = vr.hands.filter((hd) => hd.userData.on);
+    for (const src of aims.length ? aims : [vr.lobbyCam]) {
+      src.updateWorldMatrix(true, false);
+      vr.mat.extractRotation(src.matrixWorld);
+      vr.caster.ray.origin.setFromMatrixPosition(src.matrixWorld);
+      vr.caster.ray.direction.set(0, 0, -1).applyMatrix4(vr.mat);
+      hit ||= vr.caster.intersectObjects(vr.panels, false)[0]?.object || null;
+    }
+  }
+  vr.hover = vr.held?.panel || hit;
+  for (const pn of vr.panels) {
+    const want = pn === vr.hover ? 1.18 : 1;
+    pn.scale.setScalar(pn.scale.x + (want - pn.scale.x) * 0.2);
+  }
+  // every film keeps playing: a few panels a frame, and the one in hand every frame
+  for (let n = 0; n < 4; n++) paintPanel(vr.panels[vr.cursor++ % vr.panels.length], now);
+  if (vr.hover) paintPanel(vr.hover, now);
+
+  if (vr.hover) {
+    const tr = tracks[vr.hover.userData.i];
+    hudWrite(tr.title, `${tr.artist}  ·  trigger to enter`, SHELL.fg);
+    vr.hud.position.copy(vr.hover.userData.home).multiplyScalar(0.8);
+    vr.hud.position.y -= 0.75;
+  } else {
+    hudWrite(playlist.name, 'Point at a film. Trigger to step inside.', SHELL.fg);
+    vr.hud.position.set(0, -2.3, -6);
+  }
+  vr.lobbyScene.add(vr.hud);
+  canvas3.style.visibility = 'visible';
+  renderer.render(vr.lobbyScene, vr.lobbyCam);
+}
+
+function enterFilm(i) {
+  vr.lobby = false;
+  vr.hover = null;
+  vr.hud.position.set(0, -0.62, -2.4);
+  const to = stops[i + 1].el;
+  scrollTo(0, to.offsetTop + to.offsetHeight * 0.02 - innerHeight / 2);
+  handsOn = 0;
+  paused = false;
+  rolling = true;
+  if (wantMusic) play(i);
+}
+
+function toLobby() {
+  vr.lobby = true;
+  rolling = false;
+  playStamp = performance.now();
+  controller?.pause();
 }
 
 function hop(by) {
@@ -475,10 +653,7 @@ async function enterVR() {
   try {
     await ensureThree();
     vr ||= buildVR();
-    // start the music from this tap; a headset cannot press Play later
-    const tr = Math.max(0, stops[current].track);
-    if (!playing) play(tr);
-    if (stops[current].track < 0) hop(1);
+    vr.lobby = true; // every visit starts in the multiverse
     const session = await navigator.xr.requestSession('immersive-vr', { optionalFeatures: ['local-floor'] });
     renderer.xr.setReferenceSpaceType('local');
     await renderer.xr.setSession(session);
@@ -569,6 +744,7 @@ function frame(now) {
 }
 
 function step(now) {
+  if (inVR() && vr?.lobby) return lobbyStep(now);
   const mid = innerHeight / 2;
   const y = scrollY + mid;
   let a = N - 1, p = 1;
@@ -671,14 +847,7 @@ function step(now) {
   const is3d = s.mod?.kind === '3d';
   canvas3.style.visibility = is3d || headset ? 'visible' : 'hidden';
   if (is3d) {
-    s.live ||= s.mod.setup({ THREE, kit });
-    const cam = s.live.camera;
-    if (!s.live.rig) {
-      // the camera rides in a rig: scenes steer the rig, a headset turns the head
-      s.live.rig = new THREE.Group();
-      s.live.scene.add(s.live.rig);
-      s.live.rig.add(cam);
-    }
+    const cam = liveOf(s).camera;
     const rig = s.live.rig;
     rig.position.set(0, 0, 0);
     rig.rotation.set(0, 0, 0);
