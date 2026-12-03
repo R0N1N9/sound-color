@@ -1,0 +1,702 @@
+{
+ "5naBxlfM61rL6tE42fQiL9": {
+  "title": "Instantané",
+  "kind": "3d",
+  "value": "Mobility",
+  "pillar": "present",
+  "idea": "Swimming at golden hour: the camera skims just above a sunlit water surface, splashes breaking on each beat, two wakes crossing and parting."
+ },
+ "7wUlXpbFSTtBQZabNd5i5o": {
+  "title": "Beam",
+  "kind": "3d",
+  "value": "Beauty",
+  "pillar": "past",
+  "idea": "Inside a head full of sky: a hollow blue nebula with one small lit doorway, drifting closer as the synth blooms."
+ },
+ "6oGTmUCzggmGfsYrSi7qhI": {
+  "title": "BTSTU (Demo)",
+  "kind": "2d",
+  "value": "Independence",
+  "pillar": "future",
+  "idea": "A stark grey and black record label that glitches: a spinning disc, a hard X of shadow, signal bars stuttering like a demo tape cutting in and out."
+ },
+ "56Z7hbyMrndw1naxb6I5Oi": {
+  "title": "Reckoner",
+  "kind": "2d",
+  "value": "Clarity",
+  "pillar": "past",
+  "idea": "Coloured wax thrown on black: ripples spread and separate like rings on a shore, each cymbal tick a new splash of pigment."
+ },
+ "0p5eZCY0R7uNCZS1YDtIYI": {
+  "title": "Hey",
+  "kind": "2d",
+  "value": "Authenticity",
+  "pillar": "past",
+  "idea": "A surveyor's diagram on aged paper: orbit lines and numbers drawn in ochre, snapping from quiet to loud as the lines jolt and howl."
+ },
+ "6gtNiLJNLBcV0P6Juenstp": {
+  "title": "Biking (Solo)",
+  "kind": "2d",
+  "value": "Mobility",
+  "pillar": "present",
+  "idea": "A bicycle wheel fills the frame, spokes spinning with the tempo while a warm blurred roadside streams past and day slides to dusk."
+ },
+ "2s9C5THb9llwyVXtjveV4E": {
+  "title": "Firefly",
+  "kind": "3d",
+  "value": "Beauty",
+  "pillar": "past",
+  "idea": "Hands cupped around a light in the dark: fireflies in 3D gather into the shape of wings, then scatter when you move."
+ },
+ "1VGzxJnVQND7Cg5H5wGj14": {
+  "title": "YEAH RIGHT",
+  "kind": "2d",
+  "value": "Authenticity",
+  "pillar": "future",
+  "idea": "A flash photo in a black room: grainy pink-white blooms that smear and decay, like a party remembered through a camera roll."
+ },
+ "3uvcUOtJTPBJb1CFBIawMt": {
+  "title": "Odd Look",
+  "kind": "3d",
+  "value": "Mobility",
+  "pillar": "future",
+  "idea": "Night drive: blue light through window blinds sweeps across a dark road as lamp posts streak by and a lone silhouette waits ahead."
+ },
+ "3kxfsdsCpFgN412fpnW85Y": {
+  "title": "Redbone",
+  "kind": "3d",
+  "value": "Safety",
+  "pillar": "present",
+  "idea": "Stay woke: a blue feathered ring of lights turns slowly in the dark, an eye at its centre that opens wider with every bar."
+ },
+ "6pdip6qgVJOI5JxqgbAlu6": {
+  "title": "JA ARA E",
+  "kind": "2d",
+  "value": "Adaptability",
+  "pillar": "present",
+  "idea": "Gold on black: two lions circling as one ring of molten line work, drums pushing the ring to turn and reshape."
+ },
+ "72nAHrq1bR6iDvng3qMpVf": {
+  "title": "Stop the Dams",
+  "kind": "3d",
+  "value": "Resourcefulness",
+  "pillar": "present",
+  "idea": "A drowned valley: red-brown monolith heads stand in rising water, and the accordion breath makes the surface swell and fall."
+ },
+ "47sP9utcdOeL1zD6mEeFiU": {
+  "title": "I Love You - Acoustic",
+  "kind": "2d",
+  "value": "Authenticity",
+  "pillar": "past",
+  "idea": "A white marble runner on black: one figure mid-stride drawn in chalk, strings of bows crossing behind like slow breaths."
+ },
+ "7t7SLzJtQzD8wdJqwYD3XM": {
+  "title": "Meridian",
+  "kind": "3d",
+  "value": "Clarity",
+  "pillar": "present",
+  "idea": "A single orange horizon line over a dark sea of rocks; a geometric crystal hangs in the sky and turns as the choir rises."
+ },
+ "2cyBc8gvS8oEshJ5ehOhon": {
+  "title": "Move Me",
+  "kind": "3d",
+  "value": "Variety",
+  "pillar": "future",
+  "idea": "Liquid chrome letters in the dark: molten gold ribbons twist and reflect, bouncing with the garage beat."
+ },
+ "3D0pmiK3zyF9PudyJ8mkor": {
+  "title": "Ma Belle",
+  "kind": "2d",
+  "value": "Beauty",
+  "pillar": "past",
+  "idea": "Two small figures on a hill in soft pink fog, a watercolour sky that bleeds and re-forms as the guitar loops."
+ },
+ "7FR1HYWJCeiKTEGrcfGbem": {
+  "title": "Gaia",
+  "kind": "2d",
+  "value": "Resourcefulness",
+  "pillar": "future",
+  "idea": "A yellow printed card: black type slides, overprints and misregisters in time, like liner notes coming alive."
+ },
+ "6Mvcq6hzXQvDyruJZYdDJm": {
+  "title": "Sukidakara",
+  "kind": "2d",
+  "value": "Beauty",
+  "pillar": "past",
+  "idea": "Wildflowers in a dry field: stems sway, petals lift off in ochre and green, a warm still portrait of someone at ease."
+ },
+ "4AaxQoxiMKoei9qQ4iN2pl": {
+  "title": "Milkshake",
+  "kind": "2d",
+  "value": "Variety",
+  "pillar": "present",
+  "idea": "A paper collage carnival: cut-out shapes, rainbows and confetti bouncing on a pink wall with the dembow."
+ },
+ "4gT8lyyMbQGPl7DXZCq5Pn": {
+  "title": "Modern Guilt",
+  "kind": "2d",
+  "value": "Clarity",
+  "pillar": "present",
+  "idea": "Black-and-white street photograph: long shadows of walkers cross a pale pavement, a gold headline bar sliding above."
+ },
+ "26yoPdmJ5K44quYeTzxcsT": {
+  "title": "Middle Distance Runner",
+  "kind": "2d",
+  "value": "Safety",
+  "pillar": "past",
+  "idea": "A small brick house stitched from paper, windows lighting one at a time while leaves blow past in the dark."
+ },
+ "5bICqYTxNBwSq1QM0WjvDj": {
+  "title": "Our Special Place",
+  "kind": "2d",
+  "value": "Variety",
+  "pillar": "present",
+  "idea": "Hot pink riot poster: cartoon line work, a lit match and sparks marching to a brass stomp."
+ },
+ "2IqjKEBiz0CdLKdkXhxw84": {
+  "title": "Retrograde",
+  "kind": "3d",
+  "value": "Authenticity",
+  "pillar": "past",
+  "idea": "A lone figure in a long coat stands in snow before a teal wall; the room slowly tilts as the falsetto loops and the synth siren swells."
+ },
+ "5jnp8E61wcoF6qIEtDHQnJ": {
+  "title": "All We Need",
+  "kind": "3d",
+  "value": "Beauty",
+  "pillar": "future",
+  "idea": "A red dusk over ruins with a crystal in the sky; a child-sized silhouette walks toward it as light pours down."
+ },
+ "2EIEJ1zpvjpHuL6eWKGDZ8": {
+  "title": "Modern Man",
+  "kind": "3d",
+  "value": "Mobility",
+  "pillar": "present",
+  "idea": "Seen through a car's rear window: suburbs, palms and a red sky slide away behind you as the piano drives on."
+ },
+ "05CwKXfxViGloskFJbdPe0": {
+  "title": "La Mar (The Ocean)",
+  "kind": "2d",
+  "value": "Flexibility",
+  "pillar": "present",
+  "idea": "Ink and gold rays: a hand-drawn sun bursts behind curling waves and birds, swaying to an easy reggae pulse."
+ },
+ "7qCZgvV98j6RjUULW1s1it": {
+  "title": "Inside Out",
+  "kind": "3d",
+  "value": "Clarity",
+  "pillar": "past",
+  "idea": "An open hand holding a soft white light in violet haze; the light breathes and the fingers slowly close and open."
+ },
+ "0x6SwN9z7Zv61LZLB35mkq": {
+  "title": "Skyscrapers",
+  "kind": "2d",
+  "value": "Variety",
+  "pillar": "future",
+  "idea": "Lines radiating from one point across a grey sky, every colour of the spectrum fanning out and rotating like a prism."
+ },
+ "6jJsg1sgUYNcPVJVX16Ooe": {
+  "title": "Sunshine",
+  "kind": "2d",
+  "value": "Beauty",
+  "pillar": "past",
+  "idea": "A picnic in tall summer grass: dappled green and gold light, sunspots drifting, a piano somewhere under a tree."
+ },
+ "1ZczOoLuCyDO5dKUPndxf5": {
+  "title": "Say a Little Prayer - Live",
+  "kind": "3d",
+  "value": "Authenticity",
+  "pillar": "present",
+  "idea": "A dark stage, one warm spotlight and a mic stand; the light swells with the voice and the room hums in purple."
+ },
+ "26HaY4D7AV0gVxmkz11bIz": {
+  "title": "Sound & Color",
+  "kind": "3d",
+  "value": "Beauty",
+  "pillar": "past",
+  "idea": "Waking in the dark: vibraphone bars hang in a spiral, each struck note bringing colour into a grey world until the room is full of it."
+ },
+ "2PHY2L4f6bn4p3112ltUaq": {
+  "title": "One By One",
+  "kind": "3d",
+  "value": "Safety",
+  "pillar": "past",
+  "idea": "A long wooden dojo corridor lit amber, lanterns passing overhead as you walk toward a quiet figure at the end."
+ },
+ "451GvHwY99NKV4zdKPRWmv": {
+  "title": "Banana Pancakes",
+  "kind": "2d",
+  "value": "Flexibility",
+  "pillar": "past",
+  "idea": "A yellow sky, one wide tree and rain beginning: drops slide down the frame while everything inside stays warm."
+ },
+ "118kolZnbJBQvbOl0D4C71": {
+  "title": "Daydream In Blue",
+  "kind": "2d",
+  "value": "Variety",
+  "pillar": "past",
+  "idea": "A surreal portrait: two figures whose heads are great insect eyes, a 60s loop hazing blue around them."
+ },
+ "3xqxETvPg43KWP0HOGiOmu": {
+  "title": "Something Good",
+  "kind": "2d",
+  "value": "Adaptability",
+  "pillar": "present",
+  "idea": "A river delta seen from orbit: braided channels of teal, violet and silver that branch and rejoin with the melody."
+ },
+ "2kD52Y5m7LRNkZElb3LiK8": {
+  "title": "Cosmopolitan",
+  "kind": "3d",
+  "value": "Variety",
+  "pillar": "future",
+  "idea": "A low-poly bear made of shattered patterned glass, walking in place over white as shards flicker with the house beat."
+ },
+ "1gk3FhAV07q9Jg77UxnVjX": {
+  "title": "Gooey",
+  "kind": "3d",
+  "value": "Adaptability",
+  "pillar": "past",
+  "idea": "A jungle at night in peanut-butter light: thick leaves part in layers as you push through, eyes and fruit glowing."
+ },
+ "0djLkFyFVazsZQBcw9HeDj": {
+  "title": "Heart it Races - As Played By Dr Dog",
+  "kind": "2d",
+  "value": "Variety",
+  "pillar": "present",
+  "idea": "A doodled boombox city: crayon colours, speakers thumping, little creatures marching on every clap."
+ },
+ "6dU5RxthbuaN31bRbEDlNw": {
+  "title": "Everlasting Light",
+  "kind": "2d",
+  "value": "Authenticity",
+  "pillar": "present",
+  "idea": "A black card with plain words on it. The words are the art: text that states exactly what it is, shaking with the fuzz guitar."
+ },
+ "5K6aw4nyMAOvQwHYk6Bq9b": {
+  "title": "Station",
+  "kind": "3d",
+  "value": "Flexibility",
+  "pillar": "future",
+  "idea": "A railway platform in pink and violet, the scene doubled and ghosted as if seen through two exposures drifting apart."
+ },
+ "6oSDWNEKKYzazhMOaPRuD4": {
+  "title": "Best Light",
+  "kind": "3d",
+  "value": "Clarity",
+  "pillar": "future",
+  "idea": "Figures at a table behind frosted glass: blurred shapes lean and separate, a cold light bar humming above."
+ },
+ "63Ly2sEzloc9s0yAXlMi6r": {
+  "title": "Warm Water - Snakehips Remix",
+  "kind": "2d",
+  "value": "Flexibility",
+  "pillar": "present",
+  "idea": "Grey water in slow motion: monochrome swells that turn warm from within as the beat drops in."
+ },
+ "6PGoSes0D9eUDeeAafB2As": {
+  "title": "LOVE. FEAT. ZACARI.",
+  "kind": "2d",
+  "value": "Authenticity",
+  "pillar": "present",
+  "idea": "A red brick wall and a white shirt: bold serif block, plain and frontal, the hook floating up like breath."
+ },
+ "3JOVTQ5h8HGFnDdp4VT3MP": {
+  "title": "Mad World",
+  "kind": "2d",
+  "value": "Clarity",
+  "pillar": "past",
+  "idea": "A fist with a small blue star, drawn slow: circles within circles of people walking, a piano counting them."
+ },
+ "27oi47jn6mLnyFkQ7S9qH5": {
+  "title": "Pound Cake / Paris Morton Music 2",
+  "kind": "3d",
+  "value": "Resourcefulness",
+  "pillar": "past",
+  "idea": "Blue sky and small clouds drifting around a still profile; a gold comb glints as the choir sample rises."
+ },
+ "05nB8pRwwbKA2fsKK1nOyE": {
+  "title": "Perkys Calling",
+  "kind": "3d",
+  "value": "Safety",
+  "pillar": "future",
+  "idea": "Purple rain in the dark: gothic violet letters dissolve into falling drops over a black street."
+ },
+ "2DgMxFMUQRPthW4ROhjen1": {
+  "title": "SWEET",
+  "kind": "2d",
+  "value": "Mobility",
+  "pillar": "present",
+  "idea": "A white car door and a blue bucket hat: a sunny driveway snapshot, window rolling, colours popping per verse."
+ },
+ "2BZYVqGyL1L1adBbq2ClVv": {
+  "title": "Dust",
+  "kind": "3d",
+  "value": "Variety",
+  "pillar": "future",
+  "idea": "A room of mirrored foil and silver balloons, reflections warping with the arpeggio."
+ },
+ "3cMuGOGSaTWbwOurTS4b3Y": {
+  "title": "Talk Show Host",
+  "kind": "3d",
+  "value": "Safety",
+  "pillar": "future",
+  "idea": "A cold blue field of light with a thin figure dissolving in it; text half-erased, signal fading in and out."
+ },
+ "38YNwLmEvFPQEEx4ZXA9La": {
+  "title": "Silver and Gold",
+  "kind": "2d",
+  "value": "Beauty",
+  "pillar": "present",
+  "idea": "Fields of tulips from above: stripes of red, yellow, green and violet scrolling past like woven cloth."
+ },
+ "2fXLhLA7cPYEmQ1NbeAtBD": {
+  "title": "Badfish",
+  "kind": "2d",
+  "value": "Flexibility",
+  "pillar": "present",
+  "idea": "A sun with a face: hand-inked rays that wobble and grin, bass walking lazy circles around it."
+ },
+ "2YkIDPL5lGhRhomCq4S2RO": {
+  "title": "My Way - 2008 Remastered",
+  "kind": "2d",
+  "value": "Independence",
+  "pillar": "past",
+  "idea": "A hat brim, a blue wall and a signature: one confident brush line that draws itself once, start to finish."
+ },
+ "3AJwUDP919kvQ9QcozQPxg": {
+  "title": "Yellow",
+  "kind": "3d",
+  "value": "Beauty",
+  "pillar": "past",
+  "idea": "A dim orange globe on black under a field of stars; the stars brighten as you look up and slowly turn yellow."
+ },
+ "5UVBumEwdUnzvqxrXOYLFA": {
+  "title": "17",
+  "kind": "3d",
+  "value": "Authenticity",
+  "pillar": "past",
+  "idea": "A rainbow falling into a green mountain valley, seen in faded home-movie colour, drifting like a memory."
+ },
+ "5cwN1htZyoWqZCc33f3RfE": {
+  "title": "The High Road",
+  "kind": "3d",
+  "value": "Adaptability",
+  "pillar": "present",
+  "idea": "A faceted pink sphere turning in a grey room, each facet catching light in turn as the road climbs."
+ },
+ "28cnXtME493VX9NOw9cIUh": {
+  "title": "Hurt",
+  "kind": "2d",
+  "value": "Authenticity",
+  "pillar": "past",
+  "idea": "Near-black. One guitar string trembles; a mound of dust builds grain by grain, then blows away."
+ },
+ "5CMjjywI0eZMixPeqNd75R": {
+  "title": "Lose Yourself to Dance (feat. Pharrell Williams)",
+  "kind": "3d",
+  "value": "Variety",
+  "pillar": "future",
+  "idea": "Two halves of a helmet, chrome and gold: a mirrored dance floor of light tiles that fills with the handclaps."
+ },
+ "0ULEBRTLZhgKisTpgKzAuB": {
+  "title": "Insane feat. Moon Holiday",
+  "kind": "3d",
+  "value": "Resourcefulness",
+  "pillar": "future",
+  "idea": "A hexagonal machine of light tubes hanging in the dark, pulsing in sequence like a lung."
+ },
+ "4y5fj1zKH6zZctj3kzwEmq": {
+  "title": "Dreamcatcher",
+  "kind": "2d",
+  "value": "Mobility",
+  "pillar": "future",
+  "idea": "A striped sunset disc on black: bands of orange slide down like blinds as a slow groove loops."
+ },
+ "7dn6thYyX37Cm4y0IJl80C": {
+  "title": "Night Out",
+  "kind": "2d",
+  "value": "Resourcefulness",
+  "pillar": "future",
+  "idea": "The yellow card again, at night: the type now streaks like headlights and overprints into motion."
+ },
+ "6nYJaQMAbU66vlZOWXy6Q4": {
+  "title": "Fais rien (Petit Biscuit Remix)",
+  "kind": "2d",
+  "value": "Variety",
+  "pillar": "present",
+  "idea": "Two triangles holding palm trees over a pastel sea, collaged and sliding against each other."
+ },
+ "3PgSXQcRzf2CpMXOxGESst": {
+  "title": "Tokyo Family Restaurant",
+  "kind": "2d",
+  "value": "Authenticity",
+  "pillar": "past",
+  "idea": "A baby photo in soft turquoise: the frame gently rocks, light leaks drifting, a family restaurant heard from another room."
+ },
+ "422DpFauJ15LX4Eo9HXSjR": {
+  "title": "From the Gutter",
+  "kind": "2d",
+  "value": "Resourcefulness",
+  "pillar": "present",
+  "idea": "White paint torn across black: block letters rise from the tear line, bass pushing from below."
+ },
+ "3KM0368RZYg0MPr0wHDeqS": {
+  "title": "Mutombo",
+  "kind": "3d",
+  "value": "Independence",
+  "pillar": "present",
+  "idea": "A figure in a patterned shirt stands in an amber and green doorway; curtains breathe, the room glows like a lantern."
+ },
+ "1vlt1z8Ez6SueIfCE2pm9A": {
+  "title": "Going Home",
+  "kind": "3d",
+  "value": "Clarity",
+  "pillar": "past",
+  "idea": "A face half in light, half dissolved in white mist; snow drifts across as you head home."
+ },
+ "0E0DRHf5PfMeor0ZCwB3oT": {
+  "title": "Otro Atardecer",
+  "kind": "2d",
+  "value": "Beauty",
+  "pillar": "present",
+  "idea": "A cartoon sunset: palms, dolphins and a small sad heart on a beach, sky bands sliding from pink to orange."
+ },
+ "1tUWvv0HotBCDNtQsSoLtP": {
+  "title": "Iceland",
+  "kind": "3d",
+  "value": "Mobility",
+  "pillar": "present",
+  "idea": "A portrait split into red and cyan ghosts, drifting apart and back like breath in cold air over white ice."
+ },
+ "0A2g7e4FUHJ5YJq83uyLRF": {
+  "title": "Hookah & Sheridan's (Bachata Version)",
+  "kind": "2d",
+  "value": "Variety",
+  "pillar": "present",
+  "idea": "A torn photo taped on black paper; the tape lifts and the picture sways into a bachata step, one-two-three-tap."
+ },
+ "4LLHvfvE21JQFD9ZKVCbd0": {
+  "title": "Lost",
+  "kind": "2d",
+  "value": "Independence",
+  "pillar": "present",
+  "idea": "Blackletter and chrome: a low car bounces on its springs at dusk, gothic type framing the street."
+ },
+ "0AAMnNeIc6CdnfNU85GwCH": {
+  "title": "Self Love (Spider-Man: Across the Spider-Verse) (Metro Boomin & Coi Leray)",
+  "kind": "3d",
+  "value": "Adaptability",
+  "pillar": "future",
+  "idea": "A neon spider made of glitching pixels, legs redrawing in pink, green and blue as the frame rate stutters."
+ },
+ "1vBpwxsLVwaR4evBIaFmqD": {
+  "title": "Drinkin' Problem",
+  "kind": "2d",
+  "value": "Flexibility",
+  "pillar": "present",
+  "idea": "Rhinestone suits and a desert bar sign: sequins catch the light in time with a slow honky-tonk sway."
+ },
+ "2B1eofigUKahpBFh8CBKFl": {
+  "title": "Cactus Flower",
+  "kind": "3d",
+  "value": "Independence",
+  "pillar": "present",
+  "idea": "Four small figures on an endless plain under a huge storm sky; grass moves, clouds roll, nobody hurries."
+ },
+ "0wlthEk3CG3El0Nu0VdZL9": {
+  "title": "everything's worth it",
+  "kind": "2d",
+  "value": "Beauty",
+  "pillar": "past",
+  "idea": "A window cut into red: inside it, blue sky, a yellow sun and green hills breathing like a calm morning."
+ },
+ "3AqXknt2P2FDcgasp4VVNI": {
+  "title": "Something About Us (instrumental)",
+  "kind": "3d",
+  "value": "Clarity",
+  "pillar": "future",
+  "idea": "A deep blue star field with thin white letters dissolving; you drift through it weightless."
+ },
+ "3zBhihYUHBmGd2bcQIobrF": {
+  "title": "(Sittin' On) the Dock of the Bay - Mono",
+  "kind": "2d",
+  "value": "Flexibility",
+  "pillar": "past",
+  "idea": "A dock at low tide in faded sepia print: the tide rolls away in halftone dots, a whistle drawn as one looping line."
+ },
+ "72cq3rZCIEYaq1TM8y5LBQ": {
+  "title": "Your Dog Loves You (Feat. Crush)",
+  "kind": "2d",
+  "value": "Safety",
+  "pillar": "past",
+  "idea": "A contact sheet of four frames: a small dog and its person, each frame coming alive in turn."
+ },
+ "3FskQrDXcY24ur2fCvz35O": {
+  "title": "Ye",
+  "kind": "2d",
+  "value": "Variety",
+  "pillar": "present",
+  "idea": "A head crowned with a tiny bright world: sun, clouds and flowers stacked above dark glasses, bobbing."
+ },
+ "4jNQkWhuzqrbqQuqanFFJ6": {
+  "title": "Where Is My Mind",
+  "kind": "2d",
+  "value": "Clarity",
+  "pillar": "past",
+  "idea": "Piano as colour: vertical bars of every hue rise and fall across a grey field, one per note."
+ },
+ "0ytvsZOerGzUWfHXVT2Sgy": {
+  "title": "Eternal Youth",
+  "kind": "3d",
+  "value": "Beauty",
+  "pillar": "future",
+  "idea": "A beam of light pouring into a glowing pool, caustics rippling violet and cyan around a lotus."
+ },
+ "7JMGbQSEcoEzQ3hCFGEis6": {
+  "title": "Station - 2014",
+  "kind": "3d",
+  "value": "Flexibility",
+  "pillar": "future",
+  "idea": "The pink platform again, earlier and sparser: the same place before the ghosts drifted apart."
+ },
+ "5T6COyasyPc2CCEJ9dKIIm": {
+  "title": "I Don't Know",
+  "kind": "2d",
+  "value": "Authenticity",
+  "pillar": "past",
+  "idea": "A soft cream portrait in window light: slow venetian shadows and a brushed jazz sway."
+ },
+ "0dWOFwdXrbBUYqD9DLsoyK": {
+  "title": "BLEACH",
+  "kind": "2d",
+  "value": "Authenticity",
+  "pillar": "present",
+  "idea": "A face painted blue against a yellow jacket: flat bold colour fields that crack and reveal the next."
+ },
+ "63bAGRSSX2V1hhPSP2NpBC": {
+  "title": "North Face",
+  "kind": "3d",
+  "value": "Mobility",
+  "pillar": "present",
+  "idea": "An arm in orange stripes thrown up against a perfect blue sky; clouds race, the stripes ripple like a flag."
+ },
+ "6xetFi399audH6OFTpaQU5": {
+  "title": "In My Life",
+  "kind": "2d",
+  "value": "Authenticity",
+  "pillar": "past",
+  "idea": "Black ink on white: a figure with a ukulele and an amp, drawn in one handwriting line that keeps writing."
+ },
+ "5GA7lb2ezcO3K8YAuJ2eq6": {
+  "title": "ruminate",
+  "kind": "3d",
+  "value": "Safety",
+  "pillar": "past",
+  "idea": "Looking straight up through redwoods: trunks converge on a bright canopy that slowly rotates above you."
+ },
+ "03SXU2fYsqJRpiOGbff1s9": {
+  "title": "Only Fan",
+  "kind": "2d",
+  "value": "Independence",
+  "pillar": "present",
+  "idea": "A profile in a dark suit against white, drops of champagne-coloured rain falling upward."
+ },
+ "16XFa7HH3SxIyx3YsbiCOq": {
+  "title": "Candela",
+  "kind": "3d",
+  "value": "Clarity",
+  "pillar": "present",
+  "idea": "A person stands in the corner of an empty amber room, back turned; the white letters of a title hang in the air."
+ },
+ "7wKkk89AGirS0158vpCaCY": {
+  "title": "Inheritance",
+  "kind": "2d",
+  "value": "Adaptability",
+  "pillar": "future",
+  "idea": "A corrupted scan: flowers and text sliced into horizontal bands that slip sideways while a voice reads a poem."
+ },
+ "6zEGOVxDlKdv7kauGS20X8": {
+  "title": "Miami - Original Mix",
+  "kind": "3d",
+  "value": "Mobility",
+  "pillar": "future",
+  "idea": "Neon magenta outlines on black, a late-night arcade drive: a sketched figure in a jacket under buzzing signs."
+ },
+ "6RhxYLOkMAtey3heJBcUVp": {
+  "title": "Going Home",
+  "kind": "3d",
+  "value": "Clarity",
+  "pillar": "past",
+  "idea": "The misted face again, turned the other way: the same road home, walked back in the opposite light."
+ },
+ "02FqLr03JjNEzjX2ysgcze": {
+  "title": "Trust",
+  "kind": "3d",
+  "value": "Safety",
+  "pillar": "past",
+  "idea": "A figure under a red veil against deep blue; the cloth moves like slow water and lets light through."
+ },
+ "28u4Zni1lBiTjUteOrSd0C": {
+  "title": "XO",
+  "kind": "2d",
+  "value": "Independence",
+  "pillar": "present",
+  "idea": "A single chalk-white line drawing of a heart on black, redrawn again and again, never the same twice."
+ },
+ "5rUQxOEjRKajsf7B9iADdJ": {
+  "title": "Ohemaa (feat. taves)",
+  "kind": "3d",
+  "value": "Beauty",
+  "pillar": "present",
+  "idea": "Deep green satin folded into a rose: the folds turn slowly, light sliding over them with the afrobeats sway."
+ },
+ "517F3SkllxVqC3fI2GviyY": {
+  "title": "Wat Ik Like",
+  "kind": "2d",
+  "value": "Safety",
+  "pillar": "present",
+  "idea": "Two friends on a bench in a field of pale blue flowers under a white sky; the flowers nod, the bench stays still."
+ },
+ "33BUpxoqNBc0QsEDli1edw": {
+  "title": "Crème De La Crème",
+  "kind": "2d",
+  "value": "Resourcefulness",
+  "pillar": "present",
+  "idea": "A city wall painted with a flag, a skyline behind: stencil layers building up in time."
+ },
+ "4lfwM9i07jPYy2iHyBmHTP": {
+  "title": "Te Soñé - Bonus Track",
+  "kind": "2d",
+  "value": "Flexibility",
+  "pillar": "past",
+  "idea": "Ink dancers on cream paper stepping out of a drawn sea, one thin horizon line and a lot of air."
+ },
+ "3W7KwglhgkvB6C6geMbdG0": {
+  "title": "Canaima",
+  "kind": "3d",
+  "value": "Beauty",
+  "pillar": "present",
+  "idea": "Palms mirrored in still water under a huge sky, the reflection perfect until the beat ripples it."
+ },
+ "06EgH8BdWW9QRrlI6ZVQhW": {
+  "title": "El Amor Que Perdimos",
+  "kind": "2d",
+  "value": "Authenticity",
+  "pillar": "past",
+  "idea": "A hat, a leather chair, hands pressed together: warm studio dark, a guitar line tracing the outline of what was lost."
+ },
+ "4BWvp7busK5ngl4Icr1UqH": {
+  "title": "Amore",
+  "kind": "2d",
+  "value": "Flexibility",
+  "pillar": "past",
+  "idea": "A paper figure folding in on itself, grey on grey, a black ink blot spreading slowly through blue wash."
+ },
+ "3sBpopPCelPx9fmxaNdMZb": {
+  "title": "muse",
+  "kind": "3d",
+  "value": "Independence",
+  "pillar": "future",
+  "idea": "A black tower on a floating rock in a red sky, clouds boiling past as it hangs there alone."
+ }
+}

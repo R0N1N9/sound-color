@@ -1,5 +1,7 @@
 import { worldFor } from './worlds.js';
 import { scenes } from './scenes.js';
+import { built } from './tracks/index.js';
+import * as kit from './kit.js';
 
 const $ = (s) => document.querySelector(s);
 const clamp = (v, a = 0, b = 1) => Math.min(b, Math.max(a, v));
@@ -11,23 +13,47 @@ const el = (tag, cls, text) => {
   return e;
 };
 
-const SHELL = { bg: '#141b33', mid: '#2a3766', ink: '#080b17', accent: '#c9a24b', fg: '#e9e4d4' };
+// the shell borrows RoninSec's own colours
+const SHELL = { bg: '#121412', mid: '#2d3230', ink: '#090a09', accent: '#a8957a', fg: '#dad6ca' };
+const PILLARS = {
+  past: { name: 'Past, inner terrain', color: '#8a9463' },
+  present: { name: 'Present, field craft', color: '#b49f80' },
+  future: { name: 'Future, digital opsec', color: '#5e918a' },
+};
 
 // ---------- load the playlist ----------
 
 const getJSON = (url) => fetch(url, { cache: 'no-cache' }).then((r) => (r.ok ? r.json() : Promise.reject(r.status)));
 
-let playlist, notes;
+let playlist, notes, analysis, treatments;
+const optional = (url) => getJSON(url).catch(() => ({}));
 try {
-  [playlist, notes] = await Promise.all([getJSON('data/playlist.json'), getJSON('data/notes.json').catch(() => ({}))]);
+  [playlist, notes, analysis, treatments] = await Promise.all([
+    getJSON('data/playlist.json'), optional('data/notes.json'), optional('data/analysis.json'), optional('data/treatments.json'),
+  ]);
 } catch {
   $('.intro .lede').textContent =
     'The track list could not load. If you opened this file directly, serve the folder instead (for example: npx serve) and reload.';
   playlist = { name: 'Rōnin', tracks: [] };
-  notes = {};
+  notes = analysis = treatments = {};
 }
 
-const tracks = playlist.tracks.map((t) => ({ ...t, uri: `spotify:track:${t.id}`, ...worldFor(t.id), note: notes[t.id] || notes[t.title] }));
+const tracks = playlist.tracks.map((t) => {
+  const world = worldFor(t.id);
+  const a = analysis[t.id] || {};
+  const plan = treatments[t.id] || {};
+  return {
+    ...t,
+    ...world,
+    uri: `spotify:track:${t.id}`,
+    bpm: a.bpm || world.bpm,
+    energy: a.energy ?? 0.7,
+    palette: a.palette || [world.pal.bg, world.pal.mid, world.pal.accent, world.pal.ink, world.pal.fg, world.pal.mid],
+    value: plan.value,
+    pillar: PILLARS[plan.pillar],
+    note: notes[t.id] || notes[t.title],
+  };
+});
 
 $('#title').textContent = playlist.name;
 document.title = playlist.name;
@@ -45,6 +71,13 @@ tracks.forEach((tr, i) => {
   s.id = `track-${i + 1}`;
   const card = el('div', 'chapter-card');
   card.append(el('p', 'count', `${i + 1} of ${tracks.length}`), el('h2', '', tr.title), el('p', 'artist', tr.artist));
+  if (tr.value) {
+    const v = el('p', 'value');
+    const dot = el('span', 'dot');
+    dot.style.background = tr.pillar?.color || 'currentColor';
+    v.append(dot, el('strong', '', tr.value), el('span', '', tr.pillar ? ` ${tr.pillar.name}` : ''));
+    card.append(v);
+  }
   if (tr.note) card.append(el('p', 'note', tr.note));
   const b = el('button', 'go', 'Play this track');
   b.type = 'button';
@@ -65,17 +98,26 @@ const stops = [...document.querySelectorAll('.stop')].map((node) => {
     scene: scenes[tr?.scene] || (last ? scenes.embers : scenes.moon),
     pal: tr?.pal || SHELL,
     bpm: tr?.bpm || 50,
+    energy: tr?.energy ?? 0.5,
+    cover: tr?.palette || [SHELL.bg, SHELL.mid, SHELL.accent, SHELL.ink, SHELL.fg, SHELL.mid],
+    id: tr?.id,
+    mod: null,
+    live: null,
     label: tr ? `${i + 1}. ${tr.title}` : last ? 'The end' : 'The start',
   };
 });
 const N = stops.length;
 const scrim = (pal) => (pal.light ? pal.bg : pal.ink);
 
+const lookOf = (s) => s.mod?.look || { fg: s.pal.fg, accent: s.pal.accent, scrim: scrim(s.pal) };
+const paintLook = (node, look) => {
+  node.style.setProperty('--fg', look.fg);
+  node.style.setProperty('--accent', look.accent);
+  node.style.setProperty('--scrim', look.scrim);
+};
 stops.forEach((s) => {
   s.el.classList.toggle('light', !!s.pal.light);
-  s.el.style.setProperty('--fg', s.pal.fg);
-  s.el.style.setProperty('--accent', s.pal.accent);
-  s.el.style.setProperty('--scrim', scrim(s.pal));
+  paintLook(s.el, lookOf(s));
 });
 
 const goTo = (i) => stops[clamp(i, 0, N - 1)].el.scrollIntoView({ behavior: reduced.matches ? 'auto' : 'smooth' });
@@ -181,30 +223,66 @@ $('#dock-close').addEventListener('click', () => {
 
 const canvas = $('#stage');
 const ctx = canvas.getContext('2d');
-const spare = document.createElement('canvas');
-const sctx = spare.getContext('2d');
+const canvas3 = $('#stage3');
+const veil = $('#veil');
 let W = 0, H = 0, dpr = 1;
+let THREE = null, renderer = null, threeFailed = false;
 
 function resize() {
   dpr = Math.min(devicePixelRatio || 1, 2);
   W = innerWidth;
   H = innerHeight;
-  for (const c of [canvas, spare]) {
-    c.width = W * dpr;
-    c.height = H * dpr;
-  }
+  canvas.width = W * dpr;
+  canvas.height = H * dpr;
+  renderer?.setPixelRatio(dpr);
+  renderer?.setSize(W, H, false);
 }
 addEventListener('resize', resize);
 resize();
 
+// Load a track's own scene, if it has one, a little before it is needed.
+async function prepare(i) {
+  const s = stops[i];
+  if (!s || s.loading || !s.id || !built.has(s.id)) return;
+  s.loading = true;
+  try {
+    const mod = (await import(`./tracks/${s.id}.js`)).default;
+    if (mod.kind === '3d') {
+      if (threeFailed) return;
+      THREE ||= await import('../vendor/three.module.min.js');
+      if (!renderer) {
+        renderer = new THREE.WebGLRenderer({ canvas: canvas3, antialias: true });
+        resize();
+      }
+    }
+    s.mod = mod;
+    s.el.classList.remove('light');
+    paintLook(s.el, mod.look);
+    if (i === current) paintChrome();
+  } catch (err) {
+    // no WebGL, or the scene failed to load: the automatic world stays
+    if (!renderer) threeFailed = true;
+    console.warn('Scene unavailable for', s.label, err);
+  }
+}
+
+function release(s) {
+  s.live.scene.traverse((o) => {
+    o.geometry?.dispose();
+    for (const m of [].concat(o.material || [])) {
+      m.map?.dispose();
+      m.dispose();
+    }
+  });
+  s.live = null;
+}
+
 let current = -1;
 
-function paint(c, stop, p, t) {
-  const phase = (t * stop.bpm) / 60;
-  const beat = reduced.matches ? 0 : Math.exp(-4 * (phase - Math.floor(phase)));
-  c.setTransform(dpr, 0, 0, dpr, 0, 0);
-  c.globalAlpha = 1;
-  stop.scene(c, W, H, { t, p, beat, pal: stop.pal });
+function paintChrome() {
+  const look = lookOf(stops[current]);
+  paintLook(rail, look);
+  paintLook($('#open-list'), look);
 }
 
 function frame(now) {
@@ -218,12 +296,9 @@ function frame(now) {
 
   if (a !== current) {
     current = a;
-    const pal = stops[a].pal;
-    for (const node of [rail, $('#open-list')]) {
-      node.style.setProperty('--fg', pal.fg);
-      node.style.setProperty('--accent', pal.accent);
-      node.style.setProperty('--scrim', scrim(pal));
-    }
+    paintChrome();
+    for (const i of [a, a + 1, a - 1]) prepare(i);
+    stops.forEach((s, i) => { if (s.live && Math.abs(i - a) > 1) release(s); });
     // keep the music with the walker, once they settle on a chapter
     clearTimeout(follow);
     follow = setTimeout(() => {
@@ -237,24 +312,33 @@ function frame(now) {
   here.style.top = `${pt.y}%`;
   walked.style.clipPath = `inset(0 -20px ${100 - pt.y}% -20px)`;
 
+  const s = stops[a];
   const clock = now / 1000;
-  const song = playing && stops[a].track === loaded ? songPos + (now - songStamp) / 1000 : clock;
-  const time = (s) => (reduced.matches ? p * 12 : s === stops[a] ? song : clock);
+  const t = reduced.matches ? p * 12 : playing && s.track === loaded ? songPos + (now - songStamp) / 1000 : clock;
+  const bar = (t * s.bpm) / 60;
+  const beat = reduced.matches ? 0 : Math.exp(-4 * (bar - Math.floor(bar)));
+  const f = { t, p, beat, bar, bpm: s.bpm, energy: s.energy, cover: s.cover, pal: s.pal };
 
-  paint(ctx, stops[a], p, time(stops[a]));
-
-  // crossfade into the neighbouring world near a chapter's edges
-  const edge = 0.1;
-  let other = -1, alpha = 0;
-  if (p > 1 - edge && a < N - 1) { other = a + 1; alpha = (p - (1 - edge)) / (2 * edge); }
-  else if (p < edge && a > 0) { other = a - 1; alpha = (edge - p) / (2 * edge); }
-  if (other >= 0) {
-    paint(sctx, stops[other], other > a ? 0 : 1, time(stops[other]));
-    ctx.setTransform(1, 0, 0, 1, 0, 0);
-    ctx.globalAlpha = alpha;
-    ctx.drawImage(spare, 0, 0);
+  const is3d = s.mod?.kind === '3d';
+  canvas3.style.visibility = is3d ? 'visible' : 'hidden';
+  if (is3d) {
+    s.live ||= s.mod.setup({ THREE, kit });
+    s.live.camera.aspect = W / H;
+    s.live.camera.updateProjectionMatrix();
+    s.live.update(f);
+    renderer.render(s.live.scene, s.live.camera);
+  } else {
+    ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
     ctx.globalAlpha = 1;
+    ctx.globalCompositeOperation = 'source-over';
+    (s.mod?.draw || s.scene)(ctx, W, H, f);
   }
+
+  // dip to black between worlds, like the cut between two short films
+  const edge = 0.06;
+  const near = Math.min(a > 0 ? p : 1, a < N - 1 ? 1 - p : 1);
+  veil.style.opacity = clamp(1 - near / edge);
+
   requestAnimationFrame(frame);
 }
 requestAnimationFrame(frame);

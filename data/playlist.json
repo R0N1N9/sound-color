@@ -7,601 +7,1001 @@
    "id": "5naBxlfM61rL6tE42fQiL9",
    "title": "Instantané",
    "artist": "Paradis",
-   "ms": 381706
+   "ms": 381706,
+   "cover": "https://image-cdn-fa.spotifycdn.com/image/ab67616d0000b2731c8a8c45fe4eeb0b21f461a1",
+   "color": "#005686",
+   "year": "2016",
+   "preview": "https://p.scdn.co/mp3-preview/d1f9714ce16a2929ab6c072772de5bdc6d4d8e77"
   },
   {
    "id": "7wUlXpbFSTtBQZabNd5i5o",
    "title": "Beam",
    "artist": "Petit Biscuit",
-   "ms": 226400
+   "ms": 226400,
+   "cover": "https://image-cdn-fa.spotifycdn.com/image/ab67616d0000b27344bb39545f5d7176080d17ae",
+   "color": "#005a6e",
+   "year": "2017",
+   "preview": "https://p.scdn.co/mp3-preview/fc9e2b6e1dd2ffa4724fe21881626f06a2c81d81"
   },
   {
    "id": "6oGTmUCzggmGfsYrSi7qhI",
    "title": "BTSTU (Demo)",
    "artist": "Jai Paul",
-   "ms": 211292
+   "ms": 211292,
+   "cover": "https://image-cdn-fa.spotifycdn.com/image/ab67616d0000b273b9ccf68ae17ac7de6efbe918",
+   "color": "#535353",
+   "year": "2012",
+   "preview": "https://p.scdn.co/mp3-preview/34cd7419edf191af13311b93c2d0cdfee64c7754"
   },
   {
    "id": "56Z7hbyMrndw1naxb6I5Oi",
    "title": "Reckoner",
    "artist": "Radiohead",
-   "ms": 290213
+   "ms": 290213,
+   "cover": "https://image-cdn-fa.spotifycdn.com/image/ab67616d0000b27334733f87148c2fbe0176abdb",
+   "color": "#500810",
+   "year": "2007",
+   "preview": "https://p.scdn.co/mp3-preview/b96dbc431830c75665f150959a628cebff536158"
   },
   {
    "id": "0p5eZCY0R7uNCZS1YDtIYI",
    "title": "Hey",
    "artist": "Pixies",
-   "ms": 210906
+   "ms": 210906,
+   "cover": "https://image-cdn-fa.spotifycdn.com/image/ab67616d0000b273e1b208a8d3229b61263899d1",
+   "color": "#485038",
+   "year": "1989",
+   "preview": "https://p.scdn.co/mp3-preview/f6f7bf227737a9e116615d9aad3b49dc0dcdf656"
   },
   {
    "id": "6gtNiLJNLBcV0P6Juenstp",
    "title": "Biking (Solo)",
    "artist": "Frank Ocean",
-   "ms": 212494
+   "ms": 212494,
+   "cover": "https://image-cdn-fa.spotifycdn.com/image/ab67616d0000b273d3c1a5fabc51fd62e18829fa",
+   "color": "#535353",
+   "year": "2017",
+   "preview": "https://p.scdn.co/mp3-preview/ca163341ef3d63d59d00ad42449cba4f516f8020"
   },
   {
    "id": "2s9C5THb9llwyVXtjveV4E",
    "title": "Firefly",
    "artist": "Mura Masa, Nao",
-   "ms": 228000
+   "ms": 228000,
+   "cover": "https://image-cdn-fa.spotifycdn.com/image/ab67616d0000b273f7d9953294506d5fed135854",
+   "color": "#535353",
+   "year": "2015",
+   "preview": "https://p.scdn.co/mp3-preview/9c7cca4a5d83d71ebc2cd101c9f73685dd17b4b4"
   },
   {
    "id": "1VGzxJnVQND7Cg5H5wGj14",
    "title": "YEAH RIGHT",
    "artist": "Joji",
-   "ms": 174357
+   "ms": 174357,
+   "cover": "https://image-cdn-fa.spotifycdn.com/image/ab67616d0000b27360ba1d6104d0475c7555a6b2",
+   "color": "#803030",
+   "year": "2018",
+   "preview": "https://p.scdn.co/mp3-preview/713e9b754b76996689a474d3476819fb4ad7ada8"
   },
   {
    "id": "3uvcUOtJTPBJb1CFBIawMt",
    "title": "Odd Look",
    "artist": "Kavinsky",
-   "ms": 290093
+   "ms": 290093,
+   "cover": "https://image-cdn-ak.spotifycdn.com/image/ab67616d0000b2738cc5da5394cb8ccd3646179a",
+   "color": "#205090",
+   "year": "2013",
+   "preview": "https://p.scdn.co/mp3-preview/87f262dd9630d399195cf9831196a2ccb06ef119"
   },
   {
    "id": "3kxfsdsCpFgN412fpnW85Y",
    "title": "Redbone",
    "artist": "Childish Gambino",
-   "ms": 326933
+   "ms": 326933,
+   "cover": "https://image-cdn-fa.spotifycdn.com/image/ab67616d0000b2730b97e56ffad7c6211aa848f8",
+   "color": "#005781",
+   "year": "2016",
+   "preview": "https://p.scdn.co/mp3-preview/d7dc5698de32e2efd05e607cb04bdac0c29edc75"
   },
   {
    "id": "6pdip6qgVJOI5JxqgbAlu6",
    "title": "JA ARA E",
    "artist": "Burna Boy",
-   "ms": 190108
+   "ms": 190108,
+   "cover": "https://image-cdn-ak.spotifycdn.com/image/ab67616d0000b2734ccc03169b086af698178a99",
+   "color": "#783800",
+   "year": "2019",
+   "preview": "https://p.scdn.co/mp3-preview/3ade3436bb62856e2a97bb39b6264bafdb83c89a"
   },
   {
    "id": "72nAHrq1bR6iDvng3qMpVf",
    "title": "Stop the Dams",
    "artist": "Gorillaz",
-   "ms": 339280
+   "ms": 339280,
+   "cover": "https://image-cdn-ak.spotifycdn.com/image/ab67616d0000b273efb135bbd7001e8ad73c7f72",
+   "color": "#702028",
+   "year": "2007",
+   "preview": "https://p.scdn.co/mp3-preview/52cc3977beb289fceccd0ee50e4abd414125a975"
   },
   {
    "id": "47sP9utcdOeL1zD6mEeFiU",
    "title": "I Love You - Acoustic",
    "artist": "Woodkid",
-   "ms": 288439
+   "ms": 288439,
+   "cover": "https://image-cdn-ak.spotifycdn.com/image/ab67616d0000b27392a47aa8ff0e14d2ebc2b74d",
+   "color": "#535353",
+   "year": "2013",
+   "preview": "https://p.scdn.co/mp3-preview/a5d5f078840ffde0ec536435beefb83a8b9cd368"
   },
   {
    "id": "7t7SLzJtQzD8wdJqwYD3XM",
    "title": "Meridian",
    "artist": "ODESZA",
-   "ms": 235860
+   "ms": 235860,
+   "cover": "https://image-cdn-ak.spotifycdn.com/image/ab67616d0000b27345951a69fe39a6e163122eab",
+   "color": "#084060",
+   "year": "2017",
+   "preview": "https://p.scdn.co/mp3-preview/7cbb6a1d5e3f77dd427247a4f8b8f29c455b4860"
   },
   {
    "id": "2cyBc8gvS8oEshJ5ehOhon",
    "title": "Move Me",
    "artist": "98.morelo, Mura Masa, Sweet sweet",
-   "ms": 211606
+   "ms": 211606,
+   "cover": "https://image-cdn-ak.spotifycdn.com/image/ab67616d0000b27397280b6a4890b33c3d74aedd",
+   "color": "#703808",
+   "year": "2020",
+   "preview": "https://p.scdn.co/mp3-preview/8a6fcf7e5ac6d05cf216cf3eb538c4c860910531"
   },
   {
    "id": "3D0pmiK3zyF9PudyJ8mkor",
    "title": "Ma Belle",
    "artist": "AP Dhillon, Amari",
-   "ms": 160824
+   "ms": 160824,
+   "cover": "https://image-cdn-fa.spotifycdn.com/image/ab67616d0000b2733d91e5f4ed8a016cfff547d5",
+   "color": "#77453f",
+   "year": "2021",
+   "preview": "https://p.scdn.co/mp3-preview/85fae9af0f59da1f6716e8a22d330ed2e1150a56"
   },
   {
    "id": "7FR1HYWJCeiKTEGrcfGbem",
    "title": "Gaia",
    "artist": "Nariaki, 5lack",
-   "ms": 308778
+   "ms": 308778,
+   "cover": "https://image-cdn-fa.spotifycdn.com/image/ab67616d0000b273a45b58db5fbdb1013e9f9b04",
+   "color": "#645100",
+   "year": "2019",
+   "preview": "https://p.scdn.co/mp3-preview/019f01f8ae6940b255adaab5695bfe752afb4170"
   },
   {
    "id": "6Mvcq6hzXQvDyruJZYdDJm",
    "title": "Sukidakara",
    "artist": "UMI",
-   "ms": 159666
+   "ms": 159666,
+   "cover": "https://image-cdn-fa.spotifycdn.com/image/ab67616d0000b273434fca871f8262f28c5a1481",
+   "color": "#675000",
+   "year": "2019",
+   "preview": "https://p.scdn.co/mp3-preview/11bf53fbad40582efe8e8e7be2d9ab1055ef4e0e"
   },
   {
    "id": "4AaxQoxiMKoei9qQ4iN2pl",
    "title": "Milkshake",
    "artist": "Lalo Ebratt",
-   "ms": 241787
+   "ms": 241787,
+   "cover": "https://image-cdn-ak.spotifycdn.com/image/ab67616d0000b273a5556e6c076769a63945318b",
+   "color": "#991a3d",
+   "year": "2019",
+   "preview": "https://p.scdn.co/mp3-preview/47d5f366a075614a07e9fe14364e44b525dc54af"
   },
   {
    "id": "4gT8lyyMbQGPl7DXZCq5Pn",
    "title": "Modern Guilt",
    "artist": "Beck",
-   "ms": 192466
+   "ms": 192466,
+   "cover": "https://image-cdn-fa.spotifycdn.com/image/ab67616d0000b273d5cd7c19ca49e0875c4d05b1",
+   "color": "#484040",
+   "year": "2008",
+   "preview": "https://p.scdn.co/mp3-preview/bcecfeecf8160c72b15066afd1831b199d8ee2e1"
   },
   {
    "id": "26yoPdmJ5K44quYeTzxcsT",
    "title": "Middle Distance Runner",
    "artist": "Sea Wolf",
-   "ms": 207666
+   "ms": 207666,
+   "cover": "https://image-cdn-fa.spotifycdn.com/image/ab67616d0000b273a265f42bbc76b462500ffc67",
+   "color": "#5a533e",
+   "year": "2007",
+   "preview": "https://p.scdn.co/mp3-preview/1e57baaadbd88f71b7a68d92642295c6754f35d6"
   },
   {
    "id": "5bICqYTxNBwSq1QM0WjvDj",
    "title": "Our Special Place",
    "artist": "The Heavy",
-   "ms": 217506
+   "ms": 217506,
+   "cover": "https://image-cdn-fa.spotifycdn.com/image/ab67616d0000b273c961800584f327dfeee552ac",
+   "color": "#9a0054",
+   "year": "2007",
+   "preview": "https://p.scdn.co/mp3-preview/50ab4f8daefaf4be262bc27d0570c180fcf92db2"
   },
   {
    "id": "2IqjKEBiz0CdLKdkXhxw84",
    "title": "Retrograde",
    "artist": "James Blake",
-   "ms": 223600
+   "ms": 223600,
+   "cover": "https://image-cdn-fa.spotifycdn.com/image/ab67616d0000b273d134dbb0fad78dda23d777ff",
+   "color": "#184858",
+   "year": "2013",
+   "preview": "https://p.scdn.co/mp3-preview/cbe76290e26771f66c8942fc0031752868aa88c5"
   },
   {
    "id": "5jnp8E61wcoF6qIEtDHQnJ",
    "title": "All We Need",
    "artist": "ODESZA, Shy Girls",
-   "ms": 211200
+   "ms": 211200,
+   "cover": "https://image-cdn-fa.spotifycdn.com/image/ab67616d0000b273dbd801e562b7a9474ce8bae2",
+   "color": "#992216",
+   "year": "2014",
+   "preview": "https://p.scdn.co/mp3-preview/0e6e37f7949baa57bdbd5fa6f4836bc0a52c723b"
   },
   {
    "id": "2EIEJ1zpvjpHuL6eWKGDZ8",
    "title": "Modern Man",
    "artist": "Arcade Fire",
-   "ms": 279760
+   "ms": 279760,
+   "cover": "https://image-cdn-fa.spotifycdn.com/image/ab67616d0000b273532391d63cfd6d32677f7af6",
+   "color": "#9b1926",
+   "year": "2010",
+   "preview": "https://p.scdn.co/mp3-preview/357761f4406acd1af53d8ee2b13f2bd4245f5ab1"
   },
   {
    "id": "05CwKXfxViGloskFJbdPe0",
    "title": "La Mar (The Ocean)",
    "artist": "The Beautiful Girls",
-   "ms": 237840
+   "ms": 237840,
+   "cover": "https://image-cdn-ak.spotifycdn.com/image/ab67616d0000b273a43b647989f4ca0f6b2ed294",
+   "color": "#302838",
+   "year": "2004",
+   "preview": "https://p.scdn.co/mp3-preview/98f975186369cbfaac6af7e8c9ffece0d0c80880"
   },
   {
    "id": "7qCZgvV98j6RjUULW1s1it",
    "title": "Inside Out",
    "artist": "Spoon",
-   "ms": 301960
+   "ms": 301960,
+   "cover": "https://image-cdn-ak.spotifycdn.com/image/ab67616d0000b2739288bc6a8c1f2fca8b5eddf9",
+   "color": "#404080",
+   "year": "2014",
+   "preview": "https://p.scdn.co/mp3-preview/49755b39ded3eb39493ae88ecbc9ba2bf4c9c5f4"
   },
   {
    "id": "0x6SwN9z7Zv61LZLB35mkq",
    "title": "Skyscrapers",
    "artist": "OK Go",
-   "ms": 278173
+   "ms": 278173,
+   "cover": "https://image-cdn-fa.spotifycdn.com/image/ab67616d0000b2730de31f64b590ea7a644c4e4a",
+   "color": "#485656",
+   "year": "2010",
+   "preview": "https://p.scdn.co/mp3-preview/877dc440ca4b779181a490da788e9b9e9465a8cf"
   },
   {
    "id": "6jJsg1sgUYNcPVJVX16Ooe",
    "title": "Sunshine",
    "artist": "Atmosphere, Slug, Ant",
-   "ms": 216546
+   "ms": 216546,
+   "cover": "https://image-cdn-fa.spotifycdn.com/image/ab67616d0000b2730d93ae7d82f2e3713790935e",
+   "color": "#284820",
+   "year": "2007",
+   "preview": "https://p.scdn.co/mp3-preview/6790d6f5bae764eb1cd569b2f5e01be8ee55b4d3"
   },
   {
    "id": "1ZczOoLuCyDO5dKUPndxf5",
    "title": "Say a Little Prayer - Live",
    "artist": "Lianne La Havas",
-   "ms": 203574
+   "ms": 203574,
+   "cover": "https://image-cdn-ak.spotifycdn.com/image/ab67616d0000b273d23a648b718af08cd8c7835f",
+   "color": "#281860",
+   "year": "2016",
+   "preview": "https://p.scdn.co/mp3-preview/2e8c1965f914ad82348a57c4698330dddb06e8a5"
   },
   {
    "id": "26HaY4D7AV0gVxmkz11bIz",
    "title": "Sound & Color",
    "artist": "Alabama Shakes",
-   "ms": 182466
+   "ms": 182466,
+   "cover": "https://image-cdn-fa.spotifycdn.com/image/ab67616d0000b27332c3af4422e6186f3939653f",
+   "color": "#9b004a",
+   "year": "2021",
+   "preview": "https://p.scdn.co/mp3-preview/4021d168b60349d3868f8f27f16584dd78298327"
   },
   {
    "id": "2PHY2L4f6bn4p3112ltUaq",
    "title": "One By One",
    "artist": "The Black Seeds",
-   "ms": 232920
+   "ms": 232920,
+   "cover": "https://image-cdn-fa.spotifycdn.com/image/ab67616d0000b273f18940119564af0117db7450",
+   "color": "#6b4e11",
+   "year": "2006",
+   "preview": "https://p.scdn.co/mp3-preview/91619a816bde13557a0ac9b85421f30f771d6fd6"
   },
   {
    "id": "451GvHwY99NKV4zdKPRWmv",
    "title": "Banana Pancakes",
    "artist": "Jack Johnson",
-   "ms": 191906
+   "ms": 191906,
+   "cover": "https://image-cdn-fa.spotifycdn.com/image/ab67616d0000b27306b42768ebe736eec21336ea",
+   "color": "#684f00",
+   "year": "2005",
+   "preview": "https://p.scdn.co/mp3-preview/298793b9568b3a0ad115f70659d31a3d85395be1"
   },
   {
    "id": "118kolZnbJBQvbOl0D4C71",
    "title": "Daydream In Blue",
    "artist": "I Monster",
-   "ms": 223666
+   "ms": 223666,
+   "cover": "https://image-cdn-fa.spotifycdn.com/image/ab67616d0000b273a7f5262f1aaa89bc67f69352",
+   "color": "#863c00",
+   "year": "2005",
+   "preview": "https://p.scdn.co/mp3-preview/fcf94a3f4370f670499e4abef17759fbffb2240d"
   },
   {
    "id": "3xqxETvPg43KWP0HOGiOmu",
    "title": "Something Good",
    "artist": "alt-J",
-   "ms": 217320
+   "ms": 217320,
+   "cover": "https://image-cdn-fa.spotifycdn.com/image/ab67616d0000b273609c89ad17eb28c2013c56c6",
+   "color": "#405068",
+   "year": "2012",
+   "preview": "https://p.scdn.co/mp3-preview/565f920bb3fdb122a41766e4809e84e58815ab01"
   },
   {
    "id": "2kD52Y5m7LRNkZElb3LiK8",
    "title": "Cosmopolitan",
    "artist": "Møme, Larry Lynch, Saphira",
-   "ms": 256000
+   "ms": 256000,
+   "cover": "https://image-cdn-fa.spotifycdn.com/image/ab67616d0000b273bf1c93425729355e661c669f",
+   "color": "#535353",
+   "year": "2015",
+   "preview": "https://p.scdn.co/mp3-preview/e560612d7b5817ab5e0a6226fa4ebb13de921bca"
   },
   {
    "id": "1gk3FhAV07q9Jg77UxnVjX",
    "title": "Gooey",
    "artist": "Glass Animals",
-   "ms": 289306
+   "ms": 289306,
+   "cover": "https://image-cdn-ak.spotifycdn.com/image/ab67616d0000b2737a293e6787c6d200c5077cd0",
+   "color": "#282038",
+   "year": "2014",
+   "preview": "https://p.scdn.co/mp3-preview/a78518fa39cb5f705bb7e5f91dfad8747bd148cd"
   },
   {
    "id": "0djLkFyFVazsZQBcw9HeDj",
    "title": "Heart it Races - As Played By Dr Dog",
    "artist": "Architecture In Helsinki",
-   "ms": 231880
+   "ms": 231880,
+   "cover": "https://image-cdn-fa.spotifycdn.com/image/ab67616d0000b273a2efb1721d5dce0345a83725",
+   "color": "#285068",
+   "year": "2007",
+   "preview": "https://p.scdn.co/mp3-preview/f9e232b450e607b55f9b115a8f3a6301e8e67613"
   },
   {
    "id": "6dU5RxthbuaN31bRbEDlNw",
    "title": "Everlasting Light",
    "artist": "The Black Keys",
-   "ms": 203773
+   "ms": 203773,
+   "cover": "https://image-cdn-fa.spotifycdn.com/image/ab67616d0000b27343f5bd543a2a1ab37fb40a8b",
+   "color": "#9e0014",
+   "year": "2010",
+   "preview": "https://p.scdn.co/mp3-preview/8f4df6d0dcf76a3e5730cabfa72ca9808fd7fd70"
   },
   {
    "id": "5K6aw4nyMAOvQwHYk6Bq9b",
    "title": "Station",
    "artist": "Låpsley",
-   "ms": 194428
+   "ms": 194428,
+   "cover": "https://image-cdn-fa.spotifycdn.com/image/ab67616d0000b273627a40c8dd724f8d5c99d5ae",
+   "color": "#744360",
+   "year": "2014",
+   "preview": "https://p.scdn.co/mp3-preview/0fabb3a2cad9dd88f53d6b6ea2e78c391470789b"
   },
   {
    "id": "6oSDWNEKKYzazhMOaPRuD4",
    "title": "Best Light",
    "artist": "Elliot Moss",
-   "ms": 324400
+   "ms": 324400,
+   "cover": "https://image-cdn-fa.spotifycdn.com/image/ab67616d0000b273ae81e265f35fa85fad69295d",
+   "color": "#46565d",
+   "year": "2015",
+   "preview": "https://p.scdn.co/mp3-preview/84337d7e3a150df39bc4554bb69609b10dd0f342"
   },
   {
    "id": "63Ly2sEzloc9s0yAXlMi6r",
    "title": "Warm Water - Snakehips Remix",
    "artist": "BANKS, Snakehips",
-   "ms": 253584
+   "ms": 253584,
+   "cover": "https://image-cdn-ak.spotifycdn.com/image/ab67616d0000b2738c8ec4d60870db20c6dcc99e",
+   "color": "#535353",
+   "year": "2013",
+   "preview": "https://p.scdn.co/mp3-preview/05205499683de097d66fc5d3a8d838b1e362968d"
   },
   {
    "id": "6PGoSes0D9eUDeeAafB2As",
    "title": "LOVE. FEAT. ZACARI.",
    "artist": "Kendrick Lamar, Zacari",
-   "ms": 213400
+   "ms": 213400,
+   "cover": "https://image-cdn-fa.spotifycdn.com/image/ab67616d0000b2738b52c6b9bc4e43d873869699",
+   "color": "#9f0000",
+   "year": "2017",
+   "preview": "https://p.scdn.co/mp3-preview/70e57d78cc283866f5d5f2a42deeaffad474309b"
   },
   {
    "id": "3JOVTQ5h8HGFnDdp4VT3MP",
    "title": "Mad World",
    "artist": "Gary Jules, Michael Andrews",
-   "ms": 189506
+   "ms": 189506,
+   "cover": "https://image-cdn-fa.spotifycdn.com/image/ab67616d0000b2737948eec521c67e76cafe30a0",
+   "color": "#005683",
+   "year": "2001",
+   "preview": "https://p.scdn.co/mp3-preview/e555b420f0d98816361cf4cdb81d08a070874e4b"
   },
   {
    "id": "27oi47jn6mLnyFkQ7S9qH5",
    "title": "Pound Cake / Paris Morton Music 2",
    "artist": "Drake, JAŸ-Z",
-   "ms": 432853
+   "ms": 432853,
+   "cover": "https://image-cdn-fa.spotifycdn.com/image/ab67616d0000b273bf8a12d14f589b35d7d073db",
+   "color": "#00548e",
+   "year": "2013",
+   "preview": "https://p.scdn.co/mp3-preview/efc481db773c447b83f0de7a6a2390496ccd224f"
   },
   {
    "id": "05nB8pRwwbKA2fsKK1nOyE",
    "title": "Perkys Calling",
    "artist": "Future",
-   "ms": 246360
+   "ms": 246360,
+   "cover": "https://image-cdn-fa.spotifycdn.com/image/ab67616d0000b2738f4d24124c0d5b6f413d9624",
+   "color": "#7f2697",
+   "year": "2016",
+   "preview": "https://p.scdn.co/mp3-preview/2345497143dfe86635643a7033b0e82461c1cdd7"
   },
   {
    "id": "2DgMxFMUQRPthW4ROhjen1",
    "title": "SWEET",
    "artist": "BROCKHAMPTON",
-   "ms": 274274
+   "ms": 274274,
+   "cover": "https://image-cdn-fa.spotifycdn.com/image/ab67616d0000b2737d15fb20303a589acc1ab98b",
+   "color": "#005298",
+   "year": "2017",
+   "preview": "https://p.scdn.co/mp3-preview/16adceb68d0ed1d181640f1e907439f20e4474db"
   },
   {
    "id": "2BZYVqGyL1L1adBbq2ClVv",
    "title": "Dust",
    "artist": "M|O|O|N",
-   "ms": 302400
+   "ms": 302400,
+   "cover": "https://image-cdn-ak.spotifycdn.com/image/ab67616d0000b27353bc7ff619726c8640616154",
+   "color": "#535353",
+   "year": "2012",
+   "preview": "https://p.scdn.co/mp3-preview/96eb886c642e6002158c2d92536d7970aa78627a"
   },
   {
    "id": "3cMuGOGSaTWbwOurTS4b3Y",
    "title": "Talk Show Host",
    "artist": "Radiohead",
-   "ms": 281000
+   "ms": 281000,
+   "cover": "https://image-cdn-fa.spotifycdn.com/image/ab67616d0000b2734bb2cf6071587079e3d74947",
+   "color": "#135970",
+   "year": "1996",
+   "preview": "https://p.scdn.co/mp3-preview/b47bcd305f034a48617ba9b509718f9f8ed3762c"
   },
   {
    "id": "38YNwLmEvFPQEEx4ZXA9La",
    "title": "Silver and Gold",
    "artist": "City and Colour",
-   "ms": 279826
+   "ms": 279826,
+   "cover": "https://image-cdn-fa.spotifycdn.com/image/ab67616d0000b273b0bb48965caf0fa002913d0a",
+   "color": "#9f0102",
+   "year": "2011",
+   "preview": "https://p.scdn.co/mp3-preview/964a404535d5b278c2bb3ae32ec846a2f5481e4c"
   },
   {
    "id": "2fXLhLA7cPYEmQ1NbeAtBD",
    "title": "Badfish",
    "artist": "Sublime",
-   "ms": 185440
+   "ms": 185440,
+   "cover": "https://image-cdn-fa.spotifycdn.com/image/ab67616d0000b273d77299e3d29f44495cd7fbcb",
+   "color": "#383038",
+   "year": "1992",
+   "preview": "https://p.scdn.co/mp3-preview/13035267d99ff65f3f03941ab892dcf212778db6"
   },
   {
    "id": "2YkIDPL5lGhRhomCq4S2RO",
    "title": "My Way - 2008 Remastered",
    "artist": "Frank Sinatra",
-   "ms": 276253
+   "ms": 276253,
+   "cover": "https://image-cdn-fa.spotifycdn.com/image/ab67616d0000b273b81d66d1416afa139d12767b",
+   "color": "#005491",
+   "year": "2008",
+   "preview": "https://p.scdn.co/mp3-preview/059065c4068030b3469241af9fd148d446ad2e19"
   },
   {
    "id": "3AJwUDP919kvQ9QcozQPxg",
    "title": "Yellow",
    "artist": "Coldplay",
-   "ms": 266773
+   "ms": 266773,
+   "cover": "https://image-cdn-fa.spotifycdn.com/image/ab67616d0000b2739164bafe9aaa168d93f4816a",
+   "color": "#863c00",
+   "year": "2000",
+   "preview": "https://p.scdn.co/mp3-preview/c0d9119dc69cae75baf6463e21e43f433fdf5ff4"
   },
   {
    "id": "5UVBumEwdUnzvqxrXOYLFA",
    "title": "17",
    "artist": "Youth Lagoon",
-   "ms": 236000
+   "ms": 236000,
+   "cover": "https://image-cdn-fa.spotifycdn.com/image/ab67616d0000b2733ef1207895b314d646f6a3b7",
+   "color": "#503848",
+   "year": "2011",
+   "preview": "https://p.scdn.co/mp3-preview/99a79224a69c88769001d03e92a60e975897d41d"
   },
   {
    "id": "5cwN1htZyoWqZCc33f3RfE",
    "title": "The High Road",
    "artist": "Broken Bells, Danger Mouse, James Mercer",
-   "ms": 232200
+   "ms": 232200,
+   "cover": "https://image-cdn-fa.spotifycdn.com/image/ab67616d0000b273e198b6b9c5bfe013458e8ec9",
+   "color": "#962047",
+   "year": "2010",
+   "preview": "https://p.scdn.co/mp3-preview/94de49f25cf4bdaf59d23eb64fba7646daf76a95"
   },
   {
    "id": "28cnXtME493VX9NOw9cIUh",
    "title": "Hurt",
    "artist": "Johnny Cash",
-   "ms": 216533
+   "ms": 216533,
+   "cover": "https://image-cdn-fa.spotifycdn.com/image/ab67616d0000b2736f4f62da3d811b6501a69ffa",
+   "color": "#535353",
+   "year": "2002",
+   "preview": "https://p.scdn.co/mp3-preview/778e8f805c27e2bbcab877fd8e54fdaaed70e8c6"
   },
   {
    "id": "5CMjjywI0eZMixPeqNd75R",
    "title": "Lose Yourself to Dance (feat. Pharrell Williams)",
    "artist": "Daft Punk, Pharrell Williams",
-   "ms": 353893
+   "ms": 353893,
+   "cover": "https://image-cdn-ak.spotifycdn.com/image/ab67616d0000b2739b9b36b0e22870b9f542d937",
+   "color": "#455370",
+   "year": "2013",
+   "preview": "https://p.scdn.co/mp3-preview/bf4be082dc59b009fb495dc6631cf188a3a07af9"
   },
   {
    "id": "0ULEBRTLZhgKisTpgKzAuB",
    "title": "Insane feat. Moon Holiday",
    "artist": "Flume",
-   "ms": 213883
+   "ms": 213883,
+   "cover": "https://image-cdn-ak.spotifycdn.com/image/ab67616d0000b27354a01535b21aed50a7bcb8d4",
+   "color": "#315673",
+   "year": "2012",
+   "preview": "https://p.scdn.co/mp3-preview/49a55e08e55cba9d3456f8118b473d222d1d4e4a"
   },
   {
    "id": "4y5fj1zKH6zZctj3kzwEmq",
    "title": "Dreamcatcher",
    "artist": "Vanilla",
-   "ms": 253104
+   "ms": 253104,
+   "cover": "https://image-cdn-fa.spotifycdn.com/image/ab67616d0000b2736fa3da33a574843e86988d98",
+   "color": "#9b1a1b",
+   "year": "2015",
+   "preview": "https://p.scdn.co/mp3-preview/0409041554eb16336ed37dac9322eb891cdb1fd9"
   },
   {
    "id": "7dn6thYyX37Cm4y0IJl80C",
    "title": "Night Out",
    "artist": "Nariaki",
-   "ms": 195623
+   "ms": 195623,
+   "cover": "https://image-cdn-fa.spotifycdn.com/image/ab67616d0000b273a45b58db5fbdb1013e9f9b04",
+   "color": "#645100",
+   "year": "2019",
+   "preview": "https://p.scdn.co/mp3-preview/66dbc65900bd1f1859fe73948c6e095f247241b5"
   },
   {
    "id": "6nYJaQMAbU66vlZOWXy6Q4",
    "title": "Fais rien (Petit Biscuit Remix)",
    "artist": "Moi Je, Petit Biscuit",
-   "ms": 227697
+   "ms": 227697,
+   "cover": "https://image-cdn-fa.spotifycdn.com/image/ab67616d0000b273d8477803c9d9373bf815118a",
+   "color": "#395766",
+   "year": "2015",
+   "preview": "https://p.scdn.co/mp3-preview/8b587ddf509476e057d601149668a3d74fb57cc3"
   },
   {
    "id": "3PgSXQcRzf2CpMXOxGESst",
    "title": "Tokyo Family Restaurant",
    "artist": "んoon",
-   "ms": 230204
+   "ms": 230204,
+   "cover": "https://image-cdn-ak.spotifycdn.com/image/ab67616d0000b27387af3570ab0aa1f4ac833fa7",
+   "color": "#005974",
+   "year": "2018",
+   "preview": "https://p.scdn.co/mp3-preview/7d175e394cfd143e3aab5eff7d4497985df2f4f5"
   },
   {
    "id": "422DpFauJ15LX4Eo9HXSjR",
    "title": "From the Gutter",
    "artist": "Sevn Alias",
-   "ms": 149389
+   "ms": 149389,
+   "cover": "https://image-cdn-fa.spotifycdn.com/image/ab67616d0000b273da60d86ff7fc3bc97122cb69",
+   "color": "#535353",
+   "year": "2022",
+   "preview": "https://p.scdn.co/mp3-preview/205856c00fa584f2fd2abad4fba26567a8d16d7a"
   },
   {
    "id": "3KM0368RZYg0MPr0wHDeqS",
    "title": "Mutombo",
    "artist": "Dwn2earth",
-   "ms": 221806
+   "ms": 221806,
+   "cover": "https://image-cdn-fa.spotifycdn.com/image/ab67616d0000b2738f7db6359fc5559a411bfa23",
+   "color": "#9c1a00",
+   "year": "2018",
+   "preview": "https://p.scdn.co/mp3-preview/d39885abb490efe4988a98c6f9ce71d7f60ec89b"
   },
   {
    "id": "1vlt1z8Ez6SueIfCE2pm9A",
    "title": "Going Home",
    "artist": "Ásgeir",
-   "ms": 290890
+   "ms": 290890,
+   "cover": "https://image-cdn-fa.spotifycdn.com/image/ab67616d0000b27350b606dd32f66a97230b5cd3",
+   "color": "#4d5361",
+   "year": "2014",
+   "preview": "https://p.scdn.co/mp3-preview/345638bb0dfaac1b98d9c3d0989fe6d8bce79dbe"
   },
   {
    "id": "0E0DRHf5PfMeor0ZCwB3oT",
    "title": "Otro Atardecer",
    "artist": "Bad Bunny, The Marías",
-   "ms": 244444
+   "ms": 244444,
+   "cover": "https://image-cdn-fa.spotifycdn.com/image/ab67616d0000b27349d694203245f241a1bcaa72",
+   "color": "#8b3700",
+   "year": "2022",
+   "preview": "https://p.scdn.co/mp3-preview/99bed6e8ce1a8ea16c626c6734b007fc526d90d5"
   },
   {
    "id": "1tUWvv0HotBCDNtQsSoLtP",
    "title": "Iceland",
    "artist": "Petit Biscuit",
-   "ms": 281714
+   "ms": 281714,
+   "cover": "https://image-cdn-ak.spotifycdn.com/image/ab67616d0000b2737397ce261b3db6910d8376ca",
+   "color": "#3c5858",
+   "year": "2016",
+   "preview": "https://p.scdn.co/mp3-preview/b9b824c15400e63007f65d9c3de5a78fdd18c921"
   },
   {
    "id": "0A2g7e4FUHJ5YJq83uyLRF",
    "title": "Hookah & Sheridan's (Bachata Version)",
    "artist": "DJ Khalid, Mr. Don",
-   "ms": 207272
+   "ms": 207272,
+   "cover": "https://image-cdn-fa.spotifycdn.com/image/ab67616d0000b273ef99b8c182f76fe6baf0b0f2",
+   "color": "#4d545c",
+   "year": "2019",
+   "preview": "https://p.scdn.co/mp3-preview/0fb1650a32f8c505e879f99bcad74b613b423b9a"
   },
   {
    "id": "4LLHvfvE21JQFD9ZKVCbd0",
    "title": "Lost",
    "artist": "T-Dre, Delux, Cali Life Style",
-   "ms": 288156
+   "ms": 288156,
+   "cover": "https://image-cdn-ak.spotifycdn.com/image/ab67616d0000b27341be5d51971bb4e20f6968be",
+   "color": "#000838",
+   "year": "1998",
+   "preview": "https://p.scdn.co/mp3-preview/0cf3d30cff4e44ff60cddeb2d0b19c97a16b7642"
   },
   {
    "id": "0AAMnNeIc6CdnfNU85GwCH",
    "title": "Self Love (Spider-Man: Across the Spider-Verse) (Metro Boomin & Coi Leray)",
    "artist": "Metro Boomin, Coi Leray",
-   "ms": 189466
+   "ms": 189466,
+   "cover": "https://image-cdn-fa.spotifycdn.com/image/ab67616d0000b2736ed9aef791159496b286179f",
+   "color": "#9a004e",
+   "year": "2023",
+   "preview": "https://p.scdn.co/mp3-preview/a3b8fa8de995cd1d96b3fbdb0947e4291bd89f4a"
   },
   {
    "id": "1vBpwxsLVwaR4evBIaFmqD",
    "title": "Drinkin' Problem",
    "artist": "Midland",
-   "ms": 220800
+   "ms": 220800,
+   "cover": "https://image-cdn-fa.spotifycdn.com/image/ab67616d0000b27308c3459da0ec44b7e790555d",
+   "color": "#992112",
+   "year": "2017",
+   "preview": "https://p.scdn.co/mp3-preview/3063982eaa8a6c7271be7c7e5142988454bdb2a0"
   },
   {
    "id": "2B1eofigUKahpBFh8CBKFl",
    "title": "Cactus Flower",
    "artist": "The Panhandlers, Flatland Cavalry",
-   "ms": 193764
+   "ms": 193764,
+   "cover": "https://image-cdn-fa.spotifycdn.com/image/ab67616d0000b273d837bf11584cbdc54565d041",
+   "color": "#485748",
+   "year": "2020",
+   "preview": "https://p.scdn.co/mp3-preview/6b0b3bfc18f559bc645afd802a90717966f16e0c"
   },
   {
    "id": "0wlthEk3CG3El0Nu0VdZL9",
    "title": "everything's worth it",
    "artist": "iogi",
-   "ms": 275925
+   "ms": 275925,
+   "cover": "https://image-cdn-fa.spotifycdn.com/image/ab67616d0000b2737928311f74e2642d23699b65",
+   "color": "#992112",
+   "year": "2021",
+   "preview": "https://p.scdn.co/mp3-preview/2fad35317ab288d7b2f69e3a3b9d6109bc1b3376"
   },
   {
    "id": "3AqXknt2P2FDcgasp4VVNI",
    "title": "Something About Us (instrumental)",
    "artist": "Kaminsky",
-   "ms": 261381
+   "ms": 261381,
+   "cover": "https://image-cdn-fa.spotifycdn.com/image/ab67616d0000b27344be42d1240edf74e66c9a0e",
+   "color": "#082040",
+   "year": "2013",
+   "preview": "https://p.scdn.co/mp3-preview/d3d3e99e7fa1c15a6761c7a9be3d34362d46cb4d"
   },
   {
    "id": "3zBhihYUHBmGd2bcQIobrF",
    "title": "(Sittin' On) the Dock of the Bay - Mono",
    "artist": "Otis Redding",
-   "ms": 163755
+   "ms": 163755,
+   "cover": "https://image-cdn-ak.spotifycdn.com/image/ab67616d0000b2730acddc8ccf8d14858fbeddf5",
+   "color": "#3a5765",
+   "year": "1968",
+   "preview": "https://p.scdn.co/mp3-preview/6b33eae61b9232d7c5d0c1917befb306d2bf3a7c"
   },
   {
    "id": "72cq3rZCIEYaq1TM8y5LBQ",
    "title": "Your Dog Loves You (Feat. Crush)",
    "artist": "Colde, Crush",
-   "ms": 273000
+   "ms": 273000,
+   "cover": "https://image-cdn-fa.spotifycdn.com/image/ab67616d0000b273b8b1020d37e55d5db307a0a7",
+   "color": "#535353",
+   "year": "2018",
+   "preview": "https://p.scdn.co/mp3-preview/591687ac1da4e48c3069043664cde3e6bd4ab1b9"
   },
   {
    "id": "3FskQrDXcY24ur2fCvz35O",
    "title": "Ye",
    "artist": "Burna Boy",
-   "ms": 231618
+   "ms": 231618,
+   "cover": "https://image-cdn-fa.spotifycdn.com/image/ab67616d0000b2731960255826a4c362e1979498",
+   "color": "#005974",
+   "year": "2018",
+   "preview": "https://p.scdn.co/mp3-preview/e8c453b06f7974a5576797035efd124f9515d267"
   },
   {
    "id": "4jNQkWhuzqrbqQuqanFFJ6",
    "title": "Where Is My Mind",
    "artist": "Maxence Cyrin",
-   "ms": 165160
+   "ms": 165160,
+   "cover": "https://image-cdn-fa.spotifycdn.com/image/ab67616d0000b273142b21bd73f912e8dfd72ade",
+   "color": "#9f0000",
+   "year": "2010",
+   "preview": "https://p.scdn.co/mp3-preview/fa68367a7b42a4e0fb05c6dd038b15f89f93f5e5"
   },
   {
    "id": "0ytvsZOerGzUWfHXVT2Sgy",
    "title": "Eternal Youth",
    "artist": "RŮDE",
-   "ms": 205766
+   "ms": 205766,
+   "cover": "https://image-cdn-fa.spotifycdn.com/image/ab67616d0000b273097f3d06dd8726a91f526e21",
+   "color": "#34518d",
+   "year": "2017",
+   "preview": "https://p.scdn.co/mp3-preview/382362d729212567cb7c9048c89807a5f31a0c19"
   },
   {
    "id": "7JMGbQSEcoEzQ3hCFGEis6",
    "title": "Station - 2014",
    "artist": "Låpsley",
-   "ms": 194428
+   "ms": 194428,
+   "cover": "https://image-cdn-fa.spotifycdn.com/image/ab67616d0000b273a82e8ff17997b024e23898c4",
+   "color": "#744360",
+   "year": "2015",
+   "preview": "https://p.scdn.co/mp3-preview/fccc5cd1b2ec386d3c7750cab8130ee630ca1b25"
   },
   {
    "id": "5T6COyasyPc2CCEJ9dKIIm",
    "title": "I Don't Know",
    "artist": "Kat Edmonson",
-   "ms": 200373
+   "ms": 200373,
+   "cover": "https://image-cdn-fa.spotifycdn.com/image/ab67616d0000b273a7639d12d1f78791226ce432",
+   "color": "#65502b",
+   "year": "2012",
+   "preview": "https://p.scdn.co/mp3-preview/4cd1d289b991174f7dae2b8310fb53f0b4eeffcf"
   },
   {
    "id": "0dWOFwdXrbBUYqD9DLsoyK",
    "title": "BLEACH",
    "artist": "BROCKHAMPTON",
-   "ms": 273151
+   "ms": 273151,
+   "cover": "https://image-cdn-fa.spotifycdn.com/image/ab67616d0000b273ef51817e6a6563b6f7ce5872",
+   "color": "#005395",
+   "year": "2017",
+   "preview": "https://p.scdn.co/mp3-preview/1f433af550f03c17190b9d2d334a9d4b94a7566e"
   },
   {
    "id": "63bAGRSSX2V1hhPSP2NpBC",
    "title": "North Face",
    "artist": "ODIE",
-   "ms": 196799
+   "ms": 196799,
+   "cover": "https://image-cdn-ak.spotifycdn.com/image/ab67616d0000b273e8f1f55f14d93b24f7cf8d5e",
+   "color": "#00577f",
+   "year": "2018",
+   "preview": "https://p.scdn.co/mp3-preview/9b8e9dd992b5fd3d4712afed2234ec63a083bcc0"
   },
   {
    "id": "6xetFi399audH6OFTpaQU5",
    "title": "In My Life",
    "artist": "Jake Shimabukuro",
-   "ms": 209146
+   "ms": 209146,
+   "cover": "https://image-cdn-fa.spotifycdn.com/image/ab67616d0000b273eaa16de6f24df69428e67112",
+   "color": "#535353",
+   "year": "2007",
+   "preview": "https://p.scdn.co/mp3-preview/81b27b7c406f239574edfd0402d599f7ff586958"
   },
   {
    "id": "5GA7lb2ezcO3K8YAuJ2eq6",
    "title": "ruminate",
    "artist": "slenderbodies",
-   "ms": 193773
+   "ms": 193773,
+   "cover": "https://image-cdn-fa.spotifycdn.com/image/ab67616d0000b2736fb36b767889fd227d6d7ffc",
+   "color": "#3e5b00",
+   "year": "2019",
+   "preview": "https://p.scdn.co/mp3-preview/84b7f7512167219cb6fda62342586065d23cbf08"
   },
   {
    "id": "03SXU2fYsqJRpiOGbff1s9",
    "title": "Only Fan",
    "artist": "Jonna Fraser",
-   "ms": 189520
+   "ms": 189520,
+   "cover": "https://image-cdn-fa.spotifycdn.com/image/ab67616d0000b2731de951db7a1b4995db615d61",
+   "color": "#603808",
+   "year": "2020",
+   "preview": "https://p.scdn.co/mp3-preview/8f4a40e57daa067b85872df73eb802521a437507"
   },
   {
    "id": "16XFa7HH3SxIyx3YsbiCOq",
    "title": "Candela",
    "artist": "The Change",
-   "ms": 217731
+   "ms": 217731,
+   "cover": "https://image-cdn-fa.spotifycdn.com/image/ab67616d0000b273f62ea5f1f21dea3378be2984",
+   "color": "#584048",
+   "year": "2020",
+   "preview": "https://p.scdn.co/mp3-preview/d172011cd6847655e94e2c37d82ae369d6db847e"
   },
   {
    "id": "7wKkk89AGirS0158vpCaCY",
    "title": "Inheritance",
    "artist": "Lord Of The Isles, Ellen Renton",
-   "ms": 375643
+   "ms": 375643,
+   "cover": "https://image-cdn-fa.spotifycdn.com/image/ab67616d0000b27307988a04fa700159a1c92822",
+   "color": "#41575e",
+   "year": "2020",
+   "preview": "https://p.scdn.co/mp3-preview/aef331cb66269c892f9ea71e7070aa27d8053f35"
   },
   {
    "id": "6zEGOVxDlKdv7kauGS20X8",
    "title": "Miami - Original Mix",
    "artist": "Jasper Byrne",
-   "ms": 271384
+   "ms": 271384,
+   "cover": "https://image-cdn-ak.spotifycdn.com/image/ab67616d0000b2735777ec99ec11cca410fd4179",
+   "color": "#872189",
+   "year": "2012",
+   "preview": "https://p.scdn.co/mp3-preview/b060d487cf0c3fe4094358383eae8489b8143940"
   },
   {
    "id": "6RhxYLOkMAtey3heJBcUVp",
    "title": "Going Home",
    "artist": "Ásgeir",
-   "ms": 290890
+   "ms": 290890,
+   "cover": "https://image-cdn-fa.spotifycdn.com/image/ab67616d0000b2733cd00b04819ef56f49123cb6",
+   "color": "#3f556c",
+   "year": "2014",
+   "preview": "https://p.scdn.co/mp3-preview/345638bb0dfaac1b98d9c3d0989fe6d8bce79dbe"
   },
   {
    "id": "02FqLr03JjNEzjX2ysgcze",
    "title": "Trust",
    "artist": "Ane Brun",
-   "ms": 250840
+   "ms": 250840,
+   "cover": "https://image-cdn-fa.spotifycdn.com/image/ab67616d0000b27325dc4bb36b4f12cd1b0c9954",
+   "color": "#780018",
+   "year": "2020",
+   "preview": "https://p.scdn.co/mp3-preview/b95b0d6d0793b6e20be3c627e1bf0fb4903439e1"
   },
   {
    "id": "28u4Zni1lBiTjUteOrSd0C",
    "title": "XO",
    "artist": "JayO",
-   "ms": 168250
+   "ms": 168250,
+   "cover": "https://image-cdn-fa.spotifycdn.com/image/ab67616d0000b2737806128ec59c773104c192a6",
+   "color": "#535353",
+   "year": "2022",
+   "preview": "https://p.scdn.co/mp3-preview/17396c5a0a5ac541cfe3a54fa91c12ea8fd40190"
   },
   {
    "id": "5rUQxOEjRKajsf7B9iADdJ",
    "title": "Ohemaa (feat. taves)",
    "artist": "melvitto, taves",
-   "ms": 239008
+   "ms": 239008,
+   "cover": "https://image-cdn-ak.spotifycdn.com/image/ab67616d0000b273b3c5bd529a9c3148d0e23aa8",
+   "color": "#1a5d4d",
+   "year": "2024",
+   "preview": "https://p.scdn.co/mp3-preview/a38bc3b2445494d98dca76539cf9f42004d99b28"
   },
   {
    "id": "517F3SkllxVqC3fI2GviyY",
    "title": "Wat Ik Like",
    "artist": "Idaly",
-   "ms": 132455
+   "ms": 132455,
+   "cover": "https://image-cdn-ak.spotifycdn.com/image/ab67616d0000b273b8c1ff5956a775b592bc6200",
+   "color": "#4c5369",
+   "year": "2023",
+   "preview": "https://p.scdn.co/mp3-preview/3457b82dcea9068996c325df9007f87fba4f6f34"
   },
   {
    "id": "33BUpxoqNBc0QsEDli1edw",
    "title": "Crème De La Crème",
    "artist": "Mayinbito",
-   "ms": 207110
+   "ms": 207110,
+   "cover": "https://image-cdn-fa.spotifycdn.com/image/ab67616d0000b27301224843051e38c6227e0dda",
+   "color": "#4c5368",
+   "year": "2023",
+   "preview": "https://p.scdn.co/mp3-preview/7e1c6bc4f70cac03d89141b6a188636dab641304"
   },
   {
    "id": "4lfwM9i07jPYy2iHyBmHTP",
    "title": "Te Soñé - Bonus Track",
    "artist": "Vicente Garcia",
-   "ms": 205973
+   "ms": 205973,
+   "cover": "https://image-cdn-fa.spotifycdn.com/image/ab67616d0000b273d736613f902425dbf608194d",
+   "color": "#5c541e",
+   "year": "2016",
+   "preview": "https://p.scdn.co/mp3-preview/d8d3312eaea48e6c820adaca15fbae15a725e91b"
   },
   {
    "id": "3W7KwglhgkvB6C6geMbdG0",
    "title": "Canaima",
    "artist": "Jambene",
-   "ms": 149997
+   "ms": 149997,
+   "cover": "https://image-cdn-fa.spotifycdn.com/image/ab67616d0000b2737e231a702657b513ae8bedce",
+   "color": "#33518f",
+   "year": "2023",
+   "preview": "https://p.scdn.co/mp3-preview/f767c76ff67dc9e9893e798f83344b68e38d1b16"
   },
   {
    "id": "06EgH8BdWW9QRrlI6ZVQhW",
    "title": "El Amor Que Perdimos",
    "artist": "Prince Royce",
-   "ms": 245640
+   "ms": 245640,
+   "cover": "https://image-cdn-fa.spotifycdn.com/image/ab67616d0000b273a484690118ec2c7a2e2ae124",
+   "color": "#283040",
+   "year": "2010",
+   "preview": "https://p.scdn.co/mp3-preview/d5cdb8a2d16b7b7f3b9484e6559da8eb35f4f5ec"
   },
   {
    "id": "4BWvp7busK5ngl4Icr1UqH",
    "title": "Amore",
    "artist": "Huey Daze",
-   "ms": 127305
+   "ms": 127305,
+   "cover": "https://image-cdn-fa.spotifycdn.com/image/ab67616d0000b273bbf6ff99ec30c57bb7196ae6",
+   "color": "#535353",
+   "year": "2019",
+   "preview": "https://p.scdn.co/mp3-preview/296442c86b24a4e10ffa109ca5d4af9334ede575"
   },
   {
    "id": "3sBpopPCelPx9fmxaNdMZb",
    "title": "muse",
    "artist": "cliffe",
-   "ms": 117366
+   "ms": 117366,
+   "cover": "https://image-cdn-fa.spotifycdn.com/image/ab67616d0000b273ff35e94786efc767ba8d38ec",
+   "color": "#9f0000",
+   "year": "2019",
+   "preview": "https://p.scdn.co/mp3-preview/5da5c6cbc357b79879fe5e2178a22740e0143189"
   }
  ]
 }

@@ -19,11 +19,17 @@ jobs:
         with:
           node-version: 22
       - run: node scripts/sync-playlist.mjs
+      - name: Measure new tracks (tempo, energy, cover colours)
+        continue-on-error: true
+        run: |
+          pip install --quiet numpy pillow
+          python3 scripts/analyze.py
       - name: Commit if the playlist changed
         run: |
-          if [ -n "$(git status --porcelain data/playlist.json)" ]; then
+          if [ -n "$(git status --porcelain data)" ]; then
             git config user.name "playlist-sync"
             git config user.email "playlist-sync@users.noreply.github.com"
-            git commit -m "Sync playlist from Spotify" data/playlist.json
+            git add data
+            git commit -m "Sync playlist from Spotify"
             git push
           fi

@@ -9,12 +9,12 @@
 
 const TAU = Math.PI * 2;
 
-const rnd = (i, s = 0) => {
+export const rnd = (i, s = 0) => {
   const x = Math.sin(i * 127.1 + s * 311.7) * 43758.5453;
   return x - Math.floor(x);
 };
 
-const clamp = (v, a = 0, b = 1) => Math.min(b, Math.max(a, v));
+export const clamp = (v, a = 0, b = 1) => Math.min(b, Math.max(a, v));
 
 const rgb = (hex) => {
   const n = parseInt(hex.slice(1), 16);
@@ -47,7 +47,7 @@ function disc(ctx, x, y, r, color, glow = 0) {
 }
 
 // The walker: straw hat, cloak, sword. They appear in every world.
-function walker(ctx, x, y, s, color) {
+export function walker(ctx, x, y, s, color) {
   ctx.save();
   ctx.fillStyle = color;
   ctx.strokeStyle = color;

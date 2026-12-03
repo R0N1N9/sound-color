@@ -1,7 +1,7 @@
 :root {
-  --indigo: #141b33;
-  --paper: #e9e4d4;
-  --gold: #c9a24b;
+  --indigo: #121412;
+  --paper: #dad6ca;
+  --gold: #a8957a;
   --fg: var(--paper);
   --accent: var(--gold);
   --scrim: var(--indigo);
@@ -24,7 +24,17 @@ body {
   -webkit-font-smoothing: antialiased;
 }
 
-#stage {
+#veil {
+  position: fixed;
+  inset: 0;
+  z-index: 0;
+  background: #000;
+  opacity: 0;
+  pointer-events: none;
+}
+
+#stage,
+#stage3 {
   position: fixed;
   inset: 0;
   width: 100%;
@@ -106,6 +116,21 @@ h2 { font-size: clamp(2.6rem, 7.5vw, 5.75rem); }
 
 .light .count { color: var(--fg); }
 .light .chapter-card::before { opacity: 0.88; }
+
+.value {
+  display: flex;
+  align-items: baseline;
+  gap: 0.5rem;
+  margin: 1.1rem 0 0;
+  font-size: 0.9375rem;
+}
+
+.value .dot {
+  width: 0.6rem;
+  height: 0.6rem;
+  border-radius: 50%;
+  align-self: center;
+}
 
 .artist {
   font-family: var(--display);

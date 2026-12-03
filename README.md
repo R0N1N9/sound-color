@@ -27,8 +27,15 @@ tracks of a playlist.
 
 ## Shaping the worlds
 
-- `js/worlds.js` places each track in a mood (scene, palette, pulse). Tracks
-  not listed there get a mood automatically.
+- `js/tracks/<spotify id>.js` is a track's own scene, 2D canvas or 3D
+  (three.js). The contract is described in `js/tracks/index.js`, which also
+  lists the tracks that have one.
+- `data/treatments.json` is the plan for every track: 2D or 3D, the value and
+  timeline it is tied to, and the scene idea.
+- `data/analysis.json` holds what was measured from each track's 30-second
+  preview (tempo, energy) and its cover (six colours). `scripts/analyze.py`
+  fills it in.
+- Tracks without a scene of their own get an automatic world from
+  `js/worlds.js` and `js/scenes.js`.
 - `data/notes.json` holds an optional line of your own per track, keyed by
   track title or Spotify id: `{ "Sound & Color": "Why this one matters." }`
-- `js/scenes.js` is where the scenes are drawn.
