@@ -1,26 +1,37 @@
 // Odd Look — being watched, and driving on anyway.
-// STYLE: neon VHS: scanlines, soft focus, colours pushed too far.
+// STYLE: neon VHS: scanlines, soft focus, colours pushed too far. The lamps
+// count the beats off as they pass, the underglow throbs, and every new phrase
+// rolls a tracking line down the picture.
 // STORY: a night drive past a window where someone is always looking.
-//   0 the car idles under a lamp (title)   1 alongside: lamps streak past
-//   2 over the hood, into the city         3 the window, and the watcher in it
-//   4 from ahead: the car keeps coming, the window shrinks behind it
-//   5 out past the city: parked, out of the car, moon and stars
-const MARKS = [0, 0.16, 0.34, 0.52, 0.68, 0.84];
+//   0 the SUV idles under a lamp (title)   1 the ronin walks out and gets in
+//   2 pulling out: lamps streak past        3 into the city, over the hood
+//   4 pulled over, photographing the lit windows
+//   5 the window, and the watcher in it     6 still there in the mirror
+//   7 foot down                             8 faster than the looking (climax)
+//   9 the city thins and sinks              10 parked under the moon, dancing
+const MARKS = [0, 0.05, 0.13, 0.22, 0.31, 0.4, 0.5, 0.6, 0.7, 0.82, 0.91];
+const CAD = [16, 16, 16, 16, 16, 8, 8, 8, 4, 16, 16];
+const SPEED = [0, 0, 1, 1, 0, 1, 1.2, 1.5, 1.8, 0.7, 0];
 
 export default {
   kind: '3d',
   look: { fg: '#dfe9ff', accent: '#ff4f8b', scrim: '#020206' },
-  style: { pixel: 2, overlay: 'vhs', grade: 'saturate(1.5) contrast(1.1) blur(0.4px)', type: 'sans' },
+  style: { pixel: 2, overlay: 'vhs', grade: 'saturate(1.5) contrast(1.1) blur(0.4px)', type: 'sans', kick: 0.6 },
   bloom: { strength: 0.6, radius: 0.6, threshold: 0.3 },
   acts: [
-    { at: 0.16, until: 0.33, text: 'Late. The road knows where you are going.' },
-    { at: 0.34, until: 0.51, text: 'The city has a thousand lit windows.' },
-    { at: 0.52, until: 0.67, text: 'One of them is always looking back.' },
-    { at: 0.68, until: 0.83, text: 'Let them look. Keep your foot down.' },
-    { at: 0.85, until: 0.97, text: 'Out here, nobody is watching but the moon.' },
+    { at: 0.055, until: 0.125, text: 'Late. Keys. The road already knows the way.' },
+    { at: 0.135, until: 0.215, text: 'Pull out. The lamps start counting you off.' },
+    { at: 0.225, until: 0.305, text: 'Into the city, under all that glass.' },
+    { at: 0.315, until: 0.395, text: 'Pull over. Frame it. A thousand lit windows.' },
+    { at: 0.405, until: 0.495, text: 'One of them is always looking back.' },
+    { at: 0.505, until: 0.595, text: 'Still there in the mirror, a street later.' },
+    { at: 0.605, until: 0.695, text: 'Let them look. Keep your foot down.' },
+    { at: 0.705, until: 0.815, text: 'Faster than the looking.' },
+    { at: 0.825, until: 0.905, text: 'The city thins out behind you, then lets go.' },
+    { at: 0.915, until: 0.99, text: 'Out here, nobody is watching but the moon.' },
   ],
   setup({ THREE, kit }) {
-    const { rnd, smooth, lerp, cut } = kit;
+    const { rnd, smooth, lerp, cut, every, clamp } = kit;
     const scene = new THREE.Scene();
     scene.background = new THREE.Color('#020208');
     scene.fog = new THREE.FogExp2('#020208', 0.011);
@@ -31,7 +42,7 @@ export default {
 
     const road = new THREE.Mesh(new THREE.PlaneGeometry(14, 900), new THREE.MeshBasicMaterial({ color: '#05050c' }));
     road.rotation.x = -Math.PI / 2;
-    road.position.z = -400;
+    road.position.z = -300;
     scene.add(road);
 
     const dashes = [];
@@ -39,7 +50,7 @@ export default {
     const dashMat = new THREE.MeshBasicMaterial({ color: '#8fa6d6' });
     for (let i = 0; i < 40; i++) dashes.push(scene.add(new THREE.Mesh(dashGeo, dashMat)).children.at(-1));
 
-    const posts = [];
+    const posts = [], halos = [];
     const poleGeo = new THREE.BoxGeometry(0.12, 6, 0.12), headGeo = new THREE.BoxGeometry(1.6, 0.12, 0.3);
     const poleMat = new THREE.MeshBasicMaterial({ color: '#0d1024' }), headMat = new THREE.MeshBasicMaterial({ color: '#7fb0ff' });
     for (let i = 0; i < 40; i++) {
@@ -55,6 +66,7 @@ export default {
       g.position.x = side * 7.5;
       scene.add(g);
       posts.push(g);
+      halos.push(halo);
     }
 
     // the city: dark blocks with a scatter of lit windows
@@ -71,7 +83,8 @@ export default {
     }
     const map = new THREE.CanvasTexture(tex);
     const N = 150;
-    const city = new THREE.InstancedMesh(new THREE.BoxGeometry(1, 1, 1), new THREE.MeshBasicMaterial({ map }), N);
+    const cityMat = new THREE.MeshBasicMaterial({ map });
+    const city = new THREE.InstancedMesh(new THREE.BoxGeometry(1, 1, 1), cityMat, N);
     scene.add(city);
     const dummy = new THREE.Object3D();
 
@@ -140,6 +153,7 @@ export default {
     rimLine.rotation.z = Math.PI * 0.15;
     wheelG.add(rim, rimLine);
     const gloveMat = flat('#4a5690'), knuckle = flat('#7a8ad0');
+    const gloves = [];
     for (const sx of [-1, 1]) {
       const hand = new THREE.Group();
       const palm = new THREE.Mesh(new THREE.BoxGeometry(0.1, 0.12, 0.05), gloveMat);
@@ -161,9 +175,31 @@ export default {
       hand.position.set(sx * 0.22, 0.19, 0.02);
       hand.rotation.z = sx * -0.75;
       wheelG.add(hand);
+      gloves.push(hand);
     }
     cabin.add(wheelG);
     camera.add(cabin);
+
+    // a viewfinder, for the photographs, and two overlays: a tracking line and a soft flash
+    const box = (w, h, d, x, y, z, m) => { const b = new THREE.Mesh(new THREE.BoxGeometry(w, h, d), m); b.position.set(x, y, z); b.renderOrder = 10; return b; };
+    const finder = new THREE.Group();
+    const fm = new THREE.MeshBasicMaterial({ color: '#ff4f8b', fog: false, depthTest: false, transparent: true, opacity: 0.85 });
+    const black = new THREE.MeshBasicMaterial({ color: '#000000', fog: false, depthTest: false });
+    for (const [x, y] of [[-1, -1], [1, -1], [-1, 1], [1, 1]]) finder.add(box(0.04, 0.004, 0.001, x * 0.13, y * 0.08, 0, fm), box(0.004, 0.03, 0.001, x * 0.15, y * 0.065, 0, fm));
+    finder.add(box(1.2, 0.3, 0.001, 0, 0.25, 0, black), box(1.2, 0.3, 0.001, 0, -0.25, 0, black), box(0.3, 1, 0.001, 0.32, 0, 0, black), box(0.3, 1, 0.001, -0.32, 0, 0, black));
+    const shutter = box(0.5, 0.25, 0.001, 0, 0, 0.001, black);
+    finder.add(shutter);
+    finder.position.z = -0.5;
+    camera.add(finder);
+    const bandMat = new THREE.MeshBasicMaterial({ color: '#8fa6d6', transparent: true, opacity: 0.35, blending: THREE.AdditiveBlending, depthTest: false, depthWrite: false, fog: false });
+    const band = new THREE.Mesh(new THREE.PlaneGeometry(3, 0.05), bandMat);
+    band.position.z = -0.45;
+    band.renderOrder = 12;
+    const flashMat = new THREE.MeshBasicMaterial({ color: '#ffd0e4', transparent: true, opacity: 0, depthTest: false, depthWrite: false, fog: false });
+    const flash = new THREE.Mesh(new THREE.PlaneGeometry(4, 4), flashMat);
+    flash.position.z = -0.4;
+    flash.renderOrder = 13;
+    camera.add(band, flash);
 
     // after the window: a moon, some stars, one traveller on the shoulder
     const moon = new THREE.Mesh(new THREE.CircleGeometry(26, 48), new THREE.MeshBasicMaterial({ color: '#cfdcff', fog: false, transparent: true }));
@@ -172,12 +208,12 @@ export default {
     const sp = new Float32Array(700 * 3);
     for (let i = 0; i < 700; i++) sp.set([(rnd(i, 1) - 0.5) * 900, 20 + rnd(i, 2) * 300, -300 - rnd(i, 3) * 300], i * 3);
     sg.setAttribute('position', new THREE.BufferAttribute(sp, 3));
-    const stars = new THREE.Points(sg, new THREE.PointsMaterial({ color: '#dfe9ff', size: 1.6, fog: false, transparent: true }));
+    const starMat = new THREE.PointsMaterial({ color: '#dfe9ff', size: 1.6, fog: false, transparent: true });
+    const stars = new THREE.Points(sg, starMat);
     const traveller = kit.walker3d(THREE, 0x232c52);
     traveller.traverse((o) => { if (o.material) o.material.fog = false; });
     traveller.scale.setScalar(1.3);
     scene.add(moon, stars, traveller);
-
 
     // the SUV, seen from outside: tall, boxy, racked, lit at both ends
     const car = kit.suv3d(THREE, { paint: '#11142c', glass: '#141f3c', head: '#fff6d0' });
@@ -192,22 +228,34 @@ export default {
     car.add(beam);
     scene.add(car);
     scene.add(camera);
-    const look = new THREE.Vector3();
+    const look = new THREE.Vector3(), dir = new THREE.Vector3();
+    const cam = (x, y, z, lx, ly, lz, fov) => { camera.position.set(x, y, z); look.set(lx, ly, lz); camera.fov = fov; };
 
     return {
       scene,
       camera,
-      update({ t, p, beat, bpm }) {
-        const { i: shot, u } = cut(p, MARKS);
-        const go = shot === 0 || shot === 5 ? 0 : 1;
-        const after = shot === 5 ? 1 : shot === 4 ? smooth(0.2, 1, u) * 0.75 : 0;
+      update(f) {
+        const { t, p, beat, bar } = f;
+        const bpm = f.bpm || 105, down = f.down ?? 0, e = f.energy ?? 0.8, n = Math.floor(bar);
+        const { i: ch, u } = cut(p, MARKS);
+        const S = every(f, ch === 7 && u > 0.5 ? 4 : CAD[ch]), su = S.u;
+        const fr = S.i % 4;
+        const go = SPEED[ch];
+        const after = ch === 10 ? 1 : ch === 9 ? smooth(0.1, 0.9, u) : 0;
         const dist = t * (bpm / 60) * 10 * go;
-        shift = shot === 4 ? 170 : 0; // seen from ahead, the road has to run on behind the car
+        shift = ch === 6 || ch === 8 ? 120 : 0; // the road has to run on behind the car when we look back
 
         dashes.forEach((d, i) => d.position.set(0, 0.02, wrap(i * 8 + dist)));
         posts.forEach((g, i) => {
           g.position.z = wrap(Math.floor(i / 2) * 16 + dist);
-          g.visible = shot < 5 || i % 10 < 2;
+          g.visible = ch < 10 || i % 10 < 2;
+        });
+        // the lamps count the beats: one pair flares on each beat, harder as the drive builds
+        const flare = ch >= 7 && ch <= 8 ? 1 : ch >= 2 && ch <= 6 ? 0.5 : 0.2;
+        halos.forEach((hl, i) => {
+          const mine = (Math.floor(i / 2) % 4) === n % 4;
+          hl.material.opacity = 0.55 + (mine ? flare * beat * e : 0) * 1.2;
+          hl.scale.setScalar(4 * (1 + (mine ? flare * beat : 0)));
         });
         for (let i = 0; i < N; i++) {
           const side = i % 2 ? 1 : -1;
@@ -219,47 +267,151 @@ export default {
           city.setMatrixAt(i, dummy.matrix);
         }
         city.instanceMatrix.needsUpdate = true;
+        cityMat.color.setScalar(0.8 + 0.2 * (ch === 4 ? down : beat * 0.5));
 
-        // the window: far ahead, then all there is, then behind
-        win.visible = shot >= 2 && shot <= 4;
-        win.rotation.y = shot === 4 ? Math.PI : 0;
-        win.position.z = shot === 2 ? lerp(-330, -150, u) : shot === 3 ? lerp(-52, -24, u) : lerp(70, 260, u);
-        const lit = shot === 2 ? 0.45 : 1;
+        // the window: far ahead, then all there is, then behind in the mirror
+        win.visible = ch === 5 || ch === 6 || ch === 8 || (ch === 4 && fr === 3);
+        win.rotation.y = ch === 6 || ch === 8 ? Math.PI : 0;
+        win.position.z = ch === 4 ? -260 : ch === 5 ? lerp(-240, -28, smooth(0, 1, u)) : ch === 6 ? lerp(40, 120, u) : lerp(70, 300, u);
+        const lit = ch === 4 ? 0.35 : 1;
         slats.forEach((s, i) => {
           s.scale.y = 0.3 + 0.7 * Math.abs(Math.sin(t * 0.35 + i * 0.12));
           s.material.opacity = (0.3 + 0.35 * lit + 0.25 * beat) * lit;
         });
         sign.material.color.set('#ff4f8b').multiplyScalar(0.5 + 0.5 * Math.abs(Math.sin(t * 3)) + 0.3 * beat);
+        watcher.rotation.y = ch === 5 ? Math.sin(t * 0.5) * 0.4 : 0; // their head turning to follow you
 
-        moon.material.opacity = shot === 5 ? 1 : 0;
-        stars.material.opacity = shot === 5 ? 0.6 + 0.4 * beat : 0;
-        traveller.visible = shot === 5;
-        traveller.position.set(-0.75, 0, 5);
-        kit.dance3d(traveller, (t * bpm) / 120); // out of the SUV and dancing where nobody can see
+        moon.material.opacity = ch === 10 ? 1 : ch === 9 ? smooth(0.5, 1, u) : 0;
+        stars.rotation.z = t * 0.004;
+        starMat.opacity = ch === 10 ? 0.6 + 0.4 * beat : ch === 9 ? 0.5 * smooth(0.3, 1, u) : 0;
 
-        // who is in frame
-        const pov = shot === 2 || shot === 3;
+        // the traveller: walks out to the car, photographs the city, dances under the moon
+        traveller.visible = ch === 1 && u < 0.85 || ch === 4 || ch === 10;
+        traveller.rotation.set(0, 0, 0);
+        if (ch === 1) {
+          const wk = smooth(0, 0.85, u);
+          traveller.position.set(lerp(-6, -1.6, wk), Math.abs(Math.sin(bar * Math.PI)) * 0.06, lerp(12, 4.5, wk));
+          traveller.rotation.y = -0.5;
+        }
+        if (ch === 4) {
+          traveller.position.set(-2.6, 0, 3.6);
+          traveller.rotation.y = 0.9; // facing the city, camera up
+        }
+        if (ch === 10) {
+          traveller.position.set(-0.75 + Math.sin(t * 0.7) * 0.5, 0, 5 + Math.cos(t * 0.45) * 0.6); // wandering as they dance
+          kit.dance3d(traveller, bar); // out of the SUV and dancing where nobody can see
+        }
+        const fl = kit.shoot3d(THREE, traveller, bar);
+        traveller.userData.cam.visible = ch === 4;
+        traveller.userData.cam.userData.bulb.material.opacity = ch === 4 ? fl : 0;
+
+        // the car
+        const pov = (ch === 2 && fr === 1) || (ch === 3 && fr === 0) || (ch === 5 && fr % 2 === 0) || (ch === 6 && fr === 1)
+          || (ch === 7 && fr % 2 === 0) || (ch === 8 && fr === 1) || (ch === 9 && fr === 1);
         hood.visible = pov;
         cabin.visible = pov;
-        wheelG.rotation.z = Math.sin(t * 0.3) * 0.12; // small corrections, like a real hand on the wheel
+        wheelG.rotation.z = Math.sin(t * 0.3) * 0.12 + (ch >= 7 && ch <= 8 ? Math.sin(bar * Math.PI) * 0.05 : 0);
+        gloves.forEach((g, k) => { g.position.y = 0.19 + (k === n % 2 && ch >= 2 && ch <= 9 ? beat * 0.02 : 0); }); // fingers drumming the beat on the wheel
         glow.material.color.set('#3f7fff').multiplyScalar(0.5 + 0.4 * beat);
+        mirrorGlass.material.color.set(ch === 6 ? '#ff4f8b' : '#4a1a3a').multiplyScalar(ch === 6 ? 0.6 + 0.4 * Math.abs(Math.sin(t * 3)) : 1);
         car.visible = !pov;
-        const idle = (1 - go) * Math.sin(t * 9) * 0.006;
-        car.position.set(shot === 5 ? 3.4 : 0, idle + go * beat * 0.015, 5);
-        beam.visible = shot !== 5;
+        const idle = go ? 0 : Math.sin(t * 9) * 0.006;
+        car.position.set(ch === 10 ? 3.4 : ch === 4 ? 3.2 : 0, idle + (go ? beat * 0.03 * e : 0), 5);
+        car.userData.wheels.forEach((wh) => { wh.rotation.x = -dist / 0.46; });
+        car.userData.gate.rotation.x = ch === 10 ? 1.2 * smooth(0, 0.2, u) : 0;
+        beam.visible = ch !== 10;
         strip.material.color.set('#ff4f8b').multiplyScalar(0.25 + 0.2 * beat);
-        under.material.color.set('#ff4f8b').multiplyScalar(0.6 + 0.4 * beat);
+        under.material.color.set('#ff4f8b').multiplyScalar(0.4 + 0.6 * beat * (go ? 1 : 0.4) + 0.3 * down);
 
-        camera.fov = [38, 58, 62, 70, 46, 55][shot];
-        if (shot === 0) { camera.position.set(lerp(6, 4.6, u), 1.1, 12); look.set(0, 0.9, 4.5); }
-        if (shot === 1) { camera.position.set(-5.2, 0.7, lerp(2.5, 4, u)); look.set(1, 1.0, 5.5); }
-        if (shot === 2) { camera.position.set(Math.sin(t * 0.3) * 0.3, 1.35 + beat * 0.02, 6); look.set(0, lerp(3, 7, u), -100); }
-        if (shot === 3) { camera.position.set(0, 1.35, 6); look.set(0, lerp(10, 15, u), win.position.z); }
-        if (shot === 4) { camera.position.set(lerp(2.6, 1.2, u), lerp(1.6, 3.4, u), -9); look.set(0, 1.2 + u * 3, 30); }
-        if (shot === 5) { camera.position.set(-1.5, 1.0, lerp(13, 11, u)); look.set(3, lerp(4.5, 6, u), -40); }
+        // ---------- one framing per run of beats ----------
+        finder.visible = false;
+        const drift = Math.sin(t * 0.3) * 0.3, shake = go * beat * 0.04 * e;
+        if (ch === 0) {
+          if (fr % 2 === 0) cam(lerp(6, 4.6, u), 1.1, 12, 0, 0.9, 4.5, 38);
+          else cam(-2.5 + drift, 0.5, -1.5, 0, 0.9, 4, 44);
+        }
+        if (ch === 1) {
+          if (fr === 0) cam(lerp(6, 4.6, u), 1.1, 12, -1, 1, 6, 42);
+          if (fr === 1) cam(traveller.position.x - 2, 1.6, traveller.position.z + 4, traveller.position.x + 1.5, 1.3, traveller.position.z - 3, 50);
+          if (fr === 2) cam(0.01 + drift, 18, 6, 0, 0, 5.5, 46);
+          if (fr === 3) cam(-0.6, 0.6, -2.4, -1.2, 1.4, 6, 50);
+        }
+        if (ch === 2) {
+          if (fr === 0) cam(-5.2, 0.7 + shake, lerp(2.5, 4, su), 1, 1.0, 5.5, 58);
+          if (fr === 1) cam(drift, 1.35 + shake, 6, 0, 3, -100, 64);
+          if (fr === 2) cam(drift, 2.4 + shake, 13, 0, 1.2, -10, 54);
+          if (fr === 3) cam(-1.8, 0.45, 5.6, 0, 0.5, 2.5, 60);
+        }
+        if (ch === 3) {
+          if (fr === 0) cam(drift, 1.35 + shake, 6, 0, lerp(3, 7, su), -100, 62);
+          if (fr === 1) cam(0.01, 34 - su * 6, 8, 0, 0, -2, 50);
+          if (fr === 2) cam(-9, 2.5 + shake, 2, 2, 4, 7, 60);
+          if (fr === 3) cam(2.2 + drift, 2.8, 14, 0, 4, -30, 52);
+        }
+        if (ch === 4) {
+          if (fr === 0) cam(4 + drift, 1.6, 13, -6, 6, -10, 58);
+          if (fr === 1) {
+            // through the viewfinder: a grid of lit windows, the shutter blinking on the bar
+            finder.visible = true;
+            shutter.visible = bar % 4 < 0.25;
+            cam(-2.6, 1.8, 3.6, -30 + Math.sin(t * 0.4) * 3, 18 + su * 6, -14, 30);
+          }
+          if (fr === 2) cam(-5.2, 1.3, 1.6, -2.4, 1.5, 4, 42); // from the front: the flash in their face, the SUV behind
+          if (fr === 3) cam(-3.5, 2, 6.5, 0, 14, -260, 46); // far off down the road, one window, pink
+        }
+        if (ch === 5) {
+          if (fr === 0) cam(drift, 1.35 + shake, 6, 0, lerp(6, 14, su), win.position.z, 70);
+          if (fr === 1) cam(-6, 1.2 + shake, 9, 2, 6, -30, 56);
+          if (fr === 2) cam(0, 1.35 + shake, 6, 0, 15, win.position.z, 52);
+          if (fr === 3) cam(4, 3, 16, 0, 10, win.position.z, 50);
+        }
+        if (ch === 6) {
+          if (fr === 0) cam(lerp(2.6, 1.2, su), lerp(1.6, 3.4, su), -9, 0, 1.2 + su * 3, 30, 46);
+          if (fr === 1) cam(drift, 1.35 + shake, 6, 0.4, 3.2, -100, 62); // the mirror burns pink
+          if (fr === 2) cam(-5.2, 0.8 + shake, 3, 1, 1.2, 7, 58);
+          if (fr === 3) cam(1.5, 3.2, 1.5, 0, 6, 60, 50);
+        }
+        if (ch === 7) {
+          if (fr === 0 || fr === 2) cam(drift, 1.3 + shake, 6, 0, 3, -100, 68 + 8 * su);
+          if (fr === 1) cam(-4.6, 0.5 + shake, 3.5, 1, 1.1, 6.5, 62);
+          if (fr === 3) cam(drift, 2 + shake, 12.5, 0, 1.4, -10, 58);
+        }
+        if (ch === 8) {
+          if (fr === 0) cam(lerp(2.6, 1.2, su), lerp(1.6, 3.4, su), -9, 0, 1.2 + su * 3, 30, 46);
+          if (fr === 1) cam(drift, 1.3 + shake, 6, 0, 3, -100, 78);
+          if (fr === 2) cam(-4.2, 0.45 + shake, 5, 2, 1.4, 3, 64);
+          if (fr === 3) cam(0.01, 22, 4, 0, 0, 2, 58);
+        }
+        if (ch === 9) {
+          if (fr === 0) cam(-8, 2 + shake, 8, 2, 2, 0, 56);
+          if (fr === 1) cam(drift, 1.35 + shake, 6, 0, lerp(3, 10, su), -100, 62);
+          if (fr === 2) cam(0, 2.5 + su * 6, 13 + su * 4, 0, 2, -20, 54);
+          if (fr === 3) cam(1.2, 0.5, -2, 0, 1, 6, 48);
+        }
+        if (ch === 10) {
+          if (fr === 0) cam(-1.5 + drift, 1.0, lerp(13, 11, su), 3, lerp(4.5, 6, su), -40, 55);
+          if (fr === 1) cam(-3.2, 1.6, 7.6, -0.75, 1.4, 5, 40);
+          if (fr === 2) cam(-0.4, 0.3, 1.5, -0.75, 2.5, 6, 62);
+          if (fr === 3) cam(6, 4, 18, 1, 2, 3, 46);
+        }
+        if (finder.visible) traveller.visible = false; // the camera is their eye
+        if (!pov && !finder.visible) {
+          // every outside framing creeps in toward what it looks at, faster when the car is still
+          dir.copy(look).sub(camera.position).normalize();
+          camera.position.addScaledVector(dir, su * (go ? 1.2 : 2.6));
+          if (!go) camera.position.x += Math.sin(t * 0.6) * 0.5;
+        }
         camera.updateProjectionMatrix();
         camera.lookAt(look);
         hood.position.set(camera.position.x * 0.6, 0.55, 3.9);
+
+        // a new phrase: a tracking line rolls down through the picture
+        const fresh = bar % 16;
+        band.visible = ch > 0 && fresh < 1.2;
+        band.position.y = lerp(0.45, -0.45, clamp(fresh / 1.2));
+        band.scale.y = 1 + 4 * (1 - clamp(fresh / 1.2));
+        // the climax: a soft pink wash on each bar, never brighter than half
+        flashMat.opacity = ch === 8 ? 0.28 * down * e : ch === 7 ? 0.15 * down * e : 0;
       },
     };
   },
