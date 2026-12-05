@@ -8,20 +8,25 @@
 //   { kind: '2d', look, style, acts, draw(ctx, w, h, f) }
 //   { kind: '3d', look, style, acts, setup({ THREE, kit }) -> { scene, camera, update(f) } }
 //
-// A film tells a story in shots: kit.cut(f.p, MARKS) says which shot is on
-// screen and how far through it is; acts are its subtitles ({ at, until, text }).
-// style = { fps, pixel, overlay, grade, type }: the film's own animation
+// A film tells a story across the whole song: kit.cut(f.p, MARKS) says which
+// chapter is on screen and how far through it is; kit.every(f, 8) cuts between
+// angles inside a chapter on the music; acts are its subtitles ({ at, until,
+// text }), the first from p 0.05 once the title card has gone.
+// style = { fps, pixel, overlay, grade, type, kick }: the film's own animation
 // style (frame rate, chunky pixels, film stock from styles.css, CSS filter,
-// subtitle lettering). runtime = seconds the film takes without a whole song.
+// subtitle lettering, how hard the frame leans into each bar; 0 turns it off).
+// A film lasts as long as its song; runtime (seconds) overrides that.
 //
 // look = { fg, accent, scrim }: text colour, highlight colour, and the colour
 // pooled behind the text.
 //
-// f = { t, p, beat, bar, bpm, energy, cover }
-//   t      seconds; follows the song's position while it plays
-//   p      0..1 scroll progress through the chapter
-//   beat   1 on the beat, decaying toward 0
-//   bar    running beat count (t * bpm / 60)
+// f = { t, p, len, bar, n, beat, down, ph, pu, bpm, energy, cover }
+//   t      seconds into the song; follows the song's position while it plays
+//   p      0..1 through the chapter, which spans the whole song
+//   len    the song's length in seconds
+//   bar    running beat count (t * bpm / 60); n is the whole beat
+//   beat   1 on each beat, decaying toward 0; down does the same on each bar
+//   ph, pu which four-bar phrase this is, and 0..1 through it
 //   cover  six colours from the album cover, most common first
 //
 // Scenes must be pure functions of f: no state carried between frames.

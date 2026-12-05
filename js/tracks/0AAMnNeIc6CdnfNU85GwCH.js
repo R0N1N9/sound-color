@@ -332,7 +332,7 @@ export default {
           else { camera.position.set(-1.4, 31.4, 7); look.set(0, 31.3, 4.4); fov = 35; }
         }
         if (ch === 2 || ch === 3 || ch === 4) {
-          const k = Math.floor(into) % 7, S = selves[Math.min(k, 6)].position;
+          const k = ((Math.floor(into) % 7) + 7) % 7, S = selves[Math.min(k, 6)].position;
           if (a === 0) {
             // high over the ronin's roof: every nearby roof has a version standing on it
             const an = t * 0.08 + 0.5;

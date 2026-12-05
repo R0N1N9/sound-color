@@ -53,10 +53,12 @@ tracks of a playlist.
 
 ## Shaping the worlds
 
-- Tracks with a scene of their own are "films": a story told in five or six
-  shots that cut hard from one to the next (`cut()` in `js/kit.js`), shown in
-  a letterbox with subtitles. A whole song sets the pace of its film; with a
-  30-second preview or in silence a film runs about 84 seconds (`runtime`).
+- Tracks with a scene of their own are "films": a story in about ten
+  chapters that runs the whole length of its song, with or without sound,
+  shown in a letterbox with subtitles. Inside each chapter the film cuts
+  between angles on the music every few bars (`every()` in `js/kit.js`),
+  something moves on every beat, transitions land on phrase changes, and each
+  builds to a climax late in the song.
 - Each film has its own animation style, set by `style` in its module:
   `fps` (drawn on twos, sixes, eights), `pixel` (chunky pixels), `overlay`
   (film stock from `styles.css`: grain, super8, flash, photocopy, paper,
