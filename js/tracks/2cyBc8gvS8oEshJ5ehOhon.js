@@ -1,14 +1,21 @@
 // Move Me — wanting to be moved; a room that pulls you onto the floor.
 // STYLE: liquid chrome, Y2K: everything is polished metal reflecting a sky
 // that is not there, with gold where the rhythm lands.
-// STORY: the ronin parks outside a club, stands at the edge, gets taken by the
-// beat, and is still dancing after the lights come up.
+// STORY: the ronin parks outside a club and walks in, stands at the edge
+// telling themselves they are only watching, feels the floor pull, steps in,
+// hides behind the camera for a while, then gets taken by the beat: ribbons,
+// lasers, the whole room as one body. Lights up, floor empty, still moving;
+// and still dancing out on the street beside the SUV as the sky goes blue.
 //   0 the SUV parks under the sign (title)   1 from the SUV to the door
-//   2 at the edge of the floor, only watching; then through their eyes, a gold foot
-//     that will not keep still          3 taken: ribbons wrap the dancer
-//   4 from above: the whole room as one thing   5 lights up, floor empty, still moving;
-//     then looking down at their own feet and hands, still going
-const MARKS = [0, 0.16, 0.32, 0.48, 0.64, 0.82];
+//   2 at the edge, only watching; a gold foot that will not keep still
+//   3 the floor pulls: stepping in           4 behind the camera, flash on the bar
+//   5 taken: ribbons wrap the dancer         6 the crowd finds the same pulse
+//   7 the whole room as one body             8 lights up, floor empty, still moving
+//   9 outside by the SUV at first light, still dancing
+const MARKS = [0, 0.05, 0.15, 0.26, 0.37, 0.48, 0.59, 0.7, 0.83, 0.92];
+const HEAT = [0.35, 0.45, 0.5, 0.6, 0.65, 0.75, 0.85, 1, 0.6, 0.45];
+const RUN = [16, 8, 8, 8, 8, 8, 8, 4, 8, 8];
+const act = (k, text) => ({ at: MARKS[k] + 0.004, until: (MARKS[k + 1] ?? 1) - 0.006, text });
 
 // a matcap: a little sphere painted with the sky and floor it pretends to reflect
 function matcap(THREE, [top, horizon, glint, bottom]) {
@@ -102,19 +109,24 @@ function legs(THREE, mat, cloth = mat) {
 export default {
   kind: '3d',
   look: { fg: '#f2f4fa', accent: '#e6b85c', scrim: '#050507' },
-  style: { overlay: '', grade: 'contrast(1.1)', type: 'caps' },
+  style: { overlay: '', grade: 'contrast(1.1)', type: 'caps', kick: 0.7 },
   bloom: { strength: 0.45, radius: 0.5, threshold: 0.62 },
   acts: [
-    { at: 0.16, until: 0.31, text: 'Park up. The bass is already in the pavement.' },
-    { at: 0.32, until: 0.47, text: 'You stand at the edge and say you are only watching.' },
-    { at: 0.48, until: 0.63, text: 'Then something takes hold, and you stop deciding.' },
-    { at: 0.64, until: 0.81, text: 'The whole room moves like one body.' },
-    { at: 0.84, until: 0.97, text: 'Lights up. Floor empty. Still moving.' },
+    act(1, 'Park up. The bass is already in the pavement.'),
+    act(2, 'You stand at the edge and say you are only watching.'),
+    act(3, 'The floor keeps lighting up under your feet.'),
+    act(4, 'You hide behind the camera for a while.'),
+    act(5, 'Then something takes hold, and you stop deciding.'),
+    act(6, 'Everyone around you finds the same pulse.'),
+    act(7, 'The whole room moves like one body.'),
+    act(8, 'Lights up. Floor empty. Still moving.'),
+    act(9, 'All the way back to the car, still moving.'),
   ],
   setup({ THREE, kit }) {
-    const { rnd, smooth, lerp, cut, TAU } = kit;
+    const { rnd, smooth, lerp, cut, every, bounce, TAU } = kit;
     const scene = new THREE.Scene();
-    scene.background = new THREE.Color('#050507');
+    const BG = new THREE.Color('#050507'), DAWN = new THREE.Color('#1c2440'), HOUSE = new THREE.Color('#2a2a33');
+    scene.background = BG.clone();
     scene.fog = new THREE.Fog('#050507', 14, 40);
     const camera = new THREE.PerspectiveCamera(50, 1, 0.1, 200);
     const chrome = new THREE.MeshMatcapMaterial({ matcap: matcap(THREE, ['#eef2fa', '#161a24', '#ffffff', '#4b5262']) });
@@ -139,7 +151,6 @@ export default {
     }));
     spill.rotation.x = -Math.PI / 2;
     spill.position.set(0, 0.02, 2.4);
-    // the sign: a chrome pill with a gold bar that pulses
     const pill = new THREE.Mesh(new THREE.CapsuleGeometry(0.45, 2.6, 8, 20), chrome);
     pill.rotation.z = Math.PI / 2;
     pill.position.set(0, 3.6, 0.6);
@@ -147,6 +158,14 @@ export default {
     signBar.position.set(0, 3.6, 1.08);
     const signGlow = kit.glow(THREE, '#e6b85c', 2.2);
     signGlow.position.set(0, 3.6, 1.2);
+    // windows up the facade that light in turn on the beat
+    const wins = [];
+    for (let i = 0; i < 12; i++) {
+      const wn = new THREE.Mesh(new THREE.PlaneGeometry(1.1, 0.7), new THREE.MeshBasicMaterial({ color: '#e6b85c', transparent: true }));
+      wn.position.set(-7.5 + (i % 6) * 3 + (i % 6 >= 3 ? 1.2 : 0), 6 + Math.floor(i / 6) * 1.6, 0.02);
+      outside.add(wn);
+      wins.push(wn);
+    }
     const truck = kit.suv3d(THREE, { paint: 0x1a1c24, glass: 0x2a3550 });
     truck.position.set(4.6, 0, 5);
     truck.rotation.y = Math.PI / 2;
@@ -155,7 +174,8 @@ export default {
 
     // ---------- inside: the floor, the crowd, the mirror balls, the ribbons ----------
     const inside = new THREE.Group();
-    const C = new THREE.Vector3(0, 0, -12); // centre of the floor
+    const C = new THREE.Vector3(0, 0, -12);
+    const E = new THREE.Vector3(C.x - 6.2, 0, C.z + 4.2); // the edge of the floor
     const TN = 18, tiles = new THREE.InstancedMesh(new THREE.PlaneGeometry(0.94, 0.94), new THREE.MeshBasicMaterial({ transparent: true, opacity: 0.82 }), TN * TN);
     const dummy = new THREE.Object3D(), col = new THREE.Color();
     for (let i = 0; i < TN * TN; i++) {
@@ -169,23 +189,21 @@ export default {
     const balls = [];
     for (let i = 0; i < 3; i++) {
       const b = new THREE.Mesh(new THREE.IcosahedronGeometry(0.7, 1), chrome);
-      b.material = chrome;
       b.position.set(C.x - 4 + i * 4, 5.2 + (i % 2) * 0.6, C.z - 2 + (i % 2) * 3);
       inside.add(b);
       balls.push(b);
     }
     const crowd = [];
     for (let i = 0; i < 16; i++) {
-      const f = kit.walker3d(THREE);
-      f.traverse((o) => { if (o.material) o.material = chrome; });
+      const fg = kit.walker3d(THREE);
+      fg.traverse((o) => { if (o.material) o.material = chrome; });
       const a = (i / 16) * TAU + rnd(i, 1) * 0.3, r = 2.6 + rnd(i, 2) * 3.2;
-      f.userData.home = new THREE.Vector3(C.x + Math.cos(a) * r, 0, C.z + Math.sin(a) * r);
-      f.userData.face = Math.atan2(C.x - f.userData.home.x, C.z - f.userData.home.z) + Math.PI;
-      f.userData.k = rnd(i, 3);
-      inside.add(f);
-      crowd.push(f);
+      fg.userData.home = new THREE.Vector3(C.x + Math.cos(a) * r, 0, C.z + Math.sin(a) * r);
+      fg.userData.face = Math.atan2(C.x - fg.userData.home.x, C.z - fg.userData.home.z) + Math.PI;
+      fg.userData.k = rnd(i, 3);
+      inside.add(fg);
+      crowd.push(fg);
     }
-    // two ribbons, chrome and gold, each a chain of small plates on a moving helix
     const SEG = 90;
     const ribbons = [chrome, gold].map((m) => {
       const r = new THREE.InstancedMesh(new THREE.BoxGeometry(0.05, 0.28, 0.22), m, SEG);
@@ -210,7 +228,6 @@ export default {
     mirror.traverse((o) => { if (o.material) o.material = gold; });
     mirror.scale.y = -1;
     scene.add(me, mirror);
-    // first person: their own legs on the floor (and under it, reflected), their hands on the camera
     const myLegs = legs(THREE, gold, dark), myLegsUnder = legs(THREE, gold, dark);
     myLegsUnder.scale.y = -1;
     scene.add(myLegs, myLegsUnder);
@@ -220,81 +237,122 @@ export default {
       return hh;
     });
     scene.add(camera);
-    const look = new THREE.Vector3();
+
+    // a veil over the lens: dips between angles, the flash, soft light on new phrases
+    const veil = new THREE.Mesh(new THREE.PlaneGeometry(4, 4), new THREE.MeshBasicMaterial({ color: '#000000', transparent: true, opacity: 0, depthTest: false, depthWrite: false, fog: false }));
+    veil.position.z = -0.2;
+    veil.renderOrder = 20;
+    camera.add(veil);
+
+    const look = new THREE.Vector3(), V = new THREE.Vector3(), POS = new THREE.Vector3(), FWD = new THREE.Vector3();
+    const DOOR = new THREE.Vector3(0, 0, 0.6), CAR = new THREE.Vector3(3.3, 0, 4.1);
 
     return {
       scene,
       camera,
-      update({ t, p, beat, bar }) {
-        const { i: shot, u } = cut(p, MARKS);
-        const out = shot <= 1;
+      update(f) {
+        const { t, p, beat, bar, down: dn } = f;
+        const { i: ch, u } = cut(p, MARKS);
+        const heat = HEAT[ch] * (0.6 + 0.4 * (f.energy ?? 0.7));
+        const run = every(f, RUN[ch]);
+        const fr = run.i, ru = run.u, k = fr;
+        const bob = bounce(f);
+        const out = ch <= 1 || ch === 9;
         outside.visible = out;
         inside.visible = !out;
         scene.fog.near = out ? 18 : 10;
+        const sky = ch === 9 ? smooth(0, 1, u) : 0, house = ch === 8 ? smooth(0, 0.2, u) : 0;
+        scene.background.copy(BG).lerp(DAWN, sky).lerp(HOUSE, house * 0.7);
+        scene.fog.color.copy(scene.background);
 
         signGlow.material.opacity = 0.55 + 0.45 * beat;
         signBar.scale.x = 0.6 + 0.4 * beat;
         doorGlow.material.opacity = 0.7 + 0.3 * beat;
+        wins.forEach((wn, i) => { wn.material.opacity = (i + Math.floor(bar)) % 4 === 0 ? 0.9 : 0.12 + 0.1 * (1 - sky); });
 
-        // the floor: tiles light in a travelling pattern on the beat, dimmer once it is over
-        const lit = shot === 5 ? 0.35 : shot === 2 ? 0.6 : 1;
+        // the floor: tiles light in a travelling pattern on the beat; dimmer at the edges of the night
+        const lit = [0, 0, 0.6, 0.8, 0.8, 1, 1, 1.2, 0.35, 0][ch];
         const step = Math.floor(bar);
-        for (let i = 0; i < TN * TN; i++) {
-          const gx = i % TN, gz = Math.floor(i / TN);
-          const on = rnd(gx * 3 + gz * 7, step) < 0.18 * lit || ((gx + gz + step) % 6 === 0 && shot >= 3 && shot < 5);
-          col.set(on ? (rnd(i, step) < 0.5 ? '#e6b85c' : '#b9c6ee') : '#0d0d14').multiplyScalar(on ? (0.4 + 0.6 * beat) * lit + 0.15 : 1);
-          tiles.setColorAt(i, col);
+        if (!out) {
+          for (let i = 0; i < TN * TN; i++) {
+            const gx = i % TN, gz = Math.floor(i / TN);
+            let on = rnd(gx * 3 + gz * 7, step) < 0.18 * lit || ((gx + gz + step) % 6 === 0 && ch >= 5 && ch <= 7);
+            // in the pulling chapter, a path of light from the edge to the middle
+            if (ch === 3) { const d = Math.hypot(gx - 3.3, gz - 13.2) - (step % 8) * 1.6; on = on || Math.abs(d) < 0.8; }
+            col.set(on ? (rnd(i, step) < 0.5 ? '#e6b85c' : '#b9c6ee') : '#0d0d14').multiplyScalar(on ? (0.4 + 0.6 * beat) * lit + 0.15 : 1);
+            tiles.setColorAt(i, col);
+          }
+          tiles.instanceColor.needsUpdate = true;
         }
-        tiles.instanceColor.needsUpdate = true;
-        balls.forEach((b, i) => { b.rotation.y = t * (0.4 + i * 0.1); });
+        balls.forEach((b, i) => { b.rotation.y = t * (0.4 + i * 0.1); b.scale.setScalar(1 + 0.08 * dn * heat); });
         lasers.forEach((l, i) => {
-          l.visible = shot === 3 || shot === 4;
-          l.rotation.set(-0.4 + Math.sin(t * 0.7 + i) * 0.3, (i - 2.5) * 0.25 + Math.sin(t * 0.5 + i * 2) * 0.4, 0);
-          l.material.opacity = 0.25 + 0.4 * beat;
+          l.visible = ch >= 5 && ch <= 7;
+          l.rotation.set(-0.4 + Math.sin(t * 0.7 + i) * 0.3, (i - 2.5) * 0.25 + Math.sin(t * 0.5 + i * 2) * 0.4 + (ch === 7 ? Math.floor(bar / 2) * 0.3 : 0), 0);
+          l.material.opacity = 0.2 + 0.45 * beat;
         });
 
-        // the crowd bounces; it goes home in the last shot
-        crowd.forEach((f) => {
-          f.visible = shot >= 2 && shot <= 4;
-          f.position.copy(f.userData.home);
-          if (shot === 2) f.position.y += Math.abs(Math.sin((bar + f.userData.k) * Math.PI)) * 0.1;
-          else kit.dance3d(f, bar + f.userData.k * 2, f.userData.face);
-          if (shot === 2) f.rotation.set(0, f.userData.face, 0);
+        // the crowd: bouncing at first, dancing once the room is one; gone when the lights come up
+        crowd.forEach((fg) => {
+          fg.visible = ch >= 2 && ch <= 7;
+          fg.position.copy(fg.userData.home);
+          fg.rotation.set(0, fg.userData.face, 0);
+          if (ch <= 4) fg.position.y += Math.abs(Math.sin((bar + fg.userData.k) * Math.PI)) * 0.1;
+          else kit.dance3d(fg, bar + (ch >= 6 ? 0 : fg.userData.k * 2), fg.userData.face);
+          if (ch === 4 && dn > 0.5) fg.rotation.z = 0; // frozen in the flash
         });
 
-        // the ronin
+        // ---------- the ronin ----------
+        me.visible = true;
         me.rotation.set(0, 0, 0);
-        if (shot === 0) {
-          me.visible = smooth(0.55, 0.7, u) > 0.5;
-          me.position.set(3.3, 0, 4.1);
+        me.scale.set(1, 1, 1);
+        if (me.userData.cam) me.userData.cam.visible = false;
+        let flash = 0;
+        if (ch === 0) {
+          me.visible = u > 0.6;
+          me.position.copy(CAR);
           me.rotation.y = Math.PI * 0.85;
-        } else if (shot === 1) {
-          me.visible = true;
-          const w = smooth(0, 0.95, u);
-          me.position.set(lerp(3.3, 0, w), Math.abs(Math.sin(u * 30)) * 0.04, lerp(4.1, 0.6, w));
-          me.rotation.y = Math.atan2(-3.3, -3.5);
-        } else if (shot === 2) {
-          // at the edge: still, but the head starts to nod
-          me.position.set(C.x - 6.2, Math.abs(Math.sin(bar * Math.PI)) * 0.03 * u, C.z + 4.2);
-          me.rotation.set(0, Math.atan2(C.x - me.position.x, C.z - me.position.z) + Math.PI, Math.sin(bar * Math.PI) * 0.05 * u);
+        } else if (ch === 1) {
+          const wk = smooth(0, 0.9, u);
+          me.position.lerpVectors(CAR, DOOR, wk);
+          me.position.y = (1 - bob) * 0.05;
+          me.rotation.set(0, Math.atan2(-3.3, -3.5), Math.sin(bar * Math.PI) * 0.06);
+        } else if (ch === 2) {
+          me.position.copy(E);
+          me.position.y = (1 - bob) * 0.03 * u;
+          me.rotation.set(0, Math.atan2(C.x - E.x, C.z - E.z) + Math.PI, Math.sin(bar * Math.PI) * 0.06 * u);
+        } else if (ch === 3) {
+          // stepping in, one step a beat, a little further each bar
+          const s = smooth(0.05, 0.95, u);
+          me.position.lerpVectors(E, C, s);
+          me.position.y = (1 - bob) * 0.05;
+          me.rotation.set(0, Math.atan2(C.x - E.x, C.z - E.z) + Math.PI, Math.sin(bar * Math.PI) * 0.08);
+        } else if (ch === 4) {
+          me.position.set(C.x - 1.5, 0, C.z + 2.2);
+          me.rotation.y = Math.PI + Math.sin(Math.floor(bar / 8) * 2.1) * 0.6;
+          flash = kit.shoot3d(THREE, me, bar);
+          me.userData.cam.visible = true;
+        } else if (ch === 9) {
+          me.position.set(8.8, 0, 5.6);
+          kit.dance3d(me, bar, -Math.PI / 2);
         } else {
           me.position.copy(C);
-          kit.dance3d(me, bar, shot === 5 ? t * 0.2 : 0);
+          kit.dance3d(me, bar, ch === 8 ? t * 0.2 : 0);
         }
-        me.visible = shot === 0 ? me.visible : true;
-        mirror.visible = !out;
+        mirror.visible = !out && me.visible;
         mirror.position.set(me.position.x, -me.position.y, me.position.z);
         mirror.rotation.set(-me.rotation.x, me.rotation.y, -me.rotation.z);
+        truck.userData.gate.rotation.x = ch === 9 ? 1.2 : 0;
 
         // ribbons: they find the dancer once the dancer gives in
-        const wrap = shot === 3 ? smooth(0, 0.4, u) : shot === 4 || shot === 5 ? 1 : 0;
-        ribbons.forEach((r, k) => {
-          r.visible = wrap > 0 && !(shot === 5 && u >= 0.5);
+        const wrap = ch === 5 ? smooth(0, 0.4, u) : ch === 6 || ch === 7 ? 1 : ch === 8 ? 1 - smooth(0, 0.5, u) : 0;
+        ribbons.forEach((r, kk) => {
+          r.visible = wrap > 0.01 && !out;
+          if (!r.visible) return;
           for (let s = 0; s < SEG; s++) {
             const q = s / SEG;
-            const a = q * TAU * 2.2 + t * (1.4 + k * 0.3) * (k ? -1 : 1) + k * Math.PI;
-            const rad = (1.0 + 0.35 * Math.sin(q * 9 + t * 2 + k)) * lerp(4, 1, wrap) * (shot === 5 ? 1.3 : 1);
-            const y = 0.2 + q * 2.6 + Math.sin(q * 12 + t * 3) * 0.15 + beat * 0.15 * Math.sin(q * 20);
+            const a = q * TAU * 2.2 + t * (1.4 + kk * 0.3) * (kk ? -1 : 1) + kk * Math.PI;
+            const rad = (1.0 + 0.35 * Math.sin(q * 9 + t * 2 + kk) + 0.25 * dn * heat) * lerp(4, 1, wrap);
+            const y = 0.2 + q * 2.6 + Math.sin(q * 12 + t * 3) * 0.15 + beat * 0.2 * Math.sin(q * 20);
             dummy.position.set(C.x + Math.cos(a) * rad, y, C.z + Math.sin(a) * rad);
             dummy.rotation.set(Math.sin(q * 7 + t) * 0.6, -a, 0);
             const sc = Math.sin(q * Math.PI) * (0.6 + 0.4 * wrap);
@@ -305,62 +363,133 @@ export default {
           r.instanceMatrix.needsUpdate = true;
         });
 
-        camera.fov = [40, 48, 44, 55, 60, 46][shot];
-        if (shot === 0) { camera.position.set(lerp(-6, -4.5, u), 1.5, lerp(14, 12.5, u)); look.set(2, 1.8, 2); }
-        if (shot === 1) { camera.position.set(lerp(-4.5, -3.6, u), 1.2, lerp(7.5, 6.5, u)); look.set(lerp(2.6, 0.6, u), 1.2, lerp(3.6, 1.2, u)); }
-        if (shot === 2) { camera.position.set(C.x - 9.6, 2.0, C.z + 8.4); look.set(C.x - 3, 1.0 + u * 0.3, C.z + 1.5); }
-        if (shot === 3) {
-          const a = t * 0.35 + 0.8;
-          camera.position.set(C.x + Math.cos(a) * 2.2, 2.6 + Math.sin(t * 0.6) * 0.2, C.z + Math.sin(a) * 2.2);
-          look.set(C.x, 1.2, C.z);
+        // ---------- the framings ----------
+        let fov = 46, eyes = null, push = 1;
+        const M = me.position;
+        if (ch === 0) {
+          if (k % 2 === 0) { fov = 40; camera.position.set(lerp(-6, -4.5, u), 1.5, lerp(14, 12.5, u)); look.set(2, 1.8, 2); }
+          else { fov = 40; camera.position.set(-2.5, 1.2, 9); look.set(0, 3.2, 0.6); push = 0.4; } // up at the sign
         }
-        if (shot === 4) { camera.position.set(C.x + Math.sin(t * 0.2) * 0.5, lerp(11, 13, u), C.z + 0.6); look.copy(C); }
-        if (shot === 5) { camera.position.set(C.x + lerp(1.5, 0.8, u), lerp(0.6, 0.9, u), C.z + lerp(6.5, 4.8, u)); look.set(C.x, 0.9, C.z); }
-        // first person: at the edge, looking down at a foot that taps anyway; at the end,
-        // looking down at both feet and hands, still dancing on the dim floor
-        const edgeEyes = shot === 2 && u >= 0.5, endEyes = shot === 5 && u >= 0.5;
-        const eyes = edgeEyes || endEyes;
-        myLegs.visible = myLegsUnder.visible = eyes;
-        myHands.forEach((hh) => { hh.visible = endEyes; });
-        if (eyes) {
+        if (ch === 1) {
+          const c = k % 4;
+          if (c === 0) { fov = 48; camera.position.set(lerp(-4.5, -3.6, ru), 1.2, lerp(7.5, 6.5, ru)); look.set(M.x, 1.2, M.z); }
+          if (c === 1) eyes = 'walk';
+          if (c === 2) { fov = 40; camera.position.set(-2.5, 0.8, 1.5); look.set(M.x, 1.3, M.z); push = 0.3; } // from beside the door, them coming
+          if (c === 3) { fov = 44; camera.position.set(2.5, 2.4, 6.5); look.set(0, 3.2, 0.6); push = 0.4; } // the sign pulsing
+        }
+        if (ch === 2) {
+          const c = k % 4;
+          if (c === 0) { fov = 44; camera.position.set(C.x - 9.6, 2.0, C.z + 8.4); look.set(C.x - 3, 1.0 + ru * 0.3, C.z + 1.5); }
+          if (c === 1) eyes = 'tap';
+          if (c === 2) { fov = 50; const a = t * 0.2; camera.position.set(C.x + Math.cos(a) * 4, 1.2, C.z + Math.sin(a) * 4); look.set(C.x, 1.2, C.z); } // in among the crowd
+          if (c === 3) { fov = 38; camera.position.set(M.x + 1.8, 1.3, M.z + 2.2); look.set(M.x, 1.3, M.z); push = 0.3; } // their face, nodding despite themselves
+        }
+        if (ch === 3) {
+          const c = k % 4;
+          if (c === 0) { fov = 50; camera.position.set(C.x - 2, 7, C.z + 9); look.set(lerp(E.x, C.x, 0.5), 0, lerp(E.z, C.z, 0.5)); }
+          if (c === 1) eyes = 'step';
+          if (c === 2) { fov = 44; camera.position.set(M.x + 0.8, 0.35, M.z - 2.4); look.set(M.x, 0.5, M.z); push = 0; } // low on the feet and the lit tiles
+          if (c === 3) { fov = 46; camera.position.set(M.x - 2.4, 1.7, M.z + 3); look.set(C.x, 1.2, C.z); } // following them in
+        }
+        if (ch === 4) {
+          const c = k % 3;
+          if (c === 0) { fov = 44; camera.position.set(M.x + 2.5, 1.7, M.z + 2.5); look.set(M.x, 1.4, M.z); }
+          if (c === 1) { fov = 40; camera.position.set(M.x, 1.4, M.z + 0.2); look.set(C.x + 1.5, 1.2, C.z - 2); me.visible = mirror.visible = false; } // what the lens sees
+          if (c === 2) { fov = 52; camera.position.set(C.x + 4, 2.6, C.z - 4); look.set(M.x, 1.2, M.z); } // reverse, the flash coming at us
+        }
+        if (ch === 5) {
+          const c = k % 4;
+          if (c === 0 || c === 2) { const a = t * 0.35 + 0.8 + c; fov = 55; camera.position.set(C.x + Math.cos(a) * 2.4, 2.6 + Math.sin(t * 0.6) * 0.2, C.z + Math.sin(a) * 2.4); look.set(C.x, 1.2, C.z); push = 0; }
+          if (c === 1) { fov = 60; camera.position.set(C.x + 0.4, 0.3, C.z + 2.4); look.set(C.x, 2.4, C.z); } // low, up through the ribbons
+          if (c === 3) eyes = 'hands';
+        }
+        if (ch === 6) {
+          const c = k % 4;
+          if (c === 0) { fov = 46; camera.position.set(C.x + 6, 2.2, C.z + 6); look.set(C.x, 1.2, C.z); }
+          if (c === 1) { const hd = crowd[k % crowd.length].position; fov = 40; camera.position.set(hd.x + 1.5, 1.4, hd.z + 1.5); look.set(hd.x, 1.2, hd.z); } // close on a stranger, in step
+          if (c === 2) eyes = 'step';
+          if (c === 3) { fov = 60; camera.position.set(C.x, 0.4, C.z + 7); look.set(C.x, 4.5, C.z - 2); } // the balls and lasers overhead
+        }
+        if (ch === 7) {
+          const c = k % 4;
+          if (c === 0) { fov = 60; camera.position.set(C.x + Math.sin(t * 0.2) * 0.5, lerp(11, 13, ru), C.z + 0.6); look.copy(C); }
+          if (c === 1) { const a = t * 0.8 + k; fov = 58; camera.position.set(C.x + Math.cos(a) * 2.2, 1.8, C.z + Math.sin(a) * 2.2); look.set(C.x, 1.2, C.z); push = 0; }
+          if (c === 2) eyes = 'hands';
+          if (c === 3) { fov = 50; camera.position.set(C.x - 7, 3.5, C.z + 3); look.set(C.x, 1, C.z); }
+        }
+        if (ch === 8) {
+          const c = k % 3;
+          if (c === 0) { fov = 46; camera.position.set(C.x + lerp(1.5, 0.8, u), lerp(0.6, 0.9, u), C.z + lerp(6.5, 4.8, u)); look.set(C.x, 0.9, C.z); }
+          if (c === 1) eyes = 'hands';
+          if (c === 2) { fov = 55; camera.position.set(C.x - 8, 6, C.z + 8); look.set(C.x, 0.5, C.z); } // wide, the empty room
+        }
+        if (ch === 9) {
+          const c = k % 3;
+          if (c === 0) { fov = 46; camera.position.set(2, 1.6, 12); look.set(M.x - 2, 1.3, M.z); }
+          if (c === 1) eyes = 'hands';
+          if (c === 2) { fov = 40; camera.position.set(M.x + 1.5, 0.6, M.z + 3.4); look.set(M.x - 1.2, 1.3, M.z); push = 0.3; } // low, the open tailgate behind them
+        }
+
+        // first person: their own feet (and hands) under them
+        const legsOn = eyes === 'walk' || eyes === 'tap' || eyes === 'step' || eyes === 'hands';
+        myLegs.visible = legsOn;
+        myLegsUnder.visible = legsOn && !out;
+        myHands.forEach((hh) => { hh.visible = eyes === 'hands'; });
+        if (legsOn) {
           me.visible = false;
           mirror.visible = false;
-          const pos = edgeEyes ? new THREE.Vector3(C.x - 6.2, 0, C.z + 4.2) : C.clone();
-          const face = edgeEyes ? Math.atan2(C.x - pos.x, C.z - pos.z) + Math.PI : 0.6 + t * 0.15;
-          const fwd = new THREE.Vector3(-Math.sin(face), 0, -Math.cos(face));
-          const bounce = endEyes ? Math.abs(Math.sin(bar * Math.PI)) * 0.05 : 0;
-          myLegs.position.copy(pos).addScaledVector(fwd, 0.55);
+          POS.copy(M).setY(0);
+          const face = eyes === 'hands' ? 0.6 + t * 0.15 : me.rotation.y;
+          FWD.set(-Math.sin(face), 0, -Math.cos(face));
+          myLegs.position.copy(POS).addScaledVector(FWD, 0.55);
           myLegs.rotation.set(0, face, 0);
           myLegs.userData.feet.forEach(({ leg, shoe, d }, n) => {
-            leg.position.z = 0;
-            leg.position.y = 0;
+            leg.position.set(0, 0, 0);
             shoe.rotation.x = 0;
-            if (edgeEyes && d > 0) shoe.rotation.x = 0.35 * Math.max(0, Math.sin(bar * Math.PI * 2)) * smooth(0.5, 0.7, u); // the toe taps
-            if (endEyes) {
+            if (eyes === 'tap' && d > 0) shoe.rotation.x = 0.35 * Math.max(0, Math.sin(bar * Math.PI * 2)) * smooth(0, 0.3, ru);
+            if (eyes !== 'tap') {
               const st = Math.sin(bar * Math.PI + n * Math.PI);
-              leg.position.z = -st * 0.16;
+              leg.position.z = -st * (eyes === 'walk' ? 0.3 : 0.16);
               leg.position.y = Math.max(0, st) * 0.07;
               shoe.rotation.x = Math.max(0, st) * 0.25;
             }
           });
           myLegsUnder.position.set(myLegs.position.x, 0, myLegs.position.z);
           myLegsUnder.rotation.copy(myLegs.rotation);
-          myLegsUnder.userData.feet.forEach((f, n) => {
+          myLegsUnder.userData.feet.forEach((ft, n) => {
             const src = myLegs.userData.feet[n];
-            f.leg.position.copy(src.leg.position).setY(src.leg.position.y);
-            f.shoe.rotation.x = src.shoe.rotation.x;
+            ft.leg.position.copy(src.leg.position);
+            ft.shoe.rotation.x = src.shoe.rotation.x;
           });
-          camera.fov = 75;
-          camera.position.copy(pos).addScaledVector(fwd, -0.05).setY(1.6 + bounce);
-          look.copy(pos).addScaledVector(fwd, edgeEyes ? 1.0 : 0.9);
+          fov = 75;
+          camera.position.copy(POS).addScaledVector(FWD, -0.05).setY(1.6 + (eyes === 'tap' ? 0 : (1 - bob) * 0.05));
+          look.copy(POS).addScaledVector(FWD, eyes === 'walk' ? 1.6 : 0.9);
           myHands.forEach((hh, n) => {
             const d = n ? 1 : -1, sw = Math.sin(bar * Math.PI + n * Math.PI);
             hh.position.set(d * (0.17 + 0.02 * sw), -0.11 + sw * 0.03, -0.34);
             hh.rotation.set(0.7 + sw * 0.25, d * -0.2, d * 0.25);
           });
+          push = 0;
         }
+        camera.fov = fov * (1 - 0.025 * beat * heat);
+        if (!eyes) {
+          camera.position.y += (1 - bob) * 0.04 * heat;
+          camera.position.x += Math.sin(t * 0.41) * 0.1;
+        }
+        V.subVectors(look, camera.position).normalize();
+        camera.position.addScaledVector(V, ru * (0.6 + 1.2 * heat) * push);
         camera.updateProjectionMatrix();
         camera.lookAt(look);
+
+        // the veil
+        const since = bar - fr * RUN[ch];
+        let dip = ch > 0 ? Math.exp(-6 * since) * 0.8 : 0;
+        if (ch > 0 && u < 0.03) dip = Math.max(dip, 1 - smooth(0, 0.03, u));
+        let white = ch === 4 ? 0.45 * flash : 0;
+        if (f.pu * 16 < 1 && heat > 0.6) white = Math.max(white, 0.3 * dn * heat);
+        if (white > dip) { veil.material.color.set('#fff2d6'); veil.material.opacity = Math.min(0.45, white); }
+        else { veil.material.color.set('#000000'); veil.material.opacity = dip; }
+        veil.visible = veil.material.opacity > 0.01;
       },
     };
   },
