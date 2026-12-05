@@ -56,7 +56,7 @@ const tracks = playlist.tracks.map((t) => {
   };
 });
 
-// The song's clock, for films to move with: beat counts beats, n is the whole
+// The song's clock, for films to move with: bar counts beats, n is the whole
 // beat, beat and down are pulses that fall away after every beat and every
 // bar's first beat, ph counts four-bar phrases and pu runs 0..1 through one.
 function music(t, bpm) {
@@ -947,7 +947,7 @@ function step(now) {
     } else if (b) {
       post.render.scene = s.live.scene;
       post.render.camera = s.live.camera;
-      post.bloom.strength = b.strength * (1 + 0.25 * beat);
+      post.bloom.strength = b.strength * (1 + 0.25 * m.beat);
       post.bloom.radius = b.radius;
       post.bloom.threshold = b.threshold;
       post.composer.render();
