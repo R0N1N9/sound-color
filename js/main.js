@@ -86,13 +86,6 @@ tracks.forEach((tr, i) => {
   s.id = `track-${i + 1}`;
   const card = el('div', 'chapter-card');
   card.append(el('p', 'count', `${i + 1} of ${tracks.length}`), el('h2', '', tr.title), el('p', 'artist', tr.artist));
-  if (tr.value) {
-    const v = el('p', 'value');
-    const dot = el('span', 'dot');
-    dot.style.background = tr.pillar?.color || 'currentColor';
-    v.append(dot, el('strong', '', tr.value), el('span', '', tr.pillar ? ` ${tr.pillar.name}` : ''));
-    card.append(v);
-  }
   if (tr.note) card.append(el('p', 'note', tr.note));
   const b = el('button', 'go', 'Play this track');
   b.type = 'button';
