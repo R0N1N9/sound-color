@@ -9,6 +9,19 @@ export const smooth = (a, b, x) => {
   return t * t * (3 - 2 * t);
 };
 
+// Musical time. every(f, 8) splits the song into runs of 8 beats: i counts
+// them, u runs 0..1 through the current one, hit flashes on its first beat
+// and falls away within the beat. Cut angles, swap props or fire an event on
+// it so something new lands on the music every few bars.
+export function every(f, beats) {
+  const x = f.bar / beats, i = Math.floor(x);
+  return { i, u: x - i, hit: Math.exp(-4 * (f.bar - i * beats)) };
+}
+
+// A bounce that lands on every beat (0 at the hit, 1 halfway between): for
+// steps, nods, bobbing heads, swinging lamps.
+export const bounce = (f) => Math.abs(Math.sin(Math.PI * f.bar));
+
 // Which shot of a film is on screen. marks are the scroll positions where each
 // shot begins (the first is usually 0). Returns the shot number and how far
 // through it we are, so a film can cut hard between shots like a movie.

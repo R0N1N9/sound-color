@@ -1,7 +1,7 @@
 // The stand-in film: any track without a film of its own in js/tracks/ gets
 // one assembled here, on the spot, from what is known about it: its world
 // (js/worlds.js), its cover colours, tempo and energy, and the value it is
-// tied to. Six shots, the same journey every time, but the style, the
+// tied to. Six shots across the whole song, the same journey every time, but the style, the
 // landscape, the colours, the weather and the subtitles change per song.
 // A new song added to the playlist gets one without anyone writing code.
 // To replace it with a real film, add js/tracks/<spotify id>.js and list it
@@ -9,7 +9,7 @@
 import { scenes, rnd, clamp, mix, walker } from './scenes.js';
 import { TAU, smooth, lerp, cut, suv, dancer, shooter } from './kit.js';
 
-const MARKS = [0, 0.16, 0.32, 0.48, 0.64, 0.82];
+const MARKS = [0, 0.05, 0.24, 0.43, 0.62, 0.81];
 
 const STYLES = [
   { overlay: 'grain', type: 'serif' },
@@ -71,7 +71,6 @@ export function autoFilm({ id, scene, value, energy = 0.6 }) {
   return {
     kind: '2d',
     auto: true,
-    runtime: 60,
     style: STYLES[(seed >>> 5) % STYLES.length],
     acts: texts.map((text, n) => ({ at: MARKS[n + 1] + (n === 4 ? 0.02 : 0), until: (MARKS[n + 2] ?? 0.98) - 0.01, text })),
     draw(ctx, w, h, f) {

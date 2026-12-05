@@ -56,6 +56,20 @@ const tracks = playlist.tracks.map((t) => {
   };
 });
 
+// The song's clock, for films to move with: beat counts beats, n is the whole
+// beat, beat and down are pulses that fall away after every beat and every
+// bar's first beat, ph counts four-bar phrases and pu runs 0..1 through one.
+function music(t, bpm) {
+  const bar = (t * bpm) / 60, n = Math.floor(bar);
+  return {
+    bar, n,
+    beat: Math.exp(-4 * (bar - n)),
+    down: Math.exp(-3 * (bar / 4 - Math.floor(bar / 4))),
+    ph: Math.floor(bar / 16),
+    pu: bar / 16 - Math.floor(bar / 16),
+  };
+}
+
 // the site's own name; the playlist keeps its name in Spotify
 const TITLE = 'Sound+Color';
 if (playlist.url) {
@@ -104,6 +118,8 @@ const stops = [...document.querySelectorAll('.stop')].map((node) => {
     cover: tr?.palette || [SHELL.bg, SHELL.mid, SHELL.accent, SHELL.ink, SHELL.fg, SHELL.mid],
     id: tr?.id,
     title: tr?.title,
+    // the song's own length: a film runs as long as its song, with or without sound
+    len: tr?.ms ? tr.ms / 1000 : 84,
     card: node.querySelector('.chapter-card'),
     // until a track has a film of its own, one is assembled for it on the spot
     auto: tr ? autoFilm(tr) : null,
@@ -574,8 +590,8 @@ function liveOf(s) {
 // one frame of one film, small, onto its panel
 function paintPanel(pn, now) {
   const { i, x, c, tex, stop: s } = pn.userData;
-  const t = now / 1000, bar = (t * s.bpm) / 60;
-  const f = { t, p: 0.18 + ((t / 45 + i * 0.137) % 1) * 0.78, beat: Math.exp(-4 * (bar % 1)), bar, bpm: s.bpm, energy: s.energy, cover: s.cover, pal: s.pal, px: 0, py: 0 };
+  const t = now / 1000;
+  const f = { t, p: 0.06 + ((t / 45 + i * 0.137) % 1) * 0.92, ...music(t, s.bpm), len: s.len, bpm: s.bpm, energy: s.energy, cover: s.cover, pal: s.pal, px: 0, py: 0 };
   if (s.mod?.kind === '3d') {
     const live = liveOf(s), cam = live.camera;
     pn.userData.rt ||= new THREE.WebGLRenderTarget(384, 216);
@@ -837,22 +853,25 @@ function step(now) {
   let t = reduced.matches ? p * 12 : song ? Math.max(0, songPos + (now - songStamp) / 1000) : clock + tOff;
   tPrev = t;
   const style = s.mod?.style || {};
-  const runtime = s.mod?.acts ? s.mod.runtime || 84 : 22;
+  // a film lasts as long as its song (the real one once Spotify reports it)
+  const len = song && songLen > 60 ? songLen : s.len;
+  const runtime = s.mod?.acts ? s.mod.runtime || len : 22;
   let fp = p;
   if (style.fps && !reduced.matches) {
     // drawn on twos or threes: time and the camera both move in steps
     t = Math.floor(t * style.fps) / style.fps;
     fp = Math.floor(p * runtime * style.fps) / (runtime * style.fps);
   }
-  const bar = (t * s.bpm) / 60;
-  const beat = reduced.matches ? 0 : Math.exp(-4 * (bar - Math.floor(bar)));
+  const m = music(t, s.bpm);
+  if (reduced.matches) m.beat = m.down = 0;
   pointer.x += (aim.x - pointer.x) * 0.06;
   pointer.y += (aim.y - pointer.y) * 0.06;
-  const f = { t, p: fp, beat, bar, bpm: s.bpm, energy: s.energy, cover: s.cover, pal: s.pal, px: pointer.x, py: pointer.y };
+  const f = { t, p: fp, ...m, len, bpm: s.bpm, energy: s.energy, cover: s.cover, pal: s.pal, px: pointer.x, py: pointer.y };
 
   // films: the title card gives way to captions that walk the viewer through
   const acts = s.mod?.acts;
-  const fade = acts ? clamp((p - 0.1) / 0.06) : 0;
+  // the title card only opens the film: a few seconds, then the story has the screen
+  const fade = acts ? clamp((p - 0.025) / 0.025) : 0;
   if (s.card) {
     s.card.style.opacity = 1 - fade;
     s.card.style.visibility = fade >= 1 ? 'hidden' : 'visible';
@@ -894,6 +913,13 @@ function step(now) {
     if (line) hudWrite(line, '', look.fg);
     else if (s.title && p < 0.14) hudWrite(s.title, tracks[s.track].artist, look.fg);
     else hudWrite('', '', look.fg);
+  }
+
+  // the frame leans into every bar's first beat, gently, unless a film opts out
+  const kick = acts && !headset ? 1 + (style.kick ?? 1) * 0.014 * m.down * (0.5 + 0.5 * s.energy) : 1;
+  if (kick !== step.kick) {
+    step.kick = kick;
+    for (const c of [canvas, canvas3]) c.style.scale = kick === 1 ? '' : kick.toFixed(4);
   }
 
   const is3d = s.mod?.kind === '3d';
