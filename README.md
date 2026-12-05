@@ -16,7 +16,11 @@ npx serve .
 - **Begin** fills the screen, starts the first song and runs the reel: each
   track plays by itself as a short film, then the next one starts. Controls
   fade until the mouse moves. Space (or the Pause button) holds the frame;
-  scrolling winds the reel by hand at any time.
+  scrolling winds the reel by hand at any time, and the song follows: let go
+  and it jumps to the matching moment, and scrolling into another film starts
+  that film's song from where you landed. A slow hand-held drift and a frame
+  rate of at least 8 keep every film moving, and a slow device draws at a
+  lower resolution rather than stutter.
 - **Or walk it in silence** runs the same reel without sound.
 - **On a phone**, tilting the device looks around.
 - **Begin in VR** appears in headset browsers (WebXR) and opens the

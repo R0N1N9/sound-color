@@ -138,9 +138,10 @@ stops.forEach((s) => {
 let handsOn = 0; // when the viewer last scrolled by hand
 const goTo = (i) => {
   handsOn = performance.now();
+  step.seeked = handsOn; // a jump we made ourselves never moves the song
   stops[clamp(i, 0, N - 1)].el.scrollIntoView({ behavior: reduced.matches ? 'auto' : 'smooth' });
 };
-for (const type of ['wheel', 'touchstart', 'touchmove', 'keydown']) {
+for (const type of ['wheel', 'touchstart', 'touchmove', 'keydown', 'mousedown']) {
   addEventListener(type, () => { handsOn = performance.now(); }, { passive: true });
 }
 
@@ -265,9 +266,12 @@ function plainPlayer(i) {
   $('#embed').replaceChildren(fallback);
 }
 
-function play(i) {
+// at: seconds into the song to start from (the viewer may land mid-film)
+let startAt = 0;
+function play(i, at = 0) {
   const uri = tracks[i]?.uri;
   if (!uri) return;
+  startAt = at > 3 ? at : 0;
   dock.hidden = false;
   loaded = i;
   ended = false;
@@ -275,7 +279,7 @@ function play(i) {
   paused = false;
   playStamp = performance.now();
   if (controller) {
-    controller.loadUri(uri);
+    controller.loadUri(uri, false, startAt);
     controller.play();
     return;
   }
@@ -295,7 +299,7 @@ function play(i) {
     return;
   }
   waiting = -1;
-  api.createController($('#embed'), { uri, width: '100%', height: 80 }, (c) => {
+  api.createController($('#embed'), { uri, width: '100%', height: 80, startAt }, (c) => {
     controller = c;
     c.addListener('playback_update', (e) => {
       const { isPaused, position, duration } = e.data;
@@ -308,6 +312,11 @@ function play(i) {
       document.documentElement.dataset.playing = playing;
       songPos = position / 1000;
       songStamp = performance.now();
+      // if the player ignored where we asked it to start, move it there once it plays
+      if (startAt && playing && duration > 60000) {
+        if (Math.abs(songPos - startAt) > 3) c.seek(Math.min(startAt, songLen - 5));
+        startAt = 0;
+      }
       // when a song finishes, walk on to the next one
       if (!ended && duration > 0 && position >= duration - 600) {
         ended = true;
@@ -374,14 +383,14 @@ const canvas = $('#stage');
 const ctx = canvas.getContext('2d');
 const canvas3 = $('#stage3');
 const veil = $('#veil');
-let W = 0, H = 0, dpr = 1, coarse = 1, scale = 1;
+let W = 0, H = 0, dpr = 1, coarse = 1, scale = 1, quality = 1;
 let THREE = null, renderer = null, threeFailed = false, post = null;
 
 function resize() {
   dpr = Math.min(devicePixelRatio || 1, 2);
   W = innerWidth;
   H = innerHeight;
-  scale = dpr / coarse; // a film may ask for chunky pixels
+  scale = (dpr * quality) / coarse; // a film may ask for chunky pixels; a slow device draws fewer
   canvas.width = Math.round(W * scale);
   canvas.height = Math.round(H * scale);
   if (renderer?.xr.isPresenting) return; // the headset owns the size
@@ -666,7 +675,7 @@ function enterFilm(i) {
   vr.hover = null;
   vr.hud.position.set(0, -0.62, -2.4);
   const to = stops[i + 1].el;
-  scrollTo(0, to.offsetTop + to.offsetHeight * 0.02 - innerHeight / 2);
+  scrollTo(0, to.offsetTop + to.offsetHeight * 0.005);
   handsOn = 0;
   paused = false;
   rolling = true;
@@ -683,7 +692,8 @@ function toLobby() {
 function hop(by) {
   const to = stops[clamp(current + by, 0, N - 1)].el;
   handsOn = performance.now();
-  scrollTo(0, to.offsetTop + to.offsetHeight * 0.02 - innerHeight / 2);
+  step.seeked = handsOn;
+  scrollTo(0, to.offsetTop + to.offsetHeight * 0.005);
 }
 
 function hudWrite(text, sub, color) {
@@ -806,7 +816,9 @@ function frame(now) {
 
 function step(now) {
   if (inVR() && vr?.lobby) return lobbyStep(now);
-  const mid = innerHeight / 2;
+  // the page is read at the top of the screen: a chapter's first moment is
+  // when it fills the screen, so a song and its film start together
+  const mid = 1;
   const y = scrollY + mid;
   let a = N - 1, p = 1;
   for (let i = 0; i < N; i++) {
@@ -815,8 +827,20 @@ function step(now) {
   }
 
   const clock = now / 1000;
-  const dt = Math.min(0.1, (now - (lastNow || now)) / 1000);
+  const gap = now - (lastNow || now);
+  const dt = Math.min(0.1, gap / 1000);
   lastNow = now;
+  // keep the picture moving smoothly: if frames come slowly, draw fewer pixels
+  // rather than stutter; give them back once there is room again
+  if (gap > 0 && gap < 250 && !inVR()) {
+    step.pace = (step.pace || 16) * 0.95 + gap * 0.05;
+    if (now - (step.tuned || 0) > 1500) {
+      const was = quality;
+      if (step.pace > 36 && quality > 0.5) quality = Math.max(0.5, quality - 0.15);
+      else if (step.pace < 19 && quality < 1) quality = Math.min(1, quality + 0.1);
+      if (quality !== was) { step.tuned = now; resize(); }
+    }
+  }
   if (a !== current) {
     current = a;
     tOff = -clock; // every film starts its own clock
@@ -828,8 +852,11 @@ function step(now) {
     // keep the music with the walker, once they settle on a chapter
     clearTimeout(follow);
     follow = setTimeout(() => {
-      const tr = stops[current].track;
-      if (wantMusic && rolling && tr >= 0 && tr !== loaded) play(tr);
+      // a new chapter brings its song with it, from the moment the viewer landed on
+      const st = stops[current], tr = st.track;
+      if (!wantMusic || tr < 0 || tr === loaded || !(api || controller || fallback)) return;
+      const q = clamp((scrollY + 1 - st.el.offsetTop) / st.el.offsetHeight);
+      play(tr, q * st.len);
     }, 700);
   }
   const frac = clamp((a + p) / (N - 1));
@@ -851,9 +878,11 @@ function step(now) {
   const runtime = s.mod?.acts ? s.mod.runtime || len : 22;
   let fp = p;
   if (style.fps && !reduced.matches) {
-    // drawn on twos or threes: time and the camera both move in steps
-    t = Math.floor(t * style.fps) / style.fps;
-    fp = Math.floor(p * runtime * style.fps) / (runtime * style.fps);
+    // drawn on twos or threes: time and the camera both move in steps, but
+    // never so few that the picture reads as a still
+    const fps = Math.max(8, style.fps);
+    t = Math.floor(t * fps) / fps;
+    fp = Math.floor(p * runtime * fps) / (runtime * fps);
   }
   const m = music(t, s.bpm);
   if (reduced.matches) m.beat = m.down = 0;
@@ -883,6 +912,18 @@ function step(now) {
 
   document.body.classList.toggle('cinema', !!acts && fade >= 1 && p < 0.985);
 
+  // scrolling by hand moves the song too: once the hand lets go, the song jumps
+  // to the place in its film the viewer scrolled to, so picture and sound agree
+  if (song && controller && songLen > 60 && handsOn && handsOn !== step.seeked && now - handsOn > 450) {
+    step.seeked = handsOn;
+    const want = clamp(p, 0, 0.99) * songLen, at = songPos + (now - songStamp) / 1000;
+    if (Math.abs(want - at) > 2) {
+      controller.seek(want);
+      songPos = want;
+      songStamp = now;
+    }
+  }
+
   // the reel: a whole song sets the pace of its film; otherwise the film runs to its own length
   const headset = inVR();
   if (a === N - 1 && p > 0.5) rolling = false;
@@ -908,11 +949,23 @@ function step(now) {
     else hudWrite('', '', look.fg);
   }
 
-  // the frame leans into every bar's first beat, gently, unless a film opts out
-  const kick = acts && !headset ? 1 + (style.kick ?? 1) * 0.014 * m.down * (0.5 + 0.5 * s.energy) : 1;
-  if (kick !== step.kick) {
-    step.kick = kick;
-    for (const c of [canvas, canvas3]) c.style.scale = kick === 1 ? '' : kick.toFixed(4);
+  // the frame leans into every bar's first beat, gently, unless a film opts
+  // out, and is never quite still: a slow hand-held drift runs under every film
+  // (held when the viewer holds the frame)
+  const live = acts && !headset && !reduced.matches;
+  const kick = live ? 1 + (style.kick ?? 1) * 0.014 * m.down * (0.5 + 0.5 * s.energy) : 1;
+  if (live && !paused) step.drift = (step.drift || 0) + dt;
+  const d = step.drift || 0;
+  const zoom = live ? kick * (1.025 + 0.012 * Math.sin(d * 0.21)) : 1;
+  const dx = live ? 0.8 * Math.sin(d * 0.17) + 0.3 * Math.sin(d * 0.53) : 0;
+  const dy = live ? 0.5 * Math.sin(d * 0.13 + 1) + 0.2 * Math.sin(d * 0.41) : 0;
+  const key = `${zoom.toFixed(4)} ${dx.toFixed(2)} ${dy.toFixed(2)}`;
+  if (key !== step.key) {
+    step.key = key;
+    for (const c of [canvas, canvas3]) {
+      c.style.scale = zoom === 1 ? '' : zoom.toFixed(4);
+      c.style.translate = live ? `${dx.toFixed(2)}% ${dy.toFixed(2)}%` : '';
+    }
   }
 
   const is3d = s.mod?.kind === '3d';
