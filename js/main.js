@@ -56,6 +56,7 @@ const tracks = playlist.tracks.map((t) => {
     ...world,
     uri: `spotify:track:${t.id}`,
     bpm: a.bpm || world.bpm,
+    downbeat: a.downbeat || 0, // seconds to the first downbeat, where measured from the whole song
     energy: a.energy ?? 0.7,
     palette: a.palette || [world.pal.bg, world.pal.mid, world.pal.accent, world.pal.ink, world.pal.fg, world.pal.mid],
     value: plan.value,
@@ -126,6 +127,7 @@ const stops = [...document.querySelectorAll('.stop')].map((node) => {
     scene: scenes[tr?.scene] || (last ? scenes.embers : scenes.moon),
     pal: tr?.pal || SHELL,
     bpm: tr?.bpm || 50,
+    downbeat: tr?.downbeat || 0,
     energy: tr?.energy ?? 0.5,
     cover: tr?.palette || [SHELL.bg, SHELL.mid, SHELL.accent, SHELL.ink, SHELL.fg, SHELL.mid],
     id: tr?.id,
@@ -459,7 +461,7 @@ async function prepare(i) {
   try {
     const coded = built.has(s.id) ? (await import(`./tracks/${s.id}.js`)).default : null;
     // imported video takes the screen; the coded film lends it captions and look
-    const mod = s.clips ? clipFilm(s.clips, coded || s.auto, { bpm: s.bpm, len: s.len, fallback: s.auto.draw }) : coded;
+    const mod = s.clips ? clipFilm(s.clips, coded || s.auto, { bpm: s.bpm, len: s.len, downbeat: s.downbeat, fallback: s.auto.draw }) : coded;
     if (mod.kind === '3d') {
       if (threeFailed) return;
       await ensureThree();
@@ -937,7 +939,7 @@ function step(now) {
     t = Math.floor(t * fps) / fps;
     fp = Math.floor(p * runtime * fps) / (runtime * fps);
   }
-  const m = music(t, s.bpm);
+  const m = music(Math.max(0, t - s.downbeat), s.bpm);
   if (reduced.matches) m.beat = m.down = 0;
   pointer.x += (aim.x - pointer.x) * 0.06;
   pointer.y += (aim.y - pointer.y) * 0.06;
