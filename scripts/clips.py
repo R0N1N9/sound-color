@@ -6,6 +6,8 @@ workflow runs it on GitHub whenever something lands in incoming/):
   incoming/jaga-jaga/06.mp4      one video for song 6: replaces all its clips
   incoming/jaga-jaga/06-03.mp4   shot 3 of song 6: replaces that shot only
   incoming/ronin/12-01.mov       Rōnin works the same way
+  01-05_00002_.mp4               ComfyUI's numbered takes of shot 5 are kept
+                                 side by side and play in take order
 
 The first number is the song's place in the playlist (as the Playlists menu
 and the shot list number them); the second is the shot's place in the song.
@@ -61,7 +63,7 @@ def ingest():
                 failed.append(f'{f.name}: there is no playlist called "{folder.name}"')
                 continue
             ids = {t['id'] for t in tracks}
-            m = re.match(r'^\s*(\d+)(?:\D+(\d+))?', f.stem)
+            m = re.match(r'^\s*(\d+)(?:[^\d_]+(\d+))?', f.stem)
             tid = next((i for i in ids if i in f.stem), None)
             if tid:
                 shot = re.search(r'(\d+)\s*$', f.stem.replace(tid, ''))
@@ -76,8 +78,11 @@ def ingest():
             home = MEDIA / tid
             if shot is None and home.exists():
                 shutil.rmtree(home)  # one video for the whole song replaces its shots
+            # ComfyUI numbers repeat runs (01-05_00002_.mp4): keep each take as its own clip
+            take = re.search(r'_(\d{5})_?$', f.stem)
+            name = f'{shot or 1:02d}' + (f'-{int(take.group(1)):02d}' if take and shot else '')
             try:
-                transcode(f, home / f'{shot or 1:02d}.mp4')
+                transcode(f, home / f'{name}.mp4')
             except subprocess.CalledProcessError as e:
                 failed.append(f'{f.name}: ffmpeg could not read it ({e})')
                 continue
