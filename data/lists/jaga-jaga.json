@@ -2,6 +2,13 @@
  "id": "6IcN06t2RpV4WpOSb1x5gq",
  "name": "Jaga Jaga",
  "url": "https://open.spotify.com/playlist/6IcN06t2RpV4WpOSb1x5gq",
+ "story": {
+  "subtitle": "Jaga Jaga",
+  "lede": "Jaga jaga: everything out of place. Twenty songs about losing your mind and coming back to yourself: the voices, the medication, finding God, fighting demons.",
+  "outro": "Still here",
+  "outroLede": "Life stays a little jaga jaga. It is yours again.",
+  "draft": "Life being messed up. A story about psychosis and medication, finding God, fighting demons, coming back to yourself. A stylized character. A different art style for each song, like an animated anthology; songs that sound alike may share a style."
+ },
  "tracks": [
   {
    "cover": "https://image-cdn-fa.spotifycdn.com/image/ab67616d0000b273e127517943dd040f2df4b567",
