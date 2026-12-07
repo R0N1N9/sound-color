@@ -26,13 +26,18 @@ const PILLARS = {
 
 const getJSON = (url) => fetch(url, { cache: 'no-cache' }).then((r) => (r.ok ? r.json() : Promise.reject(r.status)));
 
-let playlist, notes, analysis, treatments;
-const optional = (url) => getJSON(url).catch(() => ({}));
+// ?list=<slug> opens a side playlist from data/lists/; without it, the main one
+const asked = new URLSearchParams(location.search).get('list') || '';
+const slug = /^[a-z0-9][a-z0-9-]*$/.test(asked) ? asked : '';
+let playlist, notes, analysis, treatments, others;
+const optional = (url, none = {}) => getJSON(url).catch(() => none);
 try {
-  [playlist, notes, analysis, treatments] = await Promise.all([
-    getJSON('data/playlist.json'), optional('data/notes.json'), optional('data/analysis.json'), optional('data/treatments.json'),
+  [playlist, notes, analysis, treatments, others] = await Promise.all([
+    getJSON(slug ? `data/lists/${slug}.json` : 'data/playlist.json'),
+    optional('data/notes.json'), optional('data/analysis.json'), optional('data/treatments.json'), optional('data/lists.json', []),
   ]);
 } catch {
+  others = [];
   $('.intro .lede').textContent =
     'The track list could not load. If you opened this file directly, serve the folder instead (for example: npx serve) and reload.';
   playlist = { name: 'Rōnin', tracks: [] };
@@ -77,6 +82,17 @@ if (playlist.url) {
   a.href = playlist.url;
   a.hidden = false;
 }
+
+// a playlist's own words for the opening and closing cards, written by hand
+// under "story" in its file: { subtitle, lede, kanji, outro, outroLede }
+const story = playlist.story || {};
+const say = (sel, text) => { if (text) $(sel).textContent = text; };
+say('.intro .subtitle', story.subtitle || (slug && playlist.name));
+say('.intro .lede', story.lede);
+say('.intro .kanji', story.kanji);
+say('.outro h2', story.outro);
+say('.outro .lede', story.outroLede);
+if (slug) document.title = `${playlist.name} · ${TITLE}`;
 
 // ---------- build the chapters ----------
 
@@ -236,6 +252,34 @@ tracks.forEach((tr, i) => {
   $('#list-items').append(li);
 });
 $('#open-list').addEventListener('click', () => list.showModal());
+
+// ---------- the playlists menu ----------
+
+// Rōnin is the main road; side playlists come from data/lists.json. A static
+// site cannot read Spotify or write to itself, so adding a playlist hands a
+// filled-in request to GitHub, where the "Add playlist" workflow imports it.
+const REPO = 'R0N1N9/sound-color';
+const menu = $('#menu');
+for (const o of [{ slug: '', name: 'Rōnin', main: true }, ...others]) {
+  const here = o.slug === slug;
+  const count = here ? tracks.length : o.tracks;
+  const a = el('a', '', o.name);
+  a.href = o.slug ? `?list=${o.slug}` : location.pathname;
+  if (here) a.setAttribute('aria-current', 'page');
+  const li = el('li');
+  li.append(a, el('span', 'by', [o.main && 'the main road', count && `${count} songs`, here && 'playing now'].filter(Boolean).join(' · ')));
+  $('#roads').append(li);
+}
+$('#open-menu').addEventListener('click', () => menu.showModal());
+$('#add-link').addEventListener('input', (e) => {
+  e.target.setCustomValidity(/playlist[/:][A-Za-z0-9]+/.test(e.target.value) ? '' : 'Paste a Spotify playlist link.');
+});
+$('#add').addEventListener('submit', (e) => {
+  e.preventDefault();
+  const body = [$('#add-link').value.trim(), $('#add-story').value.trim()].filter(Boolean).join('\n\n');
+  const q = new URLSearchParams({ title: `Add playlist: ${$('#add-slug').value}`, body });
+  open(`https://github.com/${REPO}/issues/new?${q}`, '_blank', 'noopener');
+});
 
 // ---------- music (Spotify embed) ----------
 
@@ -755,7 +799,7 @@ navigator.xr?.isSessionSupported('immersive-vr').then((ok) => {
 }).catch(() => {});
 
 function vrHelp() {
-  const url = location.origin + location.pathname;
+  const url = location.origin + location.pathname + (slug ? `?list=${slug}` : '');
   for (const n of document.querySelectorAll('.here-url')) n.textContent = url.replace(/^https?:\/\//, '');
   $('#send-quest').href = `https://www.oculus.com/open_url/?url=${encodeURIComponent(url)}`;
   if (window.qrcode && !$('#qr').firstChild) {
@@ -785,6 +829,7 @@ function paintChrome() {
   const look = lookOf(stops[current]);
   paintLook(rail, look);
   paintLook($('#open-list'), look);
+  paintLook($('#open-menu'), look);
   paintLook($('#now'), look);
   paintLook(caption, look);
   $('#now').hidden = stops[current].track < 0;

@@ -132,4 +132,10 @@ export const built = new Set([
   '7wKkk89AGirS0158vpCaCY', // Inheritance
   '6zEGOVxDlKdv7kauGS20X8', // Miami - Original Mix
   '6RhxYLOkMAtey3heJBcUVp', // Going Home
+  // Jaga Jaga (data/lists/jaga-jaga.json), in story order
+  '3qH7uGwlgr7tmoL4ksRhPi', // Jaga Jaga
+  '09FcXaLu1BdrRNgxyBi6p5', // Meridian
+  '7lJtRbSmuXwzoeFbtrYHzr', // Can't Relate
+  '7JKGyMt8qkTaUHXFpxgjY2', // Après Minuit
+  '0aQItPuTq6G2dkTEY0KuSQ', // BDMN
 ]);

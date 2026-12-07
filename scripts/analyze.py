@@ -67,10 +67,14 @@ def palette(jpg):
 
 
 def main():
-    tracks = json.loads((ROOT / 'data' / 'playlist.json').read_text())['tracks']
+    # the main playlist and every side playlist share one analysis file
+    files = [ROOT / 'data' / 'playlist.json', *sorted((ROOT / 'data' / 'lists').glob('*.json'))]
+    tracks = [t for f in files if f.exists() for t in json.loads(f.read_text())['tracks']]
     done = json.loads(OUT.read_text()) if OUT.exists() else {}
     keep = {}
     for t in tracks:
+        if t['id'] in keep:
+            continue
         if t['id'] in done:
             keep[t['id']] = done[t['id']]
             continue

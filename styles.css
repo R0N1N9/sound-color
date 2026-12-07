@@ -226,7 +226,7 @@ h2 { font-size: clamp(2.6rem, 7.5vw, 5.75rem); }
   pointer-events: none;
 }
 
-#open-list {
+#open-list, #open-menu {
   position: fixed;
   z-index: 3;
   top: 16px;
@@ -239,7 +239,11 @@ h2 { font-size: clamp(2.6rem, 7.5vw, 5.75rem); }
   background: color-mix(in srgb, var(--scrim) 55%, transparent);
 }
 
+/* sits beside All tracks, clear of the rail on the left */
+#open-menu { right: calc(16px + 7.5rem); }
+
 #list,
+#menu,
 #vr-help {
   width: min(34rem, calc(100vw - 32px));
   max-height: min(80vh, 46rem);
@@ -253,9 +257,9 @@ h2 { font-size: clamp(2.6rem, 7.5vw, 5.75rem); }
   --scrim: var(--indigo);
 }
 
-#list::backdrop, #vr-help::backdrop { background: rgb(5 7 15 / 0.7); }
-#list form, #vr-help form { display: flex; justify-content: flex-end; }
-#list form .go, #vr-help form .go { margin: 0; padding: 0.4rem 0.9rem; }
+#list::backdrop, #menu::backdrop, #vr-help::backdrop { background: rgb(5 7 15 / 0.7); }
+#list form, #menu form[method], #vr-help form { display: flex; justify-content: flex-end; }
+#list form .go, #menu form[method] .go, #vr-help form .go { margin: 0; padding: 0.4rem 0.9rem; }
 #list ol { margin: 0.75rem 0 0; padding: 0; list-style: none; }
 
 #list li button {
@@ -392,15 +396,16 @@ h2 { font-size: clamp(2.6rem, 7.5vw, 5.75rem); }
 }
 
 /* while the music carries you, the controls step back until you move */
-#rail, #now, #open-list, #dock { transition: opacity 0.6s ease; }
+#rail, #now, #open-list, #open-menu, #dock { transition: opacity 0.6s ease; }
 body.idle { cursor: none; }
 body.idle #rail,
 body.idle #now:not(:focus-within),
 body.idle #open-list:not(:focus-visible),
+body.idle #open-menu:not(:focus-visible),
 body.idle #dock:not(:focus-within) { opacity: 0; }
 
 @media (prefers-reduced-motion: reduce) {
-  #rail, #now, #open-list, #dock { transition: none; }
+  #rail, #now, #open-list, #open-menu, #dock { transition: none; }
 }
 
 /* ---------- VR directions ---------- */
@@ -605,3 +610,26 @@ body[data-fx="felt"] #fx::before { display: block; background: var(--noise); bac
 
 .embed-note { margin: 6px 0 0; padding: 6px 10px; font-size: 0.8125rem; line-height: 1.35; color: var(--paper); background: rgb(0 0 0 / 0.6); border-radius: 8px; }
 #embed:not(:has(iframe)) { padding: 10px 12px; font-size: 0.875rem; color: var(--paper); background: rgb(0 0 0 / 0.6); border-radius: 12px; }
+
+/* the playlists menu */
+#menu h2, #menu h3 { font-family: var(--display); margin: 1.25rem 0 0.5rem; }
+#menu h2 { margin-top: 0.25rem; }
+#roads { margin: 0; padding: 0; list-style: none; }
+#roads li { display: flex; flex-wrap: wrap; align-items: baseline; gap: 0.25rem 0.75rem; padding: 0.5rem 0; border-top: 1px solid rgb(233 228 212 / 0.15); }
+#roads a { color: inherit; font-size: 1.125rem; text-underline-offset: 0.2em; }
+#roads a:hover, #roads a[aria-current] { color: var(--gold); }
+#roads .by { font-size: 0.875rem; opacity: 0.7; }
+#add { display: grid; gap: 0.75rem; }
+#add label { display: grid; gap: 0.3rem; font-size: 0.9375rem; }
+#add input, #add textarea {
+  font: inherit;
+  color: var(--paper);
+  background: rgb(233 228 212 / 0.07);
+  border: 1px solid rgb(233 228 212 / 0.3);
+  border-radius: 8px;
+  padding: 0.55rem 0.7rem;
+  resize: vertical;
+}
+#add input:focus-visible, #add textarea:focus-visible { outline: 2px solid var(--gold); outline-offset: 1px; }
+#add .go { justify-self: start; margin: 0; }
+#add .hint { margin: 0; max-width: none; }

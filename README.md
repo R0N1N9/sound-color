@@ -41,6 +41,13 @@ photograph. `js/kit.js` has all of these for both kinds of film: `walker`,
 `suv`, `dancer`, `shooter` for 2D and `walker3d`, `suv3d`, `dance3d`,
 `shoot3d` for 3D.
 
+Jaga Jaga's films follow one man through a different art style in every song:
+the ronin bare-headed. His hat falls when his mind breaks and goes back on
+near the end; while he is unwell he has a second outline out of step with the
+first; his demons are his own shape with white eyes. `soul`, `hat`, `demon`,
+`soul3d` and `demon3d` in `js/kit.js` draw them. The story, act by act, is in
+`data/treatments.json` and `data/lists/jaga-jaga.json`.
+
 ## How it stays current
 
 `data/playlist.json` is the track list. The "Sync playlist" GitHub Action
@@ -54,6 +61,30 @@ node scripts/sync-playlist.mjs
 
 The sync reads Spotify's public embed page, which lists at most the first 100
 tracks of a playlist.
+
+## Side playlists
+
+Rōnin is the main road. Smaller playlists get the same treatment at
+`?list=<slug>`:
+
+```bash
+node scripts/sync-playlist.mjs <spotify link> --as <slug>
+```
+
+That writes `data/lists/<slug>.json` and lists it in `data/lists.json`. The
+scheduled sync keeps side playlists current too. Films, treatments, notes and
+measurements are keyed by Spotify track id, so a song shared between playlists
+shares its film.
+
+The **Playlists** button on the page opens the menu: every playlist, and a
+form to add another (link, short name, and its story). A static site cannot
+read Spotify or write to itself, so the form opens a filled-in GitHub issue;
+submitting it runs the "Add playlist" workflow, which imports the playlist,
+saves the story as `story.draft` in its file and closes the issue. Only issues
+opened by the repository owner are acted on. The opening screen stays Rōnin's.
+
+A playlist's own words go under `"story"` in its file, written by hand and kept
+across syncs: `{ "subtitle", "lede", "kanji", "outro", "outroLede" }`.
 
 ## Shaping the worlds
 
