@@ -41,6 +41,13 @@ photograph. `js/kit.js` has all of these for both kinds of film: `walker`,
 `suv`, `dancer`, `shooter` for 2D and `walker3d`, `suv3d`, `dance3d`,
 `shoot3d` for 3D.
 
+Jaga Jaga's films follow one man through a different art style in every song:
+the ronin bare-headed. His hat falls when his mind breaks and goes back on
+near the end; while he is unwell he has a second outline out of step with the
+first; his demons are his own shape with white eyes. `soul`, `hat`, `demon`,
+`soul3d` and `demon3d` in `js/kit.js` draw them. The story, act by act, is in
+`data/treatments.json` and `data/lists/jaga-jaga.json`.
+
 ## How it stays current
 
 `data/playlist.json` is the track list. The "Sync playlist" GitHub Action

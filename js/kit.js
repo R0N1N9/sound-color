@@ -283,3 +283,154 @@ export function shoot3d(THREE, figure, bar) {
   cam.userData.bulb.scale.setScalar(0.4 + 4 * flash);
   return flash;
 }
+
+// ---------- Jaga Jaga: the same man, without his hat ----------
+// The playlist's films share one character, redrawn in each film's own style.
+// He is the ronin bare-headed: the hat falls when his mind breaks and goes
+// back on near the end. While he is unwell he has a second outline, out of
+// step with the first. His demons are his own shape with white eyes.
+
+// The man in 2D, feet at (x, y), about 3.2 * s tall.
+//   hat    0..1: 1 wears the straw hat, 0 is bare-headed
+//   split  0..1 how far the second outline has come away; at moves it (pass f.t)
+//   ghost  the second outline's colour; line draws him as an outline only
+export function soul(ctx, x, y, s, color, { hat = 0, split = 0, at = 0, ghost = color, line = 0, sword = true } = {}) {
+  const shape = (ox, oy, stroke) => {
+    ctx.beginPath(); // cloak
+    ctx.moveTo(x + ox - 0.3 * s, y + oy - 2.5 * s);
+    ctx.lineTo(x + ox + 0.3 * s, y + oy - 2.5 * s);
+    ctx.lineTo(x + ox + 0.62 * s, y + oy);
+    ctx.lineTo(x + ox - 0.62 * s, y + oy);
+    ctx.closePath();
+    stroke ? ctx.stroke() : ctx.fill();
+    ctx.beginPath(); // head
+    ctx.arc(x + ox, y + oy - 2.82 * s, 0.34 * s, 0, TAU);
+    stroke ? ctx.stroke() : ctx.fill();
+    if (hat > 0.5) {
+      ctx.beginPath();
+      ctx.moveTo(x + ox - 0.95 * s, y + oy - 2.72 * s);
+      ctx.lineTo(x + ox, y + oy - 3.4 * s);
+      ctx.lineTo(x + ox + 0.95 * s, y + oy - 2.72 * s);
+      ctx.closePath();
+      stroke ? ctx.stroke() : ctx.fill();
+    }
+  };
+  ctx.save();
+  ctx.lineJoin = 'round';
+  ctx.lineCap = 'round';
+  if (split > 0.01) {
+    ctx.strokeStyle = ghost;
+    ctx.lineWidth = Math.max(1, s * 0.09);
+    shape(Math.cos(at * 3.1) * split * 0.55 * s + split * 0.3 * s, Math.sin(at * 4.3) * split * 0.3 * s, true);
+  }
+  ctx.fillStyle = ctx.strokeStyle = color;
+  ctx.lineWidth = Math.max(1, s * 0.1);
+  shape(0, 0, !!line);
+  if (sword) {
+    ctx.lineWidth = Math.max(1, s * 0.12);
+    ctx.beginPath();
+    ctx.moveTo(x - 0.7 * s, y - 1.55 * s);
+    ctx.lineTo(x + 1.35 * s, y - 1.0 * s);
+    ctx.stroke();
+  }
+  ctx.restore();
+}
+
+// The hat by itself (falling, lying on the ground, picked up). (x, y) is the
+// middle of its brim; rot tips it.
+export function hat(ctx, x, y, s, color, rot = 0) {
+  ctx.save();
+  ctx.translate(x, y);
+  ctx.rotate(rot);
+  ctx.fillStyle = color;
+  ctx.beginPath();
+  ctx.moveTo(-0.95 * s, 0);
+  ctx.lineTo(0, -0.68 * s);
+  ctx.lineTo(0.95 * s, 0);
+  ctx.closePath();
+  ctx.fill();
+  ctx.restore();
+}
+
+// A demon in 2D: his own shape, taller and bent, with white eyes. open 0..1
+// widens the eyes; reach 0..1 stretches an arm toward dir.
+export function demon(ctx, x, y, s, color = '#000', { eyes = '#fff', open = 1, reach = 0, dir = 1, at = 0 } = {}) {
+  ctx.save();
+  ctx.translate(x, y);
+  ctx.scale(dir, 1);
+  ctx.fillStyle = ctx.strokeStyle = color;
+  const sway = Math.sin(at * 2.3) * 0.12 * s;
+  ctx.beginPath();
+  ctx.moveTo(-0.7 * s, 0);
+  ctx.quadraticCurveTo(-0.5 * s + sway, -1.8 * s, -0.28 * s + sway, -2.9 * s);
+  ctx.lineTo(0.5 * s + sway, -2.9 * s);
+  ctx.quadraticCurveTo(0.75 * s + sway, -1.6 * s, 0.85 * s, 0);
+  ctx.closePath();
+  ctx.fill();
+  ctx.beginPath();
+  ctx.arc(0.22 * s + sway, -3.2 * s, 0.4 * s, 0, TAU);
+  ctx.fill();
+  if (reach > 0) {
+    ctx.lineWidth = Math.max(1, s * 0.16);
+    ctx.lineCap = 'round';
+    ctx.beginPath();
+    ctx.moveTo(0.4 * s + sway, -2.4 * s);
+    ctx.quadraticCurveTo((0.9 + reach) * s, -2.9 * s, (0.9 + 1.6 * reach) * s, (-2.3 + 0.4 * Math.sin(at * 5)) * s);
+    ctx.stroke();
+  }
+  ctx.fillStyle = eyes;
+  for (const ex of [0.1, 0.38]) {
+    ctx.beginPath();
+    ctx.ellipse(ex * s + sway, -3.22 * s, 0.07 * s, 0.1 * s * Math.max(0.15, open), 0, 0, TAU);
+    ctx.fill();
+  }
+  ctx.restore();
+}
+
+// The man in 3D, about 1.75 units tall, feet at y = 0. userData: hat (hide it
+// with .visible), twin (a wire copy of him to pull out of step; hidden at first).
+export function soul3d(THREE, { color = 0x050505, ghost = 0xffffff, hat = false } = {}) {
+  const m = new THREE.MeshBasicMaterial({ color });
+  const g = new THREE.Group();
+  const build = (mat) => {
+    const b = new THREE.Group();
+    const body = new THREE.Mesh(new THREE.ConeGeometry(0.36, 1.45, 14), mat);
+    body.position.y = 0.725;
+    const head = new THREE.Mesh(new THREE.SphereGeometry(0.19, 14, 10), mat);
+    head.position.y = 1.56;
+    b.add(body, head);
+    return b;
+  };
+  const cap = new THREE.Mesh(new THREE.ConeGeometry(0.55, 0.3, 20), m);
+  cap.position.y = 1.78;
+  cap.visible = hat;
+  const sword = new THREE.Mesh(new THREE.BoxGeometry(1.15, 0.035, 0.035), m);
+  sword.position.set(0.15, 0.8, 0.12);
+  sword.rotation.z = -0.3;
+  const twin = build(new THREE.MeshBasicMaterial({ color: ghost, wireframe: true, transparent: true, opacity: 0.6 }));
+  twin.visible = false;
+  g.add(build(m), cap, sword, twin);
+  g.userData = { hat: cap, twin, material: m };
+  return g;
+}
+
+// A demon in 3D: a tall bent shape with two white eyes. userData.eyes is the
+// eyes' material (fade or flare it).
+export function demon3d(THREE, { color = 0x000000, eyes = 0xffffff } = {}) {
+  const m = new THREE.MeshBasicMaterial({ color });
+  const e = new THREE.MeshBasicMaterial({ color: eyes, fog: false });
+  const g = new THREE.Group();
+  const body = new THREE.Mesh(new THREE.ConeGeometry(0.5, 2.1, 12), m);
+  body.position.y = 1.05;
+  const head = new THREE.Mesh(new THREE.SphereGeometry(0.26, 12, 10), m);
+  head.position.set(0, 2.2, 0.12);
+  g.add(body, head);
+  for (const x of [-0.1, 0.1]) {
+    const eye = new THREE.Mesh(new THREE.SphereGeometry(0.035, 8, 6), e);
+    eye.position.set(x, 2.22, 0.36);
+    g.add(eye);
+  }
+  g.rotation.x = 0.12;
+  g.userData = { eyes: e, material: m };
+  return g;
+}
