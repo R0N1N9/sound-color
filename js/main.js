@@ -94,19 +94,6 @@ say('.outro h2', story.outro);
 say('.outro .lede', story.outroLede);
 if (slug) document.title = `${playlist.name} · ${TITLE}`;
 
-// the other playlists, linked from the opening card
-const doors = [...(slug ? [{ slug: '', name: 'Rōnin' }] : []), ...others.filter((o) => o.slug !== slug)];
-if (doors.length) {
-  const p = $('#others');
-  p.append('Other roads: ');
-  doors.forEach((o, i) => {
-    const a = el('a', '', o.name);
-    a.href = o.slug ? `?list=${o.slug}` : location.pathname;
-    p.append(i ? ', ' : '', a);
-  });
-  p.hidden = false;
-}
-
 // ---------- build the chapters ----------
 
 const outro = $('.outro');
@@ -265,6 +252,34 @@ tracks.forEach((tr, i) => {
   $('#list-items').append(li);
 });
 $('#open-list').addEventListener('click', () => list.showModal());
+
+// ---------- the playlists menu ----------
+
+// Rōnin is the main road; side playlists come from data/lists.json. A static
+// site cannot read Spotify or write to itself, so adding a playlist hands a
+// filled-in request to GitHub, where the "Add playlist" workflow imports it.
+const REPO = 'R0N1N9/sound-color';
+const menu = $('#menu');
+for (const o of [{ slug: '', name: 'Rōnin', main: true }, ...others]) {
+  const here = o.slug === slug;
+  const count = here ? tracks.length : o.tracks;
+  const a = el('a', '', o.name);
+  a.href = o.slug ? `?list=${o.slug}` : location.pathname;
+  if (here) a.setAttribute('aria-current', 'page');
+  const li = el('li');
+  li.append(a, el('span', 'by', [o.main && 'the main road', count && `${count} songs`, here && 'playing now'].filter(Boolean).join(' · ')));
+  $('#roads').append(li);
+}
+$('#open-menu').addEventListener('click', () => menu.showModal());
+$('#add-link').addEventListener('input', (e) => {
+  e.target.setCustomValidity(/playlist[/:][A-Za-z0-9]+/.test(e.target.value) ? '' : 'Paste a Spotify playlist link.');
+});
+$('#add').addEventListener('submit', (e) => {
+  e.preventDefault();
+  const body = [$('#add-link').value.trim(), $('#add-story').value.trim()].filter(Boolean).join('\n\n');
+  const q = new URLSearchParams({ title: `Add playlist: ${$('#add-slug').value}`, body });
+  open(`https://github.com/${REPO}/issues/new?${q}`, '_blank', 'noopener');
+});
 
 // ---------- music (Spotify embed) ----------
 
@@ -814,6 +829,7 @@ function paintChrome() {
   const look = lookOf(stops[current]);
   paintLook(rail, look);
   paintLook($('#open-list'), look);
+  paintLook($('#open-menu'), look);
   paintLook($('#now'), look);
   paintLook(caption, look);
   $('#now').hidden = stops[current].track < 0;

@@ -23,12 +23,34 @@
   </div>
   <p id="caption" aria-live="polite"></p>
   <button id="open-list" class="go quiet" type="button">All tracks</button>
+  <button id="open-menu" class="go quiet" type="button">Playlists</button>
   <div id="vignette" aria-hidden="true"></div>
   <div id="fx" aria-hidden="true"></div>
   <div id="bars" aria-hidden="true"></div>
   <dialog id="list" aria-label="All tracks">
     <form method="dialog"><button class="go quiet" type="submit">Close</button></form>
     <ol id="list-items"></ol>
+  </dialog>
+
+  <dialog id="menu" aria-labelledby="menu-title">
+    <form method="dialog"><button class="go quiet" type="submit">Close</button></form>
+    <h2 id="menu-title">Playlists</h2>
+    <ul id="roads"></ul>
+
+    <h3>Add a playlist</h3>
+    <form id="add">
+      <label>Spotify playlist link
+        <input id="add-link" type="url" required placeholder="https://open.spotify.com/playlist/…">
+      </label>
+      <label>Short name for its address
+        <input id="add-slug" type="text" required pattern="[a-z0-9][a-z0-9\-]*" maxlength="40" placeholder="night-drive">
+      </label>
+      <label>Its story, as rough as you like (optional)
+        <textarea id="add-story" rows="5" maxlength="4000"></textarea>
+      </label>
+      <button class="go" type="submit">Send to GitHub</button>
+      <p class="hint">This opens a filled-in request on GitHub. Submit it there and the playlist joins this menu in a few minutes, every song with a film assembled from its cover, tempo and energy. The story is kept with the playlist for the hand-made films.</p>
+    </form>
   </dialog>
 
   <dialog id="vr-help" aria-labelledby="vr-help-title">
@@ -73,7 +95,6 @@
           <button class="go quiet" id="vr" type="button">Watch in VR</button>
         </p>
         <p class="hint"><button class="plain" id="begin" type="button">Or walk it in silence</button></p>
-        <p class="hint" id="others" hidden></p>
         <p class="hint" id="vr-hint" hidden>In the headset every film plays on a wall around you. Point at one and pull the trigger to step inside; trigger again to come back out. Grip picks a film up, or skips ahead once you are inside.</p>
       </div>
     </header>

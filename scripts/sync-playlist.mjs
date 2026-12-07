@@ -9,7 +9,8 @@
 // The main playlist lives in data/playlist.json. Side playlists live in
 // data/lists/<slug>.json and open at ?list=<slug>; data/lists.json is the
 // index the page reads to link them. A "story" written by hand in any of
-// these files is kept across syncs.
+// these files is kept across syncs. With --as, the STORY environment variable
+// (the rough story sent from the page's Playlists menu) is saved as story.draft.
 //
 // Limit: the embed page lists at most the first 100 tracks of a playlist.
 
@@ -69,6 +70,9 @@ async function details(id) {
 
 async function sync(file, wanted) {
   const old = (await read(file)) || {};
+  const before = JSON.stringify(old, null, 1) + '\n';
+  const draft = wanted && slug && process.env.STORY?.trim();
+  if (draft) old.story = { ...old.story, draft };
   const id = wanted || old.id;
   const label = decodeURIComponent(file.pathname.split('/data/').pop());
   if (!id) throw new Error(`${label}: no playlist id. Pass a Spotify playlist link or id.`);
@@ -94,7 +98,7 @@ async function sync(file, wanted) {
     tracks,
   };
   const out = JSON.stringify(next, null, 1) + '\n';
-  if (out === JSON.stringify(old, null, 1) + '\n') {
+  if (out === before) {
     console.log(`${label}: no change, ${tracks.length} tracks.`);
   } else {
     await writeFile(file, out);

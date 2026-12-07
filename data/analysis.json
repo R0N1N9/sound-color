@@ -1398,5 +1398,285 @@
    "#c90903",
    "#910803"
   ]
+ },
+ "3qH7uGwlgr7tmoL4ksRhPi": {
+  "bpm": 103.5,
+  "energy": 0.68,
+  "bright": 0.34,
+  "punch": 1.0,
+  "palette": [
+   "#000000",
+   "#349fcb",
+   "#5872a5",
+   "#010000",
+   "#000001",
+   "#381a30"
+  ]
+ },
+ "09FcXaLu1BdrRNgxyBi6p5": {
+  "bpm": 115.0,
+  "energy": 0.88,
+  "bright": 0.45,
+  "punch": 1.0,
+  "palette": [
+   "#b5724d",
+   "#452424",
+   "#a25735",
+   "#8c3d19",
+   "#e5a882",
+   "#bb9881"
+  ]
+ },
+ "7lJtRbSmuXwzoeFbtrYHzr": {
+  "bpm": 136.0,
+  "energy": 0.81,
+  "bright": 0.57,
+  "punch": 1.0,
+  "palette": [
+   "#c7c7c7",
+   "#e6e6e6",
+   "#423b46",
+   "#eeeeee",
+   "#f9f9f9",
+   "#f4f4f4"
+  ]
+ },
+ "7JKGyMt8qkTaUHXFpxgjY2": {
+  "bpm": 99.5,
+  "energy": 0.79,
+  "bright": 0.51,
+  "punch": 1.0,
+  "palette": [
+   "#61535f",
+   "#8a5a60",
+   "#58404f",
+   "#efd1a2",
+   "#f9e1ae",
+   "#c39782"
+  ]
+ },
+ "0aQItPuTq6G2dkTEY0KuSQ": {
+  "bpm": 94.0,
+  "energy": 1.0,
+  "bright": 0.41,
+  "punch": 0.74,
+  "palette": [
+   "#0a1925",
+   "#090909",
+   "#223a49",
+   "#090e14",
+   "#080c11",
+   "#0b0d13"
+  ]
+ },
+ "2RqZ8JUBXP4C0nzttGnTL1": {
+  "bpm": 105.5,
+  "energy": 1.0,
+  "bright": 0.5,
+  "punch": 1.0,
+  "palette": [
+   "#25221d",
+   "#dba467",
+   "#684028",
+   "#25211d",
+   "#2c241e",
+   "#23201b"
+  ]
+ },
+ "1a4F4Gb0jQ4QsAYv4nMBoD": {
+  "bpm": 103.0,
+  "energy": 0.96,
+  "bright": 0.2,
+  "punch": 0.92,
+  "palette": [
+   "#000000",
+   "#0b051a",
+   "#1a071c",
+   "#02030d",
+   "#570e14",
+   "#020000"
+  ]
+ },
+ "1MZu21tsJWN8t6ZqUhhlZQ": {
+  "bpm": 120.0,
+  "energy": 0.71,
+  "bright": 0.53,
+  "punch": 1.0,
+  "palette": [
+   "#1b167e",
+   "#4d125e",
+   "#9b4f1d",
+   "#bfb51c",
+   "#732736",
+   "#ac841c"
+  ]
+ },
+ "4mSKIAy36p55TcFYVYCQ8C": {
+  "bpm": 90.0,
+  "energy": 1.0,
+  "bright": 0.48,
+  "punch": 0.84,
+  "palette": [
+   "#ebc45d",
+   "#8b1f24",
+   "#c2864e",
+   "#f1cd5f",
+   "#edc057",
+   "#b9ce77"
+  ]
+ },
+ "29e2gdZN35wxeGgDtkXjIa": {
+  "bpm": 105.5,
+  "energy": 1.0,
+  "bright": 0.4,
+  "punch": 0.57,
+  "palette": [
+   "#16251f",
+   "#2c4736",
+   "#40604f",
+   "#91aab2",
+   "#6a766f",
+   "#cce0e7"
+  ]
+ },
+ "4Gasn91fsCefnN8zM5GjA8": {
+  "bpm": 102.0,
+  "energy": 0.73,
+  "bright": 0.56,
+  "punch": 0.97,
+  "palette": [
+   "#1c3a3f",
+   "#5d4f5b",
+   "#ffffff",
+   "#65838e",
+   "#b296ac",
+   "#d2dae4"
+  ]
+ },
+ "4aMaHtkKdAkg6W0gpBNc94": {
+  "bpm": 97.0,
+  "energy": 1.0,
+  "bright": 0.56,
+  "punch": 1.0,
+  "palette": [
+   "#17233a",
+   "#181a27",
+   "#232c43",
+   "#131922",
+   "#584a57",
+   "#151923"
+  ]
+ },
+ "07Zu8R2QhoM5OmxHvVGvXe": {
+  "bpm": 96.0,
+  "energy": 1.0,
+  "bright": 0.44,
+  "punch": 0.63,
+  "palette": [
+   "#171d22",
+   "#b3bac4",
+   "#786548",
+   "#9ca1a4",
+   "#bcc3cd",
+   "#b5ad99"
+  ]
+ },
+ "5F9F0SxcAM9bCVyi00tL0W": {
+  "bpm": 99.5,
+  "energy": 1.0,
+  "bright": 0.43,
+  "punch": 0.41,
+  "palette": [
+   "#4a2d1b",
+   "#a26e3d",
+   "#663f24",
+   "#492d1a",
+   "#422817",
+   "#4c2d1a"
+  ]
+ },
+ "0aBFcdkp9E5aqTezM8fBIM": {
+  "bpm": 93.0,
+  "energy": 1.0,
+  "bright": 0.43,
+  "punch": 0.6,
+  "palette": [
+   "#130d0c",
+   "#1d1414",
+   "#604339",
+   "#352522",
+   "#151111",
+   "#967b6a"
+  ]
+ },
+ "1hhMGtjgS1qrkOiCfmlTfY": {
+  "bpm": 94.0,
+  "energy": 1.0,
+  "bright": 0.53,
+  "punch": 1.0,
+  "palette": [
+   "#02b5b6",
+   "#00a0a1",
+   "#0d8384",
+   "#d2e6e8",
+   "#62c6c7",
+   "#2aa0a2"
+  ]
+ },
+ "6YRH4pYA5qPM3NVXRZ3A5s": {
+  "bpm": 76.0,
+  "energy": 0.84,
+  "bright": 0.27,
+  "punch": 0.58,
+  "palette": [
+   "#161b30",
+   "#23161f",
+   "#35324b",
+   "#4f4761",
+   "#331d25",
+   "#6f667b"
+  ]
+ },
+ "4Tpzy9eRjNFlcAowK5EgsM": {
+  "bpm": 120.0,
+  "energy": 0.89,
+  "bright": 0.49,
+  "punch": 1.0,
+  "palette": [
+   "#2b211c",
+   "#7e99b4",
+   "#bbd0ea",
+   "#e1ebf8",
+   "#7e664f",
+   "#4c5c64"
+  ]
+ },
+ "5HpnPSzYPocliLVOQiZrhN": {
+  "bpm": 96.0,
+  "energy": 0.84,
+  "bright": 0.43,
+  "punch": 1.0,
+  "palette": [
+   "#0a0705",
+   "#201711",
+   "#624733",
+   "#35281f",
+   "#15110d",
+   "#c3a489"
+  ]
+ },
+ "1wQs3lusJnp5iTKd2MeKkR": {
+  "bpm": 117.5,
+  "energy": 0.94,
+  "bright": 0.32,
+  "punch": 1.0,
+  "palette": [
+   "#1b0a2d",
+   "#110825",
+   "#52386d",
+   "#2c0d43",
+   "#35205b",
+   "#6d7ba7"
+  ]
  }
 }

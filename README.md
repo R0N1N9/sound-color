@@ -64,10 +64,17 @@ Rōnin is the main road. Smaller playlists get the same treatment at
 node scripts/sync-playlist.mjs <spotify link> --as <slug>
 ```
 
-That writes `data/lists/<slug>.json` and lists it in `data/lists.json`, which
-the opening card reads to link the other roads. The scheduled sync keeps side
-playlists current too. Films, treatments, notes and measurements are keyed by
-Spotify track id, so a song shared between playlists shares its film.
+That writes `data/lists/<slug>.json` and lists it in `data/lists.json`. The
+scheduled sync keeps side playlists current too. Films, treatments, notes and
+measurements are keyed by Spotify track id, so a song shared between playlists
+shares its film.
+
+The **Playlists** button on the page opens the menu: every playlist, and a
+form to add another (link, short name, and its story). A static site cannot
+read Spotify or write to itself, so the form opens a filled-in GitHub issue;
+submitting it runs the "Add playlist" workflow, which imports the playlist,
+saves the story as `story.draft` in its file and closes the issue. Only issues
+opened by the repository owner are acted on. The opening screen stays Rōnin's.
 
 A playlist's own words go under `"story"` in its file, written by hand and kept
 across syncs: `{ "subtitle", "lede", "kanji", "outro", "outroLede" }`.

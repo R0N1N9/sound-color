@@ -1,0 +1,54 @@
+name: Add playlist
+
+# The page's Playlists menu opens an issue titled "Add playlist: <slug>" whose
+# first line is a Spotify playlist link and whose remaining lines are the
+# playlist's story. Only the repository owner's issues are acted on.
+on:
+  issues:
+    types: [opened]
+
+permissions:
+  contents: write
+  issues: write
+
+jobs:
+  add:
+    if: github.event.issue.user.login == github.repository_owner && startsWith(github.event.issue.title, 'Add playlist:')
+    runs-on: ubuntu-latest
+    env:
+      TITLE: ${{ github.event.issue.title }}
+      BODY: ${{ github.event.issue.body }}
+      GH_TOKEN: ${{ github.token }}
+      ISSUE: ${{ github.event.issue.number }}
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+      - name: Import the playlist
+        id: add
+        run: |
+          slug=$(printf '%s' "$TITLE" | sed -E 's/^Add playlist: *//')
+          link=$(printf '%s\n' "$BODY" | tr -d '\r' | sed -n '1p')
+          if ! printf '%s' "$slug" | grep -Eq '^[a-z0-9][a-z0-9-]{0,39}$'; then echo "The short name must be lowercase letters, digits and dashes." > note.txt; exit 1; fi
+          if ! printf '%s' "$link" | grep -Eq '^https://open\.spotify\.com/playlist/[A-Za-z0-9]+(\?[A-Za-z0-9=&_-]*)?$'; then echo "The first line must be a Spotify playlist link." > note.txt; exit 1; fi
+          export STORY="$(printf '%s\n' "$BODY" | tr -d '\r' | sed '1d')"
+          node scripts/sync-playlist.mjs "$link" --as "$slug" 2> note.txt
+          echo "slug=$slug" >> "$GITHUB_OUTPUT"
+      - name: Measure new tracks (tempo, energy, cover colours)
+        continue-on-error: true
+        run: |
+          pip install --quiet numpy pillow
+          python3 scripts/analyze.py
+      - name: Commit
+        run: |
+          git config user.name "playlist-sync"
+          git config user.email "playlist-sync@users.noreply.github.com"
+          git add data
+          git commit -m "Add playlist ${{ steps.add.outputs.slug }}"
+          git push
+      - name: Say it is in
+        run: gh issue close "$ISSUE" --repo "$GITHUB_REPOSITORY" --comment "Added. It opens at \`?list=${{ steps.add.outputs.slug }}\` once the site has redeployed."
+      - name: Say why not
+        if: failure()
+        run: gh issue comment "$ISSUE" --repo "$GITHUB_REPOSITORY" --body "This playlist could not be added. $(cat note.txt 2>/dev/null)"
