@@ -357,7 +357,7 @@ export default {
       // the wall, a torn sheet of pale slate with printed stripes; in chapter 7 it slides off the street behind
       const off = ch === 7 ? smooth(0, 1, u) : 0;
       let T = at(7, w * (0.5 - 0.3 * off), h * 0.36, drift(7) * 0.02 * heat - 0.1 * off);
-      piece(tf(torn(quad(0, 0, w * 1.06, h * 0.84, 20, 0.02), 21, m * 0.016, m * 0.05), T, big), mix(SL, PAPER, 0.88), { under: mix(CY, PAPER, 0.88) });
+      piece(tf(torn(quad(0, 0, w * 1.06, h * 0.84, 20, 0.02), 21, m * 0.016, m * 0.05), T, big), mix(SL, PAPER, 0.93), { under: mix(CY, PAPER, 0.8) });
       for (let k = 0; k < 9; k++) flat(tf(quad((k - 4) * w * 0.118, 0, m * 0.012, h * 0.76, 22 + k, 0.1), T, big), mix(CY, PAPER, 0.5), 0.8);
       // the floor
       T = at(8, w * 0.5, FY + h * 0.17, floorRot);

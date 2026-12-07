@@ -135,4 +135,5 @@ export const built = new Set([
   // Jaga Jaga (data/lists/jaga-jaga.json), in story order
   '09FcXaLu1BdrRNgxyBi6p5', // Meridian
   '7lJtRbSmuXwzoeFbtrYHzr', // Can't Relate
+  '0aQItPuTq6G2dkTEY0KuSQ', // BDMN
 ]);
