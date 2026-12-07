@@ -1,0 +1,75 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Shot list · Sound+Color</title>
+  <meta name="robots" content="noindex">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Familjen+Grotesk:wght@400;600&family=Shippori+Mincho:wght@500;800&display=swap" rel="stylesheet">
+  <style>
+    :root { --bg: #121412; --panel: #1b1e1c; --line: #2d3230; --fg: #dad6ca; --dim: #9a978d; --accent: #a8957a; --gold: #d8b36a; }
+    * { box-sizing: border-box; }
+    body { margin: 0; background: var(--bg); color: var(--fg); font: 1rem/1.55 'Familjen Grotesk', system-ui, sans-serif; }
+    main { max-width: 52rem; margin: 0 auto; padding: 2rem 1.25rem 5rem; }
+    h1, h2, h3 { font-family: 'Shippori Mincho', serif; font-weight: 800; line-height: 1.2; }
+    h1 { font-size: 2.2rem; margin: 0.5rem 0 0.25rem; }
+    h2 { font-size: 1.5rem; margin: 0; }
+    h3 { font-size: 1.05rem; margin: 1.5rem 0 0.5rem; color: var(--accent); }
+    a { color: var(--gold); text-underline-offset: 0.2em; }
+    .back { font-size: 0.9rem; }
+    .lede { color: var(--dim); max-width: 40rem; }
+    details.guide { background: var(--panel); border: 1px solid var(--line); border-radius: 12px; padding: 0.75rem 1rem; margin: 1rem 0; }
+    details.guide summary { cursor: pointer; font-weight: 600; }
+    details.guide li { margin: 0.35rem 0; }
+    code { font-family: ui-monospace, Menlo, monospace; font-size: 0.875em; background: #0c0d0c; padding: 0.1em 0.35em; border-radius: 4px; }
+    .song { border-top: 1px solid var(--line); padding: 1.5rem 0 0.5rem; margin-top: 1.5rem; }
+    .song > summary { cursor: pointer; list-style: none; display: flex; gap: 0.75rem; align-items: baseline; flex-wrap: wrap; }
+    .song > summary::-webkit-details-marker { display: none; }
+    .song > summary::before { content: '▸'; color: var(--accent); }
+    .song[open] > summary::before { content: '▾'; }
+    .n { font-family: 'Shippori Mincho', serif; color: var(--gold); font-size: 1.4rem; }
+    .meta { color: var(--dim); font-size: 0.875rem; }
+    .have { color: #8ec28b; font-size: 0.875rem; }
+    .card { background: var(--panel); border: 1px solid var(--line); border-radius: 10px; padding: 0.75rem 0.9rem; margin: 0.6rem 0; }
+    .card header { display: flex; justify-content: space-between; align-items: center; gap: 0.75rem; flex-wrap: wrap; margin-bottom: 0.35rem; }
+    .file { font-family: ui-monospace, Menlo, monospace; color: var(--gold); font-weight: 600; }
+    .when { color: var(--dim); font-size: 0.8125rem; }
+    .text { white-space: pre-wrap; font-size: 0.9375rem; }
+    button { font: inherit; font-size: 0.8125rem; color: var(--fg); background: transparent; border: 1px solid var(--accent); border-radius: 999px; padding: 0.25rem 0.8rem; cursor: pointer; }
+    button:hover { background: var(--accent); color: var(--bg); }
+    button.done { background: #8ec28b; border-color: #8ec28b; color: var(--bg); }
+    .beat { margin-top: 1.25rem; display: flex; justify-content: space-between; align-items: baseline; gap: 0.75rem; flex-wrap: wrap; }
+    .beat h3 { margin: 0; }
+    .neg { border-color: #5a3a3a; }
+  </style>
+</head>
+<body>
+  <main>
+    <p class="back"><a id="back" href="./">← Back to the films</a></p>
+    <h1 id="title">Shot list</h1>
+    <p class="lede" id="lede"></p>
+
+    <details class="guide" open>
+      <summary>How to make a film the length of a song</summary>
+      <ol>
+        <li><strong>Don't ask the model for one three-minute video.</strong> Long single generations are the ones that fail or drift. Make short shots instead (whatever length your model does best, 5 to 15 seconds). Sound+Color strings them together across the whole song and moves every cut onto the beat, so the shots become the song-length film.</li>
+        <li><strong>Lock the character first.</strong> For each song, make one still with its <em>reference image</em> prompt, then generate every shot as image-to-video or reference-to-video from that still. That keeps him the same man from shot to shot.</li>
+        <li><strong>Multi-shot or chaining for continuous stretches.</strong> Each story beat below is three or four shots meant to flow together. Feed a beat's shots to a multi-shot workflow as one run (the "copy beat" button), or chain them yourself by starting each shot from the last frame of the one before. Re-anchor to the reference still every few shots so he doesn't drift.</li>
+        <li><strong>Name the files and upload them.</strong> Name each clip as shown (<code>06-03.mp4</code> is song 6, shot 3). The numbers only set the order: if one multi-shot video covers shots 4 to 6, name it <code>06-04.mp4</code> and the next one <code>06-07.mp4</code>. One video for the whole song is just <code>06.mp4</code>. Upload them on <a id="upload" target="_blank" rel="noopener">GitHub's upload page for this playlist</a> (up to 25 MB a file), or send them to Claude in a session. A few minutes later they play on the site.</li>
+        <li><strong>Fewer shots is fine.</strong> The counts below give a new picture every few bars. With fewer, each shot plays a little slower to fill its part of the song, and loops if it runs out. You can start with one shot per beat and add more later; the film gets denser each time you upload.</li>
+        <li><strong>Sound is ignored.</strong> If the model adds audio, leave it: the import strips it and the song plays from Spotify.</li>
+      </ol>
+    </details>
+
+    <div class="card neg">
+      <header><strong>Negative prompt (every shot)</strong><button type="button" data-copy="neg">Copy</button></header>
+      <div class="text" id="neg"></div>
+    </div>
+
+    <div id="songs"></div>
+  </main>
+  <script type="module" src="js/shots.js"></script>
+</body>
+</html>

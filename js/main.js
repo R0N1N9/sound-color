@@ -3,6 +3,7 @@ import { scenes } from './scenes.js';
 import { built } from './tracks/index.js';
 import * as kit from './kit.js';
 import { autoFilm } from './autofilm.js';
+import { clipFilm } from './clipfilm.js';
 
 const $ = (s) => document.querySelector(s);
 const clamp = (v, a = 0, b = 1) => Math.min(b, Math.max(a, v));
@@ -29,15 +30,17 @@ const getJSON = (url) => fetch(url, { cache: 'no-cache' }).then((r) => (r.ok ? r
 // ?list=<slug> opens a side playlist from data/lists/; without it, the main one
 const asked = new URLSearchParams(location.search).get('list') || '';
 const slug = /^[a-z0-9][a-z0-9-]*$/.test(asked) ? asked : '';
-let playlist, notes, analysis, treatments, others;
+let playlist, notes, analysis, treatments, others, clips;
 const optional = (url, none = {}) => getJSON(url).catch(() => none);
 try {
-  [playlist, notes, analysis, treatments, others] = await Promise.all([
+  [playlist, notes, analysis, treatments, others, clips] = await Promise.all([
     getJSON(slug ? `data/lists/${slug}.json` : 'data/playlist.json'),
     optional('data/notes.json'), optional('data/analysis.json'), optional('data/treatments.json'), optional('data/lists.json', []),
+    optional('data/clips.json'),
   ]);
 } catch {
   others = [];
+  clips = {};
   $('.intro .lede').textContent =
     'The track list could not load. If you opened this file directly, serve the folder instead (for example: npx serve) and reload.';
   playlist = { name: 'Rōnin', tracks: [] };
@@ -132,7 +135,9 @@ const stops = [...document.querySelectorAll('.stop')].map((node) => {
     card: node.querySelector('.chapter-card'),
     // until a track has a film of its own, one is assembled for it on the spot
     auto: tr ? autoFilm(tr) : null,
-    mod: tr && !built.has(tr.id) ? autoFilm(tr) : null,
+    mod: tr && !built.has(tr.id) && !clips[tr.id] ? autoFilm(tr) : null,
+    // video clips for this track, if any have been imported (data/clips.json)
+    clips: tr && clips[tr.id]?.length ? clips[tr.id] : null,
     live: null,
     label: tr ? `${i + 1}. ${tr.title}` : last ? 'The end' : 'The start',
   };
@@ -245,7 +250,7 @@ const list = $('#list');
 tracks.forEach((tr, i) => {
   const b = el('button');
   b.type = 'button';
-  b.append(el('span', 'n', i + 1), el('span', '', tr.title), el('span', 'by', tr.artist + (built.has(tr.id) ? ' · own film' : '')));
+  b.append(el('span', 'n', i + 1), el('span', '', tr.title), el('span', 'by', tr.artist + (clips[tr.id]?.length ? ' · video' : built.has(tr.id) ? ' · own film' : '')));
   b.addEventListener('click', () => { list.close(); goTo(i + 1); });
   const li = el('li');
   li.append(b);
@@ -270,6 +275,7 @@ for (const o of [{ slug: '', name: 'Rōnin', main: true }, ...others]) {
   li.append(a, el('span', 'by', [o.main && 'the main road', count && `${count} songs`, here && 'playing now'].filter(Boolean).join(' · ')));
   $('#roads').append(li);
 }
+$('#shotlist').href = `prompts.html${slug ? `?list=${slug}` : ''}`;
 $('#open-menu').addEventListener('click', () => menu.showModal());
 $('#add-link').addEventListener('input', (e) => {
   e.target.setCustomValidity(/playlist[/:][A-Za-z0-9]+/.test(e.target.value) ? '' : 'Paste a Spotify playlist link.');
@@ -448,10 +454,12 @@ resize();
 // Load a track's own scene, if it has one, a little before it is needed.
 async function prepare(i) {
   const s = stops[i];
-  if (!s || s.loading || !s.id || !built.has(s.id)) return;
+  if (!s || s.loading || !s.id || !(built.has(s.id) || s.clips)) return;
   s.loading = true;
   try {
-    const mod = (await import(`./tracks/${s.id}.js`)).default;
+    const coded = built.has(s.id) ? (await import(`./tracks/${s.id}.js`)).default : null;
+    // imported video takes the screen; the coded film lends it captions and look
+    const mod = s.clips ? clipFilm(s.clips, coded || s.auto, { bpm: s.bpm, len: s.len, fallback: s.auto.draw }) : coded;
     if (mod.kind === '3d') {
       if (threeFailed) return;
       await ensureThree();
