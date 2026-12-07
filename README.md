@@ -55,6 +55,23 @@ node scripts/sync-playlist.mjs
 The sync reads Spotify's public embed page, which lists at most the first 100
 tracks of a playlist.
 
+## Side playlists
+
+Rōnin is the main road. Smaller playlists get the same treatment at
+`?list=<slug>`:
+
+```bash
+node scripts/sync-playlist.mjs <spotify link> --as <slug>
+```
+
+That writes `data/lists/<slug>.json` and lists it in `data/lists.json`, which
+the opening card reads to link the other roads. The scheduled sync keeps side
+playlists current too. Films, treatments, notes and measurements are keyed by
+Spotify track id, so a song shared between playlists shares its film.
+
+A playlist's own words go under `"story"` in its file, written by hand and kept
+across syncs: `{ "subtitle", "lede", "kanji", "outro", "outroLede" }`.
+
 ## Shaping the worlds
 
 - Tracks with a scene of their own are "films": a story in about ten

@@ -26,13 +26,18 @@ const PILLARS = {
 
 const getJSON = (url) => fetch(url, { cache: 'no-cache' }).then((r) => (r.ok ? r.json() : Promise.reject(r.status)));
 
-let playlist, notes, analysis, treatments;
-const optional = (url) => getJSON(url).catch(() => ({}));
+// ?list=<slug> opens a side playlist from data/lists/; without it, the main one
+const asked = new URLSearchParams(location.search).get('list') || '';
+const slug = /^[a-z0-9][a-z0-9-]*$/.test(asked) ? asked : '';
+let playlist, notes, analysis, treatments, others;
+const optional = (url, none = {}) => getJSON(url).catch(() => none);
 try {
-  [playlist, notes, analysis, treatments] = await Promise.all([
-    getJSON('data/playlist.json'), optional('data/notes.json'), optional('data/analysis.json'), optional('data/treatments.json'),
+  [playlist, notes, analysis, treatments, others] = await Promise.all([
+    getJSON(slug ? `data/lists/${slug}.json` : 'data/playlist.json'),
+    optional('data/notes.json'), optional('data/analysis.json'), optional('data/treatments.json'), optional('data/lists.json', []),
   ]);
 } catch {
+  others = [];
   $('.intro .lede').textContent =
     'The track list could not load. If you opened this file directly, serve the folder instead (for example: npx serve) and reload.';
   playlist = { name: 'Rōnin', tracks: [] };
@@ -76,6 +81,30 @@ if (playlist.url) {
   const a = $('#playlist-link');
   a.href = playlist.url;
   a.hidden = false;
+}
+
+// a playlist's own words for the opening and closing cards, written by hand
+// under "story" in its file: { subtitle, lede, kanji, outro, outroLede }
+const story = playlist.story || {};
+const say = (sel, text) => { if (text) $(sel).textContent = text; };
+say('.intro .subtitle', story.subtitle || (slug && playlist.name));
+say('.intro .lede', story.lede);
+say('.intro .kanji', story.kanji);
+say('.outro h2', story.outro);
+say('.outro .lede', story.outroLede);
+if (slug) document.title = `${playlist.name} · ${TITLE}`;
+
+// the other playlists, linked from the opening card
+const doors = [...(slug ? [{ slug: '', name: 'Rōnin' }] : []), ...others.filter((o) => o.slug !== slug)];
+if (doors.length) {
+  const p = $('#others');
+  p.append('Other roads: ');
+  doors.forEach((o, i) => {
+    const a = el('a', '', o.name);
+    a.href = o.slug ? `?list=${o.slug}` : location.pathname;
+    p.append(i ? ', ' : '', a);
+  });
+  p.hidden = false;
 }
 
 // ---------- build the chapters ----------
@@ -755,7 +784,7 @@ navigator.xr?.isSessionSupported('immersive-vr').then((ok) => {
 }).catch(() => {});
 
 function vrHelp() {
-  const url = location.origin + location.pathname;
+  const url = location.origin + location.pathname + (slug ? `?list=${slug}` : '');
   for (const n of document.querySelectorAll('.here-url')) n.textContent = url.replace(/^https?:\/\//, '');
   $('#send-quest').href = `https://www.oculus.com/open_url/?url=${encodeURIComponent(url)}`;
   if (window.qrcode && !$('#qr').firstChild) {

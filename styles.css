@@ -605,3 +605,4 @@ body[data-fx="felt"] #fx::before { display: block; background: var(--noise); bac
 
 .embed-note { margin: 6px 0 0; padding: 6px 10px; font-size: 0.8125rem; line-height: 1.35; color: var(--paper); background: rgb(0 0 0 / 0.6); border-radius: 8px; }
 #embed:not(:has(iframe)) { padding: 10px 12px; font-size: 0.875rem; color: var(--paper); background: rgb(0 0 0 / 0.6); border-radius: 12px; }
+#others a { color: inherit; text-underline-offset: 0.2em; }
