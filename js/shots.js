@@ -52,8 +52,9 @@ list.tracks.forEach((t, i) => {
   const who = (b) => {
     const parts = [plan.character];
     if (own) parts.push(plan.hat[hatAt(b) ? 1 : 0]);
-    if (own?.split >= 0.3) parts.push(plan.split[0]);
-    else if (own?.split > 0) parts.push(plan.split[1]);
+    const split = Array.isArray(own?.split) ? own.split[b] : own?.split;
+    if (split >= 0.3) parts.push(plan.split[0]);
+    else if (split > 0) parts.push(plan.split[1]);
     return parts.filter(Boolean).join(', ');
   };
 
