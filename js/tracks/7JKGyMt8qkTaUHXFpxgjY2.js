@@ -286,7 +286,7 @@ export default {
     if (view === 'clock') cam = { z: 2.7 + 0.3 * run.u, x: clockAt[0] / w, y: clockAt[1] / h + 0.04, r: 0 };
     if (view === 'hands') cam = { z: 5.2, x: clockAt[0] / w, y: clockAt[1] / h, r: 0.04 * Math.sin(run.u * Math.PI) };
     if (view === 'lamp') cam = { z: 1.9 - 0.2 * run.u, x: 0.5, y: 0.36, r: 0 };
-    if (view === 'low') cam = { z: 1.55, x: lerp(hx, 0.5, 0.4), y: lerp(0.62, 0.52, run.u), r: (li % 2 ? 1 : -1) * 0.07 };
+    if (view === 'low') cam = { z: ch === 8 ? 1.25 : 1.55, x: lerp(hx, 0.5, ch === 8 ? 1 : 0.4), y: lerp(ch === 8 ? 0.54 : 0.62, 0.52, run.u), r: (li % 2 ? 1 : -1) * 0.07 };
     if (view === 'feet') cam = { z: 3.4, x: pl.X / w, y: G / h + 0.02, r: 0 };
     if (view === 'moon') cam = { z: 2.5 + 0.3 * run.u, x: moonAt[0] / w + 0.04, y: moonAt[1] / h + 0.04, r: 0 };
     if (view === 'chair') cam = { z: 1.5, x: 0.56, y: lerp(0.6, 0.46, run.u), r: -0.04 };

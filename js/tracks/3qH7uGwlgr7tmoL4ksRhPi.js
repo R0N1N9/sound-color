@@ -516,10 +516,10 @@ export default {
         letter({ x: w * [0.12, 0.38, 0.7, 0.9][i], y: lerp(-h * 0.2, FY + m * (0.09 + 0.03 * (i % 2)), a), r: i * 1.3 + (1 - a) * 4 }, 1, i);
       }
     }
-    if (ch >= 7 && ch <= 9 && SC > 0.04) drawScraps(ch === 7 ? 0 : 34);
+    if (ch >= 7 && ch <= 9 && SC > 0.04) drawScraps(ch === 7 ? 0 : 26);
 
     // paper in the air (behind him when it all comes apart, so he stays in sight)
-    const nLetters = [0, 0, 0, 1, 4, 7, 24, 14, 22, 0][ch];
+    const nLetters = [0, 0, 0, 1, 4, 7, 22, 12, 16, 0][ch];
     if (nLetters && ch === 8) drawLetters(nLetters);
 
     // him
