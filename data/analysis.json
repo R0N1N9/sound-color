@@ -1400,7 +1400,7 @@
   ]
  },
  "3qH7uGwlgr7tmoL4ksRhPi": {
-  "bpm": 103.5,
+  "bpm": 103.34,
   "energy": 0.68,
   "bright": 0.34,
   "punch": 1.0,
@@ -1411,7 +1411,19 @@
    "#010000",
    "#000001",
    "#381a30"
-  ]
+  ],
+  "downbeat": 0.574,
+  "sections": [
+   0.57,
+   16.83,
+   21.48,
+   58.63,
+   77.21,
+   88.83,
+   160.82,
+   207.27
+  ],
+  "source": "full song"
  },
  "09FcXaLu1BdrRNgxyBi6p5": {
   "bpm": 115.0,
@@ -1624,7 +1636,7 @@
   ]
  },
  "6YRH4pYA5qPM3NVXRZ3A5s": {
-  "bpm": 76.0,
+  "bpm": 76.01,
   "energy": 0.84,
   "bright": 0.27,
   "punch": 0.58,
@@ -1635,7 +1647,15 @@
    "#4f4761",
    "#331d25",
    "#6f667b"
-  ]
+  ],
+  "downbeat": 0.109,
+  "sections": [
+   0.11,
+   15.9,
+   66.41,
+   88.51
+  ],
+  "source": "full song"
  },
  "4Tpzy9eRjNFlcAowK5EgsM": {
   "bpm": 120.0,

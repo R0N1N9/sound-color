@@ -15,7 +15,7 @@
 
 const MIN = 0.75, MAX = 1.25;
 
-export function clipFilm(clips, base, { bpm = 100, len = 200, fallback: spare } = {}) {
+export function clipFilm(clips, base, { bpm = 100, len = 200, downbeat = 0, fallback: spare } = {}) {
   const beat = 60 / bpm, bar = beat * 4;
   const total = clips.reduce((n, c) => n + (c.dur || 6), 0);
   const scale = len / total;
@@ -23,7 +23,7 @@ export function clipFilm(clips, base, { bpm = 100, len = 200, fallback: spare } 
   const starts = [];
   let run = 0;
   for (const c of clips) {
-    starts.push(starts.length ? Math.round(run / bar) * bar : 0);
+    starts.push(starts.length ? Math.round((run - downbeat) / bar) * bar + downbeat : 0);
     run += (c.dur || 6) * scale;
   }
   const slot = (t) => {
