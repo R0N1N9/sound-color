@@ -112,14 +112,13 @@ export default {
         ctx.stroke();
         return;
       }
-      ctx.globalCompositeOperation = 'multiply';
+      // the second ink only shows where the first has slipped off it, so plain fills do
       ctx.fillStyle = under;
       path(pts, rx, ry);
       ctx.fill();
       ctx.fillStyle = ink;
       path(pts, -rx * 0.4, -ry * 0.4);
       ctx.fill();
-      ctx.globalCompositeOperation = 'source-over';
     };
     // ink printed straight onto whatever is under it, no paper of its own
     const flat = (pts, ink, alpha = 1) => {
@@ -420,7 +419,7 @@ export default {
       // the bottle of pills, set down in the coda
       if (ch === 9 && u > 0.28) {
         const a = smooth(0.28, 0.4, u), land = Math.exp(-Math.max(0, u - 0.4) * 40);
-        const B = { x: bottle[0], y: bottle[1] - (1 - a) * m * 0.3, r: 0.07 - (1 - a) * 0.5 + 0.012 * beat };
+        const B = { x: bottle[0], y: bottle[1] - (1 - a) * m * 0.17, r: 0.07 - (1 - a) * 0.5 + 0.012 * beat };
         const bs = 1 + 0.06 * land * a;
         piece(tf(quad(0, -m * 0.048, m * 0.062, m * 0.096, 120, 0.03), B, bs), null, { lift: 1 + (1 - a) * 4 });
         ctx.globalCompositeOperation = 'multiply';

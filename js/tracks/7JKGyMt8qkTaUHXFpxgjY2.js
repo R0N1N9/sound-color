@@ -551,15 +551,12 @@ export default {
     // the weave of the cloth over everything on it
     ctx.save();
     ctx.beginPath(); ctx.rect(sx0, sy0, sw, sh); ctx.clip();
-    const gap = m * 0.011;
-    for (let pass = 0; pass < 3; pass++) {
-      ctx.strokeStyle = pass === 2 ? 'rgb(255 244 214 / 0.07)' : `rgb(70 42 40 / ${0.05 + 0.035 * pass})`;
-      ctx.lineWidth = Math.max(0.5, m * 0.0016);
-      ctx.beginPath();
+    const gap = m * 0.013, th = Math.max(0.6, m * 0.0017);
+    for (let pass = 0; pass < 3; pass++) { // threads of three weights, unevenly spaced
+      ctx.fillStyle = pass === 2 ? 'rgb(255 244 214 / 0.08)' : `rgb(70 42 40 / ${0.06 + 0.04 * pass})`;
       let k = 0;
-      for (let x = sx0; x < sx0 + sw; x += gap, k++) if (k % 3 === pass) { ctx.moveTo(x + (rnd(k, 1) - 0.5) * gap * 0.5, sy0); ctx.lineTo(x + (rnd(k, 2) - 0.5) * gap * 0.5, sy0 + sh); }
-      for (let y = sy0; y < sy0 + sh; y += gap, k++) if (k % 3 === pass) { ctx.moveTo(sx0, y + (rnd(k, 1) - 0.5) * gap * 0.5); ctx.lineTo(sx0 + sw, y + (rnd(k, 2) - 0.5) * gap * 0.5); }
-      ctx.stroke();
+      for (let x = sx0; x < sx0 + sw; x += gap, k++) if (k % 3 === pass) ctx.fillRect(x + (rnd(k, 1) - 0.5) * gap * 0.6, sy0, th, sh);
+      for (let y = sy0; y < sy0 + sh; y += gap, k++) if (k % 3 === pass) ctx.fillRect(sx0, y + (rnd(k, 1) - 0.5) * gap * 0.6, sw, th);
     }
     ctx.restore();
 

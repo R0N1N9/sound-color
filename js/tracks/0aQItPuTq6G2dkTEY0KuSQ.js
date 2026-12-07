@@ -326,8 +326,8 @@ export default {
       }
       if (ch === 7) { // the wall where the street ends
         const wx = w * 0.72;
-        jag([[wx, GY], [wx - w * 0.05, -h * 0.5], [w * 1.9, -h * 0.5], [w * 1.9, GY]], INK, 91, m * 0.012);
-        for (let r = 0; r < 9; r++) row(wx + w * 0.01, GY - h * (0.02 + r * 0.11), w * 1.5, GY - h * (0.03 + r * 0.11), 9, (r % 2 ? 0.05 : -0.05), w * 0.045, r % 3 ? BLUE : PAPER, 92 + r, m * 0.004);
+        jag([[wx, GY], [wx - w * 0.05, -h * 0.5], [w * 1.9, -h * 0.5], [w * 1.9, GY]], BLUE, 91, m * 0.012);
+        for (let r = 0; r < 9; r++) row(wx + w * 0.01, GY - h * (0.02 + r * 0.11), w * 1.5, GY - h * (0.03 + r * 0.11), 9, (r % 2 ? 0.05 : -0.05), w * 0.045, r % 3 ? INK : PAPER, 92 + r, m * 0.004);
         row(wx - w * 0.004, GY, wx - w * 0.05, -h * 0.4, 16, 0, w * 0.025, PAPER, 99, m * 0.004);
       }
 
@@ -500,7 +500,7 @@ export default {
       ctx.clip();
       ctx.translate(cx + Math.sin(bar * Math.PI) * w * 0.02, h * 0.3);
       ctx.scale(1, -1);
-      fiend(0, h * 0.08, m * 0.115, { rim: PAPER, open: 1, reach: 0.3, seed: 4 });
+      fiend(0, h * 0.07, m * 0.14, { rim: PAPER, open: 1, reach: 0.3, seed: 4 });
       ctx.restore();
       for (let r = 0; r < 3; r++) { // rings spreading from each footfall
         const k = (fb + r / 3) % 1;
@@ -519,12 +519,12 @@ export default {
     };
 
     // ---------- shot: the ring, in the dead end ----------
-    const ringR = ch === 8 ? lerp(1, 0.3, clamp((Math.floor(chBeats) + smooth(0, 0.35, chBeats % 1)) / 42)) : 0.31 + 0.012 * bob;
+    const ringR = ch === 8 ? lerp(1, 0.3, clamp((Math.floor(chBeats) + smooth(0, 0.35, chBeats % 1)) / 42)) : 0.44 + 0.012 * bob;
     const dark = ch === 8 ? smooth(0.15, 0.95, u) : 0.55;
     const ringShot = () => {
       const cx = w * 0.5, cy = h * 0.66, s0 = m * 0.055;
       const tight = li % FR.length === 3;
-      const z = (tight ? 1.35 : 1.03) + 0.05 * run.u + 0.03 * down + (ch === 8 ? 0.25 * smooth(0.5, 1, u) : 0);
+      const z = (tight ? 1.35 : 1.03) + 0.05 * run.u + 0.03 * down + (ch === 8 ? 0.3 * smooth(0.5, 1, u) : 0.45);
       ctx.fillStyle = INK;
       ctx.fillRect(0, 0, w, h);
       ctx.save();
@@ -557,15 +557,16 @@ export default {
       }
       const N = 16, ds = [];
       for (let i = 0; i < N; i++) {
-        const a = (i / N) * TAU + 0.2, d = 1 + 0.42 * Math.sin(a);
+        const a = (i / N) * TAU + 0.196, d = 1 + 0.3 * Math.sin(a);
+        if (Math.sin(a) > 0.9) continue; // the gap we watch him through
         ds.push({ x: cx + Math.cos(a) * rx, y: cy + Math.sin(a) * ry, s: s0 * d * 1.12, a, i });
       }
       ds.sort((a, b) => a.y - b.y);
       const kneel = ch === 9 ? 1 : smooth(0.86, 1, u);
       let drawn = false;
-      const hero = () => { man(cx, cy + s0 * 0.2, s0 * 1.3, { kneel, dir: ch === 8 && kneel < 0.5 && Math.floor(bar / 2) % 2 ? -1 : 1 }); drawn = true; };
+      const hero = () => { man(cx, cy + s0 * 0.5, s0 * 1.45, { kneel, dir: ch === 8 && kneel < 0.5 && Math.floor(bar / 2) % 2 ? -1 : 1 }); drawn = true; };
       for (const d of ds) {
-        if (!drawn && d.y > cy + s0 * 0.3) hero();
+        if (!drawn && d.y > cy + s0 * 0.5) hero();
         const stepHop = ch === 8 ? Math.sin(Math.min(1, fb * 2.2) * Math.PI) * d.s * 0.18 * (d.i % 2 ? 1 : 0.6) : 0;
         const front = Math.sin(d.a) > 0.3;
         fiend(d.x, d.y - stepHop, d.s, { rim: front ? BLUE : null, back: front, open: ch === 9 ? blink(d.i + 70) : 0.7 + 0.5 * beat, reach: ch === 8 ? 0.12 * u : 0, dir: d.x < cx ? 1 : -1, seed: d.i });
@@ -597,7 +598,7 @@ export default {
     else if (view === 'pov' || view === 'back') {
       const sway = Math.sin(t * 0.8) * 0.02 + (ch >= 4 ? (rnd(Math.floor(bar * 2), 7) - 0.5) * 0.03 : 0);
       if (ch === 1) alley({ scroll: step * 0.3, sway, lean: 0.8 + 0.6 * u, brim: 1 });
-      if (ch === 2) alley({ scroll: 0, sway, lean: 1.1, brim: 1, fiends: [{ lat: 0.1, z: 5.6 - 0.7 * Math.min(3, li) - 0.3 * Math.floor(chBeats / 2 % 3), halo: 1, open: blink(2), seed: 1 }] });
+      if (ch === 2) alley({ scroll: 0, sway, lean: 1.1, brim: 1, fiends: [{ lat: 0.1, z: 4.8 - 0.6 * Math.min(3, li) - 0.3 * Math.floor(chBeats / 2 % 3), halo: 1, open: blink(2), seed: 1 }] });
       if (ch === 3) alley({ scroll: 0, sway: sway + Math.sin(run.u * Math.PI * 2) * 0.05, lean: 1.4, doors: 1, brim: hatOn ? 1 : 0, fiends: [{ lat: 0.1, z: 4.2, seed: 1 }, { lat: -0.5, z: 6, seed: 2 }, { lat: 0.6, z: 5.2, seed: 3 }] });
       if (ch >= 4 && ch <= 6) { // looking back while running: they come on, in step
         const fs = [];
