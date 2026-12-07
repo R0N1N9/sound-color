@@ -1,0 +1,1 @@
+Drop video clips for this playlist here. Name each one by song number and shot number, like 06-03.mp4, or just 06.mp4 for one video covering the whole song. The "Import clips" workflow takes them from here. Shot list: prompts.html?list=jaga-jaga on the site.

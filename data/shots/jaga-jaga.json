@@ -1,0 +1,319 @@
+{
+ "character": "a lone wandering man in a long dark cloak with a sword at his hip, his face mostly in shadow",
+ "hat": [
+  "bare-headed with short dark hair",
+  "wearing a wide conical straw hat"
+ ],
+ "split": [
+  "a translucent second outline of him moving slightly out of step, like a double exposure",
+  "a faint ghostly second outline trailing him"
+ ],
+ "demons": "tall featureless black silhouettes shaped like him with small glowing white eyes",
+ "negative": "text, letters, subtitles, captions, watermark, logo, signature, extra limbs, deformed hands, gore, blood, wounds, hospital, doctors, photorealistic skin, lip sync, talking to camera",
+ "cameras": [
+  "wide establishing shot",
+  "medium shot",
+  "close-up",
+  "first-person point of view through his eyes",
+  "low angle",
+  "tracking shot alongside him",
+  "overhead shot",
+  "extreme close-up detail"
+ ],
+ "songs": {
+  "3qH7uGwlgr7tmoL4ksRhPi": {
+   "title": "Jaga Jaga",
+   "style": "Cut-paper collage animation, torn and scissor-cut paper with visible edges and soft drop shadows, flat inks in black, cyan-blue, slate blue and plum on off-white paper, slightly misregistered like a two-colour risograph print, stop-motion feel",
+   "hat": 1,
+   "split": 0,
+   "beats": [
+    "A small cut-paper room pastes itself together piece by piece around him",
+    "The cup slides off the table and the chair tips over; he sets them straight, again and again",
+    "The window and the door slide out of place and the floor tilts; he leans to keep his balance",
+    "He steps out onto a crooked paper street where his SUV is parked nose-up on the kerb, and shoves it straight",
+    "Bills and letters blow around him and the whole collage comes apart, paper pieces orbiting him",
+    "The pieces settle, not quite right; a small bottle of pills is set down on the table, slow push-in on it"
+   ]
+  },
+  "09FcXaLu1BdrRNgxyBi6p5": {
+   "title": "Meridian",
+   "style": "Long-exposure neon line drawing on pure black, everything built from glowing wireframe lines and light trails, warm orange, coral and peach neon with electric blue accents, bloom and glow",
+   "hat": 1,
+   "split": 0,
+   "beats": [
+    "Close-up of a glowing capsule turning beside a wireframe glass of water; he swallows it",
+    "He walks out into a vivid neon city, light trails streaming behind every car",
+    "Street by street the neon signs flicker and drain from colour to grey-white as he passes",
+    "Cars and people stream past and through him as light trails; he leaves no trail of his own",
+    "Neon dancers move in a pink doorway; he stands among them, dark and still, and their colour drains too",
+    "The whole city pulses on the beat in colourless white while he stands still, then he walks away alone under grey lamps"
+   ]
+  },
+  "7lJtRbSmuXwzoeFbtrYHzr": {
+   "title": "Can't Relate",
+   "style": "Minimal hand-drawn black ink line on a white page, wobbly boiling line of varying weight, lots of empty white space, one muted plum-grey accent, other people drawn as loose outlines while he is the only solid black shape",
+   "hat": 1,
+   "split": 0,
+   "beats": [
+    "A blank white page; a floor line draws itself and he appears",
+    "Friends drawn as loose line figures fill the room, talking; their speech bubbles hold only scribble",
+    "They wave and smile at him; he lifts a hand too late, after they have turned away",
+    "They dance busily while he stands still behind a pane of glass; through his eyes their faces are blank ovals",
+    "One by one the furniture and the people are erased from the page, lines un-drawing themselves",
+    "He is the only mark left on a huge white page; night falls in grey hatching and he lies awake, eyes open"
+   ]
+  },
+  "7JKGyMt8qkTaUHXFpxgjY2": {
+   "title": "Après Minuit (feat. Tiakola)",
+   "style": "Shadow-puppet theatre, jointed black paper puppets on visible thin rods against a warm backlit cloth screen in parchment and amber fading to mauve at the edges, a swinging lamp making every shadow sway, visible cloth weave, wooden frame",
+   "hat": 1,
+   "split": 0,
+   "beats": [
+    "A lamp is lit behind the cloth screen and his jointed puppet is raised on its rods",
+    "He lies down and gets up again and again while a clock puppet's hands crawl past midnight",
+    "He paces with a glass of water, then sits on the tailgate of his SUV under a paper moon",
+    "The lamp swings wider; a chair's shadow stretches up the wall and his own shadow lags a beat behind him",
+    "His shadow moves on its own; other shadows peel off the wall and lean in around him",
+    "His shadow stands up from the floor and opens two small white eyes; grey dawn creeps in and it is still there"
+   ]
+  },
+  "0aQItPuTq6G2dkTEY0KuSQ": {
+   "title": "BDMN",
+   "style": "Rough expressionist linocut print, two inks only, black and deep midnight blue on pale grey paper, bold carved shapes with rows of white gouge marks, jagged edges, uneven ink, tilted angular buildings, animated on low frame rate",
+   "hat": [
+    1,
+    1,
+    1,
+    0,
+    0,
+    0
+   ],
+   "split": 0.6,
+   "beats": [
+    "A leaning linocut street at night under a crescent moon; he stands awake",
+    "A tall silhouette with white eyes appears at the end of the street, then one in every doorway and window",
+    "His outline splits into two that move out of step, and his straw hat tumbles off and lies in the street",
+    "He runs through gouged, tilting streets while the white-eyed shapes keep pace on the rooftops and in shop windows",
+    "Cornered in a dead end, the shapes close in a ring around him, a step nearer on every beat, the frame filling with eyes",
+    "He kneels bare-headed inside the ring; they do not strike, they stay"
+   ]
+  },
+  "2RqZ8JUBXP4C0nzttGnTL1": {
+   "title": "Avec classe (feat. Aya Nakamura & Trinix)",
+   "style": "Art-deco travel poster come to life, gold leaf and black lacquer, sunburst rays, geometric skyscrapers, champagne and cream highlights, glamorous and slightly hollow, 3D animation",
+   "hat": 0,
+   "split": 0.9,
+   "beats": [
+    "A gold art-deco skyline at night; he climbs onto a rooftop",
+    "A gold crown settles on his bare head; he stands tall, sure he has been chosen",
+    "He dances along the rooftops, a second outline trailing him like a reflection",
+    "Tall silhouettes with white eyes line the edges of the roofs and applaud in rhythm",
+    "Spotlights and gold fireworks; he spins at the top of the tallest tower",
+    "The gold flakes off the crown and the buildings, and underneath everything is black and hollow"
+   ]
+  },
+  "1a4F4Gb0jQ4QsAYv4nMBoD": {
+   "title": "For Days",
+   "style": "Degraded VHS footage tinted deep red and black, tracking lines, smeared colour, tape warble, rolling picture, chromatic bleeding, no text",
+   "hat": 0,
+   "split": 0.9,
+   "beats": [
+    "He walks the same street again and again as the tape skips and the tracking smears",
+    "The sun and moon race across the sky; he does not sleep",
+    "His second outline lags further and further behind him",
+    "Streetlights and days flicker past in a tunnel of light and dark",
+    "The tape speeds up and rewinds; he stumbles as the image tears and rolls",
+    "He falls to the ground; the tape slows and the picture freezes on him lying still"
+   ]
+  },
+  "1MZu21tsJWN8t6ZqUhhlZQ": {
+   "title": "Baby Girl",
+   "style": "Stained-glass window animation, jewel-toned glass in violet, orange and golden yellow held in thick black lead lines, lit from behind, light shafts",
+   "hat": 0,
+   "split": 0.8,
+   "beats": [
+    "He lies on the ground among shards of coloured glass",
+    "A faceless figure made of warm amber glass kneels beside him",
+    "The shards around him pull and tilt away; the figure holds on to his hand",
+    "Light comes through the window behind them, colour spreading pane by pane",
+    "The figure helps him sit up; his two outlines draw a little closer",
+    "They sit together as the whole window glows"
+   ]
+  },
+  "4mSKIAy36p55TcFYVYCQ8C": {
+   "title": "CITY GIRL",
+   "style": "16-bit pixel art side-scrolling game, chunky pixels, limited palette, parallax layers of a night city, glowing yellow streetlights",
+   "hat": 0,
+   "split": 0.8,
+   "beats": [
+    "Pixel-art city at night; he walks to his SUV",
+    "First-person view through the windscreen, yellow streetlights streaking past",
+    "Side-scrolling shot of the SUV driving through neon pixel streets",
+    "A small pill bottle is left behind on the kerb as the SUV pulls away",
+    "The city thins to highway and then a desert road, pixel stars appearing",
+    "The SUV drives into the dark open road as the city's glow shrinks behind it"
+   ]
+  },
+  "29e2gdZN35wxeGgDtkXjIa": {
+   "title": "Feeling",
+   "style": "Isometric miniature diorama, flat low-poly shapes, muted grey-green palette, tilt-shift look, animated on slow choppy frames",
+   "hat": 0,
+   "split": 0.8,
+   "beats": [
+    "Isometric diorama of the SUV parked in the wild, tailgate up, a small camp beside it",
+    "Night; he lies awake in the back of the SUV, eyes open, the stars turning",
+    "He sits by a small fire, his second outline flickering beside him",
+    "He laughs a beat too late, then puts his head in his hands",
+    "Tall white-eyed silhouettes sit at the edge of the firelight, waiting",
+    "Grey dawn; he has not slept, and he puts the kettle on anyway"
+   ]
+  },
+  "4Gasn91fsCefnN8zM5GjA8": {
+   "title": "Finesse",
+   "style": "Architectural blueprint, crisp white lines on deep blueprint blue with measurement marks, soft watercolour washes bleeding into it",
+   "hat": 0,
+   "split": 0.6,
+   "beats": [
+    "A blueprint drawing of his camp, a coffee cup on the SUV tailgate",
+    "He makes coffee, walks and stretches, each action drawn as blueprint lines",
+    "Watercolour seeps into the blueprint wherever he finishes something",
+    "His two outlines drift toward one, slip apart, and drift back again",
+    "He walks up a hill and the watercolour spreads across the whole sheet",
+    "He sits steady on the tailgate as the sun sets in watercolour"
+   ]
+  },
+  "4aMaHtkKdAkg6W0gpBNc94": {
+   "title": "Bonita",
+   "style": "Instant photographs on a wooden table, each photo a live moving scene with a white border, warm faded colour, light leaks, macro lens",
+   "hat": 0,
+   "split": 0.5,
+   "beats": [
+    "Instant photographs scattered on a wooden table, each a quiet moment from his road",
+    "First-person view through a camera viewfinder at evening light on a ridge",
+    "The shutter fires and a new photograph develops, a little more colour each time",
+    "A wildflower by the road, a hawk, a stranger dancing in the distance, each developing into a photograph",
+    "He smiles for the first time, photographing the sunset",
+    "The table fills with photographs as colour spreads across them all"
+   ]
+  },
+  "07Zu8R2QhoM5OmxHvVGvXe": {
+   "title": "DJ Longchamp (Morena)",
+   "style": "Chalk drawing on a dark green-black blackboard, smudged white and pastel chalk lines, chalk dust, hand-drawn stop-motion",
+   "hat": 0,
+   "split": 0.5,
+   "beats": [
+    "Chalk drawing of his camp at night, the SUV and a small fire",
+    "The white-eyed shapes return, drawn in chalk, smaller than before",
+    "He reaches for his sword, then stops",
+    "He turns and looks straight at them, and they stop moving",
+    "He sits down facing them as chalk dust drifts",
+    "Some of them are smudged away by an unseen hand; the rest just sit"
+   ]
+  },
+  "5F9F0SxcAM9bCVyi00tL0W": {
+   "title": "D O D O - Adekunle Gold Version",
+   "style": "Deep space in gold and black, a vast star field and Milky Way, golden light, cinematic and reverent, 3D",
+   "hat": 0,
+   "split": 0.4,
+   "beats": [
+    "Night sky over the desert; he kneels beside the SUV",
+    "He looks up and the Milky Way slowly turns toward him",
+    "Stars gather into a soft golden light, and for a moment a cross of light stands among them",
+    "The light pours down and fills the space around him",
+    "He stands, and the light stays at his back like a sunrise",
+    "He is small beneath a vast golden universe, at peace"
+   ]
+  },
+  "0aBFcdkp9E5aqTezM8fBIM": {
+   "title": "Tempo",
+   "style": "Halftone comic book panels, bold ink outlines, Ben-Day dots, speed lines and impact bursts with no lettering, red, black and cream",
+   "hat": 0,
+   "split": 0.4,
+   "beats": [
+    "He stands to face the white-eyed shapes, a glow of light at his back",
+    "Speed lines; he moves on the beat, more dance than fight, his sword left in its sheath",
+    "Panel by panel the shapes burst into ink dots where he passes",
+    "Close-up of his eyes, determined",
+    "The last tall shape stands before him; he dances around it until it crumbles",
+    "He stands alone in the final panel, breathing"
+   ]
+  },
+  "1hhMGtjgS1qrkOiCfmlTfY": {
+   "title": "Bai - Remix",
+   "style": "Loose teal and turquoise watercolour, wet-on-wet blooms, white paper showing through, flowing sea, 3D camera moves",
+   "hat": 0,
+   "split": 0.3,
+   "beats": [
+    "A teal watercolour sea at dusk; he walks into the water up to his waist",
+    "Waves wash over him and black ink lifts off his shoulders, dissolving in the water",
+    "Each wave takes more of the dark away as the watercolour blooms",
+    "Underwater, shafts of teal light; he drifts",
+    "He surfaces and floats face up",
+    "He walks back to the shore with only a faint thread of dark ink trailing him"
+   ]
+  },
+  "6YRH4pYA5qPM3NVXRZ3A5s": {
+   "title": "Ships",
+   "style": "Felt stop-motion animation, hand-made wool felt puppets and sets, visible fibres, moved a few frames at a time, soft night blues and violets",
+   "hat": 0,
+   "split": 0.25,
+   "beats": [
+    "A small felt boat on still felt water under a big moon",
+    "He lies in the boat with his hands behind his head",
+    "His eyes close as the moon moves slowly and felt stars twinkle",
+    "Felt fish swim under the boat",
+    "He sleeps peacefully",
+    "Morning light on the felt water; he is still asleep"
+   ]
+  },
+  "4Tpzy9eRjNFlcAowK5EgsM": {
+   "title": "Oyoyo",
+   "style": "Bright cel animation, clean ink outlines and flat colour, saturated blue sky, sunny and joyful, classic hand-drawn character animation",
+   "hat": 0,
+   "split": 0.2,
+   "beats": [
+    "He drives the SUV into a small sunny town",
+    "People come out to meet him; they talk and he can answer",
+    "He laughs with them as someone hands him food",
+    "He dances with friends in the street",
+    "Kids chase the SUV and he photographs them",
+    "Wide shot of the whole town dancing under the blue sky"
+   ]
+  },
+  "5HpnPSzYPocliLVOQiZrhN": {
+   "title": "Forever My Own",
+   "style": "A single unbroken white line drawing him on black, one continuous stroke, projected on grainy Super 8 film with flicker, gate weave and warm light leaks",
+   "hat": [
+    0,
+    0,
+    0,
+    0,
+    1,
+    1
+   ],
+   "split": 0.15,
+   "beats": [
+    "A single continuous line draws him standing before a mirror",
+    "In the mirror one outline looks back, with a faint second line trailing",
+    "He touches the mirror and the line flows from his hand into the reflection",
+    "He picks up his straw hat from the floor",
+    "He puts the hat on and the line draws it in one stroke",
+    "He walks out of the door into the light, hat on"
+   ]
+  },
+  "1wQs3lusJnp5iTKd2MeKkR": {
+   "title": "Baby",
+   "style": "Clean 35mm film grain, a violet and rose dawn, wide cinematic landscape, soft natural light, gentle and hopeful",
+   "hat": 1,
+   "split": 0.12,
+   "beats": [
+    "Violet dawn over a wide desert; he wakes in the back of the SUV, tailgate open",
+    "He prays quietly beside the SUV, eyes closed",
+    "He hangs his camera around his neck and photographs the sunrise",
+    "He dances beside the SUV, hat on, a faint second outline still with him",
+    "Bands of coloured light from every earlier world pass across him",
+    "He drives on into the morning, small on a huge open road"
+   ]
+  }
+ }
+}

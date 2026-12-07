@@ -633,3 +633,4 @@ body[data-fx="felt"] #fx::before { display: block; background: var(--noise); bac
 #add input:focus-visible, #add textarea:focus-visible { outline: 2px solid var(--gold); outline-offset: 1px; }
 #add .go { justify-self: start; margin: 0; }
 #add .hint { margin: 0; max-width: none; }
+#menu .hint a { color: inherit; text-underline-offset: 0.2em; }

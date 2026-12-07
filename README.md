@@ -48,6 +48,29 @@ first; his demons are his own shape with white eyes. `soul`, `hat`, `demon`,
 `soul3d` and `demon3d` in `js/kit.js` draw them. The story, act by act, is in
 `data/treatments.json` and `data/lists/jaga-jaga.json`.
 
+## Video films
+
+Any song's film can be cut from video clips instead (ComfyUI, MiniMax or any
+other model), and the site edits them to the song:
+
+1. **Shot list:** `prompts.html?list=<slug>` (linked from the Playlists menu)
+   has a reference-image prompt per song and a prompt per shot, sized to the
+   song's tempo and length, grouped into story beats for multi-shot runs.
+   Jaga Jaga's beats are hand-written in `data/shots/jaga-jaga.json`; other
+   playlists get prompts built from `data/treatments.json`.
+2. **Upload:** put the clips in `incoming/<slug>/` (GitHub's upload page works),
+   named `06-03.mp4` for song 6, shot 3, or `06.mp4` for one video covering
+   the whole song. The numbers only set the order.
+3. **Import:** the "Import clips" workflow (or `python3 scripts/clips.py`
+   locally, with ffmpeg) strips the sound, makes each clip small for the web,
+   stores it as `media/<spotify id>/<shot>.mp4` and lists it in
+   `data/clips.json`.
+4. **Play:** `js/clipfilm.js` lays the clips end to end over the whole song,
+   moves each cut onto the nearest bar line, and plays each clip at 0.75x to
+   1.25x to fill its slot, looping if there is too little footage. The film
+   keeps the coded film's captions and look, and shows the coded film until
+   the first clip has loaded. To take a clip away, delete it from `media/`.
+
 ## How it stays current
 
 `data/playlist.json` is the track list. The "Sync playlist" GitHub Action
