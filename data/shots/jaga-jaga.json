@@ -88,7 +88,14 @@
     0,
     0
    ],
-   "split": 0.6,
+   "split": [
+    0,
+    0,
+    0.6,
+    0.9,
+    0.9,
+    0.9
+   ],
    "beats": [
     "A leaning linocut street at night under a crescent moon; he stands awake",
     "A tall silhouette with white eyes appears at the end of the street, then one in every doorway and window",
