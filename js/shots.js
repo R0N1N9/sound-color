@@ -33,8 +33,9 @@ const folder = slug || 'ronin';
 document.title = `${list.name} shot list · Sound+Color`;
 $('#title').textContent = `${list.name}: shot list`;
 $('#lede').textContent = `Prompts for every song, for ComfyUI or any video model. Each song is split into its story beats and then into shots sized to the music. ${shots ? '' : 'This playlist has no hand-written beats yet, so its prompts come from each song\'s scene idea.'}`;
-$('#back').href = slug ? `./?list=${slug}` : './';
+$('#back').href = `./?list=${slug || 'ronin'}`;
 $('#upload').href = `https://github.com/${REPO}/upload/${BRANCH}/incoming/${folder}`;
+$('#release').href = `https://github.com/${REPO}/releases/new?tag=${folder}&title=${folder}`;
 $('#neg').textContent = plan.negative;
 
 const pad = (n) => String(n).padStart(2, '0');

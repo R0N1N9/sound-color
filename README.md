@@ -58,9 +58,14 @@ other model), and the site edits them to the song:
    song's tempo and length, grouped into story beats for multi-shot runs.
    Jaga Jaga's beats are hand-written in `data/shots/jaga-jaga.json`; other
    playlists get prompts built from `data/treatments.json`.
-2. **Upload:** put the clips in `incoming/<slug>/` (GitHub's upload page works),
-   named `06-03.mp4` for song 6, shot 3, or `06.mp4` for one video covering
-   the whole song. The numbers only set the order.
+2. **Upload:** put the clips in `incoming/<slug>/` (GitHub's upload page works,
+   up to 25 MB a file), named `06-03.mp4` for song 6, shot 3, or `06.mp4` for
+   one video covering the whole song. The numbers only set the order.
+   **Big files** (a whole ComfyUI film, up to 2 GB each): on GitHub, Releases >
+   Draft a new release, type a new tag named after the playlist (`jaga-jaga`),
+   drag the videos in and Publish. ComfyUI's own name works as it is
+   (`03-FILM_00001_.mp4` is song 3, the whole song). The import fetches them,
+   then deletes the release and its tag so the tag can be used again.
 3. **Import:** the "Import clips" workflow (or `python3 scripts/clips.py`
    locally, with ffmpeg) strips the sound, makes each clip small for the web,
    stores it as `media/<spotify id>/<shot>.mp4` and lists it in
@@ -111,8 +116,8 @@ the song's mp3 in the input folder as `soundcolor_<slug>_<nn>.mp3`:
    A scene picture you already have can be pinned into segment 1 (an Add
    Guide node, off by default): switch on **A SCENE picture of your own** and
    its pin; `"land": "end"` in the song's plan makes the opening arrive on it.
-3. **Upload** THE FILM (`<nn>-FILM_00001_.mp4`) to `incoming/<slug>/`; it plays as
-   the song's one clip, in sync.
+3. **Upload** THE FILM (`<nn>-FILM_00001_.mp4`) as it is, in a release tagged
+   `<slug>` (see Video films, step 2); it plays as the song's one clip, in sync.
 
 The parts come from `scripts/comfy/h3_film_seed.json`, built in ComfyUI from
 the official MiniMax H3 reference-to-video template (MIT); every node carries
@@ -135,7 +140,8 @@ tracks of a playlist.
 ## Side playlists
 
 Rōnin is the main road. Smaller playlists get the same treatment at
-`?list=<slug>`:
+`?list=<slug>`. The page opens on `HOME` in `js/main.js` (now Jaga Jaga);
+`?list=ronin` opens Rōnin, and the opening screen links to the other one:
 
 ```bash
 node scripts/sync-playlist.mjs <spotify link> --as <slug>
@@ -151,7 +157,7 @@ form to add another (link, short name, and its story). A static site cannot
 read Spotify or write to itself, so the form opens a filled-in GitHub issue;
 submitting it runs the "Add playlist" workflow, which imports the playlist,
 saves the story as `story.draft` in its file and closes the issue. Only issues
-opened by the repository owner are acted on. The opening screen stays Rōnin's.
+opened by the repository owner are acted on.
 
 A playlist's own words go under `"story"` in its file, written by hand and kept
 across syncs: `{ "subtitle", "lede", "kanji", "outro", "outroLede" }`.
