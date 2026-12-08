@@ -211,6 +211,7 @@ def build(slug, number):
         start, dur = f0 / FPS, frames / FPS
         L = gen_length(frames)
         text = texts[min(len(texts) - 1, k * len(texts) // len(segs))]
+        text = text.replace('{demons}', plan.get('demons', 'dark shapes'))
         ox, oy = 600 + (k % cols) * col_w, -900 + (k // cols) * row_h
         s = {}
         for r, n in proto_seg.items():
