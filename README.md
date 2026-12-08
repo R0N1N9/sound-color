@@ -105,6 +105,9 @@ the song's mp3 in the input folder as `soundcolor_<slug>_<nn>.mp3`:
    plan) / MUSIC / the song / its artists. It is built from core nodes under
    the last segment: the card is drawn once, white on black, and used as a
    mask, so the lettering has no outline.
+   The red 浪人 between the two lines is a picture, `comfy/<film_by_mark>`
+   (Shippori Mincho, SIL OFL), because the text node's font has no Japanese;
+   it goes in ComfyUI's input folder once and serves every song.
    A scene picture you already have can be pinned into segment 1 (an Add
    Guide node, off by default): switch on **A SCENE picture of your own** and
    its pin; `"land": "end"` in the song's plan makes the opening arrive on it.

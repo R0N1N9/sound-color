@@ -249,7 +249,7 @@ def end_card(g, plan, film, track, decode, video, frames, made, ox, oy):
     rword = add(composite(0, 0), 'End card: the red part of the name')
     g.wire(word, 0, rword, 'destination'); g.wire(cut, 0, rword, 'source')
     last = wword
-    for text, n, size, color, ttl in ((film.get('credit_by', 'A FILM BY'), 14, 2.1, '#9a9a9a', 'END CARD: a film by'),
+    for text, n, size, color, ttl in ((film.get('credit_by', 'A FILM BY'), 12 if plan.get('film_by_mark') else 14, 2.1, '#9a9a9a', 'END CARD: a film by'),
                                       ('MUSIC', 24, 2.1, '#9a9a9a', 'END CARD: music'),
                                       (title, 15, 3.6, '#ffffff', 'END CARD: the song'),
                                       (artist, 21, 2.8, '#d0d0d0', 'END CARD: the artists')):
@@ -257,7 +257,15 @@ def end_card(g, plan, film, track, decode, video, frames, made, ox, oy):
         g.wire(last, 0, o, 'images')
         last = o
     mw = add(to_mask(), 'End card: white lettering'); g.wire(last, 0, mw, 'image')
-    mr = add(to_mask(), 'End card: red lettering'); g.wire(rword, 0, mr, 'image')
+    reds = rword
+    if plan.get('film_by_mark'):   # the mark (浪人) is a picture: the text node's font has no Japanese
+        mark = add(copy.deepcopy(OWN_PICTURE), f"END CARD: the mark, {plan['film_by_mark']} (in ComfyUI's input folder)")
+        mark['mode'] = 0
+        widget(mark, 'image', plan['film_by_mark'])
+        reds = add(blend(1.0), 'End card: the mark joins the red lettering')
+        widget(reds, 'blend_mode', 'screen')
+        g.wire(rword, 0, reds, 'image1'); g.wire(mark, 0, reds, 'image2')
+    mr = add(to_mask(), 'End card: red lettering'); g.wire(reds, 0, mr, 'image')
     cwhite = add(empty_image(64, 64, 0xffffff), 'End card: white')
     cred = add(empty_image(64, 64, 0xc1121f), 'END CARD: the red (the series red)')
     # the frames: untouched, then dimming in steps, then held dim under the card
@@ -344,6 +352,8 @@ def build(slug, number):
     g = Graph(seed)
     global PIC_FIRST
     PIC_FIRST = proto['pic_first']
+    global OWN_PICTURE
+    OWN_PICTURE = proto['own_picture']
     num = f'{number:02d}'
     out = {}
     # shared parts keep their wiring
@@ -523,7 +533,9 @@ def build(slug, number):
     note_text = (
         f"## {track['title']} — the whole song, in one Run\n\n"
         f"**Before the first Run** put `soundcolor_{slug}_{num}.mp3` (the whole song) in ComfyUI's **input** folder, "
-        f"or upload it in **THE SONG**.\n\n"
+        f"or upload it in **THE SONG**."
+        + (f" Also put `{plan['film_by_mark']}` there once (the red mark on the end card; the same file for every song)." if plan.get('film_by_mark') else '')
+        + "\n\n"
         f"**1. Check the style first.** Right-click **THE PICTURE** box and choose **Queue selected output nodes** "
         f"(or select it and press the run-selected button). Only the picture is made (a minute or two). "
         f"Don't like it? Edit **LOOK** or **PICTURE**, or change the number in **Picture seed**, and do it again.\n\n"
