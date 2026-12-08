@@ -1,7 +1,7 @@
 {
  "id": "2d777d07-8a33-53b6-b7e5-16803b8a5740",
  "revision": 0,
- "last_node_id": 371,
+ "last_node_id": 372,
  "last_link_id": 788,
  "config": {},
  "extra": {
@@ -20,7 +20,7 @@
    "type": "ResolutionSelector",
    "pos": [
     -1180,
-    -138
+    732
    ],
    "size": [
     270,
@@ -162,7 +162,7 @@
    "type": "MarkdownNote",
    "pos": [
     -2700,
-    1500
+    2052
    ],
    "size": [
     440,
@@ -191,7 +191,7 @@
    "type": "VAELoader",
    "pos": [
     -2700,
-    1240
+    1792
    ],
    "size": [
     640,
@@ -300,7 +300,7 @@
    "type": "VAELoader",
    "pos": [
     -2700,
-    1370
+    1922
    ],
    "size": [
     650,
@@ -381,7 +381,7 @@
    "type": "KSamplerSelect",
    "pos": [
     -1340,
-    910
+    1462
    ],
    "size": [
     370,
@@ -455,7 +455,7 @@
    "type": "BasicScheduler",
    "pos": [
     -1340,
-    1040
+    1592
    ],
    "size": [
     370,
@@ -557,7 +557,7 @@
    "type": "UNETLoader",
    "pos": [
     -2700,
-    910
+    1462
    ],
    "size": [
     640,
@@ -625,7 +625,7 @@
    "type": "CLIPLoader",
    "pos": [
     -2700,
-    1060
+    1612
    ],
    "size": [
     640,
@@ -729,7 +729,7 @@
    "type": "RandomNoise",
    "pos": [
     -1180,
-    92
+    962
    ],
    "size": [
     360,
@@ -847,7 +847,7 @@
      "links": []
     }
    ],
-   "title": "Your own picture (used only when \"Make the picture here\" is false)",
+   "title": "Your own CHARACTER picture (used only when \"Make the picture here\" is false)",
    "widgets_values": [
     "soundcolor_jaga-jaga_03_picture.png",
     "image"
@@ -901,10 +901,10 @@
    ],
    "title": "LOOK: art style, the man, the world (used by the picture and every segment)",
    "widgets_values": [
-    "Rotoscoped animation traced over live action: real-looking people, streets and cars turned into flat cel-shaded colour with bold hand-drawn outlines that wobble and boil from frame to frame, posterised shadows in two or three flat tones, a drained, washed-out palette of cold greys, pale concrete and faded blue, as if the colour has been turned down; the only saturated colour that ever appears is a dark blood red. Restless handheld documentary camera on the beat: snap zooms, fast push-ins, rack focus, whip pans, low angles, over-the-shoulder and first-person views, a cut on every phrase. Flashbacks break in as the same traced style in full warm saturated colour, golden light, smooth and confident; the present is always drained grey.\nTHE MAN: a lone wanderer in a slim black turtleneck, black boots, slim black pants, black gloves, and a dark earthy colored half cropped cloak draped over his left shoulder and a wide black conical hat, a katana at his hip, his black face always in a shadowy silhouette with black hair, with the sides of his head shaved.\nHIS SUV: a black retro-futuristic electric SUV, like a Hyundai Ioniq 5: crisp angular body with sharp diagonal creases, flat boxy 1980s-hatchback proportions, square pixel-grid LED headlights and taillights, a clamshell bonnet, large flat-faced aero wheels\nHIS WORLD: his black SUV parked at the edge of a grey city of concrete and glass, a sleeping bag folded in the back and a camera on the dashboard; the streets are crowded with people, all drained grey. A thin dark red thread is tied around his left gloved wrist."
+    "Rotoscoped animation traced over live action: real-looking people, streets and cars turned into flat cel-shaded colour with bold hand-drawn outlines that wobble and boil from frame to frame, posterised shadows in two or three flat tones, a drained, washed-out palette of cold greys, pale concrete and faded blue, as if the colour has been turned down; the only saturated colour that ever appears is a dark blood red. Restless handheld documentary camera on the beat: snap zooms, fast push-ins, rack focus, whip pans, low angles, over-the-shoulder and first-person views, a cut on every phrase. Flashbacks break in as the same traced style in full warm saturated colour, golden light, smooth and confident; the present is always drained grey. A thin dark red thread is tied around his left gloved wrist.\nTHE MAN: a lone wanderer in a slim black turtleneck, black boots, slim black pants, black gloves, and a dark earthy colored half cropped cloak draped over his left shoulder and a wide black conical hat, a katana at his hip, his black face always in a shadowy silhouette with black hair, with the sides of his head shaved."
    ],
    "widgets_values_named": {
-    "value": "Rotoscoped animation traced over live action: real-looking people, streets and cars turned into flat cel-shaded colour with bold hand-drawn outlines that wobble and boil from frame to frame, posterised shadows in two or three flat tones, a drained, washed-out palette of cold greys, pale concrete and faded blue, as if the colour has been turned down; the only saturated colour that ever appears is a dark blood red. Restless handheld documentary camera on the beat: snap zooms, fast push-ins, rack focus, whip pans, low angles, over-the-shoulder and first-person views, a cut on every phrase. Flashbacks break in as the same traced style in full warm saturated colour, golden light, smooth and confident; the present is always drained grey.\nTHE MAN: a lone wanderer in a slim black turtleneck, black boots, slim black pants, black gloves, and a dark earthy colored half cropped cloak draped over his left shoulder and a wide black conical hat, a katana at his hip, his black face always in a shadowy silhouette with black hair, with the sides of his head shaved.\nHIS SUV: a black retro-futuristic electric SUV, like a Hyundai Ioniq 5: crisp angular body with sharp diagonal creases, flat boxy 1980s-hatchback proportions, square pixel-grid LED headlights and taillights, a clamshell bonnet, large flat-faced aero wheels\nHIS WORLD: his black SUV parked at the edge of a grey city of concrete and glass, a sleeping bag folded in the back and a camera on the dashboard; the streets are crowded with people, all drained grey. A thin dark red thread is tied around his left gloved wrist."
+    "value": "Rotoscoped animation traced over live action: real-looking people, streets and cars turned into flat cel-shaded colour with bold hand-drawn outlines that wobble and boil from frame to frame, posterised shadows in two or three flat tones, a drained, washed-out palette of cold greys, pale concrete and faded blue, as if the colour has been turned down; the only saturated colour that ever appears is a dark blood red. Restless handheld documentary camera on the beat: snap zooms, fast push-ins, rack focus, whip pans, low angles, over-the-shoulder and first-person views, a cut on every phrase. Flashbacks break in as the same traced style in full warm saturated colour, golden light, smooth and confident; the present is always drained grey. A thin dark red thread is tied around his left gloved wrist.\nTHE MAN: a lone wanderer in a slim black turtleneck, black boots, slim black pants, black gloves, and a dark earthy colored half cropped cloak draped over his left shoulder and a wide black conical hat, a katana at his hip, his black face always in a shadowy silhouette with black hair, with the sides of his head shaved."
    },
    "color": "#322",
    "bgcolor": "#533"
@@ -914,7 +914,7 @@
    "type": "ComfySwitchNode",
    "pos": [
     -2020,
-    1060
+    1612
    ],
    "size": [
     270,
@@ -1003,7 +1003,7 @@
    "type": "ComfySwitchNode",
    "pos": [
     -2020,
-    1230
+    1782
    ],
    "size": [
     270,
@@ -1066,7 +1066,7 @@
    "type": "PrimitiveInt",
    "pos": [
     -2020,
-    1400
+    1952
    ],
    "size": [
     270,
@@ -1117,7 +1117,7 @@
    "type": "PrimitiveInt",
    "pos": [
     -2020,
-    1550
+    2102
    ],
    "size": [
     270,
@@ -1168,7 +1168,7 @@
    "type": "LoraLoaderModelOnly",
    "pos": [
     -2020,
-    910
+    1462
    ],
    "size": [
     640,
@@ -1240,7 +1240,7 @@
    "type": "PrimitiveBoolean",
    "pos": [
     -1180,
-    242
+    1112
    ],
    "size": [
     270,
@@ -1412,10 +1412,10 @@
    ],
    "title": "KEEP: ties every segment to the picture and the music",
    "widgets_values": [
-    "Keep the man, his clothes, the colours and the art style exactly as in <Picture 1>. <Audio 1> is the music: everything moves and every cut lands on its beat. No text, no lettering, no subtitles, no speech."
+    "<Picture 1> is only a character sheet: copy the man's design and the drawing style from it, never its blank background or his pose. His cloak is short and hangs over his left shoulder only, never a full cape. The place, the action and the camera are only what the text below says, and the place changes from shot to shot. Nothing holds still: he is always moving through the shot, the camera is always moving, and something around him is always in motion. <Audio 1> is the music: everything moves and every cut lands on its beat. No text, no lettering, no subtitles, no speech."
    ],
    "widgets_values_named": {
-    "value": "Keep the man, his clothes, the colours and the art style exactly as in <Picture 1>. <Audio 1> is the music: everything moves and every cut lands on its beat. No text, no lettering, no subtitles, no speech."
+    "value": "<Picture 1> is only a character sheet: copy the man's design and the drawing style from it, never its blank background or his pose. His cloak is short and hangs over his left shoulder only, never a full cape. The place, the action and the camera are only what the text below says, and the place changes from shot to shot. Nothing holds still: he is always moving through the shot, the camera is always moving, and something around him is always in motion. <Audio 1> is the music: everything moves and every cut lands on its beat. No text, no lettering, no subtitles, no speech."
    }
   },
   {
@@ -1423,7 +1423,7 @@
    "type": "StringConcatenate",
    "pos": [
     -1340,
-    1230
+    1782
    ],
    "size": [
     400,
@@ -1553,10 +1553,10 @@
    ],
    "title": "PICTURE: what the reference picture shows",
    "widgets_values": [
-    "Wide still frame: the man stands beside his black SUV on a grey city pavement at dawn, full body, facing the camera, a crowd of grey people blurred in motion passing behind him, tall glass buildings, the thin dark red thread around his left gloved wrist the only colour. Calm and centred, everything clearly visible. No text."
+    "Character sheet: the man alone, full body, in a relaxed three-quarter view, on a plain empty pale grey background with nothing else in the frame, a thin dark red thread tied around his left gloved wrist the only colour. Clean and clear, his whole outfit visible. No text."
    ],
    "widgets_values_named": {
-    "value": "Wide still frame: the man stands beside his black SUV on a grey city pavement at dawn, full body, facing the camera, a crowd of grey people blurred in motion passing behind him, tall glass buildings, the thin dark red thread around his left gloved wrist the only colour. Calm and centred, everything clearly visible. No text."
+    "value": "Character sheet: the man alone, full body, in a relaxed three-quarter view, on a plain empty pale grey background with nothing else in the frame, a thin dark red thread tied around his left gloved wrist the only colour. Clean and clear, his whole outfit visible. No text."
    }
   },
   {
@@ -1564,7 +1564,7 @@
    "type": "StringConcatenate",
    "pos": [
     -1340,
-    1490
+    2042
    ],
    "size": [
     400,
@@ -1633,7 +1633,7 @@
    "type": "MiniMaxH3ReferenceToVideo",
    "pos": [
     -660,
-    910
+    1462
    ],
    "size": [
     400,
@@ -1806,7 +1806,7 @@
    "type": "RandomNoise",
    "pos": [
     -1180,
-    -280
+    590
    ],
    "size": [
     270,
@@ -1855,7 +1855,7 @@
    "type": "BasicGuider",
    "pos": [
     20,
-    910
+    1462
    ],
    "size": [
     159.568359375,
@@ -1898,7 +1898,7 @@
    "type": "SamplerCustomAdvanced",
    "pos": [
     20,
-    1016
+    1568
    ],
    "size": [
     212.3638671875,
@@ -1965,7 +1965,7 @@
    "type": "VAEDecode",
    "pos": [
     20,
-    1182
+    1734
    ],
    "size": [
     140,
@@ -2008,7 +2008,7 @@
    "type": "ImageFromBatch",
    "pos": [
     20,
-    1288
+    1840
    ],
    "size": [
     270,
@@ -2112,10 +2112,10 @@
    ],
    "title": "THE PICTURE (check it before the long run)",
    "widgets_values": [
-    "sound-color/jaga-jaga/03-picture"
+    "sound-color/jaga-jaga/03-parts/03-picture"
    ],
    "widgets_values_named": {
-    "filename_prefix": "sound-color/jaga-jaga/03-picture"
+    "filename_prefix": "sound-color/jaga-jaga/03-parts/03-picture"
    }
   },
   {
@@ -2170,7 +2170,7 @@
    "type": "ComfySwitchNode",
    "pos": [
     -1340,
-    1750
+    2302
    ],
    "size": [
     270,
@@ -2214,7 +2214,6 @@
      "name": "output",
      "type": "IMAGE",
      "links": [
-      34,
       44,
       70,
       99,
@@ -2254,10 +2253,67 @@
   },
   {
    "id": 32,
+   "type": "LoadImage",
+   "pos": [
+    -1180,
+    -280
+   ],
+   "size": [
+    420,
+    420
+   ],
+   "flags": {},
+   "order": 0,
+   "mode": 4,
+   "properties": {
+    "Node name for S&R": "LoadImage",
+    "cnr_id": "comfy-core",
+    "ver": "0.33.0",
+    "sc": "scene_picture"
+   },
+   "inputs": [
+    {
+     "localized_name": "image",
+     "name": "image",
+     "type": "COMBO",
+     "widget": {
+      "name": "image"
+     },
+     "link": null
+    }
+   ],
+   "outputs": [
+    {
+     "localized_name": "IMAGE",
+     "name": "IMAGE",
+     "type": "IMAGE",
+     "links": [
+      34
+     ]
+    },
+    {
+     "localized_name": "MASK",
+     "name": "MASK",
+     "type": "MASK",
+     "links": []
+    }
+   ],
+   "title": "A SCENE picture of your own to pin into segment 1 (optional; Ctrl+B to switch on)",
+   "widgets_values": [
+    "soundcolor_jaga-jaga_03_scene.png",
+    "image"
+   ],
+   "widgets_values_named": {
+    "image": "soundcolor_jaga-jaga_03_scene.png",
+    "upload": "image"
+   }
+  },
+  {
+   "id": 33,
    "type": "PrimitiveBoolean",
    "pos": [
-    -1940,
-    300
+    -1180,
+    200
    ],
    "size": [
     420,
@@ -2291,7 +2347,7 @@
      ]
     }
    ],
-   "title": "Put the picture into the film (true = segment 1 lands on it)",
+   "title": "Pin the scene picture into segment 1 (needs the scene picture switched on)",
    "widgets_values": [
     false
    ],
@@ -2300,11 +2356,11 @@
    }
   },
   {
-   "id": 33,
+   "id": 34,
    "type": "MiniMaxH3AddGuide",
    "pos": [
-    -1940,
-    440
+    -1180,
+    340
    ],
    "size": [
     420,
@@ -2385,14 +2441,14 @@
    "widgets_values_named": {
     "frame_idx": 0
    },
-   "title": "Frame of segment 1 that IS the picture (0 = very first frame, 0 = its last)"
+   "title": "Frame of segment 1 that IS the scene picture (0 = very first frame, 168 = its last)"
   },
   {
-   "id": 34,
+   "id": 35,
    "type": "ComfySwitchNode",
    "pos": [
     -1340,
-    1888
+    2440
    ],
    "size": [
     270,
@@ -2449,7 +2505,7 @@
    }
   },
   {
-   "id": 35,
+   "id": 36,
    "type": "PrimitiveStringMultiline",
    "pos": [
     600,
@@ -2488,15 +2544,15 @@
     }
    ],
    "widgets_values": [
-    "CUT 1: extreme close-up: a small white pill drops into a glass of water and fizzes. CUT 2: the camera pulls back through the glass to his shadowed face behind it, inside his SUV at dawn. CUT 3: pull back out through the windshield: the SUV parked at the edge of a grey city."
+    "HIS SUV: a matte black boxy electric SUV with a clean retro-futuristic angular body, built like a tactical overland rig he lives out of: a roof rack carrying flat solar panels and a low cargo case, a slim light bar, chunky all-terrain tyres, a ladder at the back; no badges or logos\nSETTING: inside his SUV at dawn, parked at the edge of a grey city. CUT 1: extreme close-up: a small white pill drops into a glass of water and fizzes. CUT 2: the camera pulls back through the glass to him lying inside the SUV in his sleeping bag, sitting up slowly. CUT 3: pull back out through the windshield: the SUV small against the grey skyline."
    ],
    "widgets_values_named": {
-    "value": "CUT 1: extreme close-up: a small white pill drops into a glass of water and fizzes. CUT 2: the camera pulls back through the glass to his shadowed face behind it, inside his SUV at dawn. CUT 3: pull back out through the windshield: the SUV parked at the edge of a grey city."
+    "value": "HIS SUV: a matte black boxy electric SUV with a clean retro-futuristic angular body, built like a tactical overland rig he lives out of: a roof rack carrying flat solar panels and a low cargo case, a slim light bar, chunky all-terrain tyres, a ladder at the back; no badges or logos\nSETTING: inside his SUV at dawn, parked at the edge of a grey city. CUT 1: extreme close-up: a small white pill drops into a glass of water and fizzes. CUT 2: the camera pulls back through the glass to him lying inside the SUV in his sleeping bag, sitting up slowly. CUT 3: pull back out through the windshield: the SUV small against the grey skyline."
    },
    "title": "Segment 01: what happens (0:00.0 to 0:07.0)"
   },
   {
-   "id": 36,
+   "id": 37,
    "type": "StringConcatenate",
    "pos": [
     600,
@@ -2565,7 +2621,7 @@
    "title": null
   },
   {
-   "id": 37,
+   "id": 38,
    "type": "TrimAudioDuration",
    "pos": [
     600,
@@ -2629,7 +2685,7 @@
    "title": null
   },
   {
-   "id": 38,
+   "id": 39,
    "type": "Video Slice",
    "pos": [
     2220,
@@ -2706,7 +2762,7 @@
    "title": null
   },
   {
-   "id": 39,
+   "id": 40,
    "type": "SaveVideo",
    "pos": [
     2220,
@@ -2778,21 +2834,21 @@
     }
    ],
    "widgets_values": [
-    "sound-color/jaga-jaga/03-01",
+    "sound-color/jaga-jaga/03-parts/03-01",
     "auto",
     "auto",
     "auto"
    ],
    "widgets_values_named": {
-    "filename_prefix": "sound-color/jaga-jaga/03-01",
+    "filename_prefix": "sound-color/jaga-jaga/03-parts/03-01",
     "format": "auto",
     "format.codec": "auto",
     "codec": "auto"
    },
-   "title": "Segment 01: saves as 03-01"
+   "title": "Segment 01: safety copy in 03-parts"
   },
   {
-   "id": 40,
+   "id": 41,
    "type": "BasicGuider",
    "pos": [
     1760,
@@ -2838,7 +2894,7 @@
    "title": null
   },
   {
-   "id": 41,
+   "id": 42,
    "type": "SamplerCustomAdvanced",
    "pos": [
     1760,
@@ -2908,7 +2964,7 @@
    "title": null
   },
   {
-   "id": 42,
+   "id": 43,
    "type": "MiniMaxH3ReferenceToVideo",
    "pos": [
     1300,
@@ -3097,7 +3153,7 @@
    "title": null
   },
   {
-   "id": 43,
+   "id": 44,
    "type": "VAEDecode",
    "pos": [
     1760,
@@ -3145,7 +3201,7 @@
    "title": null
   },
   {
-   "id": 44,
+   "id": 45,
    "type": "CreateVideo",
    "pos": [
     1760,
@@ -3255,7 +3311,7 @@
    "title": null
   },
   {
-   "id": 45,
+   "id": 46,
    "type": "PrimitiveStringMultiline",
    "pos": [
     3000,
@@ -3294,15 +3350,15 @@
     }
    ],
    "widgets_values": [
-    "CUT 1: first-person view from the driver's seat: the city ahead through the windshield, its colour slowly draining to grey. CUT 2: close-up: his gloved hand on the wheel, the thin dark red thread around his wrist the only colour left."
+    "HIS SUV: a matte black boxy electric SUV with a clean retro-futuristic angular body, built like a tactical overland rig he lives out of: a roof rack carrying flat solar panels and a low cargo case, a slim light bar, chunky all-terrain tyres, a ladder at the back; no badges or logos\nSETTING: driving into the city. CUT 1: first-person view from the driver's seat: the road rushing toward us, the city's colour draining to grey as he drives. CUT 2: close-up: his gloved hand on the wheel, the thin dark red thread around his wrist the only colour left. CUT 3: wide shot: the SUV sliding down a ramp into a car park."
    ],
    "widgets_values_named": {
-    "value": "CUT 1: first-person view from the driver's seat: the city ahead through the windshield, its colour slowly draining to grey. CUT 2: close-up: his gloved hand on the wheel, the thin dark red thread around his wrist the only colour left."
+    "value": "HIS SUV: a matte black boxy electric SUV with a clean retro-futuristic angular body, built like a tactical overland rig he lives out of: a roof rack carrying flat solar panels and a low cargo case, a slim light bar, chunky all-terrain tyres, a ladder at the back; no badges or logos\nSETTING: driving into the city. CUT 1: first-person view from the driver's seat: the road rushing toward us, the city's colour draining to grey as he drives. CUT 2: close-up: his gloved hand on the wheel, the thin dark red thread around his wrist the only colour left. CUT 3: wide shot: the SUV sliding down a ramp into a car park."
    },
    "title": "Segment 02: what happens (0:07.0 to 0:14.1)"
   },
   {
-   "id": 46,
+   "id": 47,
    "type": "StringConcatenate",
    "pos": [
     3000,
@@ -3372,7 +3428,7 @@
    "title": null
   },
   {
-   "id": 47,
+   "id": 48,
    "type": "TrimAudioDuration",
    "pos": [
     3000,
@@ -3436,7 +3492,7 @@
    "title": null
   },
   {
-   "id": 48,
+   "id": 49,
    "type": "Video Slice",
    "pos": [
     4620,
@@ -3512,7 +3568,7 @@
    "title": null
   },
   {
-   "id": 49,
+   "id": 50,
    "type": "ComfyNotNode",
    "pos": [
     3000,
@@ -3550,7 +3606,7 @@
    "title": null
   },
   {
-   "id": 50,
+   "id": 51,
    "type": "ComfySwitchNode",
    "pos": [
     3000,
@@ -3611,7 +3667,7 @@
    }
   },
   {
-   "id": 51,
+   "id": 52,
    "type": "ConcatenateVideo",
    "pos": [
     4620,
@@ -3691,7 +3747,7 @@
    "title": null
   },
   {
-   "id": 52,
+   "id": 53,
    "type": "SaveVideo",
    "pos": [
     4620,
@@ -3763,21 +3819,21 @@
     }
    ],
    "widgets_values": [
-    "sound-color/jaga-jaga/03-02",
+    "sound-color/jaga-jaga/03-parts/03-02",
     "auto",
     "auto",
     "auto"
    ],
    "widgets_values_named": {
-    "filename_prefix": "sound-color/jaga-jaga/03-02",
+    "filename_prefix": "sound-color/jaga-jaga/03-parts/03-02",
     "format": "auto",
     "format.codec": "auto",
     "codec": "auto"
    },
-   "title": "Segment 02: saves as 03-02"
+   "title": "Segment 02: safety copy in 03-parts"
   },
   {
-   "id": 53,
+   "id": 54,
    "type": "BasicGuider",
    "pos": [
     4160,
@@ -3823,7 +3879,7 @@
    "title": null
   },
   {
-   "id": 54,
+   "id": 55,
    "type": "SamplerCustomAdvanced",
    "pos": [
     4160,
@@ -3893,7 +3949,7 @@
    "title": null
   },
   {
-   "id": 55,
+   "id": 56,
    "type": "MiniMaxH3ReferenceToVideo",
    "pos": [
     3700,
@@ -4080,7 +4136,7 @@
    "title": null
   },
   {
-   "id": 56,
+   "id": 57,
    "type": "VAEDecode",
    "pos": [
     4160,
@@ -4128,7 +4184,7 @@
    "title": null
   },
   {
-   "id": 57,
+   "id": 58,
    "type": "CreateVideo",
    "pos": [
     4160,
@@ -4238,7 +4294,7 @@
    "title": null
   },
   {
-   "id": 58,
+   "id": 59,
    "type": "PrimitiveStringMultiline",
    "pos": [
     5400,
@@ -4277,15 +4333,15 @@
     }
    ],
    "widgets_values": [
-    "CUT 1: extreme close-up: he presses his gloved fingertips hard into his palm and feels nothing. CUT 2: medium shot: for one beat his body is drawn as an empty outline, hollow inside, then fills back in with flat black."
+    "SETTING: a concrete multi-storey car park. CUT 1: he walks away from the camera down a long row of pillars, his footsteps half a beat behind the music. CUT 2: extreme close-up: he presses his gloved fingertips hard into his palm as he walks and feels nothing. CUT 3: for one beat his walking body is only an empty outline, hollow inside."
    ],
    "widgets_values_named": {
-    "value": "CUT 1: extreme close-up: he presses his gloved fingertips hard into his palm and feels nothing. CUT 2: medium shot: for one beat his body is drawn as an empty outline, hollow inside, then fills back in with flat black."
+    "value": "SETTING: a concrete multi-storey car park. CUT 1: he walks away from the camera down a long row of pillars, his footsteps half a beat behind the music. CUT 2: extreme close-up: he presses his gloved fingertips hard into his palm as he walks and feels nothing. CUT 3: for one beat his walking body is only an empty outline, hollow inside."
    },
    "title": "Segment 03: what happens (0:14.1 to 0:21.2)"
   },
   {
-   "id": 59,
+   "id": 60,
    "type": "StringConcatenate",
    "pos": [
     5400,
@@ -4355,7 +4411,7 @@
    "title": null
   },
   {
-   "id": 60,
+   "id": 61,
    "type": "TrimAudioDuration",
    "pos": [
     5400,
@@ -4419,7 +4475,7 @@
    "title": null
   },
   {
-   "id": 61,
+   "id": 62,
    "type": "Video Slice",
    "pos": [
     7020,
@@ -4495,7 +4551,7 @@
    "title": null
   },
   {
-   "id": 62,
+   "id": 63,
    "type": "ComfyNotNode",
    "pos": [
     5400,
@@ -4533,7 +4589,7 @@
    "title": null
   },
   {
-   "id": 63,
+   "id": 64,
    "type": "ComfySwitchNode",
    "pos": [
     5400,
@@ -4594,7 +4650,7 @@
    }
   },
   {
-   "id": 64,
+   "id": 65,
    "type": "ConcatenateVideo",
    "pos": [
     7020,
@@ -4674,7 +4730,7 @@
    "title": null
   },
   {
-   "id": 65,
+   "id": 66,
    "type": "SaveVideo",
    "pos": [
     7020,
@@ -4746,21 +4802,21 @@
     }
    ],
    "widgets_values": [
-    "sound-color/jaga-jaga/03-03",
+    "sound-color/jaga-jaga/03-parts/03-03",
     "auto",
     "auto",
     "auto"
    ],
    "widgets_values_named": {
-    "filename_prefix": "sound-color/jaga-jaga/03-03",
+    "filename_prefix": "sound-color/jaga-jaga/03-parts/03-03",
     "format": "auto",
     "format.codec": "auto",
     "codec": "auto"
    },
-   "title": "Segment 03: saves as 03-03"
+   "title": "Segment 03: safety copy in 03-parts"
   },
   {
-   "id": 66,
+   "id": 67,
    "type": "BasicGuider",
    "pos": [
     6560,
@@ -4806,7 +4862,7 @@
    "title": null
   },
   {
-   "id": 67,
+   "id": 68,
    "type": "SamplerCustomAdvanced",
    "pos": [
     6560,
@@ -4876,7 +4932,7 @@
    "title": null
   },
   {
-   "id": 68,
+   "id": 69,
    "type": "MiniMaxH3ReferenceToVideo",
    "pos": [
     6100,
@@ -5063,7 +5119,7 @@
    "title": null
   },
   {
-   "id": 69,
+   "id": 70,
    "type": "VAEDecode",
    "pos": [
     6560,
@@ -5111,7 +5167,7 @@
    "title": null
   },
   {
-   "id": 70,
+   "id": 71,
    "type": "CreateVideo",
    "pos": [
     6560,
@@ -5221,7 +5277,7 @@
    "title": null
   },
   {
-   "id": 71,
+   "id": 72,
    "type": "PrimitiveStringMultiline",
    "pos": [
     7800,
@@ -5260,15 +5316,15 @@
     }
    ],
    "widgets_values": [
-    "CUT 1: high angle: he sits on the tailgate of his SUV tying his boots, every movement slow and heavy, half a beat behind the music. CUT 2: close-up: he stares at nothing, the outlines of his hat and shoulders barely holding together."
+    "SETTING: a crowded subway station. CUT 1: tracking shot: he rides a long escalator down while a river of grey people streams up past him. CUT 2: medium shot: he is carried along the platform by the crowd, shoulders bumping him. CUT 3: a train blasts through behind him, his cloak whipping."
    ],
    "widgets_values_named": {
-    "value": "CUT 1: high angle: he sits on the tailgate of his SUV tying his boots, every movement slow and heavy, half a beat behind the music. CUT 2: close-up: he stares at nothing, the outlines of his hat and shoulders barely holding together."
+    "value": "SETTING: a crowded subway station. CUT 1: tracking shot: he rides a long escalator down while a river of grey people streams up past him. CUT 2: medium shot: he is carried along the platform by the crowd, shoulders bumping him. CUT 3: a train blasts through behind him, his cloak whipping."
    },
    "title": "Segment 04: what happens (0:21.2 to 0:28.2)"
   },
   {
-   "id": 72,
+   "id": 73,
    "type": "StringConcatenate",
    "pos": [
     7800,
@@ -5338,7 +5394,7 @@
    "title": null
   },
   {
-   "id": 73,
+   "id": 74,
    "type": "TrimAudioDuration",
    "pos": [
     7800,
@@ -5402,7 +5458,7 @@
    "title": null
   },
   {
-   "id": 74,
+   "id": 75,
    "type": "Video Slice",
    "pos": [
     9420,
@@ -5478,7 +5534,7 @@
    "title": null
   },
   {
-   "id": 75,
+   "id": 76,
    "type": "ComfyNotNode",
    "pos": [
     7800,
@@ -5516,7 +5572,7 @@
    "title": null
   },
   {
-   "id": 76,
+   "id": 77,
    "type": "ComfySwitchNode",
    "pos": [
     7800,
@@ -5577,7 +5633,7 @@
    }
   },
   {
-   "id": 77,
+   "id": 78,
    "type": "ConcatenateVideo",
    "pos": [
     9420,
@@ -5657,7 +5713,7 @@
    "title": null
   },
   {
-   "id": 78,
+   "id": 79,
    "type": "SaveVideo",
    "pos": [
     9420,
@@ -5729,21 +5785,21 @@
     }
    ],
    "widgets_values": [
-    "sound-color/jaga-jaga/03-04",
+    "sound-color/jaga-jaga/03-parts/03-04",
     "auto",
     "auto",
     "auto"
    ],
    "widgets_values_named": {
-    "filename_prefix": "sound-color/jaga-jaga/03-04",
+    "filename_prefix": "sound-color/jaga-jaga/03-parts/03-04",
     "format": "auto",
     "format.codec": "auto",
     "codec": "auto"
    },
-   "title": "Segment 04: saves as 03-04"
+   "title": "Segment 04: safety copy in 03-parts"
   },
   {
-   "id": 79,
+   "id": 80,
    "type": "BasicGuider",
    "pos": [
     8960,
@@ -5789,7 +5845,7 @@
    "title": null
   },
   {
-   "id": 80,
+   "id": 81,
    "type": "SamplerCustomAdvanced",
    "pos": [
     8960,
@@ -5859,7 +5915,7 @@
    "title": null
   },
   {
-   "id": 81,
+   "id": 82,
    "type": "MiniMaxH3ReferenceToVideo",
    "pos": [
     8500,
@@ -6046,7 +6102,7 @@
    "title": null
   },
   {
-   "id": 82,
+   "id": 83,
    "type": "VAEDecode",
    "pos": [
     8960,
@@ -6094,7 +6150,7 @@
    "title": null
   },
   {
-   "id": 83,
+   "id": 84,
    "type": "CreateVideo",
    "pos": [
     8960,
@@ -6204,7 +6260,7 @@
    "title": null
   },
   {
-   "id": 84,
+   "id": 85,
    "type": "PrimitiveStringMultiline",
    "pos": [
     600,
@@ -6243,15 +6299,15 @@
     }
    ],
    "widgets_values": [
-    "CUT 1: FLASHBACK in full warm colour: he drives his SUV with the windows down, three friends laughing in the seats, golden sunset light. CUT 2: close-up: his hand drumming the wheel on the beat, sure of himself, his friends singing along."
+    "HIS SUV: a matte black boxy electric SUV with a clean retro-futuristic angular body, built like a tactical overland rig he lives out of: a roof rack carrying flat solar panels and a low cargo case, a slim light bar, chunky all-terrain tyres, a ladder at the back; no badges or logos\nFLASHBACK in full warm colour. SETTING: an open coast road at golden sunset. CUT 1: his SUV speeds along the road, windows down, three friends laughing in the seats. CUT 2: close-up: his hand drumming the wheel on the beat, sure of himself, everyone singing along. CUT 3: the SUV sweeps round a bend into the sun."
    ],
    "widgets_values_named": {
-    "value": "CUT 1: FLASHBACK in full warm colour: he drives his SUV with the windows down, three friends laughing in the seats, golden sunset light. CUT 2: close-up: his hand drumming the wheel on the beat, sure of himself, his friends singing along."
+    "value": "HIS SUV: a matte black boxy electric SUV with a clean retro-futuristic angular body, built like a tactical overland rig he lives out of: a roof rack carrying flat solar panels and a low cargo case, a slim light bar, chunky all-terrain tyres, a ladder at the back; no badges or logos\nFLASHBACK in full warm colour. SETTING: an open coast road at golden sunset. CUT 1: his SUV speeds along the road, windows down, three friends laughing in the seats. CUT 2: close-up: his hand drumming the wheel on the beat, sure of himself, everyone singing along. CUT 3: the SUV sweeps round a bend into the sun."
    },
    "title": "Segment 05: what happens (0:28.2 to 0:35.3)"
   },
   {
-   "id": 85,
+   "id": 86,
    "type": "StringConcatenate",
    "pos": [
     600,
@@ -6321,7 +6377,7 @@
    "title": null
   },
   {
-   "id": 86,
+   "id": 87,
    "type": "TrimAudioDuration",
    "pos": [
     600,
@@ -6385,7 +6441,7 @@
    "title": null
   },
   {
-   "id": 87,
+   "id": 88,
    "type": "Video Slice",
    "pos": [
     2220,
@@ -6461,7 +6517,7 @@
    "title": null
   },
   {
-   "id": 88,
+   "id": 89,
    "type": "ComfyNotNode",
    "pos": [
     600,
@@ -6499,7 +6555,7 @@
    "title": null
   },
   {
-   "id": 89,
+   "id": 90,
    "type": "ComfySwitchNode",
    "pos": [
     600,
@@ -6560,7 +6616,7 @@
    }
   },
   {
-   "id": 90,
+   "id": 91,
    "type": "ConcatenateVideo",
    "pos": [
     2220,
@@ -6640,7 +6696,7 @@
    "title": null
   },
   {
-   "id": 91,
+   "id": 92,
    "type": "SaveVideo",
    "pos": [
     2220,
@@ -6712,21 +6768,21 @@
     }
    ],
    "widgets_values": [
-    "sound-color/jaga-jaga/03-05",
+    "sound-color/jaga-jaga/03-parts/03-05",
     "auto",
     "auto",
     "auto"
    ],
    "widgets_values_named": {
-    "filename_prefix": "sound-color/jaga-jaga/03-05",
+    "filename_prefix": "sound-color/jaga-jaga/03-parts/03-05",
     "format": "auto",
     "format.codec": "auto",
     "codec": "auto"
    },
-   "title": "Segment 05: saves as 03-05"
+   "title": "Segment 05: safety copy in 03-parts"
   },
   {
-   "id": 92,
+   "id": 93,
    "type": "BasicGuider",
    "pos": [
     1760,
@@ -6772,7 +6828,7 @@
    "title": null
   },
   {
-   "id": 93,
+   "id": 94,
    "type": "SamplerCustomAdvanced",
    "pos": [
     1760,
@@ -6842,7 +6898,7 @@
    "title": null
   },
   {
-   "id": 94,
+   "id": 95,
    "type": "MiniMaxH3ReferenceToVideo",
    "pos": [
     1300,
@@ -7029,7 +7085,7 @@
    "title": null
   },
   {
-   "id": 95,
+   "id": 96,
    "type": "VAEDecode",
    "pos": [
     1760,
@@ -7077,7 +7133,7 @@
    "title": null
   },
   {
-   "id": 96,
+   "id": 97,
    "type": "CreateVideo",
    "pos": [
     1760,
@@ -7187,7 +7243,7 @@
    "title": null
   },
   {
-   "id": 97,
+   "id": 98,
    "type": "PrimitiveStringMultiline",
    "pos": [
     3000,
@@ -7226,15 +7282,15 @@
     }
    ],
    "widgets_values": [
-    "CUT 1: back to grey: the same shot of the driver's seat, but the passenger seats are empty. CUT 2: first-person view: his hands on the wheel, still, the road ahead drained of colour."
+    "SETTING: inside a moving subway carriage, grey. CUT 1: he hangs from a strap, swaying with the train, grey faces all around him, tunnel lights strobing past the windows. CUT 2: first-person view: his own reflection in the dark window, just a hat and a black shadow, flickering."
    ],
    "widgets_values_named": {
-    "value": "CUT 1: back to grey: the same shot of the driver's seat, but the passenger seats are empty. CUT 2: first-person view: his hands on the wheel, still, the road ahead drained of colour."
+    "value": "SETTING: inside a moving subway carriage, grey. CUT 1: he hangs from a strap, swaying with the train, grey faces all around him, tunnel lights strobing past the windows. CUT 2: first-person view: his own reflection in the dark window, just a hat and a black shadow, flickering."
    },
    "title": "Segment 06: what happens (0:35.3 to 0:42.3)"
   },
   {
-   "id": 98,
+   "id": 99,
    "type": "StringConcatenate",
    "pos": [
     3000,
@@ -7304,7 +7360,7 @@
    "title": null
   },
   {
-   "id": 99,
+   "id": 100,
    "type": "TrimAudioDuration",
    "pos": [
     3000,
@@ -7368,7 +7424,7 @@
    "title": null
   },
   {
-   "id": 100,
+   "id": 101,
    "type": "Video Slice",
    "pos": [
     4620,
@@ -7444,7 +7500,7 @@
    "title": null
   },
   {
-   "id": 101,
+   "id": 102,
    "type": "ComfyNotNode",
    "pos": [
     3000,
@@ -7482,7 +7538,7 @@
    "title": null
   },
   {
-   "id": 102,
+   "id": 103,
    "type": "ComfySwitchNode",
    "pos": [
     3000,
@@ -7543,7 +7599,7 @@
    }
   },
   {
-   "id": 103,
+   "id": 104,
    "type": "ConcatenateVideo",
    "pos": [
     4620,
@@ -7623,7 +7679,7 @@
    "title": null
   },
   {
-   "id": 104,
+   "id": 105,
    "type": "SaveVideo",
    "pos": [
     4620,
@@ -7695,21 +7751,21 @@
     }
    ],
    "widgets_values": [
-    "sound-color/jaga-jaga/03-06",
+    "sound-color/jaga-jaga/03-parts/03-06",
     "auto",
     "auto",
     "auto"
    ],
    "widgets_values_named": {
-    "filename_prefix": "sound-color/jaga-jaga/03-06",
+    "filename_prefix": "sound-color/jaga-jaga/03-parts/03-06",
     "format": "auto",
     "format.codec": "auto",
     "codec": "auto"
    },
-   "title": "Segment 06: saves as 03-06"
+   "title": "Segment 06: safety copy in 03-parts"
   },
   {
-   "id": 105,
+   "id": 106,
    "type": "BasicGuider",
    "pos": [
     4160,
@@ -7755,7 +7811,7 @@
    "title": null
   },
   {
-   "id": 106,
+   "id": 107,
    "type": "SamplerCustomAdvanced",
    "pos": [
     4160,
@@ -7825,7 +7881,7 @@
    "title": null
   },
   {
-   "id": 107,
+   "id": 108,
    "type": "MiniMaxH3ReferenceToVideo",
    "pos": [
     3700,
@@ -8012,7 +8068,7 @@
    "title": null
   },
   {
-   "id": 108,
+   "id": 109,
    "type": "VAEDecode",
    "pos": [
     4160,
@@ -8060,7 +8116,7 @@
    "title": null
   },
   {
-   "id": 109,
+   "id": 110,
    "type": "CreateVideo",
    "pos": [
     4160,
@@ -8170,7 +8226,7 @@
    "title": null
   },
   {
-   "id": 110,
+   "id": 111,
    "type": "PrimitiveStringMultiline",
    "pos": [
     5400,
@@ -8209,15 +8265,15 @@
     }
    ],
    "widgets_values": [
-    "CUT 1: wide shot: he sits at a table with his friends; they laugh and talk at him, but only tangled scribbles of pencil line come out of their mouths and hang in the air. CUT 2: close-up: the brim of his hat, no reaction."
+    "SETTING: a busy street market. CUT 1: tracking shot: he pushes through the stalls; a woman turns and talks to him and only a scribble of pencil lines comes out of her mouth. CUT 2: he keeps walking; scribbles of talk hang in the air on every side. CUT 3: close-up: the brim of his hat moving through them, no reaction."
    ],
    "widgets_values_named": {
-    "value": "CUT 1: wide shot: he sits at a table with his friends; they laugh and talk at him, but only tangled scribbles of pencil line come out of their mouths and hang in the air. CUT 2: close-up: the brim of his hat, no reaction."
+    "value": "SETTING: a busy street market. CUT 1: tracking shot: he pushes through the stalls; a woman turns and talks to him and only a scribble of pencil lines comes out of her mouth. CUT 2: he keeps walking; scribbles of talk hang in the air on every side. CUT 3: close-up: the brim of his hat moving through them, no reaction."
    },
    "title": "Segment 07: what happens (0:42.3 to 0:49.4)"
   },
   {
-   "id": 111,
+   "id": 112,
    "type": "StringConcatenate",
    "pos": [
     5400,
@@ -8287,7 +8343,7 @@
    "title": null
   },
   {
-   "id": 112,
+   "id": 113,
    "type": "TrimAudioDuration",
    "pos": [
     5400,
@@ -8351,7 +8407,7 @@
    "title": null
   },
   {
-   "id": 113,
+   "id": 114,
    "type": "Video Slice",
    "pos": [
     7020,
@@ -8427,7 +8483,7 @@
    "title": null
   },
   {
-   "id": 114,
+   "id": 115,
    "type": "ComfyNotNode",
    "pos": [
     5400,
@@ -8465,7 +8521,7 @@
    "title": null
   },
   {
-   "id": 115,
+   "id": 116,
    "type": "ComfySwitchNode",
    "pos": [
     5400,
@@ -8526,7 +8582,7 @@
    }
   },
   {
-   "id": 116,
+   "id": 117,
    "type": "ConcatenateVideo",
    "pos": [
     7020,
@@ -8606,7 +8662,7 @@
    "title": null
   },
   {
-   "id": 117,
+   "id": 118,
    "type": "SaveVideo",
    "pos": [
     7020,
@@ -8678,21 +8734,21 @@
     }
    ],
    "widgets_values": [
-    "sound-color/jaga-jaga/03-07",
+    "sound-color/jaga-jaga/03-parts/03-07",
     "auto",
     "auto",
     "auto"
    ],
    "widgets_values_named": {
-    "filename_prefix": "sound-color/jaga-jaga/03-07",
+    "filename_prefix": "sound-color/jaga-jaga/03-parts/03-07",
     "format": "auto",
     "format.codec": "auto",
     "codec": "auto"
    },
-   "title": "Segment 07: saves as 03-07"
+   "title": "Segment 07: safety copy in 03-parts"
   },
   {
-   "id": 118,
+   "id": 119,
    "type": "BasicGuider",
    "pos": [
     6560,
@@ -8738,7 +8794,7 @@
    "title": null
   },
   {
-   "id": 119,
+   "id": 120,
    "type": "SamplerCustomAdvanced",
    "pos": [
     6560,
@@ -8808,7 +8864,7 @@
    "title": null
   },
   {
-   "id": 120,
+   "id": 121,
    "type": "MiniMaxH3ReferenceToVideo",
    "pos": [
     6100,
@@ -8995,7 +9051,7 @@
    "title": null
   },
   {
-   "id": 121,
+   "id": 122,
    "type": "VAEDecode",
    "pos": [
     6560,
@@ -9043,7 +9099,7 @@
    "title": null
   },
   {
-   "id": 122,
+   "id": 123,
    "type": "CreateVideo",
    "pos": [
     6560,
@@ -9153,7 +9209,7 @@
    "title": null
   },
   {
-   "id": 123,
+   "id": 124,
    "type": "PrimitiveStringMultiline",
    "pos": [
     7800,
@@ -9192,15 +9248,15 @@
     }
    ],
    "widgets_values": [
-    "CUT 1: over-the-shoulder: a friend claps him on the shoulder and asks if he is all right, the question a scribble; he nods. CUT 2: medium shot: as he nods, his body fades to an empty outline, hollow, and nobody at the table notices."
+    "SETTING: a noisy café terrace. CUT 1: he sits down with his friends; they laugh and talk at him in tangled scribbles, cups and hands moving everywhere. CUT 2: a friend claps him on the shoulder, the question a scribble; he nods. CUT 3: as he nods, his body fades to an empty outline, and nobody notices."
    ],
    "widgets_values_named": {
-    "value": "CUT 1: over-the-shoulder: a friend claps him on the shoulder and asks if he is all right, the question a scribble; he nods. CUT 2: medium shot: as he nods, his body fades to an empty outline, hollow, and nobody at the table notices."
+    "value": "SETTING: a noisy café terrace. CUT 1: he sits down with his friends; they laugh and talk at him in tangled scribbles, cups and hands moving everywhere. CUT 2: a friend claps him on the shoulder, the question a scribble; he nods. CUT 3: as he nods, his body fades to an empty outline, and nobody notices."
    },
    "title": "Segment 08: what happens (0:49.4 to 0:56.5)"
   },
   {
-   "id": 124,
+   "id": 125,
    "type": "StringConcatenate",
    "pos": [
     7800,
@@ -9270,7 +9326,7 @@
    "title": null
   },
   {
-   "id": 125,
+   "id": 126,
    "type": "TrimAudioDuration",
    "pos": [
     7800,
@@ -9334,7 +9390,7 @@
    "title": null
   },
   {
-   "id": 126,
+   "id": 127,
    "type": "Video Slice",
    "pos": [
     9420,
@@ -9410,7 +9466,7 @@
    "title": null
   },
   {
-   "id": 127,
+   "id": 128,
    "type": "ComfyNotNode",
    "pos": [
     7800,
@@ -9448,7 +9504,7 @@
    "title": null
   },
   {
-   "id": 128,
+   "id": 129,
    "type": "ComfySwitchNode",
    "pos": [
     7800,
@@ -9509,7 +9565,7 @@
    }
   },
   {
-   "id": 129,
+   "id": 130,
    "type": "ConcatenateVideo",
    "pos": [
     9420,
@@ -9589,7 +9645,7 @@
    "title": null
   },
   {
-   "id": 130,
+   "id": 131,
    "type": "SaveVideo",
    "pos": [
     9420,
@@ -9661,21 +9717,21 @@
     }
    ],
    "widgets_values": [
-    "sound-color/jaga-jaga/03-08",
+    "sound-color/jaga-jaga/03-parts/03-08",
     "auto",
     "auto",
     "auto"
    ],
    "widgets_values_named": {
-    "filename_prefix": "sound-color/jaga-jaga/03-08",
+    "filename_prefix": "sound-color/jaga-jaga/03-parts/03-08",
     "format": "auto",
     "format.codec": "auto",
     "codec": "auto"
    },
-   "title": "Segment 08: saves as 03-08"
+   "title": "Segment 08: safety copy in 03-parts"
   },
   {
-   "id": 131,
+   "id": 132,
    "type": "BasicGuider",
    "pos": [
     8960,
@@ -9721,7 +9777,7 @@
    "title": null
   },
   {
-   "id": 132,
+   "id": 133,
    "type": "SamplerCustomAdvanced",
    "pos": [
     8960,
@@ -9791,7 +9847,7 @@
    "title": null
   },
   {
-   "id": 133,
+   "id": 134,
    "type": "MiniMaxH3ReferenceToVideo",
    "pos": [
     8500,
@@ -9978,7 +10034,7 @@
    "title": null
   },
   {
-   "id": 134,
+   "id": 135,
    "type": "VAEDecode",
    "pos": [
     8960,
@@ -10026,7 +10082,7 @@
    "title": null
   },
   {
-   "id": 135,
+   "id": 136,
    "type": "CreateVideo",
    "pos": [
     8960,
@@ -10136,7 +10192,7 @@
    "title": null
   },
   {
-   "id": 136,
+   "id": 137,
    "type": "PrimitiveStringMultiline",
    "pos": [
     600,
@@ -10175,15 +10231,15 @@
     }
    ],
    "widgets_values": [
-    "CUT 1: wide shot: a clear sheet of glass stands between him and his friends, following him wherever he moves. CUT 2: close-up: he presses his gloved palm flat against the glass; on the other side they keep laughing without looking."
+    "SETTING: a long glass skybridge between two towers. CUT 1: he walks along one side of a glass wall while his friends walk along the other side, laughing. CUT 2: tracking close-up: his gloved palm slides along the glass as he walks. CUT 3: they turn a corner and are gone; he keeps walking."
    ],
    "widgets_values_named": {
-    "value": "CUT 1: wide shot: a clear sheet of glass stands between him and his friends, following him wherever he moves. CUT 2: close-up: he presses his gloved palm flat against the glass; on the other side they keep laughing without looking."
+    "value": "SETTING: a long glass skybridge between two towers. CUT 1: he walks along one side of a glass wall while his friends walk along the other side, laughing. CUT 2: tracking close-up: his gloved palm slides along the glass as he walks. CUT 3: they turn a corner and are gone; he keeps walking."
    },
    "title": "Segment 09: what happens (0:56.5 to 1:03.5)"
   },
   {
-   "id": 137,
+   "id": 138,
    "type": "StringConcatenate",
    "pos": [
     600,
@@ -10253,7 +10309,7 @@
    "title": null
   },
   {
-   "id": 138,
+   "id": 139,
    "type": "TrimAudioDuration",
    "pos": [
     600,
@@ -10317,7 +10373,7 @@
    "title": null
   },
   {
-   "id": 139,
+   "id": 140,
    "type": "Video Slice",
    "pos": [
     2220,
@@ -10393,7 +10449,7 @@
    "title": null
   },
   {
-   "id": 140,
+   "id": 141,
    "type": "ComfyNotNode",
    "pos": [
     600,
@@ -10431,7 +10487,7 @@
    "title": null
   },
   {
-   "id": 141,
+   "id": 142,
    "type": "ComfySwitchNode",
    "pos": [
     600,
@@ -10492,7 +10548,7 @@
    }
   },
   {
-   "id": 142,
+   "id": 143,
    "type": "ConcatenateVideo",
    "pos": [
     2220,
@@ -10572,7 +10628,7 @@
    "title": null
   },
   {
-   "id": 143,
+   "id": 144,
    "type": "SaveVideo",
    "pos": [
     2220,
@@ -10644,21 +10700,21 @@
     }
    ],
    "widgets_values": [
-    "sound-color/jaga-jaga/03-09",
+    "sound-color/jaga-jaga/03-parts/03-09",
     "auto",
     "auto",
     "auto"
    ],
    "widgets_values_named": {
-    "filename_prefix": "sound-color/jaga-jaga/03-09",
+    "filename_prefix": "sound-color/jaga-jaga/03-parts/03-09",
     "format": "auto",
     "format.codec": "auto",
     "codec": "auto"
    },
-   "title": "Segment 09: saves as 03-09"
+   "title": "Segment 09: safety copy in 03-parts"
   },
   {
-   "id": 144,
+   "id": 145,
    "type": "BasicGuider",
    "pos": [
     1760,
@@ -10704,7 +10760,7 @@
    "title": null
   },
   {
-   "id": 145,
+   "id": 146,
    "type": "SamplerCustomAdvanced",
    "pos": [
     1760,
@@ -10774,7 +10830,7 @@
    "title": null
   },
   {
-   "id": 146,
+   "id": 147,
    "type": "MiniMaxH3ReferenceToVideo",
    "pos": [
     1300,
@@ -10961,7 +11017,7 @@
    "title": null
   },
   {
-   "id": 147,
+   "id": 148,
    "type": "VAEDecode",
    "pos": [
     1760,
@@ -11009,7 +11065,7 @@
    "title": null
   },
   {
-   "id": 148,
+   "id": 149,
    "type": "CreateVideo",
    "pos": [
     1760,
@@ -11119,7 +11175,7 @@
    "title": null
   },
   {
-   "id": 149,
+   "id": 150,
    "type": "PrimitiveStringMultiline",
    "pos": [
     3000,
@@ -11158,15 +11214,15 @@
     }
    ],
    "widgets_values": [
-    "CUT 1: FLASHBACK in full warm colour: he dances at the centre of a party circle, loose and confident, his cloak swinging, everyone cheering him on. CUT 2: low angle: he spins and lands on the beat, laughing."
+    "FLASHBACK in full warm colour. SETTING: a rooftop party at night under strings of lights. CUT 1: he dances at the centre of a circle, loose and confident, his cloak swinging, everyone cheering. CUT 2: low angle: he spins and lands on the beat. CUT 3: the circle closes in around him, clapping."
    ],
    "widgets_values_named": {
-    "value": "CUT 1: FLASHBACK in full warm colour: he dances at the centre of a party circle, loose and confident, his cloak swinging, everyone cheering him on. CUT 2: low angle: he spins and lands on the beat, laughing."
+    "value": "FLASHBACK in full warm colour. SETTING: a rooftop party at night under strings of lights. CUT 1: he dances at the centre of a circle, loose and confident, his cloak swinging, everyone cheering. CUT 2: low angle: he spins and lands on the beat. CUT 3: the circle closes in around him, clapping."
    },
    "title": "Segment 10: what happens (1:03.5 to 1:10.6)"
   },
   {
-   "id": 150,
+   "id": 151,
    "type": "StringConcatenate",
    "pos": [
     3000,
@@ -11236,7 +11292,7 @@
    "title": null
   },
   {
-   "id": 151,
+   "id": 152,
    "type": "TrimAudioDuration",
    "pos": [
     3000,
@@ -11300,7 +11356,7 @@
    "title": null
   },
   {
-   "id": 152,
+   "id": 153,
    "type": "Video Slice",
    "pos": [
     4620,
@@ -11376,7 +11432,7 @@
    "title": null
   },
   {
-   "id": 153,
+   "id": 154,
    "type": "ComfyNotNode",
    "pos": [
     3000,
@@ -11414,7 +11470,7 @@
    "title": null
   },
   {
-   "id": 154,
+   "id": 155,
    "type": "ComfySwitchNode",
    "pos": [
     3000,
@@ -11475,7 +11531,7 @@
    }
   },
   {
-   "id": 155,
+   "id": 156,
    "type": "ConcatenateVideo",
    "pos": [
     4620,
@@ -11555,7 +11611,7 @@
    "title": null
   },
   {
-   "id": 156,
+   "id": 157,
    "type": "SaveVideo",
    "pos": [
     4620,
@@ -11627,21 +11683,21 @@
     }
    ],
    "widgets_values": [
-    "sound-color/jaga-jaga/03-10",
+    "sound-color/jaga-jaga/03-parts/03-10",
     "auto",
     "auto",
     "auto"
    ],
    "widgets_values_named": {
-    "filename_prefix": "sound-color/jaga-jaga/03-10",
+    "filename_prefix": "sound-color/jaga-jaga/03-parts/03-10",
     "format": "auto",
     "format.codec": "auto",
     "codec": "auto"
    },
-   "title": "Segment 10: saves as 03-10"
+   "title": "Segment 10: safety copy in 03-parts"
   },
   {
-   "id": 157,
+   "id": 158,
    "type": "BasicGuider",
    "pos": [
     4160,
@@ -11687,7 +11743,7 @@
    "title": null
   },
   {
-   "id": 158,
+   "id": 159,
    "type": "SamplerCustomAdvanced",
    "pos": [
     4160,
@@ -11757,7 +11813,7 @@
    "title": null
   },
   {
-   "id": 159,
+   "id": 160,
    "type": "MiniMaxH3ReferenceToVideo",
    "pos": [
     3700,
@@ -11944,7 +12000,7 @@
    "title": null
   },
   {
-   "id": 160,
+   "id": 161,
    "type": "VAEDecode",
    "pos": [
     4160,
@@ -11992,7 +12048,7 @@
    "title": null
   },
   {
-   "id": 161,
+   "id": 162,
    "type": "CreateVideo",
    "pos": [
     4160,
@@ -12102,7 +12158,7 @@
    "title": null
   },
   {
-   "id": 162,
+   "id": 163,
    "type": "PrimitiveStringMultiline",
    "pos": [
     5400,
@@ -12141,15 +12197,15 @@
     }
    ],
    "widgets_values": [
-    "CUT 1: back to grey: the same party circle now; he stands in the middle and tries a few steps, stiff and slow, half a beat behind. CUT 2: high angle pulling up: the dancers spin around him in grey blurs while he stands still."
+    "SETTING: a dim nightclub, grey. CUT 1: he moves through the dancing crowd trying a few steps, stiff and slow, half a beat behind. CUT 2: high angle: the dancers swirl around him in grey blurs. CUT 3: he gives up and pushes on through them toward the exit."
    ],
    "widgets_values_named": {
-    "value": "CUT 1: back to grey: the same party circle now; he stands in the middle and tries a few steps, stiff and slow, half a beat behind. CUT 2: high angle pulling up: the dancers spin around him in grey blurs while he stands still."
+    "value": "SETTING: a dim nightclub, grey. CUT 1: he moves through the dancing crowd trying a few steps, stiff and slow, half a beat behind. CUT 2: high angle: the dancers swirl around him in grey blurs. CUT 3: he gives up and pushes on through them toward the exit."
    },
    "title": "Segment 11: what happens (1:10.6 to 1:17.7)"
   },
   {
-   "id": 163,
+   "id": 164,
    "type": "StringConcatenate",
    "pos": [
     5400,
@@ -12219,7 +12275,7 @@
    "title": null
   },
   {
-   "id": 164,
+   "id": 165,
    "type": "TrimAudioDuration",
    "pos": [
     5400,
@@ -12283,7 +12339,7 @@
    "title": null
   },
   {
-   "id": 165,
+   "id": 166,
    "type": "Video Slice",
    "pos": [
     7020,
@@ -12359,7 +12415,7 @@
    "title": null
   },
   {
-   "id": 166,
+   "id": 167,
    "type": "ComfyNotNode",
    "pos": [
     5400,
@@ -12397,7 +12453,7 @@
    "title": null
   },
   {
-   "id": 167,
+   "id": 168,
    "type": "ComfySwitchNode",
    "pos": [
     5400,
@@ -12458,7 +12514,7 @@
    }
   },
   {
-   "id": 168,
+   "id": 169,
    "type": "ConcatenateVideo",
    "pos": [
     7020,
@@ -12538,7 +12594,7 @@
    "title": null
   },
   {
-   "id": 169,
+   "id": 170,
    "type": "SaveVideo",
    "pos": [
     7020,
@@ -12610,21 +12666,21 @@
     }
    ],
    "widgets_values": [
-    "sound-color/jaga-jaga/03-11",
+    "sound-color/jaga-jaga/03-parts/03-11",
     "auto",
     "auto",
     "auto"
    ],
    "widgets_values_named": {
-    "filename_prefix": "sound-color/jaga-jaga/03-11",
+    "filename_prefix": "sound-color/jaga-jaga/03-parts/03-11",
     "format": "auto",
     "format.codec": "auto",
     "codec": "auto"
    },
-   "title": "Segment 11: saves as 03-11"
+   "title": "Segment 11: safety copy in 03-parts"
   },
   {
-   "id": 170,
+   "id": 171,
    "type": "BasicGuider",
    "pos": [
     6560,
@@ -12670,7 +12726,7 @@
    "title": null
   },
   {
-   "id": 171,
+   "id": 172,
    "type": "SamplerCustomAdvanced",
    "pos": [
     6560,
@@ -12740,7 +12796,7 @@
    "title": null
   },
   {
-   "id": 172,
+   "id": 173,
    "type": "MiniMaxH3ReferenceToVideo",
    "pos": [
     6100,
@@ -12927,7 +12983,7 @@
    "title": null
   },
   {
-   "id": 173,
+   "id": 174,
    "type": "VAEDecode",
    "pos": [
     6560,
@@ -12975,7 +13031,7 @@
    "title": null
   },
   {
-   "id": 174,
+   "id": 175,
    "type": "CreateVideo",
    "pos": [
     6560,
@@ -13085,7 +13141,7 @@
    "title": null
   },
   {
-   "id": 175,
+   "id": 176,
    "type": "PrimitiveStringMultiline",
    "pos": [
     7800,
@@ -13124,15 +13180,15 @@
     }
    ],
    "widgets_values": [
-    "CUT 1: close-up: he lifts his camera to his eye. CUT 2: first-person view through the viewfinder: every friend's face is a smudged grey scribble; he turns the focus ring and nothing sharpens."
+    "SETTING: a high footbridge over a motorway at dusk, cars streaming below. CUT 1: he walks the bridge and lifts his camera to his eye without stopping. CUT 2: first-person view through the viewfinder: every passing face is a smudged grey scribble; he turns the focus ring and nothing sharpens. CUT 3: he lowers the camera and walks on."
    ],
    "widgets_values_named": {
-    "value": "CUT 1: close-up: he lifts his camera to his eye. CUT 2: first-person view through the viewfinder: every friend's face is a smudged grey scribble; he turns the focus ring and nothing sharpens."
+    "value": "SETTING: a high footbridge over a motorway at dusk, cars streaming below. CUT 1: he walks the bridge and lifts his camera to his eye without stopping. CUT 2: first-person view through the viewfinder: every passing face is a smudged grey scribble; he turns the focus ring and nothing sharpens. CUT 3: he lowers the camera and walks on."
    },
    "title": "Segment 12: what happens (1:17.7 to 1:24.7)"
   },
   {
-   "id": 176,
+   "id": 177,
    "type": "StringConcatenate",
    "pos": [
     7800,
@@ -13202,7 +13258,7 @@
    "title": null
   },
   {
-   "id": 177,
+   "id": 178,
    "type": "TrimAudioDuration",
    "pos": [
     7800,
@@ -13266,7 +13322,7 @@
    "title": null
   },
   {
-   "id": 178,
+   "id": 179,
    "type": "Video Slice",
    "pos": [
     9420,
@@ -13342,7 +13398,7 @@
    "title": null
   },
   {
-   "id": 179,
+   "id": 180,
    "type": "ComfyNotNode",
    "pos": [
     7800,
@@ -13380,7 +13436,7 @@
    "title": null
   },
   {
-   "id": 180,
+   "id": 181,
    "type": "ComfySwitchNode",
    "pos": [
     7800,
@@ -13441,7 +13497,7 @@
    }
   },
   {
-   "id": 181,
+   "id": 182,
    "type": "ConcatenateVideo",
    "pos": [
     9420,
@@ -13521,7 +13577,7 @@
    "title": null
   },
   {
-   "id": 182,
+   "id": 183,
    "type": "SaveVideo",
    "pos": [
     9420,
@@ -13593,21 +13649,21 @@
     }
    ],
    "widgets_values": [
-    "sound-color/jaga-jaga/03-12",
+    "sound-color/jaga-jaga/03-parts/03-12",
     "auto",
     "auto",
     "auto"
    ],
    "widgets_values_named": {
-    "filename_prefix": "sound-color/jaga-jaga/03-12",
+    "filename_prefix": "sound-color/jaga-jaga/03-parts/03-12",
     "format": "auto",
     "format.codec": "auto",
     "codec": "auto"
    },
-   "title": "Segment 12: saves as 03-12"
+   "title": "Segment 12: safety copy in 03-parts"
   },
   {
-   "id": 183,
+   "id": 184,
    "type": "BasicGuider",
    "pos": [
     8960,
@@ -13653,7 +13709,7 @@
    "title": null
   },
   {
-   "id": 184,
+   "id": 185,
    "type": "SamplerCustomAdvanced",
    "pos": [
     8960,
@@ -13723,7 +13779,7 @@
    "title": null
   },
   {
-   "id": 185,
+   "id": 186,
    "type": "MiniMaxH3ReferenceToVideo",
    "pos": [
     8500,
@@ -13910,7 +13966,7 @@
    "title": null
   },
   {
-   "id": 186,
+   "id": 187,
    "type": "VAEDecode",
    "pos": [
     8960,
@@ -13958,7 +14014,7 @@
    "title": null
   },
   {
-   "id": 187,
+   "id": 188,
    "type": "CreateVideo",
    "pos": [
     8960,
@@ -14068,7 +14124,7 @@
    "title": null
   },
   {
-   "id": 188,
+   "id": 189,
    "type": "PrimitiveStringMultiline",
    "pos": [
     600,
@@ -14107,15 +14163,15 @@
     }
    ],
    "widgets_values": [
-    "CUT 1: FLASHBACK in full warm colour: he photographs his friends laughing together, every face sharp and bright. CUT 2: back to grey: close-up on that photo in his gloved hand, its colour fading to grey as he holds it."
+    "FLASHBACK in full warm colour. SETTING: a beach at sunset. CUT 1: he circles his friends with his camera as they run and laugh at the water's edge, every face sharp and bright. CUT 2: back to grey, on the footbridge: close-up on that photo in his gloved hand, its colour fading as the wind pulls it from his fingers."
    ],
    "widgets_values_named": {
-    "value": "CUT 1: FLASHBACK in full warm colour: he photographs his friends laughing together, every face sharp and bright. CUT 2: back to grey: close-up on that photo in his gloved hand, its colour fading to grey as he holds it."
+    "value": "FLASHBACK in full warm colour. SETTING: a beach at sunset. CUT 1: he circles his friends with his camera as they run and laugh at the water's edge, every face sharp and bright. CUT 2: back to grey, on the footbridge: close-up on that photo in his gloved hand, its colour fading as the wind pulls it from his fingers."
    },
    "title": "Segment 13: what happens (1:24.7 to 1:31.8)"
   },
   {
-   "id": 189,
+   "id": 190,
    "type": "StringConcatenate",
    "pos": [
     600,
@@ -14185,7 +14241,7 @@
    "title": null
   },
   {
-   "id": 190,
+   "id": 191,
    "type": "TrimAudioDuration",
    "pos": [
     600,
@@ -14249,7 +14305,7 @@
    "title": null
   },
   {
-   "id": 191,
+   "id": 192,
    "type": "Video Slice",
    "pos": [
     2220,
@@ -14325,7 +14381,7 @@
    "title": null
   },
   {
-   "id": 192,
+   "id": 193,
    "type": "ComfyNotNode",
    "pos": [
     600,
@@ -14363,7 +14419,7 @@
    "title": null
   },
   {
-   "id": 193,
+   "id": 194,
    "type": "ComfySwitchNode",
    "pos": [
     600,
@@ -14424,7 +14480,7 @@
    }
   },
   {
-   "id": 194,
+   "id": 195,
    "type": "ConcatenateVideo",
    "pos": [
     2220,
@@ -14504,7 +14560,7 @@
    "title": null
   },
   {
-   "id": 195,
+   "id": 196,
    "type": "SaveVideo",
    "pos": [
     2220,
@@ -14576,21 +14632,21 @@
     }
    ],
    "widgets_values": [
-    "sound-color/jaga-jaga/03-13",
+    "sound-color/jaga-jaga/03-parts/03-13",
     "auto",
     "auto",
     "auto"
    ],
    "widgets_values_named": {
-    "filename_prefix": "sound-color/jaga-jaga/03-13",
+    "filename_prefix": "sound-color/jaga-jaga/03-parts/03-13",
     "format": "auto",
     "format.codec": "auto",
     "codec": "auto"
    },
-   "title": "Segment 13: saves as 03-13"
+   "title": "Segment 13: safety copy in 03-parts"
   },
   {
-   "id": 196,
+   "id": 197,
    "type": "BasicGuider",
    "pos": [
     1760,
@@ -14636,7 +14692,7 @@
    "title": null
   },
   {
-   "id": 197,
+   "id": 198,
    "type": "SamplerCustomAdvanced",
    "pos": [
     1760,
@@ -14706,7 +14762,7 @@
    "title": null
   },
   {
-   "id": 198,
+   "id": 199,
    "type": "MiniMaxH3ReferenceToVideo",
    "pos": [
     1300,
@@ -14893,7 +14949,7 @@
    "title": null
   },
   {
-   "id": 199,
+   "id": 200,
    "type": "VAEDecode",
    "pos": [
     1760,
@@ -14941,7 +14997,7 @@
    "title": null
   },
   {
-   "id": 200,
+   "id": 201,
    "type": "CreateVideo",
    "pos": [
     1760,
@@ -15051,7 +15107,7 @@
    "title": null
   },
   {
-   "id": 201,
+   "id": 202,
    "type": "PrimitiveStringMultiline",
    "pos": [
     3000,
@@ -15090,15 +15146,15 @@
     }
    ],
    "widgets_values": [
-    "CUT 1: wide shot: his friends wave and walk away one by one, and the street empties person by person. CUT 2: high angle: he is the only figure left in the grey city, small in the frame."
+    "SETTING: a narrow alley in heavy rain. CUT 1: tracking shot: he walks through the rain; his friends wave and peel away one by one into side doors. CUT 2: high angle: he walks on alone, small between the walls, water running down the alley."
    ],
    "widgets_values_named": {
-    "value": "CUT 1: wide shot: his friends wave and walk away one by one, and the street empties person by person. CUT 2: high angle: he is the only figure left in the grey city, small in the frame."
+    "value": "SETTING: a narrow alley in heavy rain. CUT 1: tracking shot: he walks through the rain; his friends wave and peel away one by one into side doors. CUT 2: high angle: he walks on alone, small between the walls, water running down the alley."
    },
    "title": "Segment 14: what happens (1:31.8 to 1:38.8)"
   },
   {
-   "id": 202,
+   "id": 203,
    "type": "StringConcatenate",
    "pos": [
     3000,
@@ -15168,7 +15224,7 @@
    "title": null
   },
   {
-   "id": 203,
+   "id": 204,
    "type": "TrimAudioDuration",
    "pos": [
     3000,
@@ -15232,7 +15288,7 @@
    "title": null
   },
   {
-   "id": 204,
+   "id": 205,
    "type": "Video Slice",
    "pos": [
     4620,
@@ -15308,7 +15364,7 @@
    "title": null
   },
   {
-   "id": 205,
+   "id": 206,
    "type": "ComfyNotNode",
    "pos": [
     3000,
@@ -15346,7 +15402,7 @@
    "title": null
   },
   {
-   "id": 206,
+   "id": 207,
    "type": "ComfySwitchNode",
    "pos": [
     3000,
@@ -15407,7 +15463,7 @@
    }
   },
   {
-   "id": 207,
+   "id": 208,
    "type": "ConcatenateVideo",
    "pos": [
     4620,
@@ -15487,7 +15543,7 @@
    "title": null
   },
   {
-   "id": 208,
+   "id": 209,
    "type": "SaveVideo",
    "pos": [
     4620,
@@ -15559,21 +15615,21 @@
     }
    ],
    "widgets_values": [
-    "sound-color/jaga-jaga/03-14",
+    "sound-color/jaga-jaga/03-parts/03-14",
     "auto",
     "auto",
     "auto"
    ],
    "widgets_values_named": {
-    "filename_prefix": "sound-color/jaga-jaga/03-14",
+    "filename_prefix": "sound-color/jaga-jaga/03-parts/03-14",
     "format": "auto",
     "format.codec": "auto",
     "codec": "auto"
    },
-   "title": "Segment 14: saves as 03-14"
+   "title": "Segment 14: safety copy in 03-parts"
   },
   {
-   "id": 209,
+   "id": 210,
    "type": "BasicGuider",
    "pos": [
     4160,
@@ -15619,7 +15675,7 @@
    "title": null
   },
   {
-   "id": 210,
+   "id": 211,
    "type": "SamplerCustomAdvanced",
    "pos": [
     4160,
@@ -15689,7 +15745,7 @@
    "title": null
   },
   {
-   "id": 211,
+   "id": 212,
    "type": "MiniMaxH3ReferenceToVideo",
    "pos": [
     3700,
@@ -15876,7 +15932,7 @@
    "title": null
   },
   {
-   "id": 212,
+   "id": 213,
    "type": "VAEDecode",
    "pos": [
     4160,
@@ -15924,7 +15980,7 @@
    "title": null
   },
   {
-   "id": 213,
+   "id": 214,
    "type": "CreateVideo",
    "pos": [
     4160,
@@ -16034,7 +16090,7 @@
    "title": null
   },
   {
-   "id": 214,
+   "id": 215,
    "type": "PrimitiveStringMultiline",
    "pos": [
     5400,
@@ -16073,15 +16129,15 @@
     }
    ],
    "widgets_values": [
-    "CUT 1: slow push-in on a dark shop window: in the reflection, small white eyes open one by one, watching him. CUT 2: close-up: he turns his head; the window is empty."
+    "SETTING: a street of dark shop windows after the rain. CUT 1: tracking shot: as he walks past, small white eyes open in each window's reflection, one by one, following him. CUT 2: close-up: he turns his head; that window is empty. CUT 3: he walks faster."
    ],
    "widgets_values_named": {
-    "value": "CUT 1: slow push-in on a dark shop window: in the reflection, small white eyes open one by one, watching him. CUT 2: close-up: he turns his head; the window is empty."
+    "value": "SETTING: a street of dark shop windows after the rain. CUT 1: tracking shot: as he walks past, small white eyes open in each window's reflection, one by one, following him. CUT 2: close-up: he turns his head; that window is empty. CUT 3: he walks faster."
    },
    "title": "Segment 15: what happens (1:38.8 to 1:45.9)"
   },
   {
-   "id": 215,
+   "id": 216,
    "type": "StringConcatenate",
    "pos": [
     5400,
@@ -16151,7 +16207,7 @@
    "title": null
   },
   {
-   "id": 216,
+   "id": 217,
    "type": "TrimAudioDuration",
    "pos": [
     5400,
@@ -16215,7 +16271,7 @@
    "title": null
   },
   {
-   "id": 217,
+   "id": 218,
    "type": "Video Slice",
    "pos": [
     7020,
@@ -16291,7 +16347,7 @@
    "title": null
   },
   {
-   "id": 218,
+   "id": 219,
    "type": "ComfyNotNode",
    "pos": [
     5400,
@@ -16329,7 +16385,7 @@
    "title": null
   },
   {
-   "id": 219,
+   "id": 220,
    "type": "ComfySwitchNode",
    "pos": [
     5400,
@@ -16390,7 +16446,7 @@
    }
   },
   {
-   "id": 220,
+   "id": 221,
    "type": "ConcatenateVideo",
    "pos": [
     7020,
@@ -16470,7 +16526,7 @@
    "title": null
   },
   {
-   "id": 221,
+   "id": 222,
    "type": "SaveVideo",
    "pos": [
     7020,
@@ -16542,21 +16598,21 @@
     }
    ],
    "widgets_values": [
-    "sound-color/jaga-jaga/03-15",
+    "sound-color/jaga-jaga/03-parts/03-15",
     "auto",
     "auto",
     "auto"
    ],
    "widgets_values_named": {
-    "filename_prefix": "sound-color/jaga-jaga/03-15",
+    "filename_prefix": "sound-color/jaga-jaga/03-parts/03-15",
     "format": "auto",
     "format.codec": "auto",
     "codec": "auto"
    },
-   "title": "Segment 15: saves as 03-15"
+   "title": "Segment 15: safety copy in 03-parts"
   },
   {
-   "id": 222,
+   "id": 223,
    "type": "BasicGuider",
    "pos": [
     6560,
@@ -16602,7 +16658,7 @@
    "title": null
   },
   {
-   "id": 223,
+   "id": 224,
    "type": "SamplerCustomAdvanced",
    "pos": [
     6560,
@@ -16672,7 +16728,7 @@
    "title": null
   },
   {
-   "id": 224,
+   "id": 225,
    "type": "MiniMaxH3ReferenceToVideo",
    "pos": [
     6100,
@@ -16859,7 +16915,7 @@
    "title": null
   },
   {
-   "id": 225,
+   "id": 226,
    "type": "VAEDecode",
    "pos": [
     6560,
@@ -16907,7 +16963,7 @@
    "title": null
   },
   {
-   "id": 226,
+   "id": 227,
    "type": "CreateVideo",
    "pos": [
     6560,
@@ -17017,7 +17073,7 @@
    "title": null
   },
   {
-   "id": 227,
+   "id": 228,
    "type": "PrimitiveStringMultiline",
    "pos": [
     7800,
@@ -17056,15 +17112,15 @@
     }
    ],
    "widgets_values": [
-    "CUT 1: low angle: in every window of the tall glass buildings above him, small white eyes open and watch. CUT 2: over-the-shoulder: the outlines of the street begin to wobble and boil harder on each beat."
+    "SETTING: a canyon of tall glass towers at night. CUT 1: low angle spinning slowly: in every window above him small white eyes open and watch. CUT 2: tracking shot: he walks down the middle of the empty road while the outlines of the buildings wobble and boil harder on each beat."
    ],
    "widgets_values_named": {
-    "value": "CUT 1: low angle: in every window of the tall glass buildings above him, small white eyes open and watch. CUT 2: over-the-shoulder: the outlines of the street begin to wobble and boil harder on each beat."
+    "value": "SETTING: a canyon of tall glass towers at night. CUT 1: low angle spinning slowly: in every window above him small white eyes open and watch. CUT 2: tracking shot: he walks down the middle of the empty road while the outlines of the buildings wobble and boil harder on each beat."
    },
    "title": "Segment 16: what happens (1:45.9 to 1:53.0)"
   },
   {
-   "id": 228,
+   "id": 229,
    "type": "StringConcatenate",
    "pos": [
     7800,
@@ -17134,7 +17190,7 @@
    "title": null
   },
   {
-   "id": 229,
+   "id": 230,
    "type": "TrimAudioDuration",
    "pos": [
     7800,
@@ -17198,7 +17254,7 @@
    "title": null
   },
   {
-   "id": 230,
+   "id": 231,
    "type": "Video Slice",
    "pos": [
     9420,
@@ -17274,7 +17330,7 @@
    "title": null
   },
   {
-   "id": 231,
+   "id": 232,
    "type": "ComfyNotNode",
    "pos": [
     7800,
@@ -17312,7 +17368,7 @@
    "title": null
   },
   {
-   "id": 232,
+   "id": 233,
    "type": "ComfySwitchNode",
    "pos": [
     7800,
@@ -17373,7 +17429,7 @@
    }
   },
   {
-   "id": 233,
+   "id": 234,
    "type": "ConcatenateVideo",
    "pos": [
     9420,
@@ -17453,7 +17509,7 @@
    "title": null
   },
   {
-   "id": 234,
+   "id": 235,
    "type": "SaveVideo",
    "pos": [
     9420,
@@ -17525,21 +17581,21 @@
     }
    ],
    "widgets_values": [
-    "sound-color/jaga-jaga/03-16",
+    "sound-color/jaga-jaga/03-parts/03-16",
     "auto",
     "auto",
     "auto"
    ],
    "widgets_values_named": {
-    "filename_prefix": "sound-color/jaga-jaga/03-16",
+    "filename_prefix": "sound-color/jaga-jaga/03-parts/03-16",
     "format": "auto",
     "format.codec": "auto",
     "codec": "auto"
    },
-   "title": "Segment 16: saves as 03-16"
+   "title": "Segment 16: safety copy in 03-parts"
   },
   {
-   "id": 235,
+   "id": 236,
    "type": "BasicGuider",
    "pos": [
     8960,
@@ -17585,7 +17641,7 @@
    "title": null
   },
   {
-   "id": 236,
+   "id": 237,
    "type": "SamplerCustomAdvanced",
    "pos": [
     8960,
@@ -17655,7 +17711,7 @@
    "title": null
   },
   {
-   "id": 237,
+   "id": 238,
    "type": "MiniMaxH3ReferenceToVideo",
    "pos": [
     8500,
@@ -17842,7 +17898,7 @@
    "title": null
   },
   {
-   "id": 238,
+   "id": 239,
    "type": "VAEDecode",
    "pos": [
     8960,
@@ -17890,7 +17946,7 @@
    "title": null
   },
   {
-   "id": 239,
+   "id": 240,
    "type": "CreateVideo",
    "pos": [
     8960,
@@ -18000,7 +18056,7 @@
    "title": null
   },
   {
-   "id": 240,
+   "id": 241,
    "type": "PrimitiveStringMultiline",
    "pos": [
     600,
@@ -18039,15 +18095,15 @@
     }
    ],
    "widgets_values": [
-    "CUT 1: wide shot: the empty outlines of people left on the pavement stand up as the demons (tall flickering rotoscoped silhouettes whose outlines boil and jitter like bad tracing, filled with flat black, featureless, with small white eyes, stylized, never gory). CUT 2: snap zoom onto his gloved hand moving to the hilt of his katana, trembling."
+    "SETTING: a long underpass tunnel. CUT 1: he walks into the tunnel; the chalk outlines of people on the walls peel off and stand up as the demons (tall flickering rotoscoped silhouettes whose outlines boil and jitter like bad tracing, filled with flat black, featureless, with small white eyes, stylized, never gory). CUT 2: snap zoom onto his gloved hand moving to the hilt of his katana, trembling. CUT 3: they close in from both ends."
    ],
    "widgets_values_named": {
-    "value": "CUT 1: wide shot: the empty outlines of people left on the pavement stand up as the demons (tall flickering rotoscoped silhouettes whose outlines boil and jitter like bad tracing, filled with flat black, featureless, with small white eyes, stylized, never gory). CUT 2: snap zoom onto his gloved hand moving to the hilt of his katana, trembling."
+    "value": "SETTING: a long underpass tunnel. CUT 1: he walks into the tunnel; the chalk outlines of people on the walls peel off and stand up as the demons (tall flickering rotoscoped silhouettes whose outlines boil and jitter like bad tracing, filled with flat black, featureless, with small white eyes, stylized, never gory). CUT 2: snap zoom onto his gloved hand moving to the hilt of his katana, trembling. CUT 3: they close in from both ends."
    },
    "title": "Segment 17: what happens (1:53.0 to 2:00.0)"
   },
   {
-   "id": 241,
+   "id": 242,
    "type": "StringConcatenate",
    "pos": [
     600,
@@ -18117,7 +18173,7 @@
    "title": null
   },
   {
-   "id": 242,
+   "id": 243,
    "type": "TrimAudioDuration",
    "pos": [
     600,
@@ -18181,7 +18237,7 @@
    "title": null
   },
   {
-   "id": 243,
+   "id": 244,
    "type": "Video Slice",
    "pos": [
     2220,
@@ -18257,7 +18313,7 @@
    "title": null
   },
   {
-   "id": 244,
+   "id": 245,
    "type": "ComfyNotNode",
    "pos": [
     600,
@@ -18295,7 +18351,7 @@
    "title": null
   },
   {
-   "id": 245,
+   "id": 246,
    "type": "ComfySwitchNode",
    "pos": [
     600,
@@ -18356,7 +18412,7 @@
    }
   },
   {
-   "id": 246,
+   "id": 247,
    "type": "ConcatenateVideo",
    "pos": [
     2220,
@@ -18436,7 +18492,7 @@
    "title": null
   },
   {
-   "id": 247,
+   "id": 248,
    "type": "SaveVideo",
    "pos": [
     2220,
@@ -18508,21 +18564,21 @@
     }
    ],
    "widgets_values": [
-    "sound-color/jaga-jaga/03-17",
+    "sound-color/jaga-jaga/03-parts/03-17",
     "auto",
     "auto",
     "auto"
    ],
    "widgets_values_named": {
-    "filename_prefix": "sound-color/jaga-jaga/03-17",
+    "filename_prefix": "sound-color/jaga-jaga/03-parts/03-17",
     "format": "auto",
     "format.codec": "auto",
     "codec": "auto"
    },
-   "title": "Segment 17: saves as 03-17"
+   "title": "Segment 17: safety copy in 03-parts"
   },
   {
-   "id": 248,
+   "id": 249,
    "type": "BasicGuider",
    "pos": [
     1760,
@@ -18568,7 +18624,7 @@
    "title": null
   },
   {
-   "id": 249,
+   "id": 250,
    "type": "SamplerCustomAdvanced",
    "pos": [
     1760,
@@ -18638,7 +18694,7 @@
    "title": null
   },
   {
-   "id": 250,
+   "id": 251,
    "type": "MiniMaxH3ReferenceToVideo",
    "pos": [
     1300,
@@ -18825,7 +18881,7 @@
    "title": null
   },
   {
-   "id": 251,
+   "id": 252,
    "type": "VAEDecode",
    "pos": [
     1760,
@@ -18873,7 +18929,7 @@
    "title": null
   },
   {
-   "id": 252,
+   "id": 253,
    "type": "CreateVideo",
    "pos": [
     1760,
@@ -18983,7 +19039,7 @@
    "title": null
   },
   {
-   "id": 253,
+   "id": 254,
    "type": "PrimitiveStringMultiline",
    "pos": [
     3000,
@@ -19022,15 +19078,15 @@
     }
    ],
    "widgets_values": [
-    "CUT 1: medium shot: the demons (tall flickering rotoscoped silhouettes whose outlines boil and jitter like bad tracing, filled with flat black, featureless, with small white eyes, stylized, never gory) close in from every side; he draws his katana, but it hangs heavy in his hands, his arms shaking. CUT 2: low angle: he plants his feet anyway, his cloak snapping in the wind."
+    "SETTING: the underpass tunnel. CUT 1: medium shot: he draws his katana, but it hangs heavy in his hands, his arms shaking, and backs along the wall. CUT 2: whip pan: one of the demons (tall flickering rotoscoped silhouettes whose outlines boil and jitter like bad tracing, filled with flat black, featureless, with small white eyes, stylized, never gory) lunges; he barely blocks it and is shoved back a step. CUT 3: extreme close-up: the dark red thread pulled tight as his grip slips."
    ],
    "widgets_values_named": {
-    "value": "CUT 1: medium shot: the demons (tall flickering rotoscoped silhouettes whose outlines boil and jitter like bad tracing, filled with flat black, featureless, with small white eyes, stylized, never gory) close in from every side; he draws his katana, but it hangs heavy in his hands, his arms shaking. CUT 2: low angle: he plants his feet anyway, his cloak snapping in the wind."
+    "value": "SETTING: the underpass tunnel. CUT 1: medium shot: he draws his katana, but it hangs heavy in his hands, his arms shaking, and backs along the wall. CUT 2: whip pan: one of the demons (tall flickering rotoscoped silhouettes whose outlines boil and jitter like bad tracing, filled with flat black, featureless, with small white eyes, stylized, never gory) lunges; he barely blocks it and is shoved back a step. CUT 3: extreme close-up: the dark red thread pulled tight as his grip slips."
    },
    "title": "Segment 18: what happens (2:00.0 to 2:07.0)"
   },
   {
-   "id": 254,
+   "id": 255,
    "type": "StringConcatenate",
    "pos": [
     3000,
@@ -19100,7 +19156,7 @@
    "title": null
   },
   {
-   "id": 255,
+   "id": 256,
    "type": "TrimAudioDuration",
    "pos": [
     3000,
@@ -19164,7 +19220,7 @@
    "title": null
   },
   {
-   "id": 256,
+   "id": 257,
    "type": "Video Slice",
    "pos": [
     4620,
@@ -19240,7 +19296,7 @@
    "title": null
   },
   {
-   "id": 257,
+   "id": 258,
    "type": "ComfyNotNode",
    "pos": [
     3000,
@@ -19278,7 +19334,7 @@
    "title": null
   },
   {
-   "id": 258,
+   "id": 259,
    "type": "ComfySwitchNode",
    "pos": [
     3000,
@@ -19339,7 +19395,7 @@
    }
   },
   {
-   "id": 259,
+   "id": 260,
    "type": "ConcatenateVideo",
    "pos": [
     4620,
@@ -19419,7 +19475,7 @@
    "title": null
   },
   {
-   "id": 260,
+   "id": 261,
    "type": "SaveVideo",
    "pos": [
     4620,
@@ -19491,21 +19547,21 @@
     }
    ],
    "widgets_values": [
-    "sound-color/jaga-jaga/03-18",
+    "sound-color/jaga-jaga/03-parts/03-18",
     "auto",
     "auto",
     "auto"
    ],
    "widgets_values_named": {
-    "filename_prefix": "sound-color/jaga-jaga/03-18",
+    "filename_prefix": "sound-color/jaga-jaga/03-parts/03-18",
     "format": "auto",
     "format.codec": "auto",
     "codec": "auto"
    },
-   "title": "Segment 18: saves as 03-18"
+   "title": "Segment 18: safety copy in 03-parts"
   },
   {
-   "id": 261,
+   "id": 262,
    "type": "BasicGuider",
    "pos": [
     4160,
@@ -19551,7 +19607,7 @@
    "title": null
   },
   {
-   "id": 262,
+   "id": 263,
    "type": "SamplerCustomAdvanced",
    "pos": [
     4160,
@@ -19621,7 +19677,7 @@
    "title": null
   },
   {
-   "id": 263,
+   "id": 264,
    "type": "MiniMaxH3ReferenceToVideo",
    "pos": [
     3700,
@@ -19808,7 +19864,7 @@
    "title": null
   },
   {
-   "id": 264,
+   "id": 265,
    "type": "VAEDecode",
    "pos": [
     4160,
@@ -19856,7 +19912,7 @@
    "title": null
   },
   {
-   "id": 265,
+   "id": 266,
    "type": "CreateVideo",
    "pos": [
     4160,
@@ -19966,7 +20022,7 @@
    "title": null
   },
   {
-   "id": 266,
+   "id": 267,
    "type": "PrimitiveStringMultiline",
    "pos": [
     5400,
@@ -20005,15 +20061,15 @@
     }
    ],
    "widgets_values": [
-    "CUT 1: whip pan: one of the demons (tall flickering rotoscoped silhouettes whose outlines boil and jitter like bad tracing, filled with flat black, featureless, with small white eyes, stylized, never gory) lunges; he barely blocks it and is shoved back a step. CUT 2: extreme close-up: the dark red thread on his wrist pulled tight as his grip slips on the hilt."
+    "SETTING: a concrete stairwell up out of the tunnel. CUT 1: he fights his way up the stairs backwards, one step at a time, the demons (tall flickering rotoscoped silhouettes whose outlines boil and jitter like bad tracing, filled with flat black, featureless, with small white eyes, stylized, never gory) pressing after him. CUT 2: low angle: a blow sends him stumbling up the last steps. CUT 3: he bursts out into the open night."
    ],
    "widgets_values_named": {
-    "value": "CUT 1: whip pan: one of the demons (tall flickering rotoscoped silhouettes whose outlines boil and jitter like bad tracing, filled with flat black, featureless, with small white eyes, stylized, never gory) lunges; he barely blocks it and is shoved back a step. CUT 2: extreme close-up: the dark red thread on his wrist pulled tight as his grip slips on the hilt."
+    "value": "SETTING: a concrete stairwell up out of the tunnel. CUT 1: he fights his way up the stairs backwards, one step at a time, the demons (tall flickering rotoscoped silhouettes whose outlines boil and jitter like bad tracing, filled with flat black, featureless, with small white eyes, stylized, never gory) pressing after him. CUT 2: low angle: a blow sends him stumbling up the last steps. CUT 3: he bursts out into the open night."
    },
    "title": "Segment 19: what happens (2:07.0 to 2:14.1)"
   },
   {
-   "id": 267,
+   "id": 268,
    "type": "StringConcatenate",
    "pos": [
     5400,
@@ -20083,7 +20139,7 @@
    "title": null
   },
   {
-   "id": 268,
+   "id": 269,
    "type": "TrimAudioDuration",
    "pos": [
     5400,
@@ -20147,7 +20203,7 @@
    "title": null
   },
   {
-   "id": 269,
+   "id": 270,
    "type": "Video Slice",
    "pos": [
     7020,
@@ -20223,7 +20279,7 @@
    "title": null
   },
   {
-   "id": 270,
+   "id": 271,
    "type": "ComfyNotNode",
    "pos": [
     5400,
@@ -20261,7 +20317,7 @@
    "title": null
   },
   {
-   "id": 271,
+   "id": 272,
    "type": "ComfySwitchNode",
    "pos": [
     5400,
@@ -20322,7 +20378,7 @@
    }
   },
   {
-   "id": 272,
+   "id": 273,
    "type": "ConcatenateVideo",
    "pos": [
     7020,
@@ -20402,7 +20458,7 @@
    "title": null
   },
   {
-   "id": 273,
+   "id": 274,
    "type": "SaveVideo",
    "pos": [
     7020,
@@ -20474,21 +20530,21 @@
     }
    ],
    "widgets_values": [
-    "sound-color/jaga-jaga/03-19",
+    "sound-color/jaga-jaga/03-parts/03-19",
     "auto",
     "auto",
     "auto"
    ],
    "widgets_values_named": {
-    "filename_prefix": "sound-color/jaga-jaga/03-19",
+    "filename_prefix": "sound-color/jaga-jaga/03-parts/03-19",
     "format": "auto",
     "format.codec": "auto",
     "codec": "auto"
    },
-   "title": "Segment 19: saves as 03-19"
+   "title": "Segment 19: safety copy in 03-parts"
   },
   {
-   "id": 274,
+   "id": 275,
    "type": "BasicGuider",
    "pos": [
     6560,
@@ -20534,7 +20590,7 @@
    "title": null
   },
   {
-   "id": 275,
+   "id": 276,
    "type": "SamplerCustomAdvanced",
    "pos": [
     6560,
@@ -20604,7 +20660,7 @@
    "title": null
   },
   {
-   "id": 276,
+   "id": 277,
    "type": "MiniMaxH3ReferenceToVideo",
    "pos": [
     6100,
@@ -20791,7 +20847,7 @@
    "title": null
   },
   {
-   "id": 277,
+   "id": 278,
    "type": "VAEDecode",
    "pos": [
     6560,
@@ -20839,7 +20895,7 @@
    "title": null
   },
   {
-   "id": 278,
+   "id": 279,
    "type": "CreateVideo",
    "pos": [
     6560,
@@ -20949,7 +21005,7 @@
    "title": null
   },
   {
-   "id": 279,
+   "id": 280,
    "type": "PrimitiveStringMultiline",
    "pos": [
     7800,
@@ -20988,15 +21044,15 @@
     }
    ],
    "widgets_values": [
-    "CUT 1: wide shot: the demons (tall flickering rotoscoped silhouettes whose outlines boil and jitter like bad tracing, filled with flat black, featureless, with small white eyes, stylized, never gory) strike together and the glass sheet shatters around him into pieces that hang in the air. CUT 2: medium shot: he is knocked down to one knee among the floating shards, leaning on his katana."
+    "SETTING: an empty plaza flooded ankle-deep with rainwater. CUT 1: wide shot: the demons (tall flickering rotoscoped silhouettes whose outlines boil and jitter like bad tracing, filled with flat black, featureless, with small white eyes, stylized, never gory) strike together and he is thrown down onto one knee, water spraying. CUT 2: close-up: his gloved hand shaking in the water; he tries to rise and only half makes it. CUT 3: the demons (tall flickering rotoscoped silhouettes whose outlines boil and jitter like bad tracing, filled with flat black, featureless, with small white eyes, stylized, never gory) circle him slowly, in no hurry; he lowers his blade."
    ],
    "widgets_values_named": {
-    "value": "CUT 1: wide shot: the demons (tall flickering rotoscoped silhouettes whose outlines boil and jitter like bad tracing, filled with flat black, featureless, with small white eyes, stylized, never gory) strike together and the glass sheet shatters around him into pieces that hang in the air. CUT 2: medium shot: he is knocked down to one knee among the floating shards, leaning on his katana."
+    "value": "SETTING: an empty plaza flooded ankle-deep with rainwater. CUT 1: wide shot: the demons (tall flickering rotoscoped silhouettes whose outlines boil and jitter like bad tracing, filled with flat black, featureless, with small white eyes, stylized, never gory) strike together and he is thrown down onto one knee, water spraying. CUT 2: close-up: his gloved hand shaking in the water; he tries to rise and only half makes it. CUT 3: the demons (tall flickering rotoscoped silhouettes whose outlines boil and jitter like bad tracing, filled with flat black, featureless, with small white eyes, stylized, never gory) circle him slowly, in no hurry; he lowers his blade."
    },
    "title": "Segment 20: what happens (2:14.1 to 2:21.2)"
   },
   {
-   "id": 280,
+   "id": 281,
    "type": "StringConcatenate",
    "pos": [
     7800,
@@ -21066,7 +21122,7 @@
    "title": null
   },
   {
-   "id": 281,
+   "id": 282,
    "type": "TrimAudioDuration",
    "pos": [
     7800,
@@ -21130,7 +21186,7 @@
    "title": null
   },
   {
-   "id": 282,
+   "id": 283,
    "type": "Video Slice",
    "pos": [
     9420,
@@ -21206,7 +21262,7 @@
    "title": null
   },
   {
-   "id": 283,
+   "id": 284,
    "type": "ComfyNotNode",
    "pos": [
     7800,
@@ -21244,7 +21300,7 @@
    "title": null
   },
   {
-   "id": 284,
+   "id": 285,
    "type": "ComfySwitchNode",
    "pos": [
     7800,
@@ -21305,7 +21361,7 @@
    }
   },
   {
-   "id": 285,
+   "id": 286,
    "type": "ConcatenateVideo",
    "pos": [
     9420,
@@ -21385,7 +21441,7 @@
    "title": null
   },
   {
-   "id": 286,
+   "id": 287,
    "type": "SaveVideo",
    "pos": [
     9420,
@@ -21457,21 +21513,21 @@
     }
    ],
    "widgets_values": [
-    "sound-color/jaga-jaga/03-20",
+    "sound-color/jaga-jaga/03-parts/03-20",
     "auto",
     "auto",
     "auto"
    ],
    "widgets_values_named": {
-    "filename_prefix": "sound-color/jaga-jaga/03-20",
+    "filename_prefix": "sound-color/jaga-jaga/03-parts/03-20",
     "format": "auto",
     "format.codec": "auto",
     "codec": "auto"
    },
-   "title": "Segment 20: saves as 03-20"
+   "title": "Segment 20: safety copy in 03-parts"
   },
   {
-   "id": 287,
+   "id": 288,
    "type": "BasicGuider",
    "pos": [
     8960,
@@ -21517,7 +21573,7 @@
    "title": null
   },
   {
-   "id": 288,
+   "id": 289,
    "type": "SamplerCustomAdvanced",
    "pos": [
     8960,
@@ -21587,7 +21643,7 @@
    "title": null
   },
   {
-   "id": 289,
+   "id": 290,
    "type": "MiniMaxH3ReferenceToVideo",
    "pos": [
     8500,
@@ -21774,7 +21830,7 @@
    "title": null
   },
   {
-   "id": 290,
+   "id": 291,
    "type": "VAEDecode",
    "pos": [
     8960,
@@ -21822,7 +21878,7 @@
    "title": null
   },
   {
-   "id": 291,
+   "id": 292,
    "type": "CreateVideo",
    "pos": [
     8960,
@@ -21932,7 +21988,7 @@
    "title": null
   },
   {
-   "id": 292,
+   "id": 293,
    "type": "PrimitiveStringMultiline",
    "pos": [
     600,
@@ -21971,15 +22027,15 @@
     }
    ],
    "widgets_values": [
-    "CUT 1: close-up: his gloved hand on the pavement, shaking; he tries to rise and only half makes it. CUT 2: wide shot: the demons (tall flickering rotoscoped silhouettes whose outlines boil and jitter like bad tracing, filled with flat black, featureless, with small white eyes, stylized, never gory) circle him slowly and wait, in no hurry; he lowers his blade, losing hope."
+    "HIS SUV: a matte black boxy electric SUV with a clean retro-futuristic angular body, built like a tactical overland rig he lives out of: a roof rack carrying flat solar panels and a low cargo case, a slim light bar, chunky all-terrain tyres, a ladder at the back; no badges or logos\nSETTING: an empty elevated highway at night. CUT 1: tracking shot from behind: he drags himself along the centre line, katana trailing sparks on the road. CUT 2: side view: his body flickers between black and an empty outline as he walks. CUT 3: far ahead, his SUV waits alone under a street light."
    ],
    "widgets_values_named": {
-    "value": "CUT 1: close-up: his gloved hand on the pavement, shaking; he tries to rise and only half makes it. CUT 2: wide shot: the demons (tall flickering rotoscoped silhouettes whose outlines boil and jitter like bad tracing, filled with flat black, featureless, with small white eyes, stylized, never gory) circle him slowly and wait, in no hurry; he lowers his blade, losing hope."
+    "value": "HIS SUV: a matte black boxy electric SUV with a clean retro-futuristic angular body, built like a tactical overland rig he lives out of: a roof rack carrying flat solar panels and a low cargo case, a slim light bar, chunky all-terrain tyres, a ladder at the back; no badges or logos\nSETTING: an empty elevated highway at night. CUT 1: tracking shot from behind: he drags himself along the centre line, katana trailing sparks on the road. CUT 2: side view: his body flickers between black and an empty outline as he walks. CUT 3: far ahead, his SUV waits alone under a street light."
    },
    "title": "Segment 21: what happens (2:21.2 to 2:28.2)"
   },
   {
-   "id": 293,
+   "id": 294,
    "type": "StringConcatenate",
    "pos": [
     600,
@@ -22049,7 +22105,7 @@
    "title": null
   },
   {
-   "id": 294,
+   "id": 295,
    "type": "TrimAudioDuration",
    "pos": [
     600,
@@ -22113,7 +22169,7 @@
    "title": null
   },
   {
-   "id": 295,
+   "id": 296,
    "type": "Video Slice",
    "pos": [
     2220,
@@ -22189,7 +22245,7 @@
    "title": null
   },
   {
-   "id": 296,
+   "id": 297,
    "type": "ComfyNotNode",
    "pos": [
     600,
@@ -22227,7 +22283,7 @@
    "title": null
   },
   {
-   "id": 297,
+   "id": 298,
    "type": "ComfySwitchNode",
    "pos": [
     600,
@@ -22288,7 +22344,7 @@
    }
   },
   {
-   "id": 298,
+   "id": 299,
    "type": "ConcatenateVideo",
    "pos": [
     2220,
@@ -22368,7 +22424,7 @@
    "title": null
   },
   {
-   "id": 299,
+   "id": 300,
    "type": "SaveVideo",
    "pos": [
     2220,
@@ -22440,21 +22496,21 @@
     }
    ],
    "widgets_values": [
-    "sound-color/jaga-jaga/03-21",
+    "sound-color/jaga-jaga/03-parts/03-21",
     "auto",
     "auto",
     "auto"
    ],
    "widgets_values_named": {
-    "filename_prefix": "sound-color/jaga-jaga/03-21",
+    "filename_prefix": "sound-color/jaga-jaga/03-parts/03-21",
     "format": "auto",
     "format.codec": "auto",
     "codec": "auto"
    },
-   "title": "Segment 21: saves as 03-21"
+   "title": "Segment 21: safety copy in 03-parts"
   },
   {
-   "id": 300,
+   "id": 301,
    "type": "BasicGuider",
    "pos": [
     1760,
@@ -22500,7 +22556,7 @@
    "title": null
   },
   {
-   "id": 301,
+   "id": 302,
    "type": "SamplerCustomAdvanced",
    "pos": [
     1760,
@@ -22570,7 +22626,7 @@
    "title": null
   },
   {
-   "id": 302,
+   "id": 303,
    "type": "MiniMaxH3ReferenceToVideo",
    "pos": [
     1300,
@@ -22757,7 +22813,7 @@
    "title": null
   },
   {
-   "id": 303,
+   "id": 304,
    "type": "VAEDecode",
    "pos": [
     1760,
@@ -22805,7 +22861,7 @@
    "title": null
   },
   {
-   "id": 304,
+   "id": 305,
    "type": "CreateVideo",
    "pos": [
     1760,
@@ -22915,7 +22971,7 @@
    "title": null
   },
   {
-   "id": 305,
+   "id": 306,
    "type": "PrimitiveStringMultiline",
    "pos": [
     3000,
@@ -22954,15 +23010,15 @@
     }
    ],
    "widgets_values": [
-    "CUT 1: wide shot: night; he drags himself back to his SUV through the dark grey city. CUT 2: medium shot: he climbs onto the roof of the SUV and collapses there, katana beside him."
+    "HIS SUV: a matte black boxy electric SUV with a clean retro-futuristic angular body, built like a tactical overland rig he lives out of: a roof rack carrying flat solar panels and a low cargo case, a slim light bar, chunky all-terrain tyres, a ladder at the back; no badges or logos\nSETTING: inside the back of his SUV, night. CUT 1: he crawls in through the tailgate and lies down inside in his sleeping bag. CUT 2: first-person view: the ceiling of the SUV, passing headlights sliding across it; his eyes stay open. CUT 3: he pushes the door open again and climbs out."
    ],
    "widgets_values_named": {
-    "value": "CUT 1: wide shot: night; he drags himself back to his SUV through the dark grey city. CUT 2: medium shot: he climbs onto the roof of the SUV and collapses there, katana beside him."
+    "value": "HIS SUV: a matte black boxy electric SUV with a clean retro-futuristic angular body, built like a tactical overland rig he lives out of: a roof rack carrying flat solar panels and a low cargo case, a slim light bar, chunky all-terrain tyres, a ladder at the back; no badges or logos\nSETTING: inside the back of his SUV, night. CUT 1: he crawls in through the tailgate and lies down inside in his sleeping bag. CUT 2: first-person view: the ceiling of the SUV, passing headlights sliding across it; his eyes stay open. CUT 3: he pushes the door open again and climbs out."
    },
    "title": "Segment 22: what happens (2:28.2 to 2:35.3)"
   },
   {
-   "id": 306,
+   "id": 307,
    "type": "StringConcatenate",
    "pos": [
     3000,
@@ -23032,7 +23088,7 @@
    "title": null
   },
   {
-   "id": 307,
+   "id": 308,
    "type": "TrimAudioDuration",
    "pos": [
     3000,
@@ -23096,7 +23152,7 @@
    "title": null
   },
   {
-   "id": 308,
+   "id": 309,
    "type": "Video Slice",
    "pos": [
     4620,
@@ -23172,7 +23228,7 @@
    "title": null
   },
   {
-   "id": 309,
+   "id": 310,
    "type": "ComfyNotNode",
    "pos": [
     3000,
@@ -23210,7 +23266,7 @@
    "title": null
   },
   {
-   "id": 310,
+   "id": 311,
    "type": "ComfySwitchNode",
    "pos": [
     3000,
@@ -23271,7 +23327,7 @@
    }
   },
   {
-   "id": 311,
+   "id": 312,
    "type": "ConcatenateVideo",
    "pos": [
     4620,
@@ -23351,7 +23407,7 @@
    "title": null
   },
   {
-   "id": 312,
+   "id": 313,
    "type": "SaveVideo",
    "pos": [
     4620,
@@ -23423,21 +23479,21 @@
     }
    ],
    "widgets_values": [
-    "sound-color/jaga-jaga/03-22",
+    "sound-color/jaga-jaga/03-parts/03-22",
     "auto",
     "auto",
     "auto"
    ],
    "widgets_values_named": {
-    "filename_prefix": "sound-color/jaga-jaga/03-22",
+    "filename_prefix": "sound-color/jaga-jaga/03-parts/03-22",
     "format": "auto",
     "format.codec": "auto",
     "codec": "auto"
    },
-   "title": "Segment 22: saves as 03-22"
+   "title": "Segment 22: safety copy in 03-parts"
   },
   {
-   "id": 313,
+   "id": 314,
    "type": "BasicGuider",
    "pos": [
     4160,
@@ -23483,7 +23539,7 @@
    "title": null
   },
   {
-   "id": 314,
+   "id": 315,
    "type": "SamplerCustomAdvanced",
    "pos": [
     4160,
@@ -23553,7 +23609,7 @@
    "title": null
   },
   {
-   "id": 315,
+   "id": 316,
    "type": "MiniMaxH3ReferenceToVideo",
    "pos": [
     3700,
@@ -23740,7 +23796,7 @@
    "title": null
   },
   {
-   "id": 316,
+   "id": 317,
    "type": "VAEDecode",
    "pos": [
     4160,
@@ -23788,7 +23844,7 @@
    "title": null
   },
   {
-   "id": 317,
+   "id": 318,
    "type": "CreateVideo",
    "pos": [
     4160,
@@ -23898,7 +23954,7 @@
    "title": null
   },
   {
-   "id": 318,
+   "id": 319,
    "type": "PrimitiveStringMultiline",
    "pos": [
     5400,
@@ -23937,15 +23993,15 @@
     }
    ],
    "widgets_values": [
-    "CUT 1: low angle: he gets to his knees on the roof and looks up. CUT 2: first-person view: above the dark city the sky opens onto the universe, endless stars and a slow spiral galaxy. CUT 3: close-up: his gloved hands reach up, begging."
+    "HIS SUV: a matte black boxy electric SUV with a clean retro-futuristic angular body, built like a tactical overland rig he lives out of: a roof rack carrying flat solar panels and a low cargo case, a slim light bar, chunky all-terrain tyres, a ladder at the back; no badges or logos\nSETTING: the bonnet of his SUV on a hill above the city, night. CUT 1: he climbs onto the bonnet and gets to his knees. CUT 2: first-person view tilting up: above the dark city the sky opens onto the universe, endless turning stars and a slow spiral galaxy. CUT 3: close-up: his gloved hands reach up, begging."
    ],
    "widgets_values_named": {
-    "value": "CUT 1: low angle: he gets to his knees on the roof and looks up. CUT 2: first-person view: above the dark city the sky opens onto the universe, endless stars and a slow spiral galaxy. CUT 3: close-up: his gloved hands reach up, begging."
+    "value": "HIS SUV: a matte black boxy electric SUV with a clean retro-futuristic angular body, built like a tactical overland rig he lives out of: a roof rack carrying flat solar panels and a low cargo case, a slim light bar, chunky all-terrain tyres, a ladder at the back; no badges or logos\nSETTING: the bonnet of his SUV on a hill above the city, night. CUT 1: he climbs onto the bonnet and gets to his knees. CUT 2: first-person view tilting up: above the dark city the sky opens onto the universe, endless turning stars and a slow spiral galaxy. CUT 3: close-up: his gloved hands reach up, begging."
    },
    "title": "Segment 23: what happens (2:35.3 to 2:42.3)"
   },
   {
-   "id": 319,
+   "id": 320,
    "type": "StringConcatenate",
    "pos": [
     5400,
@@ -24015,7 +24071,7 @@
    "title": null
   },
   {
-   "id": 320,
+   "id": 321,
    "type": "TrimAudioDuration",
    "pos": [
     5400,
@@ -24079,7 +24135,7 @@
    "title": null
   },
   {
-   "id": 321,
+   "id": 322,
    "type": "Video Slice",
    "pos": [
     7020,
@@ -24155,7 +24211,7 @@
    "title": null
   },
   {
-   "id": 322,
+   "id": 323,
    "type": "ComfyNotNode",
    "pos": [
     5400,
@@ -24193,7 +24249,7 @@
    "title": null
   },
   {
-   "id": 323,
+   "id": 324,
    "type": "ComfySwitchNode",
    "pos": [
     5400,
@@ -24254,7 +24310,7 @@
    }
   },
   {
-   "id": 324,
+   "id": 325,
    "type": "ConcatenateVideo",
    "pos": [
     7020,
@@ -24334,7 +24390,7 @@
    "title": null
   },
   {
-   "id": 325,
+   "id": 326,
    "type": "SaveVideo",
    "pos": [
     7020,
@@ -24406,21 +24462,21 @@
     }
    ],
    "widgets_values": [
-    "sound-color/jaga-jaga/03-23",
+    "sound-color/jaga-jaga/03-parts/03-23",
     "auto",
     "auto",
     "auto"
    ],
    "widgets_values_named": {
-    "filename_prefix": "sound-color/jaga-jaga/03-23",
+    "filename_prefix": "sound-color/jaga-jaga/03-parts/03-23",
     "format": "auto",
     "format.codec": "auto",
     "codec": "auto"
    },
-   "title": "Segment 23: saves as 03-23"
+   "title": "Segment 23: safety copy in 03-parts"
   },
   {
-   "id": 326,
+   "id": 327,
    "type": "BasicGuider",
    "pos": [
     6560,
@@ -24466,7 +24522,7 @@
    "title": null
   },
   {
-   "id": 327,
+   "id": 328,
    "type": "SamplerCustomAdvanced",
    "pos": [
     6560,
@@ -24536,7 +24592,7 @@
    "title": null
   },
   {
-   "id": 328,
+   "id": 329,
    "type": "MiniMaxH3ReferenceToVideo",
    "pos": [
     6100,
@@ -24723,7 +24779,7 @@
    "title": null
   },
   {
-   "id": 329,
+   "id": 330,
    "type": "VAEDecode",
    "pos": [
     6560,
@@ -24771,7 +24827,7 @@
    "title": null
   },
   {
-   "id": 330,
+   "id": 331,
    "type": "CreateVideo",
    "pos": [
     6560,
@@ -24881,7 +24937,7 @@
    "title": null
   },
   {
-   "id": 331,
+   "id": 332,
    "type": "PrimitiveStringMultiline",
    "pos": [
     7800,
@@ -24920,15 +24976,15 @@
     }
    ],
    "widgets_values": [
-    "CUT 1: slow push-in: a faint light falls over him from the sky; the dark red thread on his wrist lifts toward it. CUT 2: close-up: in the light, a little colour starts to come back into his gloved hands."
+    "SETTING: the same hilltop, under the universe. CUT 1: slow push-in: a faint light falls over him from the sky; the dark red thread on his wrist lifts toward it, drifting. CUT 2: close-up: in the light, a little colour starts to move back into his gloved hands."
    ],
    "widgets_values_named": {
-    "value": "CUT 1: slow push-in: a faint light falls over him from the sky; the dark red thread on his wrist lifts toward it. CUT 2: close-up: in the light, a little colour starts to come back into his gloved hands."
+    "value": "SETTING: the same hilltop, under the universe. CUT 1: slow push-in: a faint light falls over him from the sky; the dark red thread on his wrist lifts toward it, drifting. CUT 2: close-up: in the light, a little colour starts to move back into his gloved hands."
    },
    "title": "Segment 24: what happens (2:42.3 to 2:49.4)"
   },
   {
-   "id": 332,
+   "id": 333,
    "type": "StringConcatenate",
    "pos": [
     7800,
@@ -24998,7 +25054,7 @@
    "title": null
   },
   {
-   "id": 333,
+   "id": 334,
    "type": "TrimAudioDuration",
    "pos": [
     7800,
@@ -25062,7 +25118,7 @@
    "title": null
   },
   {
-   "id": 334,
+   "id": 335,
    "type": "Video Slice",
    "pos": [
     9420,
@@ -25138,7 +25194,7 @@
    "title": null
   },
   {
-   "id": 335,
+   "id": 336,
    "type": "ComfyNotNode",
    "pos": [
     7800,
@@ -25176,7 +25232,7 @@
    "title": null
   },
   {
-   "id": 336,
+   "id": 337,
    "type": "ComfySwitchNode",
    "pos": [
     7800,
@@ -25237,7 +25293,7 @@
    }
   },
   {
-   "id": 337,
+   "id": 338,
    "type": "ConcatenateVideo",
    "pos": [
     9420,
@@ -25317,7 +25373,7 @@
    "title": null
   },
   {
-   "id": 338,
+   "id": 339,
    "type": "SaveVideo",
    "pos": [
     9420,
@@ -25389,21 +25445,21 @@
     }
    ],
    "widgets_values": [
-    "sound-color/jaga-jaga/03-24",
+    "sound-color/jaga-jaga/03-parts/03-24",
     "auto",
     "auto",
     "auto"
    ],
    "widgets_values_named": {
-    "filename_prefix": "sound-color/jaga-jaga/03-24",
+    "filename_prefix": "sound-color/jaga-jaga/03-parts/03-24",
     "format": "auto",
     "format.codec": "auto",
     "codec": "auto"
    },
-   "title": "Segment 24: saves as 03-24"
+   "title": "Segment 24: safety copy in 03-parts"
   },
   {
-   "id": 339,
+   "id": 340,
    "type": "BasicGuider",
    "pos": [
     8960,
@@ -25449,7 +25505,7 @@
    "title": null
   },
   {
-   "id": 340,
+   "id": 341,
    "type": "SamplerCustomAdvanced",
    "pos": [
     8960,
@@ -25519,7 +25575,7 @@
    "title": null
   },
   {
-   "id": 341,
+   "id": 342,
    "type": "MiniMaxH3ReferenceToVideo",
    "pos": [
     8500,
@@ -25706,7 +25762,7 @@
    "title": null
   },
   {
-   "id": 342,
+   "id": 343,
    "type": "VAEDecode",
    "pos": [
     8960,
@@ -25754,7 +25810,7 @@
    "title": null
   },
   {
-   "id": 343,
+   "id": 344,
    "type": "CreateVideo",
    "pos": [
     8960,
@@ -25864,7 +25920,7 @@
    "title": null
   },
   {
-   "id": 344,
+   "id": 345,
    "type": "PrimitiveStringMultiline",
    "pos": [
     600,
@@ -25903,15 +25959,15 @@
     }
    ],
    "widgets_values": [
-    "CUT 1: medium shot: the light flickers, once, twice, and goes out. CUT 2: close-up: the dark red thread falls slack against his wrist. CUT 3: wide shot: he stays on his knees on the roof in the dark, head bowed."
+    "HIS SUV: a matte black boxy electric SUV with a clean retro-futuristic angular body, built like a tactical overland rig he lives out of: a roof rack carrying flat solar panels and a low cargo case, a slim light bar, chunky all-terrain tyres, a ladder at the back; no badges or logos\nSETTING: the same hilltop. CUT 1: medium shot: the light flickers, once, twice, and goes out. CUT 2: close-up: the dark red thread falls slack against his wrist. CUT 3: he slowly sits back down on the bonnet of the SUV, head bowed, the stars still turning above."
    ],
    "widgets_values_named": {
-    "value": "CUT 1: medium shot: the light flickers, once, twice, and goes out. CUT 2: close-up: the dark red thread falls slack against his wrist. CUT 3: wide shot: he stays on his knees on the roof in the dark, head bowed."
+    "value": "HIS SUV: a matte black boxy electric SUV with a clean retro-futuristic angular body, built like a tactical overland rig he lives out of: a roof rack carrying flat solar panels and a low cargo case, a slim light bar, chunky all-terrain tyres, a ladder at the back; no badges or logos\nSETTING: the same hilltop. CUT 1: medium shot: the light flickers, once, twice, and goes out. CUT 2: close-up: the dark red thread falls slack against his wrist. CUT 3: he slowly sits back down on the bonnet of the SUV, head bowed, the stars still turning above."
    },
    "title": "Segment 25: what happens (2:49.4 to 2:56.5)"
   },
   {
-   "id": 345,
+   "id": 346,
    "type": "StringConcatenate",
    "pos": [
     600,
@@ -25981,7 +26037,7 @@
    "title": null
   },
   {
-   "id": 346,
+   "id": 347,
    "type": "TrimAudioDuration",
    "pos": [
     600,
@@ -26045,7 +26101,7 @@
    "title": null
   },
   {
-   "id": 347,
+   "id": 348,
    "type": "Video Slice",
    "pos": [
     2220,
@@ -26121,7 +26177,7 @@
    "title": null
   },
   {
-   "id": 348,
+   "id": 349,
    "type": "ComfyNotNode",
    "pos": [
     600,
@@ -26159,7 +26215,7 @@
    "title": null
   },
   {
-   "id": 349,
+   "id": 350,
    "type": "ComfySwitchNode",
    "pos": [
     600,
@@ -26220,7 +26276,7 @@
    }
   },
   {
-   "id": 350,
+   "id": 351,
    "type": "ConcatenateVideo",
    "pos": [
     2220,
@@ -26300,7 +26356,7 @@
    "title": null
   },
   {
-   "id": 351,
+   "id": 352,
    "type": "SaveVideo",
    "pos": [
     2220,
@@ -26372,21 +26428,21 @@
     }
    ],
    "widgets_values": [
-    "sound-color/jaga-jaga/03-25",
+    "sound-color/jaga-jaga/03-parts/03-25",
     "auto",
     "auto",
     "auto"
    ],
    "widgets_values_named": {
-    "filename_prefix": "sound-color/jaga-jaga/03-25",
+    "filename_prefix": "sound-color/jaga-jaga/03-parts/03-25",
     "format": "auto",
     "format.codec": "auto",
     "codec": "auto"
    },
-   "title": "Segment 25: saves as 03-25"
+   "title": "Segment 25: safety copy in 03-parts"
   },
   {
-   "id": 352,
+   "id": 353,
    "type": "BasicGuider",
    "pos": [
     1760,
@@ -26432,7 +26488,7 @@
    "title": null
   },
   {
-   "id": 353,
+   "id": 354,
    "type": "SamplerCustomAdvanced",
    "pos": [
     1760,
@@ -26502,7 +26558,7 @@
    "title": null
   },
   {
-   "id": 354,
+   "id": 355,
    "type": "MiniMaxH3ReferenceToVideo",
    "pos": [
     1300,
@@ -26689,7 +26745,7 @@
    "title": null
   },
   {
-   "id": 355,
+   "id": 356,
    "type": "VAEDecode",
    "pos": [
     1760,
@@ -26737,7 +26793,7 @@
    "title": null
   },
   {
-   "id": 356,
+   "id": 357,
    "type": "CreateVideo",
    "pos": [
     1760,
@@ -26847,7 +26903,7 @@
    "title": null
   },
   {
-   "id": 357,
+   "id": 358,
    "type": "PrimitiveStringMultiline",
    "pos": [
     3000,
@@ -26886,15 +26942,15 @@
     }
    ],
    "widgets_values": [
-    "CUT 1: wide shot: dawn; he walks back into the grey crowd, numb, his body an empty outline that nobody notices. CUT 2: the camera pulls far back and up: him, small among the people, the faint white eyes of the demons (tall flickering rotoscoped silhouettes whose outlines boil and jitter like bad tracing, filled with flat black, featureless, with small white eyes, stylized, never gory) still watching from one dark window."
+    "HIS SUV: a matte black boxy electric SUV with a clean retro-futuristic angular body, built like a tactical overland rig he lives out of: a roof rack carrying flat solar panels and a low cargo case, a slim light bar, chunky all-terrain tyres, a ladder at the back; no badges or logos\nSETTING: the hilltop, the last look. CUT 1: slow orbit around him sitting on the bonnet of his SUV, looking up at the universe, numb. CUT 2: the camera pulls far back and up: in the dark city below and all around the hill, hundreds of small white eyes open, all watching him. CUT 3: the stars keep turning."
    ],
    "widgets_values_named": {
-    "value": "CUT 1: wide shot: dawn; he walks back into the grey crowd, numb, his body an empty outline that nobody notices. CUT 2: the camera pulls far back and up: him, small among the people, the faint white eyes of the demons (tall flickering rotoscoped silhouettes whose outlines boil and jitter like bad tracing, filled with flat black, featureless, with small white eyes, stylized, never gory) still watching from one dark window."
+    "value": "HIS SUV: a matte black boxy electric SUV with a clean retro-futuristic angular body, built like a tactical overland rig he lives out of: a roof rack carrying flat solar panels and a low cargo case, a slim light bar, chunky all-terrain tyres, a ladder at the back; no badges or logos\nSETTING: the hilltop, the last look. CUT 1: slow orbit around him sitting on the bonnet of his SUV, looking up at the universe, numb. CUT 2: the camera pulls far back and up: in the dark city below and all around the hill, hundreds of small white eyes open, all watching him. CUT 3: the stars keep turning."
    },
    "title": "Segment 26: what happens (2:56.5 to 3:03.6)"
   },
   {
-   "id": 358,
+   "id": 359,
    "type": "StringConcatenate",
    "pos": [
     3000,
@@ -26964,7 +27020,7 @@
    "title": null
   },
   {
-   "id": 359,
+   "id": 360,
    "type": "TrimAudioDuration",
    "pos": [
     3000,
@@ -27028,7 +27084,7 @@
    "title": null
   },
   {
-   "id": 360,
+   "id": 361,
    "type": "Video Slice",
    "pos": [
     4620,
@@ -27104,7 +27160,7 @@
    "title": null
   },
   {
-   "id": 361,
+   "id": 362,
    "type": "ComfyNotNode",
    "pos": [
     3000,
@@ -27142,7 +27198,7 @@
    "title": null
   },
   {
-   "id": 362,
+   "id": 363,
    "type": "ComfySwitchNode",
    "pos": [
     3000,
@@ -27203,7 +27259,7 @@
    }
   },
   {
-   "id": 363,
+   "id": 364,
    "type": "ConcatenateVideo",
    "pos": [
     4620,
@@ -27282,7 +27338,7 @@
    "title": null
   },
   {
-   "id": 364,
+   "id": 365,
    "type": "SaveVideo",
    "pos": [
     4620,
@@ -27354,21 +27410,21 @@
     }
    ],
    "widgets_values": [
-    "sound-color/jaga-jaga/03-26",
+    "sound-color/jaga-jaga/03-parts/03-26",
     "auto",
     "auto",
     "auto"
    ],
    "widgets_values_named": {
-    "filename_prefix": "sound-color/jaga-jaga/03-26",
+    "filename_prefix": "sound-color/jaga-jaga/03-parts/03-26",
     "format": "auto",
     "format.codec": "auto",
     "codec": "auto"
    },
-   "title": "Segment 26: saves as 03-26"
+   "title": "Segment 26: safety copy in 03-parts"
   },
   {
-   "id": 365,
+   "id": 366,
    "type": "BasicGuider",
    "pos": [
     4160,
@@ -27414,7 +27470,7 @@
    "title": null
   },
   {
-   "id": 366,
+   "id": 367,
    "type": "SamplerCustomAdvanced",
    "pos": [
     4160,
@@ -27484,7 +27540,7 @@
    "title": null
   },
   {
-   "id": 367,
+   "id": 368,
    "type": "MiniMaxH3ReferenceToVideo",
    "pos": [
     3700,
@@ -27671,7 +27727,7 @@
    "title": null
   },
   {
-   "id": 368,
+   "id": 369,
    "type": "VAEDecode",
    "pos": [
     4160,
@@ -27719,7 +27775,7 @@
    "title": null
   },
   {
-   "id": 369,
+   "id": 370,
    "type": "CreateVideo",
    "pos": [
     4160,
@@ -27829,7 +27885,7 @@
    "title": null
   },
   {
-   "id": 370,
+   "id": 371,
    "type": "SaveVideo",
    "pos": [
     5260,
@@ -27898,22 +27954,22 @@
      "links": []
     }
    ],
-   "title": "THE FILM: the whole song, saves as 03",
+   "title": "THE FILM: the whole song as ONE video, saves as 03-FILM",
    "widgets_values": [
-    "sound-color/jaga-jaga/03",
+    "sound-color/jaga-jaga/03-FILM",
     "auto",
     "auto",
     "auto"
    ],
    "widgets_values_named": {
-    "filename_prefix": "sound-color/jaga-jaga/03",
+    "filename_prefix": "sound-color/jaga-jaga/03-FILM",
     "format": "auto",
     "format.codec": "auto",
     "codec": "auto"
    }
   },
   {
-   "id": 371,
+   "id": 372,
    "type": "MarkdownNote",
    "pos": [
     -2700,
@@ -27933,10 +27989,10 @@
    "outputs": [],
    "title": "Sound+Color: read me",
    "widgets_values": [
-    "## Can't Relate — the whole song, in one Run\n\n**Before the first Run** put `soundcolor_jaga-jaga_03.mp3` (the whole song) in ComfyUI's **input** folder, or upload it in **THE SONG**.\n\n**1. Check the style first.** Right-click **THE PICTURE** box and choose **Queue selected output nodes** (or select it and press the run-selected button). Only the picture is made (a minute or two). Don't like it? Edit **LOOK** or **PICTURE**, or change the number in **Picture seed**, and do it again.\n\n**2. Run.** Press **Run**: the picture is reused, then 26 segments of 4 bars are filmed in order (3 minutes of footage, several hours on a 12 GB laptop), each saved as `03-KK`, and **THE FILM** saves the whole song as `03` in `output/sound-color/jaga-jaga/`.\n\n**Your own picture instead:** select **Your own picture**, press Ctrl+B to switch it on, pick the file, and set **Make the picture here** to false. It is then the look of every segment.\n\n**The picture as a frame of the film:** with **Put the picture into the film** true, segment 1 lands exactly on the picture at the frame in the box under it (0 = segment 1 ends on it, after the opening; 0 = the film starts on it). False = segment 1 is free.\n\n**Put it on the site:** upload `03_00001_.mp4` (THE FILM) to `incoming/jaga-jaga` on GitHub.\n\nOut of memory? Lower **megapixels** in **Film size** to 0.3."
+    "## Can't Relate — the whole song, in one Run\n\n**Before the first Run** put `soundcolor_jaga-jaga_03.mp3` (the whole song) in ComfyUI's **input** folder, or upload it in **THE SONG**.\n\n**1. Check the style first.** Right-click **THE PICTURE** box and choose **Queue selected output nodes** (or select it and press the run-selected button). Only the picture is made (a minute or two). Don't like it? Edit **LOOK** or **PICTURE**, or change the number in **Picture seed**, and do it again.\n\n**2. Run.** Press **Run**: the picture is reused, then 26 segments of 4 bars are filmed in order (3 minutes of footage, several hours on a 12 GB laptop) and stitched as they finish.\n\n**3. Your video is ONE file:** `output/sound-color/jaga-jaga/03-FILM_00001_.mp4`, the whole song with its sound. The folder `03-parts` next to it only holds safety copies of each segment and the picture (so a crash after hours does not lose everything); ignore or delete it.\n\n**THE PICTURE is a character sheet**: just him (and anyone else in the song) on a plain background, in this song's style. Every segment copies the character and the style from it; the places come from each segment's own text. A picture of a whole scene here would pull every shot back to that scene.\n\n**Your own character picture instead:** select **Your own CHARACTER picture**, press Ctrl+B to switch it on, pick the file, and set **Make the picture here** to false.\n\n**A scene picture you already have:** select **A SCENE picture of your own**, press Ctrl+B, pick the file, and set **Pin the scene picture into segment 1** to true. Segment 1 then shows exactly that picture at the frame in the box under it (now 0; 0 = the film starts on it, [2960, 6540, 2200, 1130] = segment 1 ends on it). Only segment 1 uses it.\n\n**Put it on the site:** upload `03-FILM_00001_.mp4` to `incoming/jaga-jaga` on GitHub.\n\nOut of memory? Lower **megapixels** in **Film size** to 0.3."
    ],
    "widgets_values_named": {
-    "text": "## Can't Relate — the whole song, in one Run\n\n**Before the first Run** put `soundcolor_jaga-jaga_03.mp3` (the whole song) in ComfyUI's **input** folder, or upload it in **THE SONG**.\n\n**1. Check the style first.** Right-click **THE PICTURE** box and choose **Queue selected output nodes** (or select it and press the run-selected button). Only the picture is made (a minute or two). Don't like it? Edit **LOOK** or **PICTURE**, or change the number in **Picture seed**, and do it again.\n\n**2. Run.** Press **Run**: the picture is reused, then 26 segments of 4 bars are filmed in order (3 minutes of footage, several hours on a 12 GB laptop), each saved as `03-KK`, and **THE FILM** saves the whole song as `03` in `output/sound-color/jaga-jaga/`.\n\n**Your own picture instead:** select **Your own picture**, press Ctrl+B to switch it on, pick the file, and set **Make the picture here** to false. It is then the look of every segment.\n\n**The picture as a frame of the film:** with **Put the picture into the film** true, segment 1 lands exactly on the picture at the frame in the box under it (0 = segment 1 ends on it, after the opening; 0 = the film starts on it). False = segment 1 is free.\n\n**Put it on the site:** upload `03_00001_.mp4` (THE FILM) to `incoming/jaga-jaga` on GitHub.\n\nOut of memory? Lower **megapixels** in **Film size** to 0.3."
+    "text": "## Can't Relate — the whole song, in one Run\n\n**Before the first Run** put `soundcolor_jaga-jaga_03.mp3` (the whole song) in ComfyUI's **input** folder, or upload it in **THE SONG**.\n\n**1. Check the style first.** Right-click **THE PICTURE** box and choose **Queue selected output nodes** (or select it and press the run-selected button). Only the picture is made (a minute or two). Don't like it? Edit **LOOK** or **PICTURE**, or change the number in **Picture seed**, and do it again.\n\n**2. Run.** Press **Run**: the picture is reused, then 26 segments of 4 bars are filmed in order (3 minutes of footage, several hours on a 12 GB laptop) and stitched as they finish.\n\n**3. Your video is ONE file:** `output/sound-color/jaga-jaga/03-FILM_00001_.mp4`, the whole song with its sound. The folder `03-parts` next to it only holds safety copies of each segment and the picture (so a crash after hours does not lose everything); ignore or delete it.\n\n**THE PICTURE is a character sheet**: just him (and anyone else in the song) on a plain background, in this song's style. Every segment copies the character and the style from it; the places come from each segment's own text. A picture of a whole scene here would pull every shot back to that scene.\n\n**Your own character picture instead:** select **Your own CHARACTER picture**, press Ctrl+B to switch it on, pick the file, and set **Make the picture here** to false.\n\n**A scene picture you already have:** select **A SCENE picture of your own**, press Ctrl+B, pick the file, and set **Pin the scene picture into segment 1** to true. Segment 1 then shows exactly that picture at the frame in the box under it (now 0; 0 = the film starts on it, [2960, 6540, 2200, 1130] = segment 1 ends on it). Only segment 1 uses it.\n\n**Put it on the site:** upload `03-FILM_00001_.mp4` to `incoming/jaga-jaga` on GitHub.\n\nOut of memory? Lower **megapixels** in **Film size** to 0.3."
    },
    "color": "#432",
    "bgcolor": "#653"
@@ -28193,9 +28249,9 @@
   ],
   [
    32,
-   32,
+   33,
    0,
-   34,
+   35,
    0,
    "BOOLEAN"
   ],
@@ -28203,23 +28259,23 @@
    33,
    3,
    0,
-   33,
+   34,
    3,
    "VAE"
   ],
   [
    34,
-   31,
+   32,
    0,
-   33,
+   34,
    5,
    "IMAGE"
   ],
   [
    35,
-   33,
-   0,
    34,
+   0,
+   35,
    2,
    "CONDITIONING"
   ],
@@ -28227,15 +28283,15 @@
    36,
    20,
    0,
-   36,
+   37,
    0,
    "STRING"
   ],
   [
    37,
-   35,
-   0,
    36,
+   0,
+   37,
    1,
    "STRING"
   ],
@@ -28243,7 +28299,7 @@
    38,
    18,
    0,
-   37,
+   38,
    0,
    "AUDIO"
   ],
@@ -28251,7 +28307,7 @@
    39,
    8,
    0,
-   42,
+   43,
    0,
    "CLIP"
   ],
@@ -28259,7 +28315,7 @@
    40,
    1,
    0,
-   42,
+   43,
    2,
    "INT"
   ],
@@ -28267,7 +28323,7 @@
    41,
    1,
    1,
-   42,
+   43,
    3,
    "INT"
   ],
@@ -28275,7 +28331,7 @@
    42,
    3,
    0,
-   42,
+   43,
    6,
    "VAE"
   ],
@@ -28283,7 +28339,7 @@
    43,
    4,
    0,
-   42,
+   43,
    7,
    "VAE"
   ],
@@ -28291,15 +28347,15 @@
    44,
    31,
    0,
-   42,
+   43,
    9,
    "IMAGE"
   ],
   [
    45,
-   37,
+   38,
    0,
-   42,
+   43,
    16,
    "AUDIO"
   ],
@@ -28307,7 +28363,7 @@
    46,
    12,
    0,
-   40,
+   41,
    0,
    "*"
   ],
@@ -28315,15 +28371,15 @@
    47,
    9,
    0,
-   41,
+   42,
    0,
    "NOISE"
   ],
   [
    48,
-   40,
-   0,
    41,
+   0,
+   42,
    1,
    "GUIDER"
   ],
@@ -28331,7 +28387,7 @@
    49,
    5,
    0,
-   41,
+   42,
    2,
    "SAMPLER"
   ],
@@ -28339,23 +28395,23 @@
    50,
    6,
    0,
-   41,
+   42,
    3,
    "SIGMAS"
   ],
   [
    51,
-   42,
+   43,
    1,
-   41,
+   42,
    4,
    "LATENT"
   ],
   [
    52,
-   41,
+   42,
    0,
-   43,
+   44,
    0,
    "LATENT"
   ],
@@ -28363,71 +28419,71 @@
    53,
    3,
    0,
-   43,
+   44,
    1,
    "VAE"
   ],
   [
    54,
-   43,
-   0,
    44,
+   0,
+   45,
    0,
    "IMAGE"
   ],
   [
    55,
-   38,
+   39,
+   0,
+   40,
+   0,
+   "VIDEO"
+  ],
+  [
+   56,
+   45,
    0,
    39,
    0,
    "VIDEO"
   ],
   [
-   56,
-   44,
-   0,
-   38,
-   0,
-   "VIDEO"
-  ],
-  [
    57,
-   36,
+   37,
    0,
-   42,
+   43,
    1,
    "STRING"
   ],
   [
    58,
-   42,
+   43,
    0,
-   33,
+   34,
    0,
    "CONDITIONING"
   ],
   [
    59,
-   42,
+   43,
    1,
-   33,
+   34,
    1,
    "LATENT"
   ],
   [
    60,
-   42,
+   43,
    0,
-   34,
+   35,
    1,
    "CONDITIONING"
   ],
   [
    61,
-   34,
+   35,
    0,
-   40,
+   41,
    1,
    "CONDITIONING"
   ],
@@ -28435,15 +28491,15 @@
    62,
    20,
    0,
-   46,
+   47,
    0,
    "STRING"
   ],
   [
    63,
-   45,
-   0,
    46,
+   0,
+   47,
    1,
    "STRING"
   ],
@@ -28451,7 +28507,7 @@
    64,
    18,
    0,
-   47,
+   48,
    0,
    "AUDIO"
   ],
@@ -28459,7 +28515,7 @@
    65,
    8,
    0,
-   55,
+   56,
    0,
    "CLIP"
   ],
@@ -28467,7 +28523,7 @@
    66,
    1,
    0,
-   55,
+   56,
    2,
    "INT"
   ],
@@ -28475,7 +28531,7 @@
    67,
    1,
    1,
-   55,
+   56,
    3,
    "INT"
   ],
@@ -28483,7 +28539,7 @@
    68,
    3,
    0,
-   55,
+   56,
    6,
    "VAE"
   ],
@@ -28491,7 +28547,7 @@
    69,
    4,
    0,
-   55,
+   56,
    7,
    "VAE"
   ],
@@ -28499,15 +28555,15 @@
    70,
    31,
    0,
-   55,
+   56,
    9,
    "IMAGE"
   ],
   [
    71,
-   47,
+   48,
    0,
-   55,
+   56,
    16,
    "AUDIO"
   ],
@@ -28515,15 +28571,15 @@
    72,
    12,
    0,
-   53,
+   54,
    0,
    "*"
   ],
   [
    73,
-   55,
+   56,
    0,
-   53,
+   54,
    1,
    "CONDITIONING"
   ],
@@ -28531,15 +28587,15 @@
    74,
    9,
    0,
-   54,
+   55,
    0,
    "NOISE"
   ],
   [
    75,
-   53,
-   0,
    54,
+   0,
+   55,
    1,
    "GUIDER"
   ],
@@ -28547,7 +28603,7 @@
    76,
    5,
    0,
-   54,
+   55,
    2,
    "SAMPLER"
   ],
@@ -28555,23 +28611,23 @@
    77,
    6,
    0,
-   54,
+   55,
    3,
    "SIGMAS"
   ],
   [
    78,
-   55,
+   56,
    1,
-   54,
+   55,
    4,
    "LATENT"
   ],
   [
    79,
-   54,
+   55,
    0,
-   56,
+   57,
    0,
    "LATENT"
   ],
@@ -28579,87 +28635,87 @@
    80,
    3,
    0,
-   56,
+   57,
    1,
    "VAE"
   ],
   [
    81,
-   56,
-   0,
    57,
+   0,
+   58,
    0,
    "IMAGE"
   ],
   [
    82,
-   48,
+   49,
    0,
-   52,
+   53,
    0,
    "VIDEO"
   ],
   [
    83,
-   57,
+   58,
    0,
-   48,
+   49,
    0,
    "VIDEO"
   ],
   [
    84,
-   49,
-   0,
    50,
+   0,
+   51,
    0,
    "BOOLEAN"
   ],
   [
    85,
-   46,
+   47,
    0,
-   50,
+   51,
    1,
    "STRING"
   ],
   [
    86,
-   46,
+   47,
    0,
-   50,
+   51,
    2,
    "STRING"
   ],
   [
    87,
-   50,
+   51,
    0,
-   55,
+   56,
    1,
    "STRING"
   ],
   [
    88,
-   48,
+   49,
    0,
-   51,
+   52,
    2,
    "VIDEO"
   ],
   [
    89,
-   38,
+   39,
    0,
-   49,
+   50,
    0,
    "VIDEO"
   ],
   [
    90,
-   38,
+   39,
    0,
-   51,
+   52,
    1,
    "VIDEO"
   ],
@@ -28667,15 +28723,15 @@
    91,
    20,
    0,
-   59,
+   60,
    0,
    "STRING"
   ],
   [
    92,
-   58,
-   0,
    59,
+   0,
+   60,
    1,
    "STRING"
   ],
@@ -28683,7 +28739,7 @@
    93,
    18,
    0,
-   60,
+   61,
    0,
    "AUDIO"
   ],
@@ -28691,7 +28747,7 @@
    94,
    8,
    0,
-   68,
+   69,
    0,
    "CLIP"
   ],
@@ -28699,7 +28755,7 @@
    95,
    1,
    0,
-   68,
+   69,
    2,
    "INT"
   ],
@@ -28707,7 +28763,7 @@
    96,
    1,
    1,
-   68,
+   69,
    3,
    "INT"
   ],
@@ -28715,7 +28771,7 @@
    97,
    3,
    0,
-   68,
+   69,
    6,
    "VAE"
   ],
@@ -28723,7 +28779,7 @@
    98,
    4,
    0,
-   68,
+   69,
    7,
    "VAE"
   ],
@@ -28731,15 +28787,15 @@
    99,
    31,
    0,
-   68,
+   69,
    9,
    "IMAGE"
   ],
   [
    100,
-   60,
+   61,
    0,
-   68,
+   69,
    16,
    "AUDIO"
   ],
@@ -28747,15 +28803,15 @@
    101,
    12,
    0,
-   66,
+   67,
    0,
    "*"
   ],
   [
    102,
-   68,
+   69,
    0,
-   66,
+   67,
    1,
    "CONDITIONING"
   ],
@@ -28763,15 +28819,15 @@
    103,
    9,
    0,
-   67,
+   68,
    0,
    "NOISE"
   ],
   [
    104,
-   66,
-   0,
    67,
+   0,
+   68,
    1,
    "GUIDER"
   ],
@@ -28779,7 +28835,7 @@
    105,
    5,
    0,
-   67,
+   68,
    2,
    "SAMPLER"
   ],
@@ -28787,23 +28843,23 @@
    106,
    6,
    0,
-   67,
+   68,
    3,
    "SIGMAS"
   ],
   [
    107,
-   68,
+   69,
    1,
-   67,
+   68,
    4,
    "LATENT"
   ],
   [
    108,
-   67,
+   68,
    0,
-   69,
+   70,
    0,
    "LATENT"
   ],
@@ -28811,87 +28867,87 @@
    109,
    3,
    0,
-   69,
+   70,
    1,
    "VAE"
   ],
   [
    110,
-   69,
-   0,
    70,
+   0,
+   71,
    0,
    "IMAGE"
   ],
   [
    111,
-   61,
+   62,
    0,
-   65,
+   66,
    0,
    "VIDEO"
   ],
   [
    112,
-   70,
+   71,
    0,
-   61,
+   62,
    0,
    "VIDEO"
   ],
   [
    113,
-   62,
-   0,
    63,
+   0,
+   64,
    0,
    "BOOLEAN"
   ],
   [
    114,
-   59,
+   60,
    0,
-   63,
+   64,
    1,
    "STRING"
   ],
   [
    115,
-   59,
+   60,
    0,
-   63,
+   64,
    2,
    "STRING"
   ],
   [
    116,
-   63,
+   64,
    0,
-   68,
+   69,
    1,
    "STRING"
   ],
   [
    117,
-   61,
+   62,
    0,
-   64,
+   65,
    2,
    "VIDEO"
   ],
   [
    118,
-   51,
+   52,
    0,
-   62,
+   63,
    0,
    "VIDEO"
   ],
   [
    119,
-   51,
+   52,
    0,
-   64,
+   65,
    1,
    "VIDEO"
   ],
@@ -28899,15 +28955,15 @@
    120,
    20,
    0,
-   72,
+   73,
    0,
    "STRING"
   ],
   [
    121,
-   71,
-   0,
    72,
+   0,
+   73,
    1,
    "STRING"
   ],
@@ -28915,7 +28971,7 @@
    122,
    18,
    0,
-   73,
+   74,
    0,
    "AUDIO"
   ],
@@ -28923,7 +28979,7 @@
    123,
    8,
    0,
-   81,
+   82,
    0,
    "CLIP"
   ],
@@ -28931,7 +28987,7 @@
    124,
    1,
    0,
-   81,
+   82,
    2,
    "INT"
   ],
@@ -28939,7 +28995,7 @@
    125,
    1,
    1,
-   81,
+   82,
    3,
    "INT"
   ],
@@ -28947,7 +29003,7 @@
    126,
    3,
    0,
-   81,
+   82,
    6,
    "VAE"
   ],
@@ -28955,7 +29011,7 @@
    127,
    4,
    0,
-   81,
+   82,
    7,
    "VAE"
   ],
@@ -28963,15 +29019,15 @@
    128,
    31,
    0,
-   81,
+   82,
    9,
    "IMAGE"
   ],
   [
    129,
-   73,
+   74,
    0,
-   81,
+   82,
    16,
    "AUDIO"
   ],
@@ -28979,15 +29035,15 @@
    130,
    12,
    0,
-   79,
+   80,
    0,
    "*"
   ],
   [
    131,
-   81,
+   82,
    0,
-   79,
+   80,
    1,
    "CONDITIONING"
   ],
@@ -28995,15 +29051,15 @@
    132,
    9,
    0,
-   80,
+   81,
    0,
    "NOISE"
   ],
   [
    133,
-   79,
-   0,
    80,
+   0,
+   81,
    1,
    "GUIDER"
   ],
@@ -29011,7 +29067,7 @@
    134,
    5,
    0,
-   80,
+   81,
    2,
    "SAMPLER"
   ],
@@ -29019,23 +29075,23 @@
    135,
    6,
    0,
-   80,
+   81,
    3,
    "SIGMAS"
   ],
   [
    136,
-   81,
+   82,
    1,
-   80,
+   81,
    4,
    "LATENT"
   ],
   [
    137,
-   80,
+   81,
    0,
-   82,
+   83,
    0,
    "LATENT"
   ],
@@ -29043,87 +29099,87 @@
    138,
    3,
    0,
-   82,
+   83,
    1,
    "VAE"
   ],
   [
    139,
-   82,
-   0,
    83,
+   0,
+   84,
    0,
    "IMAGE"
   ],
   [
    140,
-   74,
+   75,
    0,
-   78,
+   79,
    0,
    "VIDEO"
   ],
   [
    141,
-   83,
+   84,
    0,
-   74,
+   75,
    0,
    "VIDEO"
   ],
   [
    142,
-   75,
-   0,
    76,
+   0,
+   77,
    0,
    "BOOLEAN"
   ],
   [
    143,
-   72,
+   73,
    0,
-   76,
+   77,
    1,
    "STRING"
   ],
   [
    144,
-   72,
+   73,
    0,
-   76,
+   77,
    2,
    "STRING"
   ],
   [
    145,
-   76,
+   77,
    0,
-   81,
+   82,
    1,
    "STRING"
   ],
   [
    146,
-   74,
+   75,
    0,
-   77,
+   78,
    2,
    "VIDEO"
   ],
   [
    147,
-   64,
+   65,
    0,
-   75,
+   76,
    0,
    "VIDEO"
   ],
   [
    148,
-   64,
+   65,
    0,
-   77,
+   78,
    1,
    "VIDEO"
   ],
@@ -29131,15 +29187,15 @@
    149,
    20,
    0,
-   85,
+   86,
    0,
    "STRING"
   ],
   [
    150,
-   84,
-   0,
    85,
+   0,
+   86,
    1,
    "STRING"
   ],
@@ -29147,7 +29203,7 @@
    151,
    18,
    0,
-   86,
+   87,
    0,
    "AUDIO"
   ],
@@ -29155,7 +29211,7 @@
    152,
    8,
    0,
-   94,
+   95,
    0,
    "CLIP"
   ],
@@ -29163,7 +29219,7 @@
    153,
    1,
    0,
-   94,
+   95,
    2,
    "INT"
   ],
@@ -29171,7 +29227,7 @@
    154,
    1,
    1,
-   94,
+   95,
    3,
    "INT"
   ],
@@ -29179,7 +29235,7 @@
    155,
    3,
    0,
-   94,
+   95,
    6,
    "VAE"
   ],
@@ -29187,7 +29243,7 @@
    156,
    4,
    0,
-   94,
+   95,
    7,
    "VAE"
   ],
@@ -29195,15 +29251,15 @@
    157,
    31,
    0,
-   94,
+   95,
    9,
    "IMAGE"
   ],
   [
    158,
-   86,
+   87,
    0,
-   94,
+   95,
    16,
    "AUDIO"
   ],
@@ -29211,15 +29267,15 @@
    159,
    12,
    0,
-   92,
+   93,
    0,
    "*"
   ],
   [
    160,
-   94,
+   95,
    0,
-   92,
+   93,
    1,
    "CONDITIONING"
   ],
@@ -29227,15 +29283,15 @@
    161,
    9,
    0,
-   93,
+   94,
    0,
    "NOISE"
   ],
   [
    162,
-   92,
-   0,
    93,
+   0,
+   94,
    1,
    "GUIDER"
   ],
@@ -29243,7 +29299,7 @@
    163,
    5,
    0,
-   93,
+   94,
    2,
    "SAMPLER"
   ],
@@ -29251,23 +29307,23 @@
    164,
    6,
    0,
-   93,
+   94,
    3,
    "SIGMAS"
   ],
   [
    165,
-   94,
+   95,
    1,
-   93,
+   94,
    4,
    "LATENT"
   ],
   [
    166,
-   93,
+   94,
    0,
-   95,
+   96,
    0,
    "LATENT"
   ],
@@ -29275,87 +29331,87 @@
    167,
    3,
    0,
-   95,
+   96,
    1,
    "VAE"
   ],
   [
    168,
-   95,
-   0,
    96,
+   0,
+   97,
    0,
    "IMAGE"
   ],
   [
    169,
-   87,
+   88,
    0,
-   91,
+   92,
    0,
    "VIDEO"
   ],
   [
    170,
-   96,
+   97,
    0,
-   87,
+   88,
    0,
    "VIDEO"
   ],
   [
    171,
-   88,
-   0,
    89,
+   0,
+   90,
    0,
    "BOOLEAN"
   ],
   [
    172,
-   85,
+   86,
    0,
-   89,
+   90,
    1,
    "STRING"
   ],
   [
    173,
-   85,
+   86,
    0,
-   89,
+   90,
    2,
    "STRING"
   ],
   [
    174,
-   89,
+   90,
    0,
-   94,
+   95,
    1,
    "STRING"
   ],
   [
    175,
-   87,
+   88,
    0,
-   90,
+   91,
    2,
    "VIDEO"
   ],
   [
    176,
-   77,
+   78,
    0,
-   88,
+   89,
    0,
    "VIDEO"
   ],
   [
    177,
-   77,
+   78,
    0,
-   90,
+   91,
    1,
    "VIDEO"
   ],
@@ -29363,15 +29419,15 @@
    178,
    20,
    0,
-   98,
+   99,
    0,
    "STRING"
   ],
   [
    179,
-   97,
-   0,
    98,
+   0,
+   99,
    1,
    "STRING"
   ],
@@ -29379,7 +29435,7 @@
    180,
    18,
    0,
-   99,
+   100,
    0,
    "AUDIO"
   ],
@@ -29387,7 +29443,7 @@
    181,
    8,
    0,
-   107,
+   108,
    0,
    "CLIP"
   ],
@@ -29395,7 +29451,7 @@
    182,
    1,
    0,
-   107,
+   108,
    2,
    "INT"
   ],
@@ -29403,7 +29459,7 @@
    183,
    1,
    1,
-   107,
+   108,
    3,
    "INT"
   ],
@@ -29411,7 +29467,7 @@
    184,
    3,
    0,
-   107,
+   108,
    6,
    "VAE"
   ],
@@ -29419,7 +29475,7 @@
    185,
    4,
    0,
-   107,
+   108,
    7,
    "VAE"
   ],
@@ -29427,15 +29483,15 @@
    186,
    31,
    0,
-   107,
+   108,
    9,
    "IMAGE"
   ],
   [
    187,
-   99,
+   100,
    0,
-   107,
+   108,
    16,
    "AUDIO"
   ],
@@ -29443,15 +29499,15 @@
    188,
    12,
    0,
-   105,
+   106,
    0,
    "*"
   ],
   [
    189,
-   107,
+   108,
    0,
-   105,
+   106,
    1,
    "CONDITIONING"
   ],
@@ -29459,15 +29515,15 @@
    190,
    9,
    0,
-   106,
+   107,
    0,
    "NOISE"
   ],
   [
    191,
-   105,
-   0,
    106,
+   0,
+   107,
    1,
    "GUIDER"
   ],
@@ -29475,7 +29531,7 @@
    192,
    5,
    0,
-   106,
+   107,
    2,
    "SAMPLER"
   ],
@@ -29483,23 +29539,23 @@
    193,
    6,
    0,
-   106,
+   107,
    3,
    "SIGMAS"
   ],
   [
    194,
-   107,
+   108,
    1,
-   106,
+   107,
    4,
    "LATENT"
   ],
   [
    195,
-   106,
+   107,
    0,
-   108,
+   109,
    0,
    "LATENT"
   ],
@@ -29507,87 +29563,87 @@
    196,
    3,
    0,
-   108,
+   109,
    1,
    "VAE"
   ],
   [
    197,
-   108,
-   0,
    109,
+   0,
+   110,
    0,
    "IMAGE"
   ],
   [
    198,
-   100,
+   101,
    0,
-   104,
+   105,
    0,
    "VIDEO"
   ],
   [
    199,
-   109,
+   110,
    0,
-   100,
+   101,
    0,
    "VIDEO"
   ],
   [
    200,
-   101,
-   0,
    102,
+   0,
+   103,
    0,
    "BOOLEAN"
   ],
   [
    201,
-   98,
+   99,
    0,
-   102,
+   103,
    1,
    "STRING"
   ],
   [
    202,
-   98,
+   99,
    0,
-   102,
+   103,
    2,
    "STRING"
   ],
   [
    203,
-   102,
+   103,
    0,
-   107,
+   108,
    1,
    "STRING"
   ],
   [
    204,
-   100,
+   101,
    0,
-   103,
+   104,
    2,
    "VIDEO"
   ],
   [
    205,
-   90,
+   91,
    0,
-   101,
+   102,
    0,
    "VIDEO"
   ],
   [
    206,
-   90,
+   91,
    0,
-   103,
+   104,
    1,
    "VIDEO"
   ],
@@ -29595,15 +29651,15 @@
    207,
    20,
    0,
-   111,
+   112,
    0,
    "STRING"
   ],
   [
    208,
-   110,
-   0,
    111,
+   0,
+   112,
    1,
    "STRING"
   ],
@@ -29611,7 +29667,7 @@
    209,
    18,
    0,
-   112,
+   113,
    0,
    "AUDIO"
   ],
@@ -29619,7 +29675,7 @@
    210,
    8,
    0,
-   120,
+   121,
    0,
    "CLIP"
   ],
@@ -29627,7 +29683,7 @@
    211,
    1,
    0,
-   120,
+   121,
    2,
    "INT"
   ],
@@ -29635,7 +29691,7 @@
    212,
    1,
    1,
-   120,
+   121,
    3,
    "INT"
   ],
@@ -29643,7 +29699,7 @@
    213,
    3,
    0,
-   120,
+   121,
    6,
    "VAE"
   ],
@@ -29651,7 +29707,7 @@
    214,
    4,
    0,
-   120,
+   121,
    7,
    "VAE"
   ],
@@ -29659,15 +29715,15 @@
    215,
    31,
    0,
-   120,
+   121,
    9,
    "IMAGE"
   ],
   [
    216,
-   112,
+   113,
    0,
-   120,
+   121,
    16,
    "AUDIO"
   ],
@@ -29675,15 +29731,15 @@
    217,
    12,
    0,
-   118,
+   119,
    0,
    "*"
   ],
   [
    218,
-   120,
+   121,
    0,
-   118,
+   119,
    1,
    "CONDITIONING"
   ],
@@ -29691,15 +29747,15 @@
    219,
    9,
    0,
-   119,
+   120,
    0,
    "NOISE"
   ],
   [
    220,
-   118,
-   0,
    119,
+   0,
+   120,
    1,
    "GUIDER"
   ],
@@ -29707,7 +29763,7 @@
    221,
    5,
    0,
-   119,
+   120,
    2,
    "SAMPLER"
   ],
@@ -29715,23 +29771,23 @@
    222,
    6,
    0,
-   119,
+   120,
    3,
    "SIGMAS"
   ],
   [
    223,
-   120,
+   121,
    1,
-   119,
+   120,
    4,
    "LATENT"
   ],
   [
    224,
-   119,
+   120,
    0,
-   121,
+   122,
    0,
    "LATENT"
   ],
@@ -29739,87 +29795,87 @@
    225,
    3,
    0,
-   121,
+   122,
    1,
    "VAE"
   ],
   [
    226,
-   121,
-   0,
    122,
+   0,
+   123,
    0,
    "IMAGE"
   ],
   [
    227,
-   113,
+   114,
    0,
-   117,
+   118,
    0,
    "VIDEO"
   ],
   [
    228,
-   122,
+   123,
    0,
-   113,
+   114,
    0,
    "VIDEO"
   ],
   [
    229,
-   114,
-   0,
    115,
+   0,
+   116,
    0,
    "BOOLEAN"
   ],
   [
    230,
-   111,
+   112,
    0,
-   115,
+   116,
    1,
    "STRING"
   ],
   [
    231,
-   111,
+   112,
    0,
-   115,
+   116,
    2,
    "STRING"
   ],
   [
    232,
-   115,
+   116,
    0,
-   120,
+   121,
    1,
    "STRING"
   ],
   [
    233,
-   113,
+   114,
    0,
-   116,
+   117,
    2,
    "VIDEO"
   ],
   [
    234,
-   103,
+   104,
    0,
-   114,
+   115,
    0,
    "VIDEO"
   ],
   [
    235,
-   103,
+   104,
    0,
-   116,
+   117,
    1,
    "VIDEO"
   ],
@@ -29827,15 +29883,15 @@
    236,
    20,
    0,
-   124,
+   125,
    0,
    "STRING"
   ],
   [
    237,
-   123,
-   0,
    124,
+   0,
+   125,
    1,
    "STRING"
   ],
@@ -29843,7 +29899,7 @@
    238,
    18,
    0,
-   125,
+   126,
    0,
    "AUDIO"
   ],
@@ -29851,7 +29907,7 @@
    239,
    8,
    0,
-   133,
+   134,
    0,
    "CLIP"
   ],
@@ -29859,7 +29915,7 @@
    240,
    1,
    0,
-   133,
+   134,
    2,
    "INT"
   ],
@@ -29867,7 +29923,7 @@
    241,
    1,
    1,
-   133,
+   134,
    3,
    "INT"
   ],
@@ -29875,7 +29931,7 @@
    242,
    3,
    0,
-   133,
+   134,
    6,
    "VAE"
   ],
@@ -29883,7 +29939,7 @@
    243,
    4,
    0,
-   133,
+   134,
    7,
    "VAE"
   ],
@@ -29891,15 +29947,15 @@
    244,
    31,
    0,
-   133,
+   134,
    9,
    "IMAGE"
   ],
   [
    245,
-   125,
+   126,
    0,
-   133,
+   134,
    16,
    "AUDIO"
   ],
@@ -29907,15 +29963,15 @@
    246,
    12,
    0,
-   131,
+   132,
    0,
    "*"
   ],
   [
    247,
-   133,
+   134,
    0,
-   131,
+   132,
    1,
    "CONDITIONING"
   ],
@@ -29923,15 +29979,15 @@
    248,
    9,
    0,
-   132,
+   133,
    0,
    "NOISE"
   ],
   [
    249,
-   131,
-   0,
    132,
+   0,
+   133,
    1,
    "GUIDER"
   ],
@@ -29939,7 +29995,7 @@
    250,
    5,
    0,
-   132,
+   133,
    2,
    "SAMPLER"
   ],
@@ -29947,23 +30003,23 @@
    251,
    6,
    0,
-   132,
+   133,
    3,
    "SIGMAS"
   ],
   [
    252,
-   133,
+   134,
    1,
-   132,
+   133,
    4,
    "LATENT"
   ],
   [
    253,
-   132,
+   133,
    0,
-   134,
+   135,
    0,
    "LATENT"
   ],
@@ -29971,87 +30027,87 @@
    254,
    3,
    0,
-   134,
+   135,
    1,
    "VAE"
   ],
   [
    255,
-   134,
-   0,
    135,
+   0,
+   136,
    0,
    "IMAGE"
   ],
   [
    256,
-   126,
+   127,
    0,
-   130,
+   131,
    0,
    "VIDEO"
   ],
   [
    257,
-   135,
+   136,
    0,
-   126,
+   127,
    0,
    "VIDEO"
   ],
   [
    258,
-   127,
-   0,
    128,
+   0,
+   129,
    0,
    "BOOLEAN"
   ],
   [
    259,
-   124,
+   125,
    0,
-   128,
+   129,
    1,
    "STRING"
   ],
   [
    260,
-   124,
+   125,
    0,
-   128,
+   129,
    2,
    "STRING"
   ],
   [
    261,
-   128,
+   129,
    0,
-   133,
+   134,
    1,
    "STRING"
   ],
   [
    262,
-   126,
+   127,
    0,
-   129,
+   130,
    2,
    "VIDEO"
   ],
   [
    263,
-   116,
+   117,
    0,
-   127,
+   128,
    0,
    "VIDEO"
   ],
   [
    264,
-   116,
+   117,
    0,
-   129,
+   130,
    1,
    "VIDEO"
   ],
@@ -30059,15 +30115,15 @@
    265,
    20,
    0,
-   137,
+   138,
    0,
    "STRING"
   ],
   [
    266,
-   136,
-   0,
    137,
+   0,
+   138,
    1,
    "STRING"
   ],
@@ -30075,7 +30131,7 @@
    267,
    18,
    0,
-   138,
+   139,
    0,
    "AUDIO"
   ],
@@ -30083,7 +30139,7 @@
    268,
    8,
    0,
-   146,
+   147,
    0,
    "CLIP"
   ],
@@ -30091,7 +30147,7 @@
    269,
    1,
    0,
-   146,
+   147,
    2,
    "INT"
   ],
@@ -30099,7 +30155,7 @@
    270,
    1,
    1,
-   146,
+   147,
    3,
    "INT"
   ],
@@ -30107,7 +30163,7 @@
    271,
    3,
    0,
-   146,
+   147,
    6,
    "VAE"
   ],
@@ -30115,7 +30171,7 @@
    272,
    4,
    0,
-   146,
+   147,
    7,
    "VAE"
   ],
@@ -30123,15 +30179,15 @@
    273,
    31,
    0,
-   146,
+   147,
    9,
    "IMAGE"
   ],
   [
    274,
-   138,
+   139,
    0,
-   146,
+   147,
    16,
    "AUDIO"
   ],
@@ -30139,15 +30195,15 @@
    275,
    12,
    0,
-   144,
+   145,
    0,
    "*"
   ],
   [
    276,
-   146,
+   147,
    0,
-   144,
+   145,
    1,
    "CONDITIONING"
   ],
@@ -30155,15 +30211,15 @@
    277,
    9,
    0,
-   145,
+   146,
    0,
    "NOISE"
   ],
   [
    278,
-   144,
-   0,
    145,
+   0,
+   146,
    1,
    "GUIDER"
   ],
@@ -30171,7 +30227,7 @@
    279,
    5,
    0,
-   145,
+   146,
    2,
    "SAMPLER"
   ],
@@ -30179,23 +30235,23 @@
    280,
    6,
    0,
-   145,
+   146,
    3,
    "SIGMAS"
   ],
   [
    281,
-   146,
+   147,
    1,
-   145,
+   146,
    4,
    "LATENT"
   ],
   [
    282,
-   145,
+   146,
    0,
-   147,
+   148,
    0,
    "LATENT"
   ],
@@ -30203,87 +30259,87 @@
    283,
    3,
    0,
-   147,
+   148,
    1,
    "VAE"
   ],
   [
    284,
-   147,
-   0,
    148,
+   0,
+   149,
    0,
    "IMAGE"
   ],
   [
    285,
-   139,
+   140,
    0,
-   143,
+   144,
    0,
    "VIDEO"
   ],
   [
    286,
-   148,
+   149,
    0,
-   139,
+   140,
    0,
    "VIDEO"
   ],
   [
    287,
-   140,
-   0,
    141,
+   0,
+   142,
    0,
    "BOOLEAN"
   ],
   [
    288,
-   137,
+   138,
    0,
-   141,
+   142,
    1,
    "STRING"
   ],
   [
    289,
-   137,
+   138,
    0,
-   141,
+   142,
    2,
    "STRING"
   ],
   [
    290,
-   141,
+   142,
    0,
-   146,
+   147,
    1,
    "STRING"
   ],
   [
    291,
-   139,
+   140,
    0,
-   142,
+   143,
    2,
    "VIDEO"
   ],
   [
    292,
-   129,
+   130,
    0,
-   140,
+   141,
    0,
    "VIDEO"
   ],
   [
    293,
-   129,
+   130,
    0,
-   142,
+   143,
    1,
    "VIDEO"
   ],
@@ -30291,15 +30347,15 @@
    294,
    20,
    0,
-   150,
+   151,
    0,
    "STRING"
   ],
   [
    295,
-   149,
-   0,
    150,
+   0,
+   151,
    1,
    "STRING"
   ],
@@ -30307,7 +30363,7 @@
    296,
    18,
    0,
-   151,
+   152,
    0,
    "AUDIO"
   ],
@@ -30315,7 +30371,7 @@
    297,
    8,
    0,
-   159,
+   160,
    0,
    "CLIP"
   ],
@@ -30323,7 +30379,7 @@
    298,
    1,
    0,
-   159,
+   160,
    2,
    "INT"
   ],
@@ -30331,7 +30387,7 @@
    299,
    1,
    1,
-   159,
+   160,
    3,
    "INT"
   ],
@@ -30339,7 +30395,7 @@
    300,
    3,
    0,
-   159,
+   160,
    6,
    "VAE"
   ],
@@ -30347,7 +30403,7 @@
    301,
    4,
    0,
-   159,
+   160,
    7,
    "VAE"
   ],
@@ -30355,15 +30411,15 @@
    302,
    31,
    0,
-   159,
+   160,
    9,
    "IMAGE"
   ],
   [
    303,
-   151,
+   152,
    0,
-   159,
+   160,
    16,
    "AUDIO"
   ],
@@ -30371,15 +30427,15 @@
    304,
    12,
    0,
-   157,
+   158,
    0,
    "*"
   ],
   [
    305,
-   159,
+   160,
    0,
-   157,
+   158,
    1,
    "CONDITIONING"
   ],
@@ -30387,15 +30443,15 @@
    306,
    9,
    0,
-   158,
+   159,
    0,
    "NOISE"
   ],
   [
    307,
-   157,
-   0,
    158,
+   0,
+   159,
    1,
    "GUIDER"
   ],
@@ -30403,7 +30459,7 @@
    308,
    5,
    0,
-   158,
+   159,
    2,
    "SAMPLER"
   ],
@@ -30411,23 +30467,23 @@
    309,
    6,
    0,
-   158,
+   159,
    3,
    "SIGMAS"
   ],
   [
    310,
-   159,
+   160,
    1,
-   158,
+   159,
    4,
    "LATENT"
   ],
   [
    311,
-   158,
+   159,
    0,
-   160,
+   161,
    0,
    "LATENT"
   ],
@@ -30435,87 +30491,87 @@
    312,
    3,
    0,
-   160,
+   161,
    1,
    "VAE"
   ],
   [
    313,
-   160,
-   0,
    161,
+   0,
+   162,
    0,
    "IMAGE"
   ],
   [
    314,
-   152,
+   153,
    0,
-   156,
+   157,
    0,
    "VIDEO"
   ],
   [
    315,
-   161,
+   162,
    0,
-   152,
+   153,
    0,
    "VIDEO"
   ],
   [
    316,
-   153,
-   0,
    154,
+   0,
+   155,
    0,
    "BOOLEAN"
   ],
   [
    317,
-   150,
+   151,
    0,
-   154,
+   155,
    1,
    "STRING"
   ],
   [
    318,
-   150,
+   151,
    0,
-   154,
+   155,
    2,
    "STRING"
   ],
   [
    319,
-   154,
+   155,
    0,
-   159,
+   160,
    1,
    "STRING"
   ],
   [
    320,
-   152,
+   153,
    0,
-   155,
+   156,
    2,
    "VIDEO"
   ],
   [
    321,
-   142,
+   143,
    0,
-   153,
+   154,
    0,
    "VIDEO"
   ],
   [
    322,
-   142,
+   143,
    0,
-   155,
+   156,
    1,
    "VIDEO"
   ],
@@ -30523,15 +30579,15 @@
    323,
    20,
    0,
-   163,
+   164,
    0,
    "STRING"
   ],
   [
    324,
-   162,
-   0,
    163,
+   0,
+   164,
    1,
    "STRING"
   ],
@@ -30539,7 +30595,7 @@
    325,
    18,
    0,
-   164,
+   165,
    0,
    "AUDIO"
   ],
@@ -30547,7 +30603,7 @@
    326,
    8,
    0,
-   172,
+   173,
    0,
    "CLIP"
   ],
@@ -30555,7 +30611,7 @@
    327,
    1,
    0,
-   172,
+   173,
    2,
    "INT"
   ],
@@ -30563,7 +30619,7 @@
    328,
    1,
    1,
-   172,
+   173,
    3,
    "INT"
   ],
@@ -30571,7 +30627,7 @@
    329,
    3,
    0,
-   172,
+   173,
    6,
    "VAE"
   ],
@@ -30579,7 +30635,7 @@
    330,
    4,
    0,
-   172,
+   173,
    7,
    "VAE"
   ],
@@ -30587,15 +30643,15 @@
    331,
    31,
    0,
-   172,
+   173,
    9,
    "IMAGE"
   ],
   [
    332,
-   164,
+   165,
    0,
-   172,
+   173,
    16,
    "AUDIO"
   ],
@@ -30603,15 +30659,15 @@
    333,
    12,
    0,
-   170,
+   171,
    0,
    "*"
   ],
   [
    334,
-   172,
+   173,
    0,
-   170,
+   171,
    1,
    "CONDITIONING"
   ],
@@ -30619,15 +30675,15 @@
    335,
    9,
    0,
-   171,
+   172,
    0,
    "NOISE"
   ],
   [
    336,
-   170,
-   0,
    171,
+   0,
+   172,
    1,
    "GUIDER"
   ],
@@ -30635,7 +30691,7 @@
    337,
    5,
    0,
-   171,
+   172,
    2,
    "SAMPLER"
   ],
@@ -30643,23 +30699,23 @@
    338,
    6,
    0,
-   171,
+   172,
    3,
    "SIGMAS"
   ],
   [
    339,
-   172,
+   173,
    1,
-   171,
+   172,
    4,
    "LATENT"
   ],
   [
    340,
-   171,
+   172,
    0,
-   173,
+   174,
    0,
    "LATENT"
   ],
@@ -30667,87 +30723,87 @@
    341,
    3,
    0,
-   173,
+   174,
    1,
    "VAE"
   ],
   [
    342,
-   173,
-   0,
    174,
+   0,
+   175,
    0,
    "IMAGE"
   ],
   [
    343,
-   165,
+   166,
    0,
-   169,
+   170,
    0,
    "VIDEO"
   ],
   [
    344,
-   174,
+   175,
    0,
-   165,
+   166,
    0,
    "VIDEO"
   ],
   [
    345,
-   166,
-   0,
    167,
+   0,
+   168,
    0,
    "BOOLEAN"
   ],
   [
    346,
-   163,
+   164,
    0,
-   167,
+   168,
    1,
    "STRING"
   ],
   [
    347,
-   163,
+   164,
    0,
-   167,
+   168,
    2,
    "STRING"
   ],
   [
    348,
-   167,
+   168,
    0,
-   172,
+   173,
    1,
    "STRING"
   ],
   [
    349,
-   165,
+   166,
    0,
-   168,
+   169,
    2,
    "VIDEO"
   ],
   [
    350,
-   155,
+   156,
    0,
-   166,
+   167,
    0,
    "VIDEO"
   ],
   [
    351,
-   155,
+   156,
    0,
-   168,
+   169,
    1,
    "VIDEO"
   ],
@@ -30755,15 +30811,15 @@
    352,
    20,
    0,
-   176,
+   177,
    0,
    "STRING"
   ],
   [
    353,
-   175,
-   0,
    176,
+   0,
+   177,
    1,
    "STRING"
   ],
@@ -30771,7 +30827,7 @@
    354,
    18,
    0,
-   177,
+   178,
    0,
    "AUDIO"
   ],
@@ -30779,7 +30835,7 @@
    355,
    8,
    0,
-   185,
+   186,
    0,
    "CLIP"
   ],
@@ -30787,7 +30843,7 @@
    356,
    1,
    0,
-   185,
+   186,
    2,
    "INT"
   ],
@@ -30795,7 +30851,7 @@
    357,
    1,
    1,
-   185,
+   186,
    3,
    "INT"
   ],
@@ -30803,7 +30859,7 @@
    358,
    3,
    0,
-   185,
+   186,
    6,
    "VAE"
   ],
@@ -30811,7 +30867,7 @@
    359,
    4,
    0,
-   185,
+   186,
    7,
    "VAE"
   ],
@@ -30819,15 +30875,15 @@
    360,
    31,
    0,
-   185,
+   186,
    9,
    "IMAGE"
   ],
   [
    361,
-   177,
+   178,
    0,
-   185,
+   186,
    16,
    "AUDIO"
   ],
@@ -30835,15 +30891,15 @@
    362,
    12,
    0,
-   183,
+   184,
    0,
    "*"
   ],
   [
    363,
-   185,
+   186,
    0,
-   183,
+   184,
    1,
    "CONDITIONING"
   ],
@@ -30851,15 +30907,15 @@
    364,
    9,
    0,
-   184,
+   185,
    0,
    "NOISE"
   ],
   [
    365,
-   183,
-   0,
    184,
+   0,
+   185,
    1,
    "GUIDER"
   ],
@@ -30867,7 +30923,7 @@
    366,
    5,
    0,
-   184,
+   185,
    2,
    "SAMPLER"
   ],
@@ -30875,23 +30931,23 @@
    367,
    6,
    0,
-   184,
+   185,
    3,
    "SIGMAS"
   ],
   [
    368,
-   185,
+   186,
    1,
-   184,
+   185,
    4,
    "LATENT"
   ],
   [
    369,
-   184,
+   185,
    0,
-   186,
+   187,
    0,
    "LATENT"
   ],
@@ -30899,87 +30955,87 @@
    370,
    3,
    0,
-   186,
+   187,
    1,
    "VAE"
   ],
   [
    371,
-   186,
-   0,
    187,
+   0,
+   188,
    0,
    "IMAGE"
   ],
   [
    372,
-   178,
+   179,
    0,
-   182,
+   183,
    0,
    "VIDEO"
   ],
   [
    373,
-   187,
+   188,
    0,
-   178,
+   179,
    0,
    "VIDEO"
   ],
   [
    374,
-   179,
-   0,
    180,
+   0,
+   181,
    0,
    "BOOLEAN"
   ],
   [
    375,
-   176,
+   177,
    0,
-   180,
+   181,
    1,
    "STRING"
   ],
   [
    376,
-   176,
+   177,
    0,
-   180,
+   181,
    2,
    "STRING"
   ],
   [
    377,
-   180,
+   181,
    0,
-   185,
+   186,
    1,
    "STRING"
   ],
   [
    378,
-   178,
+   179,
    0,
-   181,
+   182,
    2,
    "VIDEO"
   ],
   [
    379,
-   168,
+   169,
    0,
-   179,
+   180,
    0,
    "VIDEO"
   ],
   [
    380,
-   168,
+   169,
    0,
-   181,
+   182,
    1,
    "VIDEO"
   ],
@@ -30987,15 +31043,15 @@
    381,
    20,
    0,
-   189,
+   190,
    0,
    "STRING"
   ],
   [
    382,
-   188,
-   0,
    189,
+   0,
+   190,
    1,
    "STRING"
   ],
@@ -31003,7 +31059,7 @@
    383,
    18,
    0,
-   190,
+   191,
    0,
    "AUDIO"
   ],
@@ -31011,7 +31067,7 @@
    384,
    8,
    0,
-   198,
+   199,
    0,
    "CLIP"
   ],
@@ -31019,7 +31075,7 @@
    385,
    1,
    0,
-   198,
+   199,
    2,
    "INT"
   ],
@@ -31027,7 +31083,7 @@
    386,
    1,
    1,
-   198,
+   199,
    3,
    "INT"
   ],
@@ -31035,7 +31091,7 @@
    387,
    3,
    0,
-   198,
+   199,
    6,
    "VAE"
   ],
@@ -31043,7 +31099,7 @@
    388,
    4,
    0,
-   198,
+   199,
    7,
    "VAE"
   ],
@@ -31051,15 +31107,15 @@
    389,
    31,
    0,
-   198,
+   199,
    9,
    "IMAGE"
   ],
   [
    390,
-   190,
+   191,
    0,
-   198,
+   199,
    16,
    "AUDIO"
   ],
@@ -31067,15 +31123,15 @@
    391,
    12,
    0,
-   196,
+   197,
    0,
    "*"
   ],
   [
    392,
-   198,
+   199,
    0,
-   196,
+   197,
    1,
    "CONDITIONING"
   ],
@@ -31083,15 +31139,15 @@
    393,
    9,
    0,
-   197,
+   198,
    0,
    "NOISE"
   ],
   [
    394,
-   196,
-   0,
    197,
+   0,
+   198,
    1,
    "GUIDER"
   ],
@@ -31099,7 +31155,7 @@
    395,
    5,
    0,
-   197,
+   198,
    2,
    "SAMPLER"
   ],
@@ -31107,23 +31163,23 @@
    396,
    6,
    0,
-   197,
+   198,
    3,
    "SIGMAS"
   ],
   [
    397,
-   198,
+   199,
    1,
-   197,
+   198,
    4,
    "LATENT"
   ],
   [
    398,
-   197,
+   198,
    0,
-   199,
+   200,
    0,
    "LATENT"
   ],
@@ -31131,87 +31187,87 @@
    399,
    3,
    0,
-   199,
+   200,
    1,
    "VAE"
   ],
   [
    400,
-   199,
-   0,
    200,
+   0,
+   201,
    0,
    "IMAGE"
   ],
   [
    401,
-   191,
+   192,
    0,
-   195,
+   196,
    0,
    "VIDEO"
   ],
   [
    402,
-   200,
+   201,
    0,
-   191,
+   192,
    0,
    "VIDEO"
   ],
   [
    403,
-   192,
-   0,
    193,
+   0,
+   194,
    0,
    "BOOLEAN"
   ],
   [
    404,
-   189,
+   190,
    0,
-   193,
+   194,
    1,
    "STRING"
   ],
   [
    405,
-   189,
+   190,
    0,
-   193,
+   194,
    2,
    "STRING"
   ],
   [
    406,
-   193,
+   194,
    0,
-   198,
+   199,
    1,
    "STRING"
   ],
   [
    407,
-   191,
+   192,
    0,
-   194,
+   195,
    2,
    "VIDEO"
   ],
   [
    408,
-   181,
+   182,
    0,
-   192,
+   193,
    0,
    "VIDEO"
   ],
   [
    409,
-   181,
+   182,
    0,
-   194,
+   195,
    1,
    "VIDEO"
   ],
@@ -31219,15 +31275,15 @@
    410,
    20,
    0,
-   202,
+   203,
    0,
    "STRING"
   ],
   [
    411,
-   201,
-   0,
    202,
+   0,
+   203,
    1,
    "STRING"
   ],
@@ -31235,7 +31291,7 @@
    412,
    18,
    0,
-   203,
+   204,
    0,
    "AUDIO"
   ],
@@ -31243,7 +31299,7 @@
    413,
    8,
    0,
-   211,
+   212,
    0,
    "CLIP"
   ],
@@ -31251,7 +31307,7 @@
    414,
    1,
    0,
-   211,
+   212,
    2,
    "INT"
   ],
@@ -31259,7 +31315,7 @@
    415,
    1,
    1,
-   211,
+   212,
    3,
    "INT"
   ],
@@ -31267,7 +31323,7 @@
    416,
    3,
    0,
-   211,
+   212,
    6,
    "VAE"
   ],
@@ -31275,7 +31331,7 @@
    417,
    4,
    0,
-   211,
+   212,
    7,
    "VAE"
   ],
@@ -31283,15 +31339,15 @@
    418,
    31,
    0,
-   211,
+   212,
    9,
    "IMAGE"
   ],
   [
    419,
-   203,
+   204,
    0,
-   211,
+   212,
    16,
    "AUDIO"
   ],
@@ -31299,15 +31355,15 @@
    420,
    12,
    0,
-   209,
+   210,
    0,
    "*"
   ],
   [
    421,
-   211,
+   212,
    0,
-   209,
+   210,
    1,
    "CONDITIONING"
   ],
@@ -31315,15 +31371,15 @@
    422,
    9,
    0,
-   210,
+   211,
    0,
    "NOISE"
   ],
   [
    423,
-   209,
-   0,
    210,
+   0,
+   211,
    1,
    "GUIDER"
   ],
@@ -31331,7 +31387,7 @@
    424,
    5,
    0,
-   210,
+   211,
    2,
    "SAMPLER"
   ],
@@ -31339,23 +31395,23 @@
    425,
    6,
    0,
-   210,
+   211,
    3,
    "SIGMAS"
   ],
   [
    426,
-   211,
+   212,
    1,
-   210,
+   211,
    4,
    "LATENT"
   ],
   [
    427,
-   210,
+   211,
    0,
-   212,
+   213,
    0,
    "LATENT"
   ],
@@ -31363,87 +31419,87 @@
    428,
    3,
    0,
-   212,
+   213,
    1,
    "VAE"
   ],
   [
    429,
-   212,
-   0,
    213,
+   0,
+   214,
    0,
    "IMAGE"
   ],
   [
    430,
-   204,
+   205,
    0,
-   208,
+   209,
    0,
    "VIDEO"
   ],
   [
    431,
-   213,
+   214,
    0,
-   204,
+   205,
    0,
    "VIDEO"
   ],
   [
    432,
-   205,
-   0,
    206,
+   0,
+   207,
    0,
    "BOOLEAN"
   ],
   [
    433,
-   202,
+   203,
    0,
-   206,
+   207,
    1,
    "STRING"
   ],
   [
    434,
-   202,
+   203,
    0,
-   206,
+   207,
    2,
    "STRING"
   ],
   [
    435,
-   206,
+   207,
    0,
-   211,
+   212,
    1,
    "STRING"
   ],
   [
    436,
-   204,
+   205,
    0,
-   207,
+   208,
    2,
    "VIDEO"
   ],
   [
    437,
-   194,
+   195,
    0,
-   205,
+   206,
    0,
    "VIDEO"
   ],
   [
    438,
-   194,
+   195,
    0,
-   207,
+   208,
    1,
    "VIDEO"
   ],
@@ -31451,15 +31507,15 @@
    439,
    20,
    0,
-   215,
+   216,
    0,
    "STRING"
   ],
   [
    440,
-   214,
-   0,
    215,
+   0,
+   216,
    1,
    "STRING"
   ],
@@ -31467,7 +31523,7 @@
    441,
    18,
    0,
-   216,
+   217,
    0,
    "AUDIO"
   ],
@@ -31475,7 +31531,7 @@
    442,
    8,
    0,
-   224,
+   225,
    0,
    "CLIP"
   ],
@@ -31483,7 +31539,7 @@
    443,
    1,
    0,
-   224,
+   225,
    2,
    "INT"
   ],
@@ -31491,7 +31547,7 @@
    444,
    1,
    1,
-   224,
+   225,
    3,
    "INT"
   ],
@@ -31499,7 +31555,7 @@
    445,
    3,
    0,
-   224,
+   225,
    6,
    "VAE"
   ],
@@ -31507,7 +31563,7 @@
    446,
    4,
    0,
-   224,
+   225,
    7,
    "VAE"
   ],
@@ -31515,15 +31571,15 @@
    447,
    31,
    0,
-   224,
+   225,
    9,
    "IMAGE"
   ],
   [
    448,
-   216,
+   217,
    0,
-   224,
+   225,
    16,
    "AUDIO"
   ],
@@ -31531,15 +31587,15 @@
    449,
    12,
    0,
-   222,
+   223,
    0,
    "*"
   ],
   [
    450,
-   224,
+   225,
    0,
-   222,
+   223,
    1,
    "CONDITIONING"
   ],
@@ -31547,15 +31603,15 @@
    451,
    9,
    0,
-   223,
+   224,
    0,
    "NOISE"
   ],
   [
    452,
-   222,
-   0,
    223,
+   0,
+   224,
    1,
    "GUIDER"
   ],
@@ -31563,7 +31619,7 @@
    453,
    5,
    0,
-   223,
+   224,
    2,
    "SAMPLER"
   ],
@@ -31571,23 +31627,23 @@
    454,
    6,
    0,
-   223,
+   224,
    3,
    "SIGMAS"
   ],
   [
    455,
-   224,
+   225,
    1,
-   223,
+   224,
    4,
    "LATENT"
   ],
   [
    456,
-   223,
+   224,
    0,
-   225,
+   226,
    0,
    "LATENT"
   ],
@@ -31595,87 +31651,87 @@
    457,
    3,
    0,
-   225,
+   226,
    1,
    "VAE"
   ],
   [
    458,
-   225,
-   0,
    226,
+   0,
+   227,
    0,
    "IMAGE"
   ],
   [
    459,
-   217,
+   218,
    0,
-   221,
+   222,
    0,
    "VIDEO"
   ],
   [
    460,
-   226,
+   227,
    0,
-   217,
+   218,
    0,
    "VIDEO"
   ],
   [
    461,
-   218,
-   0,
    219,
+   0,
+   220,
    0,
    "BOOLEAN"
   ],
   [
    462,
-   215,
+   216,
    0,
-   219,
+   220,
    1,
    "STRING"
   ],
   [
    463,
-   215,
+   216,
    0,
-   219,
+   220,
    2,
    "STRING"
   ],
   [
    464,
-   219,
+   220,
    0,
-   224,
+   225,
    1,
    "STRING"
   ],
   [
    465,
-   217,
+   218,
    0,
-   220,
+   221,
    2,
    "VIDEO"
   ],
   [
    466,
-   207,
+   208,
    0,
-   218,
+   219,
    0,
    "VIDEO"
   ],
   [
    467,
-   207,
+   208,
    0,
-   220,
+   221,
    1,
    "VIDEO"
   ],
@@ -31683,15 +31739,15 @@
    468,
    20,
    0,
-   228,
+   229,
    0,
    "STRING"
   ],
   [
    469,
-   227,
-   0,
    228,
+   0,
+   229,
    1,
    "STRING"
   ],
@@ -31699,7 +31755,7 @@
    470,
    18,
    0,
-   229,
+   230,
    0,
    "AUDIO"
   ],
@@ -31707,7 +31763,7 @@
    471,
    8,
    0,
-   237,
+   238,
    0,
    "CLIP"
   ],
@@ -31715,7 +31771,7 @@
    472,
    1,
    0,
-   237,
+   238,
    2,
    "INT"
   ],
@@ -31723,7 +31779,7 @@
    473,
    1,
    1,
-   237,
+   238,
    3,
    "INT"
   ],
@@ -31731,7 +31787,7 @@
    474,
    3,
    0,
-   237,
+   238,
    6,
    "VAE"
   ],
@@ -31739,7 +31795,7 @@
    475,
    4,
    0,
-   237,
+   238,
    7,
    "VAE"
   ],
@@ -31747,15 +31803,15 @@
    476,
    31,
    0,
-   237,
+   238,
    9,
    "IMAGE"
   ],
   [
    477,
-   229,
+   230,
    0,
-   237,
+   238,
    16,
    "AUDIO"
   ],
@@ -31763,15 +31819,15 @@
    478,
    12,
    0,
-   235,
+   236,
    0,
    "*"
   ],
   [
    479,
-   237,
+   238,
    0,
-   235,
+   236,
    1,
    "CONDITIONING"
   ],
@@ -31779,15 +31835,15 @@
    480,
    9,
    0,
-   236,
+   237,
    0,
    "NOISE"
   ],
   [
    481,
-   235,
-   0,
    236,
+   0,
+   237,
    1,
    "GUIDER"
   ],
@@ -31795,7 +31851,7 @@
    482,
    5,
    0,
-   236,
+   237,
    2,
    "SAMPLER"
   ],
@@ -31803,23 +31859,23 @@
    483,
    6,
    0,
-   236,
+   237,
    3,
    "SIGMAS"
   ],
   [
    484,
-   237,
+   238,
    1,
-   236,
+   237,
    4,
    "LATENT"
   ],
   [
    485,
-   236,
+   237,
    0,
-   238,
+   239,
    0,
    "LATENT"
   ],
@@ -31827,87 +31883,87 @@
    486,
    3,
    0,
-   238,
+   239,
    1,
    "VAE"
   ],
   [
    487,
-   238,
-   0,
    239,
+   0,
+   240,
    0,
    "IMAGE"
   ],
   [
    488,
-   230,
+   231,
    0,
-   234,
+   235,
    0,
    "VIDEO"
   ],
   [
    489,
-   239,
+   240,
    0,
-   230,
+   231,
    0,
    "VIDEO"
   ],
   [
    490,
-   231,
-   0,
    232,
+   0,
+   233,
    0,
    "BOOLEAN"
   ],
   [
    491,
-   228,
+   229,
    0,
-   232,
+   233,
    1,
    "STRING"
   ],
   [
    492,
-   228,
+   229,
    0,
-   232,
+   233,
    2,
    "STRING"
   ],
   [
    493,
-   232,
+   233,
    0,
-   237,
+   238,
    1,
    "STRING"
   ],
   [
    494,
-   230,
+   231,
    0,
-   233,
+   234,
    2,
    "VIDEO"
   ],
   [
    495,
-   220,
+   221,
    0,
-   231,
+   232,
    0,
    "VIDEO"
   ],
   [
    496,
-   220,
+   221,
    0,
-   233,
+   234,
    1,
    "VIDEO"
   ],
@@ -31915,15 +31971,15 @@
    497,
    20,
    0,
-   241,
+   242,
    0,
    "STRING"
   ],
   [
    498,
-   240,
-   0,
    241,
+   0,
+   242,
    1,
    "STRING"
   ],
@@ -31931,7 +31987,7 @@
    499,
    18,
    0,
-   242,
+   243,
    0,
    "AUDIO"
   ],
@@ -31939,7 +31995,7 @@
    500,
    8,
    0,
-   250,
+   251,
    0,
    "CLIP"
   ],
@@ -31947,7 +32003,7 @@
    501,
    1,
    0,
-   250,
+   251,
    2,
    "INT"
   ],
@@ -31955,7 +32011,7 @@
    502,
    1,
    1,
-   250,
+   251,
    3,
    "INT"
   ],
@@ -31963,7 +32019,7 @@
    503,
    3,
    0,
-   250,
+   251,
    6,
    "VAE"
   ],
@@ -31971,7 +32027,7 @@
    504,
    4,
    0,
-   250,
+   251,
    7,
    "VAE"
   ],
@@ -31979,15 +32035,15 @@
    505,
    31,
    0,
-   250,
+   251,
    9,
    "IMAGE"
   ],
   [
    506,
-   242,
+   243,
    0,
-   250,
+   251,
    16,
    "AUDIO"
   ],
@@ -31995,15 +32051,15 @@
    507,
    12,
    0,
-   248,
+   249,
    0,
    "*"
   ],
   [
    508,
-   250,
+   251,
    0,
-   248,
+   249,
    1,
    "CONDITIONING"
   ],
@@ -32011,15 +32067,15 @@
    509,
    9,
    0,
-   249,
+   250,
    0,
    "NOISE"
   ],
   [
    510,
-   248,
-   0,
    249,
+   0,
+   250,
    1,
    "GUIDER"
   ],
@@ -32027,7 +32083,7 @@
    511,
    5,
    0,
-   249,
+   250,
    2,
    "SAMPLER"
   ],
@@ -32035,23 +32091,23 @@
    512,
    6,
    0,
-   249,
+   250,
    3,
    "SIGMAS"
   ],
   [
    513,
-   250,
+   251,
    1,
-   249,
+   250,
    4,
    "LATENT"
   ],
   [
    514,
-   249,
+   250,
    0,
-   251,
+   252,
    0,
    "LATENT"
   ],
@@ -32059,87 +32115,87 @@
    515,
    3,
    0,
-   251,
+   252,
    1,
    "VAE"
   ],
   [
    516,
-   251,
-   0,
    252,
+   0,
+   253,
    0,
    "IMAGE"
   ],
   [
    517,
-   243,
+   244,
    0,
-   247,
+   248,
    0,
    "VIDEO"
   ],
   [
    518,
-   252,
+   253,
    0,
-   243,
+   244,
    0,
    "VIDEO"
   ],
   [
    519,
-   244,
-   0,
    245,
+   0,
+   246,
    0,
    "BOOLEAN"
   ],
   [
    520,
-   241,
+   242,
    0,
-   245,
+   246,
    1,
    "STRING"
   ],
   [
    521,
-   241,
+   242,
    0,
-   245,
+   246,
    2,
    "STRING"
   ],
   [
    522,
-   245,
+   246,
    0,
-   250,
+   251,
    1,
    "STRING"
   ],
   [
    523,
-   243,
+   244,
    0,
-   246,
+   247,
    2,
    "VIDEO"
   ],
   [
    524,
-   233,
+   234,
    0,
-   244,
+   245,
    0,
    "VIDEO"
   ],
   [
    525,
-   233,
+   234,
    0,
-   246,
+   247,
    1,
    "VIDEO"
   ],
@@ -32147,15 +32203,15 @@
    526,
    20,
    0,
-   254,
+   255,
    0,
    "STRING"
   ],
   [
    527,
-   253,
-   0,
    254,
+   0,
+   255,
    1,
    "STRING"
   ],
@@ -32163,7 +32219,7 @@
    528,
    18,
    0,
-   255,
+   256,
    0,
    "AUDIO"
   ],
@@ -32171,7 +32227,7 @@
    529,
    8,
    0,
-   263,
+   264,
    0,
    "CLIP"
   ],
@@ -32179,7 +32235,7 @@
    530,
    1,
    0,
-   263,
+   264,
    2,
    "INT"
   ],
@@ -32187,7 +32243,7 @@
    531,
    1,
    1,
-   263,
+   264,
    3,
    "INT"
   ],
@@ -32195,7 +32251,7 @@
    532,
    3,
    0,
-   263,
+   264,
    6,
    "VAE"
   ],
@@ -32203,7 +32259,7 @@
    533,
    4,
    0,
-   263,
+   264,
    7,
    "VAE"
   ],
@@ -32211,15 +32267,15 @@
    534,
    31,
    0,
-   263,
+   264,
    9,
    "IMAGE"
   ],
   [
    535,
-   255,
+   256,
    0,
-   263,
+   264,
    16,
    "AUDIO"
   ],
@@ -32227,15 +32283,15 @@
    536,
    12,
    0,
-   261,
+   262,
    0,
    "*"
   ],
   [
    537,
-   263,
+   264,
    0,
-   261,
+   262,
    1,
    "CONDITIONING"
   ],
@@ -32243,15 +32299,15 @@
    538,
    9,
    0,
-   262,
+   263,
    0,
    "NOISE"
   ],
   [
    539,
-   261,
-   0,
    262,
+   0,
+   263,
    1,
    "GUIDER"
   ],
@@ -32259,7 +32315,7 @@
    540,
    5,
    0,
-   262,
+   263,
    2,
    "SAMPLER"
   ],
@@ -32267,23 +32323,23 @@
    541,
    6,
    0,
-   262,
+   263,
    3,
    "SIGMAS"
   ],
   [
    542,
-   263,
+   264,
    1,
-   262,
+   263,
    4,
    "LATENT"
   ],
   [
    543,
-   262,
+   263,
    0,
-   264,
+   265,
    0,
    "LATENT"
   ],
@@ -32291,87 +32347,87 @@
    544,
    3,
    0,
-   264,
+   265,
    1,
    "VAE"
   ],
   [
    545,
-   264,
-   0,
    265,
+   0,
+   266,
    0,
    "IMAGE"
   ],
   [
    546,
-   256,
+   257,
    0,
-   260,
+   261,
    0,
    "VIDEO"
   ],
   [
    547,
-   265,
+   266,
    0,
-   256,
+   257,
    0,
    "VIDEO"
   ],
   [
    548,
-   257,
-   0,
    258,
+   0,
+   259,
    0,
    "BOOLEAN"
   ],
   [
    549,
-   254,
+   255,
    0,
-   258,
+   259,
    1,
    "STRING"
   ],
   [
    550,
-   254,
+   255,
    0,
-   258,
+   259,
    2,
    "STRING"
   ],
   [
    551,
-   258,
+   259,
    0,
-   263,
+   264,
    1,
    "STRING"
   ],
   [
    552,
-   256,
+   257,
    0,
-   259,
+   260,
    2,
    "VIDEO"
   ],
   [
    553,
-   246,
+   247,
    0,
-   257,
+   258,
    0,
    "VIDEO"
   ],
   [
    554,
-   246,
+   247,
    0,
-   259,
+   260,
    1,
    "VIDEO"
   ],
@@ -32379,15 +32435,15 @@
    555,
    20,
    0,
-   267,
+   268,
    0,
    "STRING"
   ],
   [
    556,
-   266,
-   0,
    267,
+   0,
+   268,
    1,
    "STRING"
   ],
@@ -32395,7 +32451,7 @@
    557,
    18,
    0,
-   268,
+   269,
    0,
    "AUDIO"
   ],
@@ -32403,7 +32459,7 @@
    558,
    8,
    0,
-   276,
+   277,
    0,
    "CLIP"
   ],
@@ -32411,7 +32467,7 @@
    559,
    1,
    0,
-   276,
+   277,
    2,
    "INT"
   ],
@@ -32419,7 +32475,7 @@
    560,
    1,
    1,
-   276,
+   277,
    3,
    "INT"
   ],
@@ -32427,7 +32483,7 @@
    561,
    3,
    0,
-   276,
+   277,
    6,
    "VAE"
   ],
@@ -32435,7 +32491,7 @@
    562,
    4,
    0,
-   276,
+   277,
    7,
    "VAE"
   ],
@@ -32443,15 +32499,15 @@
    563,
    31,
    0,
-   276,
+   277,
    9,
    "IMAGE"
   ],
   [
    564,
-   268,
+   269,
    0,
-   276,
+   277,
    16,
    "AUDIO"
   ],
@@ -32459,15 +32515,15 @@
    565,
    12,
    0,
-   274,
+   275,
    0,
    "*"
   ],
   [
    566,
-   276,
+   277,
    0,
-   274,
+   275,
    1,
    "CONDITIONING"
   ],
@@ -32475,15 +32531,15 @@
    567,
    9,
    0,
-   275,
+   276,
    0,
    "NOISE"
   ],
   [
    568,
-   274,
-   0,
    275,
+   0,
+   276,
    1,
    "GUIDER"
   ],
@@ -32491,7 +32547,7 @@
    569,
    5,
    0,
-   275,
+   276,
    2,
    "SAMPLER"
   ],
@@ -32499,23 +32555,23 @@
    570,
    6,
    0,
-   275,
+   276,
    3,
    "SIGMAS"
   ],
   [
    571,
-   276,
+   277,
    1,
-   275,
+   276,
    4,
    "LATENT"
   ],
   [
    572,
-   275,
+   276,
    0,
-   277,
+   278,
    0,
    "LATENT"
   ],
@@ -32523,87 +32579,87 @@
    573,
    3,
    0,
-   277,
+   278,
    1,
    "VAE"
   ],
   [
    574,
-   277,
-   0,
    278,
+   0,
+   279,
    0,
    "IMAGE"
   ],
   [
    575,
-   269,
+   270,
    0,
-   273,
+   274,
    0,
    "VIDEO"
   ],
   [
    576,
-   278,
+   279,
    0,
-   269,
+   270,
    0,
    "VIDEO"
   ],
   [
    577,
-   270,
-   0,
    271,
+   0,
+   272,
    0,
    "BOOLEAN"
   ],
   [
    578,
-   267,
+   268,
    0,
-   271,
+   272,
    1,
    "STRING"
   ],
   [
    579,
-   267,
+   268,
    0,
-   271,
+   272,
    2,
    "STRING"
   ],
   [
    580,
-   271,
+   272,
    0,
-   276,
+   277,
    1,
    "STRING"
   ],
   [
    581,
-   269,
+   270,
    0,
-   272,
+   273,
    2,
    "VIDEO"
   ],
   [
    582,
-   259,
+   260,
    0,
-   270,
+   271,
    0,
    "VIDEO"
   ],
   [
    583,
-   259,
+   260,
    0,
-   272,
+   273,
    1,
    "VIDEO"
   ],
@@ -32611,15 +32667,15 @@
    584,
    20,
    0,
-   280,
+   281,
    0,
    "STRING"
   ],
   [
    585,
-   279,
-   0,
    280,
+   0,
+   281,
    1,
    "STRING"
   ],
@@ -32627,7 +32683,7 @@
    586,
    18,
    0,
-   281,
+   282,
    0,
    "AUDIO"
   ],
@@ -32635,7 +32691,7 @@
    587,
    8,
    0,
-   289,
+   290,
    0,
    "CLIP"
   ],
@@ -32643,7 +32699,7 @@
    588,
    1,
    0,
-   289,
+   290,
    2,
    "INT"
   ],
@@ -32651,7 +32707,7 @@
    589,
    1,
    1,
-   289,
+   290,
    3,
    "INT"
   ],
@@ -32659,7 +32715,7 @@
    590,
    3,
    0,
-   289,
+   290,
    6,
    "VAE"
   ],
@@ -32667,7 +32723,7 @@
    591,
    4,
    0,
-   289,
+   290,
    7,
    "VAE"
   ],
@@ -32675,15 +32731,15 @@
    592,
    31,
    0,
-   289,
+   290,
    9,
    "IMAGE"
   ],
   [
    593,
-   281,
+   282,
    0,
-   289,
+   290,
    16,
    "AUDIO"
   ],
@@ -32691,15 +32747,15 @@
    594,
    12,
    0,
-   287,
+   288,
    0,
    "*"
   ],
   [
    595,
-   289,
+   290,
    0,
-   287,
+   288,
    1,
    "CONDITIONING"
   ],
@@ -32707,15 +32763,15 @@
    596,
    9,
    0,
-   288,
+   289,
    0,
    "NOISE"
   ],
   [
    597,
-   287,
-   0,
    288,
+   0,
+   289,
    1,
    "GUIDER"
   ],
@@ -32723,7 +32779,7 @@
    598,
    5,
    0,
-   288,
+   289,
    2,
    "SAMPLER"
   ],
@@ -32731,23 +32787,23 @@
    599,
    6,
    0,
-   288,
+   289,
    3,
    "SIGMAS"
   ],
   [
    600,
-   289,
+   290,
    1,
-   288,
+   289,
    4,
    "LATENT"
   ],
   [
    601,
-   288,
+   289,
    0,
-   290,
+   291,
    0,
    "LATENT"
   ],
@@ -32755,87 +32811,87 @@
    602,
    3,
    0,
-   290,
+   291,
    1,
    "VAE"
   ],
   [
    603,
-   290,
-   0,
    291,
+   0,
+   292,
    0,
    "IMAGE"
   ],
   [
    604,
-   282,
+   283,
    0,
-   286,
+   287,
    0,
    "VIDEO"
   ],
   [
    605,
-   291,
+   292,
    0,
-   282,
+   283,
    0,
    "VIDEO"
   ],
   [
    606,
-   283,
-   0,
    284,
+   0,
+   285,
    0,
    "BOOLEAN"
   ],
   [
    607,
-   280,
+   281,
    0,
-   284,
+   285,
    1,
    "STRING"
   ],
   [
    608,
-   280,
+   281,
    0,
-   284,
+   285,
    2,
    "STRING"
   ],
   [
    609,
-   284,
+   285,
    0,
-   289,
+   290,
    1,
    "STRING"
   ],
   [
    610,
-   282,
+   283,
    0,
-   285,
+   286,
    2,
    "VIDEO"
   ],
   [
    611,
-   272,
+   273,
    0,
-   283,
+   284,
    0,
    "VIDEO"
   ],
   [
    612,
-   272,
+   273,
    0,
-   285,
+   286,
    1,
    "VIDEO"
   ],
@@ -32843,15 +32899,15 @@
    613,
    20,
    0,
-   293,
+   294,
    0,
    "STRING"
   ],
   [
    614,
-   292,
-   0,
    293,
+   0,
+   294,
    1,
    "STRING"
   ],
@@ -32859,7 +32915,7 @@
    615,
    18,
    0,
-   294,
+   295,
    0,
    "AUDIO"
   ],
@@ -32867,7 +32923,7 @@
    616,
    8,
    0,
-   302,
+   303,
    0,
    "CLIP"
   ],
@@ -32875,7 +32931,7 @@
    617,
    1,
    0,
-   302,
+   303,
    2,
    "INT"
   ],
@@ -32883,7 +32939,7 @@
    618,
    1,
    1,
-   302,
+   303,
    3,
    "INT"
   ],
@@ -32891,7 +32947,7 @@
    619,
    3,
    0,
-   302,
+   303,
    6,
    "VAE"
   ],
@@ -32899,7 +32955,7 @@
    620,
    4,
    0,
-   302,
+   303,
    7,
    "VAE"
   ],
@@ -32907,15 +32963,15 @@
    621,
    31,
    0,
-   302,
+   303,
    9,
    "IMAGE"
   ],
   [
    622,
-   294,
+   295,
    0,
-   302,
+   303,
    16,
    "AUDIO"
   ],
@@ -32923,15 +32979,15 @@
    623,
    12,
    0,
-   300,
+   301,
    0,
    "*"
   ],
   [
    624,
-   302,
+   303,
    0,
-   300,
+   301,
    1,
    "CONDITIONING"
   ],
@@ -32939,15 +32995,15 @@
    625,
    9,
    0,
-   301,
+   302,
    0,
    "NOISE"
   ],
   [
    626,
-   300,
-   0,
    301,
+   0,
+   302,
    1,
    "GUIDER"
   ],
@@ -32955,7 +33011,7 @@
    627,
    5,
    0,
-   301,
+   302,
    2,
    "SAMPLER"
   ],
@@ -32963,23 +33019,23 @@
    628,
    6,
    0,
-   301,
+   302,
    3,
    "SIGMAS"
   ],
   [
    629,
-   302,
+   303,
    1,
-   301,
+   302,
    4,
    "LATENT"
   ],
   [
    630,
-   301,
+   302,
    0,
-   303,
+   304,
    0,
    "LATENT"
   ],
@@ -32987,87 +33043,87 @@
    631,
    3,
    0,
-   303,
+   304,
    1,
    "VAE"
   ],
   [
    632,
-   303,
-   0,
    304,
+   0,
+   305,
    0,
    "IMAGE"
   ],
   [
    633,
-   295,
+   296,
    0,
-   299,
+   300,
    0,
    "VIDEO"
   ],
   [
    634,
-   304,
+   305,
    0,
-   295,
+   296,
    0,
    "VIDEO"
   ],
   [
    635,
-   296,
-   0,
    297,
+   0,
+   298,
    0,
    "BOOLEAN"
   ],
   [
    636,
-   293,
+   294,
    0,
-   297,
+   298,
    1,
    "STRING"
   ],
   [
    637,
-   293,
+   294,
    0,
-   297,
+   298,
    2,
    "STRING"
   ],
   [
    638,
-   297,
+   298,
    0,
-   302,
+   303,
    1,
    "STRING"
   ],
   [
    639,
-   295,
+   296,
    0,
-   298,
+   299,
    2,
    "VIDEO"
   ],
   [
    640,
-   285,
+   286,
    0,
-   296,
+   297,
    0,
    "VIDEO"
   ],
   [
    641,
-   285,
+   286,
    0,
-   298,
+   299,
    1,
    "VIDEO"
   ],
@@ -33075,15 +33131,15 @@
    642,
    20,
    0,
-   306,
+   307,
    0,
    "STRING"
   ],
   [
    643,
-   305,
-   0,
    306,
+   0,
+   307,
    1,
    "STRING"
   ],
@@ -33091,7 +33147,7 @@
    644,
    18,
    0,
-   307,
+   308,
    0,
    "AUDIO"
   ],
@@ -33099,7 +33155,7 @@
    645,
    8,
    0,
-   315,
+   316,
    0,
    "CLIP"
   ],
@@ -33107,7 +33163,7 @@
    646,
    1,
    0,
-   315,
+   316,
    2,
    "INT"
   ],
@@ -33115,7 +33171,7 @@
    647,
    1,
    1,
-   315,
+   316,
    3,
    "INT"
   ],
@@ -33123,7 +33179,7 @@
    648,
    3,
    0,
-   315,
+   316,
    6,
    "VAE"
   ],
@@ -33131,7 +33187,7 @@
    649,
    4,
    0,
-   315,
+   316,
    7,
    "VAE"
   ],
@@ -33139,15 +33195,15 @@
    650,
    31,
    0,
-   315,
+   316,
    9,
    "IMAGE"
   ],
   [
    651,
-   307,
+   308,
    0,
-   315,
+   316,
    16,
    "AUDIO"
   ],
@@ -33155,15 +33211,15 @@
    652,
    12,
    0,
-   313,
+   314,
    0,
    "*"
   ],
   [
    653,
-   315,
+   316,
    0,
-   313,
+   314,
    1,
    "CONDITIONING"
   ],
@@ -33171,15 +33227,15 @@
    654,
    9,
    0,
-   314,
+   315,
    0,
    "NOISE"
   ],
   [
    655,
-   313,
-   0,
    314,
+   0,
+   315,
    1,
    "GUIDER"
   ],
@@ -33187,7 +33243,7 @@
    656,
    5,
    0,
-   314,
+   315,
    2,
    "SAMPLER"
   ],
@@ -33195,23 +33251,23 @@
    657,
    6,
    0,
-   314,
+   315,
    3,
    "SIGMAS"
   ],
   [
    658,
-   315,
+   316,
    1,
-   314,
+   315,
    4,
    "LATENT"
   ],
   [
    659,
-   314,
+   315,
    0,
-   316,
+   317,
    0,
    "LATENT"
   ],
@@ -33219,87 +33275,87 @@
    660,
    3,
    0,
-   316,
+   317,
    1,
    "VAE"
   ],
   [
    661,
-   316,
-   0,
    317,
+   0,
+   318,
    0,
    "IMAGE"
   ],
   [
    662,
-   308,
+   309,
    0,
-   312,
+   313,
    0,
    "VIDEO"
   ],
   [
    663,
-   317,
+   318,
    0,
-   308,
+   309,
    0,
    "VIDEO"
   ],
   [
    664,
-   309,
-   0,
    310,
+   0,
+   311,
    0,
    "BOOLEAN"
   ],
   [
    665,
-   306,
+   307,
    0,
-   310,
+   311,
    1,
    "STRING"
   ],
   [
    666,
-   306,
+   307,
    0,
-   310,
+   311,
    2,
    "STRING"
   ],
   [
    667,
-   310,
+   311,
    0,
-   315,
+   316,
    1,
    "STRING"
   ],
   [
    668,
-   308,
+   309,
    0,
-   311,
+   312,
    2,
    "VIDEO"
   ],
   [
    669,
-   298,
+   299,
    0,
-   309,
+   310,
    0,
    "VIDEO"
   ],
   [
    670,
-   298,
+   299,
    0,
-   311,
+   312,
    1,
    "VIDEO"
   ],
@@ -33307,15 +33363,15 @@
    671,
    20,
    0,
-   319,
+   320,
    0,
    "STRING"
   ],
   [
    672,
-   318,
-   0,
    319,
+   0,
+   320,
    1,
    "STRING"
   ],
@@ -33323,7 +33379,7 @@
    673,
    18,
    0,
-   320,
+   321,
    0,
    "AUDIO"
   ],
@@ -33331,7 +33387,7 @@
    674,
    8,
    0,
-   328,
+   329,
    0,
    "CLIP"
   ],
@@ -33339,7 +33395,7 @@
    675,
    1,
    0,
-   328,
+   329,
    2,
    "INT"
   ],
@@ -33347,7 +33403,7 @@
    676,
    1,
    1,
-   328,
+   329,
    3,
    "INT"
   ],
@@ -33355,7 +33411,7 @@
    677,
    3,
    0,
-   328,
+   329,
    6,
    "VAE"
   ],
@@ -33363,7 +33419,7 @@
    678,
    4,
    0,
-   328,
+   329,
    7,
    "VAE"
   ],
@@ -33371,15 +33427,15 @@
    679,
    31,
    0,
-   328,
+   329,
    9,
    "IMAGE"
   ],
   [
    680,
-   320,
+   321,
    0,
-   328,
+   329,
    16,
    "AUDIO"
   ],
@@ -33387,15 +33443,15 @@
    681,
    12,
    0,
-   326,
+   327,
    0,
    "*"
   ],
   [
    682,
-   328,
+   329,
    0,
-   326,
+   327,
    1,
    "CONDITIONING"
   ],
@@ -33403,15 +33459,15 @@
    683,
    9,
    0,
-   327,
+   328,
    0,
    "NOISE"
   ],
   [
    684,
-   326,
-   0,
    327,
+   0,
+   328,
    1,
    "GUIDER"
   ],
@@ -33419,7 +33475,7 @@
    685,
    5,
    0,
-   327,
+   328,
    2,
    "SAMPLER"
   ],
@@ -33427,23 +33483,23 @@
    686,
    6,
    0,
-   327,
+   328,
    3,
    "SIGMAS"
   ],
   [
    687,
-   328,
+   329,
    1,
-   327,
+   328,
    4,
    "LATENT"
   ],
   [
    688,
-   327,
+   328,
    0,
-   329,
+   330,
    0,
    "LATENT"
   ],
@@ -33451,87 +33507,87 @@
    689,
    3,
    0,
-   329,
+   330,
    1,
    "VAE"
   ],
   [
    690,
-   329,
-   0,
    330,
+   0,
+   331,
    0,
    "IMAGE"
   ],
   [
    691,
-   321,
+   322,
    0,
-   325,
+   326,
    0,
    "VIDEO"
   ],
   [
    692,
-   330,
+   331,
    0,
-   321,
+   322,
    0,
    "VIDEO"
   ],
   [
    693,
-   322,
-   0,
    323,
+   0,
+   324,
    0,
    "BOOLEAN"
   ],
   [
    694,
-   319,
+   320,
    0,
-   323,
+   324,
    1,
    "STRING"
   ],
   [
    695,
-   319,
+   320,
    0,
-   323,
+   324,
    2,
    "STRING"
   ],
   [
    696,
-   323,
+   324,
    0,
-   328,
+   329,
    1,
    "STRING"
   ],
   [
    697,
-   321,
+   322,
    0,
-   324,
+   325,
    2,
    "VIDEO"
   ],
   [
    698,
-   311,
+   312,
    0,
-   322,
+   323,
    0,
    "VIDEO"
   ],
   [
    699,
-   311,
+   312,
    0,
-   324,
+   325,
    1,
    "VIDEO"
   ],
@@ -33539,15 +33595,15 @@
    700,
    20,
    0,
-   332,
+   333,
    0,
    "STRING"
   ],
   [
    701,
-   331,
-   0,
    332,
+   0,
+   333,
    1,
    "STRING"
   ],
@@ -33555,7 +33611,7 @@
    702,
    18,
    0,
-   333,
+   334,
    0,
    "AUDIO"
   ],
@@ -33563,7 +33619,7 @@
    703,
    8,
    0,
-   341,
+   342,
    0,
    "CLIP"
   ],
@@ -33571,7 +33627,7 @@
    704,
    1,
    0,
-   341,
+   342,
    2,
    "INT"
   ],
@@ -33579,7 +33635,7 @@
    705,
    1,
    1,
-   341,
+   342,
    3,
    "INT"
   ],
@@ -33587,7 +33643,7 @@
    706,
    3,
    0,
-   341,
+   342,
    6,
    "VAE"
   ],
@@ -33595,7 +33651,7 @@
    707,
    4,
    0,
-   341,
+   342,
    7,
    "VAE"
   ],
@@ -33603,15 +33659,15 @@
    708,
    31,
    0,
-   341,
+   342,
    9,
    "IMAGE"
   ],
   [
    709,
-   333,
+   334,
    0,
-   341,
+   342,
    16,
    "AUDIO"
   ],
@@ -33619,15 +33675,15 @@
    710,
    12,
    0,
-   339,
+   340,
    0,
    "*"
   ],
   [
    711,
-   341,
+   342,
    0,
-   339,
+   340,
    1,
    "CONDITIONING"
   ],
@@ -33635,15 +33691,15 @@
    712,
    9,
    0,
-   340,
+   341,
    0,
    "NOISE"
   ],
   [
    713,
-   339,
-   0,
    340,
+   0,
+   341,
    1,
    "GUIDER"
   ],
@@ -33651,7 +33707,7 @@
    714,
    5,
    0,
-   340,
+   341,
    2,
    "SAMPLER"
   ],
@@ -33659,23 +33715,23 @@
    715,
    6,
    0,
-   340,
+   341,
    3,
    "SIGMAS"
   ],
   [
    716,
-   341,
+   342,
    1,
-   340,
+   341,
    4,
    "LATENT"
   ],
   [
    717,
-   340,
+   341,
    0,
-   342,
+   343,
    0,
    "LATENT"
   ],
@@ -33683,87 +33739,87 @@
    718,
    3,
    0,
-   342,
+   343,
    1,
    "VAE"
   ],
   [
    719,
-   342,
-   0,
    343,
+   0,
+   344,
    0,
    "IMAGE"
   ],
   [
    720,
-   334,
+   335,
    0,
-   338,
+   339,
    0,
    "VIDEO"
   ],
   [
    721,
-   343,
+   344,
    0,
-   334,
+   335,
    0,
    "VIDEO"
   ],
   [
    722,
-   335,
-   0,
    336,
+   0,
+   337,
    0,
    "BOOLEAN"
   ],
   [
    723,
-   332,
+   333,
    0,
-   336,
+   337,
    1,
    "STRING"
   ],
   [
    724,
-   332,
+   333,
    0,
-   336,
+   337,
    2,
    "STRING"
   ],
   [
    725,
-   336,
+   337,
    0,
-   341,
+   342,
    1,
    "STRING"
   ],
   [
    726,
-   334,
+   335,
    0,
-   337,
+   338,
    2,
    "VIDEO"
   ],
   [
    727,
-   324,
+   325,
    0,
-   335,
+   336,
    0,
    "VIDEO"
   ],
   [
    728,
-   324,
+   325,
    0,
-   337,
+   338,
    1,
    "VIDEO"
   ],
@@ -33771,15 +33827,15 @@
    729,
    20,
    0,
-   345,
+   346,
    0,
    "STRING"
   ],
   [
    730,
-   344,
-   0,
    345,
+   0,
+   346,
    1,
    "STRING"
   ],
@@ -33787,7 +33843,7 @@
    731,
    18,
    0,
-   346,
+   347,
    0,
    "AUDIO"
   ],
@@ -33795,7 +33851,7 @@
    732,
    8,
    0,
-   354,
+   355,
    0,
    "CLIP"
   ],
@@ -33803,7 +33859,7 @@
    733,
    1,
    0,
-   354,
+   355,
    2,
    "INT"
   ],
@@ -33811,7 +33867,7 @@
    734,
    1,
    1,
-   354,
+   355,
    3,
    "INT"
   ],
@@ -33819,7 +33875,7 @@
    735,
    3,
    0,
-   354,
+   355,
    6,
    "VAE"
   ],
@@ -33827,7 +33883,7 @@
    736,
    4,
    0,
-   354,
+   355,
    7,
    "VAE"
   ],
@@ -33835,15 +33891,15 @@
    737,
    31,
    0,
-   354,
+   355,
    9,
    "IMAGE"
   ],
   [
    738,
-   346,
+   347,
    0,
-   354,
+   355,
    16,
    "AUDIO"
   ],
@@ -33851,15 +33907,15 @@
    739,
    12,
    0,
-   352,
+   353,
    0,
    "*"
   ],
   [
    740,
-   354,
+   355,
    0,
-   352,
+   353,
    1,
    "CONDITIONING"
   ],
@@ -33867,15 +33923,15 @@
    741,
    9,
    0,
-   353,
+   354,
    0,
    "NOISE"
   ],
   [
    742,
-   352,
-   0,
    353,
+   0,
+   354,
    1,
    "GUIDER"
   ],
@@ -33883,7 +33939,7 @@
    743,
    5,
    0,
-   353,
+   354,
    2,
    "SAMPLER"
   ],
@@ -33891,23 +33947,23 @@
    744,
    6,
    0,
-   353,
+   354,
    3,
    "SIGMAS"
   ],
   [
    745,
-   354,
+   355,
    1,
-   353,
+   354,
    4,
    "LATENT"
   ],
   [
    746,
-   353,
+   354,
    0,
-   355,
+   356,
    0,
    "LATENT"
   ],
@@ -33915,87 +33971,87 @@
    747,
    3,
    0,
-   355,
+   356,
    1,
    "VAE"
   ],
   [
    748,
-   355,
-   0,
    356,
+   0,
+   357,
    0,
    "IMAGE"
   ],
   [
    749,
-   347,
+   348,
    0,
-   351,
+   352,
    0,
    "VIDEO"
   ],
   [
    750,
-   356,
+   357,
    0,
-   347,
+   348,
    0,
    "VIDEO"
   ],
   [
    751,
-   348,
-   0,
    349,
+   0,
+   350,
    0,
    "BOOLEAN"
   ],
   [
    752,
-   345,
+   346,
    0,
-   349,
+   350,
    1,
    "STRING"
   ],
   [
    753,
-   345,
+   346,
    0,
-   349,
+   350,
    2,
    "STRING"
   ],
   [
    754,
-   349,
+   350,
    0,
-   354,
+   355,
    1,
    "STRING"
   ],
   [
    755,
-   347,
+   348,
    0,
-   350,
+   351,
    2,
    "VIDEO"
   ],
   [
    756,
-   337,
+   338,
    0,
-   348,
+   349,
    0,
    "VIDEO"
   ],
   [
    757,
-   337,
+   338,
    0,
-   350,
+   351,
    1,
    "VIDEO"
   ],
@@ -34003,15 +34059,15 @@
    758,
    20,
    0,
-   358,
+   359,
    0,
    "STRING"
   ],
   [
    759,
-   357,
-   0,
    358,
+   0,
+   359,
    1,
    "STRING"
   ],
@@ -34019,7 +34075,7 @@
    760,
    18,
    0,
-   359,
+   360,
    0,
    "AUDIO"
   ],
@@ -34027,7 +34083,7 @@
    761,
    8,
    0,
-   367,
+   368,
    0,
    "CLIP"
   ],
@@ -34035,7 +34091,7 @@
    762,
    1,
    0,
-   367,
+   368,
    2,
    "INT"
   ],
@@ -34043,7 +34099,7 @@
    763,
    1,
    1,
-   367,
+   368,
    3,
    "INT"
   ],
@@ -34051,7 +34107,7 @@
    764,
    3,
    0,
-   367,
+   368,
    6,
    "VAE"
   ],
@@ -34059,7 +34115,7 @@
    765,
    4,
    0,
-   367,
+   368,
    7,
    "VAE"
   ],
@@ -34067,15 +34123,15 @@
    766,
    31,
    0,
-   367,
+   368,
    9,
    "IMAGE"
   ],
   [
    767,
-   359,
+   360,
    0,
-   367,
+   368,
    16,
    "AUDIO"
   ],
@@ -34083,15 +34139,15 @@
    768,
    12,
    0,
-   365,
+   366,
    0,
    "*"
   ],
   [
    769,
-   367,
+   368,
    0,
-   365,
+   366,
    1,
    "CONDITIONING"
   ],
@@ -34099,15 +34155,15 @@
    770,
    9,
    0,
-   366,
+   367,
    0,
    "NOISE"
   ],
   [
    771,
-   365,
-   0,
    366,
+   0,
+   367,
    1,
    "GUIDER"
   ],
@@ -34115,7 +34171,7 @@
    772,
    5,
    0,
-   366,
+   367,
    2,
    "SAMPLER"
   ],
@@ -34123,23 +34179,23 @@
    773,
    6,
    0,
-   366,
+   367,
    3,
    "SIGMAS"
   ],
   [
    774,
-   367,
+   368,
    1,
-   366,
+   367,
    4,
    "LATENT"
   ],
   [
    775,
-   366,
+   367,
    0,
-   368,
+   369,
    0,
    "LATENT"
   ],
@@ -34147,87 +34203,87 @@
    776,
    3,
    0,
-   368,
+   369,
    1,
    "VAE"
   ],
   [
    777,
-   368,
-   0,
    369,
+   0,
+   370,
    0,
    "IMAGE"
   ],
   [
    778,
-   360,
+   361,
    0,
-   364,
+   365,
    0,
    "VIDEO"
   ],
   [
    779,
-   369,
+   370,
    0,
-   360,
+   361,
    0,
    "VIDEO"
   ],
   [
    780,
-   361,
-   0,
    362,
+   0,
+   363,
    0,
    "BOOLEAN"
   ],
   [
    781,
-   358,
+   359,
    0,
-   362,
+   363,
    1,
    "STRING"
   ],
   [
    782,
-   358,
+   359,
    0,
-   362,
+   363,
    2,
    "STRING"
   ],
   [
    783,
-   362,
+   363,
    0,
-   367,
+   368,
    1,
    "STRING"
   ],
   [
    784,
-   360,
+   361,
    0,
-   363,
+   364,
    2,
    "VIDEO"
   ],
   [
    785,
-   350,
+   351,
    0,
-   361,
+   362,
    0,
    "VIDEO"
   ],
   [
    786,
-   350,
+   351,
    0,
-   363,
+   364,
    1,
    "VIDEO"
   ],
@@ -34235,15 +34291,15 @@
    787,
    18,
    0,
-   363,
+   364,
    5,
    "AUDIO"
   ],
   [
    788,
-   363,
+   364,
    0,
-   370,
+   371,
    0,
    "VIDEO"
   ]
@@ -34256,7 +34312,7 @@
     -2740,
     -1000,
     2200,
-    1730
+    2282
    ],
    "color": "#8a5a2b",
    "font_size": 28,
@@ -34267,7 +34323,7 @@
    "title": "The machinery (shared by every segment: no need to touch)",
    "bounding": [
     -2740,
-    850,
+    1402,
     3240,
     2200
    ],

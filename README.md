@@ -86,17 +86,19 @@ the song's mp3 in the input folder as `soundcolor_<slug>_<nn>.mp3`:
 2. **Run:** the song is cut into bar-aligned segments of about 9.5 s (2, 4 or 8
    bars, from `data/analysis.json`). Each is filmed with the picture as
    `<Picture 1>` and its stretch of the song as `<Audio 1>`, trimmed to the
-   exact frame and saved as `<nn>-<kk>`, then stitched; THE FILM saves the
-   whole song with the mp3 as its soundtrack, frame-exact to the song.
+   exact frame and stitched; THE FILM saves the whole song as one file,
+   `<nn>-FILM_00001_.mp4`, with the mp3 as its soundtrack, frame-exact to the
+   song. Safety copies of each segment go to the `<nn>-parts` folder beside it.
    A switch on each segment's prompt waits for the previous stitch, so only
    about two segments' frames are ever in memory.
-   The picture is also pinned into the film as one frame of segment 1 (an
-   Add Guide node): by default its last frame, so the opening lands on it;
-   set the frame to 0 to start the film on it, or the switch to false.
-   A picture you already have goes in **Your own picture** (Ctrl+B to switch
-   it on, then Make the picture here = false); a song's `"land": "start"`
-   in `data/comfy/<slug>.json` makes 0 the default.
-3. **Upload** THE FILM (`<nn>_00001_.mp4`) to `incoming/<slug>/`; it plays as
+   The picture is a **character sheet** (him on a plain background): a scene
+   as the reference pulls every shot back to that scene. For the same reason
+   the look has no place in it; each segment names its own SETTING, and his
+   SUV and a song's `cast` are added only to the segments that mention them.
+   A scene picture you already have can be pinned into segment 1 (an Add
+   Guide node, off by default): switch on **A SCENE picture of your own** and
+   its pin; `"land": "end"` in the song's plan makes the opening arrive on it.
+3. **Upload** THE FILM (`<nn>-FILM_00001_.mp4`) to `incoming/<slug>/`; it plays as
    the song's one clip, in sync.
 
 The parts come from `scripts/comfy/h3_film_seed.json`, built in ComfyUI from
