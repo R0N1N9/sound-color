@@ -82,6 +82,8 @@ list.tracks.forEach((t, i) => {
 
   const film = films.songs?.[t.id];
   if (film) {
+    // the same as scripts/comfy_film.py: this song's art style, the man and the red (every song), his world
+    const look = film.look || [film.style, `THE MAN: ${film.man || films.man}`, films.red, film.place].filter(Boolean).join('\n');
     // the whole song in one ComfyUI run: scripts/comfy_film.py writes comfy/<slug>/NN.json
     const f = el('div', 'film');
     const a = el('a', 'button', 'Download the ComfyUI workflow');
@@ -89,8 +91,8 @@ list.tracks.forEach((t, i) => {
     a.download = `soundcolor_${folder}_${pad(n)}_workflow.json`;
     f.append(el('h3', '', 'The whole song in one Run (ComfyUI, local MiniMax H3)'), a,
       el('p', 'meta', `Put the song's mp3 in ComfyUI's input folder as soundcolor_${folder}_${pad(n)}.mp3. The workflow makes the reference picture, films every bar-aligned segment with it, and stitches the film over the whole song. Run just its THE PICTURE box first to check the style.`));
-    box.append(f, card('Reference picture prompt (the workflow makes this first; works in any image model)', '', `${film.look}\n${film.picture}`),
-      card('Look (shared by the picture and every segment)', '', film.look));
+    box.append(f, card('Reference picture prompt (the workflow makes this first; works in any image model)', '', `${look}\n${film.picture}`),
+      card('Look (shared by the picture and every segment)', '', look));
   }
 
   box.append(card('Reference image (make this still first)', '', `Character reference sheet: ${who(0)}, full body, standing, three-quarter view, plain background. Style: ${style}.`));

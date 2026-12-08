@@ -120,11 +120,19 @@ def widget(n, name, value):
             values[i] = value
 
 
+def look_of(plan, film):
+    """This song's art style, the man and the red (the same in every song), and his world in this song."""
+    if 'look' in film:
+        return film['look']
+    return '\n'.join(x for x in [film['style'], f"THE MAN: {film.get('man', plan['man'])}", plan.get('red', ''), film['place']] if x)
+
+
 def build(slug, number):
     plist = json.loads((ROOT / 'data' / 'lists' / f'{slug}.json').read_text())
     track = plist['tracks'][number - 1]
     tid = track['id']
-    film = json.loads((ROOT / 'data' / 'comfy' / f'{slug}.json').read_text())['songs'].get(tid)
+    plan = json.loads((ROOT / 'data' / 'comfy' / f'{slug}.json').read_text())
+    film = plan['songs'].get(tid)
     if not film:
         raise SystemExit(f'data/comfy/{slug}.json has nothing for song {number} ({track["title"]}, {tid})')
     a = json.loads((ROOT / 'data' / 'analysis.json').read_text())[tid]
@@ -157,7 +165,7 @@ def build(slug, number):
         if rs in out and rd in out:
             g.wire(out[rs], slot, out[rd], name)
     S = out
-    widget(S['look'], 'value', film['look'])
+    widget(S['look'], 'value', look_of(plan, film))
     widget(S['keep'], 'value', film.get('keep', KEEP))
     widget(S['pic_text'], 'value', film['picture'])
     widget(S['song'], 'audio', f'soundcolor_{slug}_{num}.mp3')
