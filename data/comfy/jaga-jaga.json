@@ -77,7 +77,11 @@
     "SETTING: the same hilltop, under the universe. CUT 1: slow push-in: a faint light falls over him from the sky; the dark red thread on his wrist lifts toward it, drifting. CUT 2: close-up: in the light, a little colour starts to move back into his gloved hands.",
     "SETTING: the same hilltop. CUT 1: medium shot: the light flickers, once, twice, and goes out. CUT 2: close-up: the dark red thread falls slack against his wrist. CUT 3: he slowly sits back down on the bonnet of the SUV, head bowed, the stars still turning above.",
     "SETTING: the hilltop, the last look. CUT 1: slow orbit around him sitting on the bonnet of his SUV, looking up at the universe, numb. CUT 2: the camera pulls far back and up: in the dark city below and all around the hill, hundreds of small white eyes open, all watching him. CUT 3: the stars keep turning."
-   ]
+   ],
+   "cast": {
+    "\\bfriends?\\b": "HIS FRIENDS, the same three people every time, drawn in the same rotoscoped style: a tall slim man with short twisted hair in a bomber jacket; a short woman with a big afro puff and round glasses in a denim jacket; a broad-shouldered man with a shaved head and a full beard in a hoodie. They have real faces and ordinary modern clothes; none of them has a hat, a cloak or a sword. In flashbacks they are in full warm colour; in the present they are drained grey.",
+    "\\b(crowd|people|dancers|faces?|woman|child|seller|everyone)\\b": "THE OTHER PEOPLE: ordinary modern city people in the same rotoscoped style, each one clearly a different person, with different heights, builds, ages, hair and clothes and their own faces. Only he is a black silhouette in a hat and cloak; nobody else looks like him."
+   }
   },
   "7JKGyMt8qkTaUHXFpxgjY2": {
    "title": "Après Minuit",
