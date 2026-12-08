@@ -95,6 +95,11 @@ the song's mp3 in the input folder as `soundcolor_<slug>_<nn>.mp3`:
    as the reference pulls every shot back to that scene. For the same reason
    the look has no place in it; each segment names its own SETTING, and his
    SUV and a song's `cast` are added only to the segments that mention them.
+   The shots are **chained**: every segment after the first starts on the
+   frame the one before would have shown next (an Add Guide node at frame 0,
+   fed from the previous decode), so the film flows on instead of restarting
+   from the character sheet; **Chain the shots** = false, or `"chain": false`
+   in the plan, gives fresh starts.
    A scene picture you already have can be pinned into segment 1 (an Add
    Guide node, off by default): switch on **A SCENE picture of your own** and
    its pin; `"land": "end"` in the song's plan makes the opening arrive on it.
