@@ -1,0 +1,304 @@
+#!/usr/bin/env python3
+"""Writes a ready-to-run ComfyUI workflow that films a whole song in one go.
+
+    python3 scripts/comfy_film.py jaga-jaga 1        # -> comfy/jaga-jaga/01.json
+    python3 scripts/comfy_film.py jaga-jaga all
+
+The workflow (local MiniMax H3, no credits) does everything after one Run:
+  1. makes the reference picture from the song's LOOK and PICTURE text
+     (a fixed seed, so it is made once and then reused; Run just that box first
+     to check the style before the long run),
+  2. cuts the whole song into bar-aligned segments of about 9.5 s, and films
+     each one with the picture as <Picture 1> and that stretch of the song as
+     <Audio 1>, saving each segment as NN-KK (the names the site imports),
+  3. stitches the segments, frame-exact, over the whole song and saves the film.
+Each segment is stitched in before the next one starts (a gate on its prompt
+waits for the stitch), so memory stays at about two segments' frames.
+
+It reads:
+  data/comfy/<slug>.json      look, picture and segment texts per song (by Spotify id)
+  data/lists/<slug>.json      the playlist (song order and length)
+  data/analysis.json          tempo and first downbeat
+  scripts/comfy/h3_film_seed.json   the parts, made in ComfyUI from the official
+                              MiniMax H3 reference-to-video template (MIT)
+"""
+import copy
+import json
+import math
+import sys
+import uuid
+from pathlib import Path
+
+ROOT = Path(__file__).resolve().parent.parent
+SEED = ROOT / 'scripts' / 'comfy' / 'h3_film_seed.json'
+FPS = 24
+TARGET = 9.5            # seconds a segment aims for
+MAX_GEN = 362           # frames: the longest H3 was trained on
+
+KEEP = ("Keep the man, his clothes, the colours and the art style exactly as in <Picture 1>. "
+        "<Audio 1> is the music: everything moves and every cut lands on its beat. "
+        "No text, no lettering, no subtitles, no speech.")
+
+
+def segments(length, bpm, downbeat):
+    """Bar-aligned segment edges in frames: [(start_frame, end_frame), ...]."""
+    bar = 240 / bpm
+    bars = min((2, 4, 8), key=lambda n: abs(n * bar - TARGET) + (100 if n * bar > 13 else 0))
+    step = bars * bar
+    edges = [0.0]
+    t = downbeat + step
+    while t + step * 0.5 < length:
+        edges.append(t)
+        t += step
+    edges.append(length)
+    frames = [round(e * FPS) for e in edges]
+    return list(zip(frames, frames[1:])), bars
+
+
+def gen_length(frames):
+    """H3 makes 17k+5 frames; the smallest that covers the segment."""
+    n = max(frames, 22)
+    n += (5 - n % 17) % 17
+    if n > MAX_GEN:
+        raise SystemExit(f'a segment of {frames} frames is longer than H3 can make ({MAX_GEN})')
+    return n
+
+
+def clock(s):
+    return f'{int(s // 60)}:{s % 60:04.1f}'
+
+
+class Graph:
+    def __init__(self, seed):
+        self.seed = seed
+        self.nodes = []
+        self.edges = []  # (src, slot, dst, input name)
+        self.next_id = 1
+
+    def add(self, proto, **over):
+        n = copy.deepcopy(proto)
+        n['id'] = self.next_id
+        self.next_id += 1
+        for i in n.get('inputs', []):
+            i['link'] = None
+        for o in n.get('outputs', []):
+            o['links'] = []
+        n.update(over)
+        self.nodes.append(n)
+        return n
+
+    def wire(self, src, slot, dst, name):
+        if not any(i['name'] == name for i in dst['inputs']):
+            raise SystemExit(f"{dst['type']} has no input {name}")
+        self.edges.append((src, slot, dst, name))
+
+    def finish(self):
+        links = []
+        for lid, (src, slot, dst, name) in enumerate(self.edges, 1):
+            i = next(k for k, x in enumerate(dst['inputs']) if x['name'] == name)
+            if dst['inputs'][i]['link'] is not None:
+                raise SystemExit(f"{dst['type']} {name} wired twice")
+            dst['inputs'][i]['link'] = lid
+            src['outputs'][slot]['links'].append(lid)
+            links.append([lid, src['id'], slot, dst['id'], i, src['outputs'][slot]['type']])
+        for n in self.nodes:  # an input whose widget has no link keeps its widget
+            n['order'] = 0
+        return links
+
+
+def widget(n, name, value):
+    """ComfyUI reads widgets_values_named first, so set it and the list it mirrors."""
+    named = n.setdefault('widgets_values_named', {})
+    if name not in named:
+        raise SystemExit(f"{n['type']} has no widget {name}: {list(named)}")
+    named[name] = value
+    values = n.get('widgets_values')
+    if isinstance(values, list):
+        keys = list(named)
+        i = keys.index(name)
+        if len(values) == len(keys):
+            values[i] = value
+
+
+def build(slug, number):
+    plist = json.loads((ROOT / 'data' / 'lists' / f'{slug}.json').read_text())
+    track = plist['tracks'][number - 1]
+    tid = track['id']
+    film = json.loads((ROOT / 'data' / 'comfy' / f'{slug}.json').read_text())['songs'].get(tid)
+    if not film:
+        raise SystemExit(f'data/comfy/{slug}.json has nothing for song {number} ({track["title"]}, {tid})')
+    a = json.loads((ROOT / 'data' / 'analysis.json').read_text())[tid]
+    length = track.get('ms', 0) / 1000 or a['length']
+    segs, bars = segments(length, a['bpm'], a.get('downbeat', 0))
+    texts = film['segments']
+    seed = json.loads(SEED.read_text())
+    by_id = {n['id']: n for n in seed['nodes']}
+    seg_nodes = [n for n in seed['nodes'] if n['properties'].get('sc', '').startswith('seg.')]
+    # the seed has two segments: the second (lower) one has the gate and the stitch
+    proto_seg = {}
+    for n in sorted(seg_nodes, key=lambda n: n['pos'][1]):
+        proto_seg[n['properties']['sc']] = n
+    base_y = proto_seg['seg.h3']['pos'][1]
+    shared = [n for n in seed['nodes'] if not n['properties'].get('sc', '').startswith('seg.')
+              and n['properties'].get('sc') not in ('final', 'note')]
+    proto = {n['properties']['sc']: n for n in seed['nodes'] if n['properties'].get('sc')}
+    seed_edges = []
+    for lid, o, os_, t, ts, _ in seed['links']:
+        seed_edges.append((by_id[o], os_, by_id[t], by_id[t]['inputs'][ts]['name']))
+
+    g = Graph(seed)
+    num = f'{number:02d}'
+    out = {}
+    # shared parts keep their wiring
+    for n in shared:
+        out[n['properties']['sc']] = g.add(n)
+    for src, slot, dst, name in seed_edges:
+        rs, rd = src['properties'].get('sc', ''), dst['properties'].get('sc', '')
+        if rs in out and rd in out:
+            g.wire(out[rs], slot, out[rd], name)
+    S = out
+    widget(S['look'], 'value', film['look'])
+    widget(S['keep'], 'value', film.get('keep', KEEP))
+    widget(S['pic_text'], 'value', film['picture'])
+    widget(S['song'], 'audio', f'soundcolor_{slug}_{num}.mp3')
+    widget(S['own_picture'], 'image', f'soundcolor_{slug}_{num}_picture.png')
+    S['own_picture']['mode'] = 4   # bypassed until you want it (an empty Load Image stops the run)
+    widget(S['pic_save'], 'filename_prefix', f'sound-color/{slug}/{num}-picture')
+    widget(S['turbo'], 'value', True)
+
+    # lay the shared parts out on the left: what you touch in START HERE, the machinery under it
+    sizes = {'look': [700, 520], 'keep': [700, 200], 'pic_text': [700, 300], 'song': [420, 160],
+             'pic_save': [560, 560], 'own_picture': [420, 420], 'make_picture': [420, 80]}
+    for r, wh in sizes.items():
+        S[r]['size'] = wh
+
+    def stack(x, y, roles, gap=60):
+        for r in roles:
+            if r in S:
+                S[r]['pos'] = [x, y]
+                y += S[r].get('size', [300, 120])[1] + gap
+        return y
+    start_bottom = max(stack(-2700, -400, ['look', 'keep']),
+                       stack(-1940, -900, ['song', 'pic_text', 'make_picture', 'own_picture']),
+                       stack(-1180, -900, ['pic_save', 'pic_noise', 'size', 'noise', 'turbo']))
+    mach_top = start_bottom + 160
+    for i, col in enumerate([['unet', 'clip', 'vae', 'audio_vae', 'model_note'], ['lora', 'model', 'steps', 'steps_full', 'steps_turbo'],
+                             ['sampler', 'scheduler', 'seg_pre', 'pic_prompt', 'picture'], ['pic_h3'],
+                             ['pic_guider', 'pic_sampler', 'pic_decode', 'pic_first']]):
+        stack(-2700 + i * 680, mach_top + 60, col)
+
+    cols, col_w, row_h = 4, 2400, 1250
+    # each segment: its text and timing, then H3, then sampling, then trim/save/stitch
+    seg_cols = [(0, ['seg.text', 'seg.prompt', 'seg.not', 'seg.gate', 'seg.audio']), (700, ['seg.h3']),
+                (1160, ['seg.guider', 'seg.sampler', 'seg.decode', 'seg.video']), (1620, ['seg.trim', 'seg.cat', 'seg.save'])]
+    seg_size = {'seg.text': [620, 330], 'seg.save': [480, 420]}
+    groups = []
+    running = None
+    seg_names = []
+    for k, (f0, f1) in enumerate(segs):
+        frames = f1 - f0
+        start, dur = f0 / FPS, frames / FPS
+        L = gen_length(frames)
+        text = texts[min(len(texts) - 1, k * len(texts) // len(segs))]
+        ox, oy = 600 + (k % cols) * col_w, -900 + (k // cols) * row_h
+        s = {}
+        for r, n in proto_seg.items():
+            if k == 0 and r in ('seg.not', 'seg.gate', 'seg.cat'):
+                continue
+            s[r] = g.add(n, title=n.get('title') if r != 'seg.text' else f'Segment {k + 1:02d}: what happens ({clock(start)} to {clock(start + dur)})')
+            if r in seg_size:
+                s[r]['size'] = list(seg_size[r])
+        for cx, roles in seg_cols:
+            y = oy + 40
+            for r in roles:
+                if r in s:
+                    s[r]['pos'] = [ox + cx, y]
+                    y += s[r].get('size', [300, 120])[1] + 70
+        for src, slot, dst, name in seed_edges:
+            rs, rd = src['properties'].get('sc', ''), dst['properties'].get('sc', '')
+            if not rd.startswith('seg.') or rd not in s or dst is not proto_seg[rd]:
+                continue  # the seed has two segments; copy the second one's wiring
+            if rs.startswith('seg.'):
+                if src is not proto_seg.get(rs):
+                    continue  # wiring from the seed's first segment: done by hand below
+                if rs in s:
+                    g.wire(s[rs], slot, s[rd], name)
+            elif rs == 'song' and rd == 'seg.cat':
+                continue      # only the last stitch carries the song
+            elif rs in S:
+                g.wire(S[rs], slot, s[rd], name)
+        if k == 0:
+            g.wire(s['seg.prompt'], 0, s['seg.h3'], 'prompt')
+        else:
+            g.wire(running, 0, s['seg.not'], 'value')
+            g.wire(running, 0, s['seg.cat'], 'videos.video0')
+        widget(s['seg.text'], 'value', text)
+        widget(s['seg.h3'], 'length', L)
+        widget(s['seg.audio'], 'start_index', round(start, 4))
+        widget(s['seg.audio'], 'duration', round(L / FPS, 4))
+        widget(s['seg.trim'], 'start_time', 0)
+        widget(s['seg.trim'], 'duration', round(dur, 6))
+        name = f'{num}-{k + 1:02d}'
+        seg_names.append(name)
+        widget(s['seg.save'], 'filename_prefix', f'sound-color/{slug}/{name}')
+        s['seg.save']['title'] = f'Segment {k + 1:02d}: saves as {name}'
+        running = s['seg.cat'] if k else s['seg.trim']
+        groups.append({'id': len(groups) + 2, 'title': f'Segment {k + 1:02d} · {clock(start)} to {clock(start + dur)}',
+                       'bounding': [ox - 40, oy - 60, col_w - 200, row_h - 120], 'color': '#3f789e' if k % 2 else '#444',
+                       'font_size': 24, 'flags': {}})
+    if len(segs) > 1:
+        g.wire(S['song'], 0, running, 'complete_audio')
+    fin = g.add(proto['final'], title=f'THE FILM: the whole song, saves as {num}')
+    widget(fin, 'filename_prefix', f'sound-color/{slug}/{num}')
+    last = groups[-1]['bounding']
+    fin['pos'] = [last[0] + last[2] + 100, last[1]]
+    g.wire(running, 0, fin, 'video')
+    note = g.add(proto['note'], title='Sound+Color: read me', size=[700, 440])
+    note['pos'] = [-2700, -900]
+    S['note'] = note
+    total_gen = sum(gen_length(f1 - f0) for f0, f1 in segs) / FPS
+    note_text = (
+        f"## {track['title']} — the whole song, in one Run\n\n"
+        f"**Before the first Run** put `soundcolor_{slug}_{num}.mp3` (the whole song) in ComfyUI's **input** folder, "
+        f"or upload it in **THE SONG**.\n\n"
+        f"**1. Check the style first.** Right-click **THE PICTURE** box and choose **Queue selected output nodes** "
+        f"(or select it and press the run-selected button). Only the picture is made (a minute or two). "
+        f"Don't like it? Edit **LOOK** or **PICTURE**, or change the number in **Picture seed**, and do it again.\n\n"
+        f"**2. Run.** Press **Run**: the picture is reused, then {len(segs)} segments of {bars} bars are filmed in order "
+        f"({total_gen / 60:.0f} minutes of footage, several hours on a 12 GB laptop), each saved as `{num}-KK`, "
+        f"and **THE FILM** saves the whole song as `{num}` in `output/sound-color/{slug}/`.\n\n"
+        f"**Your own picture instead:** select **Your own picture**, press Ctrl+B to switch it on, pick the file, "
+        f"and set **Make the picture here** to false.\n\n"
+        f"**Put it on the site:** upload `{num}_00001_.mp4` (THE FILM) to `incoming/{slug}` on GitHub.\n\n"
+        f"Out of memory? Lower **megapixels** in **Film size** to 0.3.")
+    widget(note, list(note['widgets_values_named'])[0], note_text)
+    for r, title in (('song', f'THE SONG: soundcolor_{slug}_{num}.mp3 (the whole mp3)'),):
+        S[r]['title'] = title
+    links = g.finish()
+    groups.insert(0, {'id': 1, 'title': 'START HERE: the song, the look, the picture', 'bounding': [-2740, -1000, 2200, start_bottom + 1040],
+                      'color': '#8a5a2b', 'font_size': 28, 'flags': {}})
+    groups.insert(1, {'id': len(groups) + 2, 'title': 'The machinery (shared by every segment: no need to touch)',
+                      'bounding': [-2740, mach_top, 3240, 2200], 'color': '#444', 'font_size': 24, 'flags': {}})
+    wf = {k: v for k, v in seed.items() if k not in ('nodes', 'links', 'groups')}
+    wf.update({'id': str(uuid.uuid5(uuid.NAMESPACE_URL, f'sound-color/{slug}/{num}')), 'revision': 0, 'last_node_id': g.next_id - 1,
+               'last_link_id': len(links), 'nodes': g.nodes, 'links': links, 'groups': groups})
+    wf['extra'] = {'ds': {'scale': 0.35, 'offset': [3000, 1200]}}
+    dest = ROOT / 'comfy' / slug / f'{num}.json'
+    dest.parent.mkdir(parents=True, exist_ok=True)
+    dest.write_text(json.dumps(wf, indent=1, ensure_ascii=False))
+    print(f'{dest.relative_to(ROOT)}: {track["title"]}, {len(segs)} segments of {bars} bars, {len(g.nodes)} nodes')
+    return dest
+
+
+if __name__ == '__main__':
+    if len(sys.argv) != 3:
+        sys.exit(__doc__)
+    slug, which = sys.argv[1], sys.argv[2]
+    if which == 'all':
+        plist = json.loads((ROOT / 'data' / 'lists' / f'{slug}.json').read_text())
+        film = json.loads((ROOT / 'data' / 'comfy' / f'{slug}.json').read_text())['songs']
+        for i, t in enumerate(plist['tracks'], 1):
+            if t['id'] in film:
+                build(slug, i)
+    else:
+        build(slug, int(which))

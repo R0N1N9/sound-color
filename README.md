@@ -71,6 +71,32 @@ other model), and the site edits them to the song:
    keeps the coded film's captions and look, and shows the coded film until
    the first clip has loaded. To take a clip away, delete it from `media/`.
 
+### The whole song in one ComfyUI run
+
+For a song with an entry in `data/comfy/<slug>.json` (its **look**: art style,
+the man and his world; its **picture**: the reference still; and its
+**segments**: what happens, in order), `python3 scripts/comfy_film.py <slug> <n>`
+writes `comfy/<slug>/<nn>.json`, a workflow for local MiniMax H3 (no credits)
+that the shot list links as "Download the ComfyUI workflow". In ComfyUI, with
+the song's mp3 in the input folder as `soundcolor_<slug>_<nn>.mp3`:
+
+1. **The picture:** run just its THE PICTURE box (right-click, Queue selected
+   output nodes). H3 makes a 5-frame still from look + picture; its seed is
+   fixed, so the full run reuses it. Change the text or seed until it's right.
+2. **Run:** the song is cut into bar-aligned segments of about 9.5 s (2, 4 or 8
+   bars, from `data/analysis.json`). Each is filmed with the picture as
+   `<Picture 1>` and its stretch of the song as `<Audio 1>`, trimmed to the
+   exact frame and saved as `<nn>-<kk>`, then stitched; THE FILM saves the
+   whole song with the mp3 as its soundtrack, frame-exact to the song.
+   A switch on each segment's prompt waits for the previous stitch, so only
+   about two segments' frames are ever in memory.
+3. **Upload** THE FILM (`<nn>_00001_.mp4`) to `incoming/<slug>/`; it plays as
+   the song's one clip, in sync.
+
+The parts come from `scripts/comfy/h3_film_seed.json`, built in ComfyUI from
+the official MiniMax H3 reference-to-video template (MIT); every node carries
+its role in `properties.sc`.
+
 ## How it stays current
 
 `data/playlist.json` is the track list. The "Sync playlist" GitHub Action

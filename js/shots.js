@@ -15,10 +15,11 @@ const getJSON = (url, none) => fetch(url, { cache: 'no-cache' }).then((r) => (r.
 const REPO = 'R0N1N9/sound-color', BRANCH = 'claude/cool-cannon-rg9kgz';
 const asked = new URLSearchParams(location.search).get('list') || '';
 const slug = /^[a-z0-9][a-z0-9-]*$/.test(asked) ? asked : '';
-const [list, shots, analysis, treatments, clips] = await Promise.all([
+const [list, shots, analysis, treatments, clips, films] = await Promise.all([
   getJSON(slug ? `data/lists/${slug}.json` : 'data/playlist.json', { name: 'Rōnin', tracks: [] }),
   getJSON(`data/shots/${slug || 'ronin'}.json`, null),
   getJSON('data/analysis.json', {}), getJSON('data/treatments.json', {}), getJSON('data/clips.json', {}),
+  getJSON(`data/comfy/${slug || 'ronin'}.json`, { songs: {} }),
 ]);
 
 const plan = shots || {
@@ -78,6 +79,19 @@ list.tracks.forEach((t, i) => {
     c.append(h, el('div', 'text', text));
     return c;
   };
+
+  const film = films.songs?.[t.id];
+  if (film) {
+    // the whole song in one ComfyUI run: scripts/comfy_film.py writes comfy/<slug>/NN.json
+    const f = el('div', 'film');
+    const a = el('a', 'button', 'Download the ComfyUI workflow');
+    a.href = `comfy/${folder}/${pad(n)}.json`;
+    a.download = `soundcolor_${folder}_${pad(n)}_workflow.json`;
+    f.append(el('h3', '', 'The whole song in one Run (ComfyUI, local MiniMax H3)'), a,
+      el('p', 'meta', `Put the song's mp3 in ComfyUI's input folder as soundcolor_${folder}_${pad(n)}.mp3. The workflow makes the reference picture, films every bar-aligned segment with it, and stitches the film over the whole song. Run just its THE PICTURE box first to check the style.`));
+    box.append(f, card('Reference picture prompt (the workflow makes this first; works in any image model)', '', `${film.look}\n${film.picture}`),
+      card('Look (shared by the picture and every segment)', '', film.look));
+  }
 
   box.append(card('Reference image (make this still first)', '', `Character reference sheet: ${who(0)}, full body, standing, three-quarter view, plain background. Style: ${style}.`));
 
