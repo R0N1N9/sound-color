@@ -36,10 +36,14 @@ FPS = 24
 TARGET = 9.5            # seconds a segment aims for
 MAX_GEN = 362           # frames: the longest H3 was trained on
 
-KEEP = ("<Picture 1> is only a character sheet: copy the man's design and the drawing style from it, never its blank background or his pose. "
+CONTINUE = ("This shot carries straight on from the last frame of the shot before: start from that exact moment "
+            "and flow into what happens below, without jumping back.")
+
+KEEP = ("<Picture 1> is only a character sheet: copy the man's design and the drawing style from it. Never show its blank background or its pose, "
+        "and never cut back to him simply standing in the middle of the frame. "
         "His cloak is short and hangs over his left shoulder only, never a full cape. "
         "The place, the action and the camera are only what the text below says, and the place changes from shot to shot. "
-        "Nothing holds still: he is always moving through the shot, the camera is always moving, and something around him is always in motion. "
+        "Vary the pace as the text says: he runs, walks, crouches, turns or stands still while the world moves around him; the camera keeps moving. "
         "<Audio 1> is the music: everything moves and every cut lands on its beat. "
         "No text, no lettering, no subtitles, no speech.")
 
@@ -235,7 +239,10 @@ def build(slug, number):
     g.wire(S['vae'], 0, S['first_guide'], 'vae')
     g.wire(S['scene_picture'], 0, S['first_guide'], 'image')
     g.wire(S['first_guide'], 0, sw, 'on_true')
-    sizes.update({'first_on': [420, 80], 'first_guide': [420, 190], 'scene_picture': [420, 420]})
+    S['chain_on'] = g.add(proto['make_picture'], title='Chain the shots: each starts on the last frame of the one before (false = fresh starts)')
+    S['chain_on']['properties']['sc'] = 'chain_on'
+    widget(S['chain_on'], 'value', film.get('chain', True))
+    sizes.update({'first_on': [420, 80], 'first_guide': [420, 190], 'scene_picture': [420, 420], 'chain_on': [420, 80]})
     for r, wh in sizes.items():
         S[r]['size'] = wh
 
@@ -246,7 +253,7 @@ def build(slug, number):
                 y += S[r].get('size', [300, 120])[1] + gap
         return y
     start_bottom = max(stack(-2700, -400, ['look', 'keep']),
-                       stack(-1940, -900, ['song', 'pic_text', 'make_picture', 'own_picture']),
+                       stack(-1940, -900, ['song', 'pic_text', 'make_picture', 'own_picture', 'chain_on']),
                        stack(-1180, -900, ['pic_save', 'scene_picture', 'first_on', 'first_guide', 'pic_noise', 'size', 'noise', 'turbo']))
     mach_top = start_bottom + 160
     for i, col in enumerate([['unet', 'clip', 'vae', 'audio_vae', 'model_note'], ['lora', 'model', 'steps', 'steps_full', 'steps_turbo'],
@@ -256,11 +263,12 @@ def build(slug, number):
 
     cols, col_w, row_h = 4, 2400, 1250
     # each segment: its text and timing, then H3, then sampling, then trim/save/stitch
-    seg_cols = [(0, ['seg.text', 'seg.prompt', 'seg.not', 'seg.gate', 'seg.audio']), (700, ['seg.h3']),
+    seg_cols = [(0, ['seg.text', 'seg.prompt', 'seg.not', 'seg.gate', 'seg.audio']), (700, ['seg.h3', 'seg.from', 'seg.guide', 'seg.chain']),
                 (1160, ['seg.guider', 'seg.sampler', 'seg.decode', 'seg.video']), (1620, ['seg.trim', 'seg.cat', 'seg.save'])]
     seg_size = {'seg.text': [620, 330], 'seg.save': [480, 420]}
     groups = []
     running = None
+    prev = None   # (decode node, frames used, frames made) of the segment before
     seg_names = []
     for k, (f0, f1) in enumerate(segs):
         frames = f1 - f0
@@ -268,6 +276,8 @@ def build(slug, number):
         L = gen_length(frames)
         text = texts[min(len(texts) - 1, k * len(texts) // len(segs))]
         text = '\n'.join(cast_for(plan, film, text) + [text])
+        if k:
+            text = CONTINUE + '\n' + text
         text = text.replace('{demons}', film.get('demons', plan.get('demons', 'dark shapes')))
         ox, oy = 600 + (k % cols) * col_w, -900 + (k // cols) * row_h
         s = {}
@@ -277,6 +287,14 @@ def build(slug, number):
             s[r] = g.add(n, title=n.get('title') if r != 'seg.text' else f'Segment {k + 1:02d}: what happens ({clock(start)} to {clock(start + dur)})')
             if r in seg_size:
                 s[r]['size'] = list(seg_size[r])
+        if k:
+            s['seg.from'] = g.add(proto['pic_first'], title=f'The frame segment {k:02d} ended on')
+            s['seg.guide'] = g.add(add_guide_proto(), title='Start this segment on that frame')
+            s['seg.chain'] = g.add(proto['picture'], title='Chained or fresh start')
+            for x in s['seg.chain']['inputs'][1:] + s['seg.chain']['outputs']:
+                x['type'] = 'CONDITIONING'
+            for r in ('seg.from', 'seg.guide', 'seg.chain'):
+                s[r]['properties']['sc'] = r
         for cx, roles in seg_cols:
             y = oy + 40
             for r in roles:
@@ -288,8 +306,8 @@ def build(slug, number):
             if not rd.startswith('seg.') or rd not in s or dst is not proto_seg[rd]:
                 continue  # the seed has two segments; copy the second one's wiring
             if rs.startswith('seg.'):
-                if k == 0 and (rs, rd) == ('seg.h3', 'seg.guider'):
-                    continue  # segment 1's conditioning goes through the picture-as-a-frame switch
+                if (rs, rd) == ('seg.h3', 'seg.guider'):
+                    continue  # the conditioning goes through a first-frame switch (wired below)
                 if src is not proto_seg.get(rs):
                     continue  # wiring from the seed's first segment: done by hand below
                 if rs in s:
@@ -307,6 +325,20 @@ def build(slug, number):
         else:
             g.wire(running, 0, s['seg.not'], 'value')
             g.wire(running, 0, s['seg.cat'], 'videos.video0')
+            # chain: this segment's first frame is the frame the one before would have shown next
+            pdec, pframes, pmade = prev
+            widget(s['seg.from'], 'batch_index', min(pframes, pmade - 1))
+            widget(s['seg.from'], 'length', 1)
+            g.wire(pdec, 0, s['seg.from'], 'image')
+            g.wire(s['seg.h3'], 0, s['seg.guide'], 'positive')
+            g.wire(s['seg.h3'], 1, s['seg.guide'], 'latent')
+            g.wire(S['vae'], 0, s['seg.guide'], 'vae')
+            g.wire(s['seg.from'], 0, s['seg.guide'], 'image')
+            g.wire(S['chain_on'], 0, s['seg.chain'], 'switch')
+            g.wire(s['seg.h3'], 0, s['seg.chain'], 'on_false')
+            g.wire(s['seg.guide'], 0, s['seg.chain'], 'on_true')
+            g.wire(s['seg.chain'], 0, s['seg.guider'], 'conditioning')
+        prev = (s['seg.decode'], frames, L)
         widget(s['seg.text'], 'value', text)
         widget(s['seg.h3'], 'length', L)
         widget(s['seg.audio'], 'start_index', round(start, 4))
@@ -347,6 +379,9 @@ def build(slug, number):
         f"**THE PICTURE is a character sheet**: just him (and anyone else in the song) on a plain background, in this song's "
         f"style. Every segment copies the character and the style from it; the places come from each segment's own text. "
         f"A picture of a whole scene here would pull every shot back to that scene.\n\n"
+        f"**The shots are chained:** every segment starts on the exact frame the one before ended on, so the film flows on "
+        f"instead of restarting. If the picture slowly degrades over a long film, set **Chain the shots** to false "
+        f"(every segment then starts fresh).\n\n"
         f"**Your own character picture instead:** select **Your own CHARACTER picture**, press Ctrl+B to switch it on, "
         f"pick the file, and set **Make the picture here** to false.\n\n"
         f"**A scene picture you already have:** select **A SCENE picture of your own**, press Ctrl+B, pick the file, and set "
