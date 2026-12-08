@@ -90,6 +90,12 @@ the song's mp3 in the input folder as `soundcolor_<slug>_<nn>.mp3`:
    whole song with the mp3 as its soundtrack, frame-exact to the song.
    A switch on each segment's prompt waits for the previous stitch, so only
    about two segments' frames are ever in memory.
+   The picture is also pinned into the film as one frame of segment 1 (an
+   Add Guide node): by default its last frame, so the opening lands on it;
+   set the frame to 0 to start the film on it, or the switch to false.
+   A picture you already have goes in **Your own picture** (Ctrl+B to switch
+   it on, then Make the picture here = false); a song's `"land": "start"`
+   in `data/comfy/<slug>.json` makes 0 the default.
 3. **Upload** THE FILM (`<nn>_00001_.mp4`) to `incoming/<slug>/`; it plays as
    the song's one clip, in sync.
 

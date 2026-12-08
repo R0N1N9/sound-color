@@ -120,6 +120,24 @@ def widget(n, name, value):
             values[i] = value
 
 
+def add_guide_proto():
+    """MiniMax H3 Add Guide: pins a picture to one frame of a segment (the ref2va model is enough)."""
+    def inp(name, typ, widget=False, opt=False):
+        i = {'localized_name': name, 'name': name, 'type': typ, 'link': None}
+        if widget:
+            i['widget'] = {'name': name}
+        if opt:
+            i['shape'] = 7
+        return i
+    return {'id': 0, 'type': 'MiniMaxH3AddGuide', 'pos': [0, 0], 'size': [420, 190], 'flags': {}, 'order': 0, 'mode': 0,
+            'properties': {'Node name for S&R': 'MiniMaxH3AddGuide', 'cnr_id': 'comfy-core', 'sc': 'first_guide'},
+            'inputs': [inp('positive', 'CONDITIONING'), inp('latent', 'LATENT'), inp('frame_idx', 'INT', widget=True),
+                       inp('vae', 'VAE', opt=True), inp('audio_vae', 'VAE', opt=True), inp('image', 'IMAGE', opt=True),
+                       inp('audio', 'AUDIO', opt=True)],
+            'outputs': [{'localized_name': 'positive', 'name': 'positive', 'type': 'CONDITIONING', 'links': []}],
+            'widgets_values': [0], 'widgets_values_named': {'frame_idx': 0}}
+
+
 def look_of(plan, film):
     """This song's art style, the man (the same in every song) and his world in this song."""
     if 'look' in film:
@@ -180,6 +198,24 @@ def build(slug, number):
     # lay the shared parts out on the left: what you touch in START HERE, the machinery under it
     sizes = {'look': [700, 520], 'keep': [700, 200], 'pic_text': [700, 300], 'song': [420, 160],
              'pic_save': [560, 560], 'own_picture': [420, 420], 'make_picture': [420, 80]}
+    # the picture as a frame of the film: in segment 1, at the frame you choose (lazy: off = not computed)
+    f0, f1 = segs[0]
+    land = f1 - f0 - 1 if film.get('land', 'end') == 'end' else 0
+    S['first_on'] = g.add(proto['make_picture'], title='Put the picture into the film (true = segment 1 lands on it)')
+    S['first_on']['properties']['sc'] = 'first_on'
+    widget(S['first_on'], 'value', True)
+    S['first_guide'] = g.add(add_guide_proto(), title=f'Frame of segment 1 that IS the picture (0 = very first frame, {land} = its last)')
+    widget(S['first_guide'], 'frame_idx', land)
+    sw = g.add(proto['picture'], title='Segment 1 with or without the picture as a frame')
+    for x in sw['inputs'][1:] + sw['outputs']:
+        x['type'] = 'CONDITIONING'
+    sw['properties']['sc'] = 'first_switch'
+    S['first_switch'] = sw
+    g.wire(S['first_on'], 0, sw, 'switch')
+    g.wire(S['vae'], 0, S['first_guide'], 'vae')
+    g.wire(S['picture'], 0, S['first_guide'], 'image')
+    g.wire(S['first_guide'], 0, sw, 'on_true')
+    sizes.update({'first_on': [420, 80], 'first_guide': [420, 190]})
     for r, wh in sizes.items():
         S[r]['size'] = wh
 
@@ -190,11 +226,11 @@ def build(slug, number):
                 y += S[r].get('size', [300, 120])[1] + gap
         return y
     start_bottom = max(stack(-2700, -400, ['look', 'keep']),
-                       stack(-1940, -900, ['song', 'pic_text', 'make_picture', 'own_picture']),
+                       stack(-1940, -900, ['song', 'pic_text', 'make_picture', 'own_picture', 'first_on', 'first_guide']),
                        stack(-1180, -900, ['pic_save', 'pic_noise', 'size', 'noise', 'turbo']))
     mach_top = start_bottom + 160
     for i, col in enumerate([['unet', 'clip', 'vae', 'audio_vae', 'model_note'], ['lora', 'model', 'steps', 'steps_full', 'steps_turbo'],
-                             ['sampler', 'scheduler', 'seg_pre', 'pic_prompt', 'picture'], ['pic_h3'],
+                             ['sampler', 'scheduler', 'seg_pre', 'pic_prompt', 'picture', 'first_switch'], ['pic_h3'],
                              ['pic_guider', 'pic_sampler', 'pic_decode', 'pic_first']]):
         stack(-2700 + i * 680, mach_top + 60, col)
 
@@ -211,7 +247,7 @@ def build(slug, number):
         start, dur = f0 / FPS, frames / FPS
         L = gen_length(frames)
         text = texts[min(len(texts) - 1, k * len(texts) // len(segs))]
-        text = text.replace('{demons}', plan.get('demons', 'dark shapes'))
+        text = text.replace('{demons}', film.get('demons', plan.get('demons', 'dark shapes')))
         ox, oy = 600 + (k % cols) * col_w, -900 + (k // cols) * row_h
         s = {}
         for r, n in proto_seg.items():
@@ -231,6 +267,8 @@ def build(slug, number):
             if not rd.startswith('seg.') or rd not in s or dst is not proto_seg[rd]:
                 continue  # the seed has two segments; copy the second one's wiring
             if rs.startswith('seg.'):
+                if k == 0 and (rs, rd) == ('seg.h3', 'seg.guider'):
+                    continue  # segment 1's conditioning goes through the picture-as-a-frame switch
                 if src is not proto_seg.get(rs):
                     continue  # wiring from the seed's first segment: done by hand below
                 if rs in s:
@@ -241,6 +279,10 @@ def build(slug, number):
                 g.wire(S[rs], slot, s[rd], name)
         if k == 0:
             g.wire(s['seg.prompt'], 0, s['seg.h3'], 'prompt')
+            g.wire(s['seg.h3'], 0, S['first_guide'], 'positive')
+            g.wire(s['seg.h3'], 1, S['first_guide'], 'latent')
+            g.wire(s['seg.h3'], 0, S['first_switch'], 'on_false')
+            g.wire(S['first_switch'], 0, s['seg.guider'], 'conditioning')
         else:
             g.wire(running, 0, s['seg.not'], 'value')
             g.wire(running, 0, s['seg.cat'], 'videos.video0')
@@ -280,7 +322,10 @@ def build(slug, number):
         f"({total_gen / 60:.0f} minutes of footage, several hours on a 12 GB laptop), each saved as `{num}-KK`, "
         f"and **THE FILM** saves the whole song as `{num}` in `output/sound-color/{slug}/`.\n\n"
         f"**Your own picture instead:** select **Your own picture**, press Ctrl+B to switch it on, pick the file, "
-        f"and set **Make the picture here** to false.\n\n"
+        f"and set **Make the picture here** to false. It is then the look of every segment.\n\n"
+        f"**The picture as a frame of the film:** with **Put the picture into the film** true, segment 1 lands exactly on "
+        f"the picture at the frame in the box under it ({land} = segment 1 ends on it, after the opening; "
+        f"0 = the film starts on it). False = segment 1 is free.\n\n"
         f"**Put it on the site:** upload `{num}_00001_.mp4` (THE FILM) to `incoming/{slug}` on GitHub.\n\n"
         f"Out of memory? Lower **megapixels** in **Film size** to 0.3.")
     widget(note, list(note['widgets_values_named'])[0], note_text)
