@@ -1,8 +1,8 @@
 {
  "id": "2d777d07-8a33-53b6-b7e5-16803b8a5740",
  "revision": 0,
- "last_node_id": 453,
- "last_link_id": 994,
+ "last_node_id": 483,
+ "last_link_id": 1043,
  "config": {},
  "extra": {
   "ds": {
@@ -1382,7 +1382,7 @@
       878,
       915,
       952,
-      993
+      1042
      ]
     }
    ],
@@ -32597,7 +32597,7 @@
      "name": "complete_audio",
      "shape": 7,
      "type": "AUDIO",
-     "link": 993
+     "link": 1042
     }
    ],
    "outputs": [
@@ -32606,7 +32606,7 @@
      "name": "VIDEO",
      "type": "VIDEO",
      "links": [
-      994
+      1043
      ]
     }
    ],
@@ -33051,8 +33051,16 @@
      "name": "IMAGE",
      "type": "IMAGE",
      "links": [
-      987,
-      988
+      997,
+      998,
+      1001,
+      1004,
+      1007,
+      1010,
+      1013,
+      1016,
+      1019,
+      1022
      ]
     }
    ],
@@ -33083,7 +33091,7 @@
      "localized_name": "images",
      "name": "images",
      "type": "IMAGE",
-     "link": 992
+     "link": 1041
     },
     {
      "localized_name": "fps",
@@ -33383,251 +33391,105 @@
   },
   {
    "id": 447,
-   "type": "ImageFromBatch",
+   "type": "EmptyImage",
    "pos": [
-    4160,
-    7354
+    3000,
+    7830
    ],
    "size": [
-    270,
-    82
+    300,
+    150
    ],
    "flags": {},
    "order": 0,
    "mode": 0,
    "properties": {
-    "Node name for S&R": "ImageFromBatch",
-    "sc": "seg.creditA"
-   },
-   "inputs": [
-    {
-     "localized_name": "image",
-     "name": "image",
-     "type": "IMAGE",
-     "link": 987
-    },
-    {
-     "localized_name": "batch_index",
-     "name": "batch_index",
-     "type": "INT",
-     "widget": {
-      "name": "batch_index"
-     },
-     "link": null
-    },
-    {
-     "localized_name": "length",
-     "name": "length",
-     "type": "INT",
-     "widget": {
-      "name": "length"
-     },
-     "link": null
-    }
-   ],
-   "outputs": [
-    {
-     "localized_name": "IMAGE",
-     "name": "IMAGE",
-     "type": "IMAGE",
-     "links": [
-      990
-     ]
-    }
-   ],
-   "title": "The last segment before the credit",
-   "widgets_values": [
-    0,
-    86
-   ],
-   "widgets_values_named": {
-    "batch_index": 0,
-    "length": 86
-   }
-  },
-  {
-   "id": 448,
-   "type": "ImageFromBatch",
-   "pos": [
-    4160,
-    7506
-   ],
-   "size": [
-    270,
-    82
-   ],
-   "flags": {},
-   "order": 0,
-   "mode": 0,
-   "properties": {
-    "Node name for S&R": "ImageFromBatch",
-    "sc": "seg.creditB"
-   },
-   "inputs": [
-    {
-     "localized_name": "image",
-     "name": "image",
-     "type": "IMAGE",
-     "link": 988
-    },
-    {
-     "localized_name": "batch_index",
-     "name": "batch_index",
-     "type": "INT",
-     "widget": {
-      "name": "batch_index"
-     },
-     "link": null
-    },
-    {
-     "localized_name": "length",
-     "name": "length",
-     "type": "INT",
-     "widget": {
-      "name": "length"
-     },
-     "link": null
-    }
-   ],
-   "outputs": [
-    {
-     "localized_name": "IMAGE",
-     "name": "IMAGE",
-     "type": "IMAGE",
-     "links": [
-      989
-     ]
-    }
-   ],
-   "title": "The closing seconds",
-   "widgets_values": [
-    86,
-    89
-   ],
-   "widgets_values_named": {
-    "batch_index": 86,
-    "length": 89
-   }
-  },
-  {
-   "id": 449,
-   "type": "TextOverlay",
-   "pos": [
-    4160,
-    7658
-   ],
-   "size": [
-    420,
-    280
-   ],
-   "flags": {},
-   "order": 0,
-   "mode": 0,
-   "properties": {
-    "Node name for S&R": "TextOverlay",
+    "Node name for S&R": "EmptyImage",
     "cnr_id": "comfy-core",
-    "sc": "seg.credit"
+    "sc": "seg.card"
    },
    "inputs": [
     {
-     "localized_name": "images",
-     "name": "images",
-     "type": "IMAGE",
-     "link": 989
-    },
-    {
-     "localized_name": "text",
-     "name": "text",
-     "type": "STRING",
+     "localized_name": "width",
+     "name": "width",
+     "type": "INT",
      "link": null,
      "widget": {
-      "name": "text"
+      "name": "width"
      }
     },
     {
-     "localized_name": "font_size",
-     "name": "font_size",
-     "type": "FLOAT",
+     "localized_name": "height",
+     "name": "height",
+     "type": "INT",
      "link": null,
      "widget": {
-      "name": "font_size"
+      "name": "height"
+     }
+    },
+    {
+     "localized_name": "batch_size",
+     "name": "batch_size",
+     "type": "INT",
+     "link": null,
+     "widget": {
+      "name": "batch_size"
      }
     },
     {
      "localized_name": "color",
      "name": "color",
-     "type": "COLOR",
+     "type": "INT",
      "link": null,
      "widget": {
       "name": "color"
-     }
-    },
-    {
-     "localized_name": "position",
-     "name": "position",
-     "type": "COMBO",
-     "link": null,
-     "widget": {
-      "name": "position"
-     }
-    },
-    {
-     "localized_name": "align",
-     "name": "align",
-     "type": "COMBO",
-     "link": null,
-     "widget": {
-      "name": "align"
-     }
-    },
-    {
-     "localized_name": "outline",
-     "name": "outline",
-     "type": "BOOLEAN",
-     "link": null,
-     "widget": {
-      "name": "outline"
      }
     }
    ],
    "outputs": [
     {
-     "localized_name": "images",
-     "name": "images",
+     "localized_name": "IMAGE",
+     "name": "IMAGE",
      "type": "IMAGE",
      "links": [
-      986
+      986,
+      988,
+      1000,
+      1003,
+      1006,
+      1009,
+      1012,
+      1015,
+      1018,
+      1021,
+      1024
      ]
     }
    ],
    "widgets_values": [
-    "A film by RoninSec\nMusic: \"Can't Relate\" by Omah Lay",
-    4.5,
-    "#c1121f",
-    "bottom",
-    "left",
-    true
+    1728,
+    972,
+    1,
+    0
    ],
    "widgets_values_named": {
-    "text": "A film by RoninSec\nMusic: \"Can't Relate\" by Omah Lay",
-    "font_size": 4.5,
-    "color": "#c1121f",
-    "position": "bottom",
-    "align": "left",
-    "outline": true
+    "width": 1728,
+    "height": 972,
+    "batch_size": 1,
+    "color": 0
    },
-   "title": "END CREDIT, red pass (only the red part of the name stays visible)"
+   "title": "End card: black"
   },
   {
-   "id": 450,
+   "id": 448,
    "type": "TextOverlay",
    "pos": [
-    4160,
-    8008
+    3520,
+    7830
    ],
    "size": [
     420,
-    280
+    250
    ],
    "flags": {},
    "order": 0,
@@ -33635,7 +33497,7 @@
    "properties": {
     "Node name for S&R": "TextOverlay",
     "cnr_id": "comfy-core",
-    "sc": "seg.credit2"
+    "sc": "seg.card"
    },
    "inputs": [
     {
@@ -33701,8 +33563,185 @@
    ],
    "outputs": [
     {
-     "localized_name": "images",
-     "name": "images",
+     "localized_name": "IMAGE",
+     "name": "IMAGE",
+     "type": "IMAGE",
+     "links": [
+      987,
+      989
+     ]
+    }
+   ],
+   "widgets_values": [
+    "\n\n\n\n\nR O N I N S E C",
+    7.5,
+    "#ffffff",
+    "top",
+    "center",
+    false
+   ],
+   "widgets_values_named": {
+    "text": "\n\n\n\n\nR O N I N S E C",
+    "font_size": 7.5,
+    "color": "#ffffff",
+    "position": "top",
+    "align": "center",
+    "outline": false
+   },
+   "title": "END CARD: the name (the blank lines set its height)"
+  },
+  {
+   "id": 449,
+   "type": "EmptyImage",
+   "pos": [
+    4040,
+    7830
+   ],
+   "size": [
+    300,
+    150
+   ],
+   "flags": {},
+   "order": 0,
+   "mode": 0,
+   "properties": {
+    "Node name for S&R": "EmptyImage",
+    "cnr_id": "comfy-core",
+    "sc": "seg.card"
+   },
+   "inputs": [
+    {
+     "localized_name": "width",
+     "name": "width",
+     "type": "INT",
+     "link": null,
+     "widget": {
+      "name": "width"
+     }
+    },
+    {
+     "localized_name": "height",
+     "name": "height",
+     "type": "INT",
+     "link": null,
+     "widget": {
+      "name": "height"
+     }
+    },
+    {
+     "localized_name": "batch_size",
+     "name": "batch_size",
+     "type": "INT",
+     "link": null,
+     "widget": {
+      "name": "batch_size"
+     }
+    },
+    {
+     "localized_name": "color",
+     "name": "color",
+     "type": "INT",
+     "link": null,
+     "widget": {
+      "name": "color"
+     }
+    }
+   ],
+   "outputs": [
+    {
+     "localized_name": "IMAGE",
+     "name": "IMAGE",
+     "type": "IMAGE",
+     "links": [
+      990
+     ]
+    }
+   ],
+   "widgets_values": [
+    924,
+    972,
+    1,
+    0
+   ],
+   "widgets_values_named": {
+    "width": 924,
+    "height": 972,
+    "batch_size": 1,
+    "color": 0
+   },
+   "title": "End card: where the red part begins"
+  },
+  {
+   "id": 450,
+   "type": "ImageCompositeMasked",
+   "pos": [
+    4560,
+    7830
+   ],
+   "size": [
+    300,
+    150
+   ],
+   "flags": {},
+   "order": 0,
+   "mode": 0,
+   "properties": {
+    "Node name for S&R": "ImageCompositeMasked",
+    "cnr_id": "comfy-core",
+    "sc": "seg.card"
+   },
+   "inputs": [
+    {
+     "localized_name": "destination",
+     "name": "destination",
+     "type": "IMAGE",
+     "link": 987
+    },
+    {
+     "localized_name": "source",
+     "name": "source",
+     "type": "IMAGE",
+     "link": 988
+    },
+    {
+     "localized_name": "x",
+     "name": "x",
+     "type": "INT",
+     "link": null,
+     "widget": {
+      "name": "x"
+     }
+    },
+    {
+     "localized_name": "y",
+     "name": "y",
+     "type": "INT",
+     "link": null,
+     "widget": {
+      "name": "y"
+     }
+    },
+    {
+     "localized_name": "resize_source",
+     "name": "resize_source",
+     "type": "BOOLEAN",
+     "link": null,
+     "widget": {
+      "name": "resize_source"
+     }
+    },
+    {
+     "localized_name": "mask",
+     "name": "mask",
+     "type": "MASK",
+     "link": null,
+     "shape": 7
+    }
+   ],
+   "outputs": [
+    {
+     "localized_name": "IMAGE",
+     "name": "IMAGE",
      "type": "IMAGE",
      "links": [
       991
@@ -33710,67 +33749,185 @@
     }
    ],
    "widgets_values": [
-    "A film by Ronin\nMusic: \"Can't Relate\" by Omah Lay",
-    4.5,
-    "#ffffff",
-    "bottom",
-    "left",
-    true
+    924,
+    0,
+    false
    ],
    "widgets_values_named": {
-    "text": "A film by Ronin\nMusic: \"Can't Relate\" by Omah Lay",
-    "font_size": 4.5,
-    "color": "#ffffff",
-    "position": "bottom",
-    "align": "left",
-    "outline": true
+    "x": 924,
+    "y": 0,
+    "resize_source": false
    },
-   "title": "END CREDIT: a film by, the song and its artists (white, on top)"
+   "title": "End card: the white part of the name"
   },
   {
    "id": 451,
-   "type": "BatchImagesNode",
+   "type": "ImageCompositeMasked",
    "pos": [
-    4160,
-    8358
+    3000,
+    8170
    ],
    "size": [
-    270,
-    110
+    300,
+    150
    ],
    "flags": {},
    "order": 0,
    "mode": 0,
    "properties": {
-    "Node name for S&R": "BatchImagesNode",
+    "Node name for S&R": "ImageCompositeMasked",
     "cnr_id": "comfy-core",
-    "sc": "seg.creditjoin"
+    "sc": "seg.card"
    },
    "inputs": [
     {
-     "name": "images",
-     "type": "COMFY_AUTOGROW_V3",
-     "link": null
+     "localized_name": "destination",
+     "name": "destination",
+     "type": "IMAGE",
+     "link": 989
     },
     {
-     "localized_name": "image0",
-     "name": "images.image0",
+     "localized_name": "source",
+     "name": "source",
      "type": "IMAGE",
      "link": 990
     },
     {
-     "localized_name": "image1",
-     "name": "images.image1",
-     "type": "IMAGE",
-     "link": 991,
-     "shape": 7
+     "localized_name": "x",
+     "name": "x",
+     "type": "INT",
+     "link": null,
+     "widget": {
+      "name": "x"
+     }
     },
     {
-     "localized_name": "image2",
-     "name": "images.image2",
-     "type": "IMAGE",
+     "localized_name": "y",
+     "name": "y",
+     "type": "INT",
+     "link": null,
+     "widget": {
+      "name": "y"
+     }
+    },
+    {
+     "localized_name": "resize_source",
+     "name": "resize_source",
+     "type": "BOOLEAN",
+     "link": null,
+     "widget": {
+      "name": "resize_source"
+     }
+    },
+    {
+     "localized_name": "mask",
+     "name": "mask",
+     "type": "MASK",
      "link": null,
      "shape": 7
+    }
+   ],
+   "outputs": [
+    {
+     "localized_name": "IMAGE",
+     "name": "IMAGE",
+     "type": "IMAGE",
+     "links": [
+      996
+     ]
+    }
+   ],
+   "widgets_values": [
+    0,
+    0,
+    false
+   ],
+   "widgets_values_named": {
+    "x": 0,
+    "y": 0,
+    "resize_source": false
+   },
+   "title": "End card: the red part of the name"
+  },
+  {
+   "id": 452,
+   "type": "TextOverlay",
+   "pos": [
+    3520,
+    8170
+   ],
+   "size": [
+    420,
+    250
+   ],
+   "flags": {},
+   "order": 0,
+   "mode": 0,
+   "properties": {
+    "Node name for S&R": "TextOverlay",
+    "cnr_id": "comfy-core",
+    "sc": "seg.card"
+   },
+   "inputs": [
+    {
+     "localized_name": "images",
+     "name": "images",
+     "type": "IMAGE",
+     "link": 991
+    },
+    {
+     "localized_name": "text",
+     "name": "text",
+     "type": "STRING",
+     "link": null,
+     "widget": {
+      "name": "text"
+     }
+    },
+    {
+     "localized_name": "font_size",
+     "name": "font_size",
+     "type": "FLOAT",
+     "link": null,
+     "widget": {
+      "name": "font_size"
+     }
+    },
+    {
+     "localized_name": "color",
+     "name": "color",
+     "type": "COLOR",
+     "link": null,
+     "widget": {
+      "name": "color"
+     }
+    },
+    {
+     "localized_name": "position",
+     "name": "position",
+     "type": "COMBO",
+     "link": null,
+     "widget": {
+      "name": "position"
+     }
+    },
+    {
+     "localized_name": "align",
+     "name": "align",
+     "type": "COMBO",
+     "link": null,
+     "widget": {
+      "name": "align"
+     }
+    },
+    {
+     "localized_name": "outline",
+     "name": "outline",
+     "type": "BOOLEAN",
+     "link": null,
+     "widget": {
+      "name": "outline"
+     }
     }
    ],
    "outputs": [
@@ -33783,10 +33940,2196 @@
      ]
     }
    ],
-   "title": "Back together"
+   "widgets_values": [
+    "\n\n\n\n\n\n\n\n\n\n\n\n\n\nA FILM BY",
+    2.1,
+    "#9a9a9a",
+    "top",
+    "center",
+    false
+   ],
+   "widgets_values_named": {
+    "text": "\n\n\n\n\n\n\n\n\n\n\n\n\n\nA FILM BY",
+    "font_size": 2.1,
+    "color": "#9a9a9a",
+    "position": "top",
+    "align": "center",
+    "outline": false
+   },
+   "title": "END CARD: a film by"
   },
   {
-   "id": 452,
+   "id": 453,
+   "type": "TextOverlay",
+   "pos": [
+    4040,
+    8170
+   ],
+   "size": [
+    420,
+    250
+   ],
+   "flags": {},
+   "order": 0,
+   "mode": 0,
+   "properties": {
+    "Node name for S&R": "TextOverlay",
+    "cnr_id": "comfy-core",
+    "sc": "seg.card"
+   },
+   "inputs": [
+    {
+     "localized_name": "images",
+     "name": "images",
+     "type": "IMAGE",
+     "link": 992
+    },
+    {
+     "localized_name": "text",
+     "name": "text",
+     "type": "STRING",
+     "link": null,
+     "widget": {
+      "name": "text"
+     }
+    },
+    {
+     "localized_name": "font_size",
+     "name": "font_size",
+     "type": "FLOAT",
+     "link": null,
+     "widget": {
+      "name": "font_size"
+     }
+    },
+    {
+     "localized_name": "color",
+     "name": "color",
+     "type": "COLOR",
+     "link": null,
+     "widget": {
+      "name": "color"
+     }
+    },
+    {
+     "localized_name": "position",
+     "name": "position",
+     "type": "COMBO",
+     "link": null,
+     "widget": {
+      "name": "position"
+     }
+    },
+    {
+     "localized_name": "align",
+     "name": "align",
+     "type": "COMBO",
+     "link": null,
+     "widget": {
+      "name": "align"
+     }
+    },
+    {
+     "localized_name": "outline",
+     "name": "outline",
+     "type": "BOOLEAN",
+     "link": null,
+     "widget": {
+      "name": "outline"
+     }
+    }
+   ],
+   "outputs": [
+    {
+     "localized_name": "IMAGE",
+     "name": "IMAGE",
+     "type": "IMAGE",
+     "links": [
+      993
+     ]
+    }
+   ],
+   "widgets_values": [
+    "\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\nMUSIC",
+    2.1,
+    "#9a9a9a",
+    "top",
+    "center",
+    false
+   ],
+   "widgets_values_named": {
+    "text": "\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\nMUSIC",
+    "font_size": 2.1,
+    "color": "#9a9a9a",
+    "position": "top",
+    "align": "center",
+    "outline": false
+   },
+   "title": "END CARD: music"
+  },
+  {
+   "id": 454,
+   "type": "TextOverlay",
+   "pos": [
+    4560,
+    8170
+   ],
+   "size": [
+    420,
+    250
+   ],
+   "flags": {},
+   "order": 0,
+   "mode": 0,
+   "properties": {
+    "Node name for S&R": "TextOverlay",
+    "cnr_id": "comfy-core",
+    "sc": "seg.card"
+   },
+   "inputs": [
+    {
+     "localized_name": "images",
+     "name": "images",
+     "type": "IMAGE",
+     "link": 993
+    },
+    {
+     "localized_name": "text",
+     "name": "text",
+     "type": "STRING",
+     "link": null,
+     "widget": {
+      "name": "text"
+     }
+    },
+    {
+     "localized_name": "font_size",
+     "name": "font_size",
+     "type": "FLOAT",
+     "link": null,
+     "widget": {
+      "name": "font_size"
+     }
+    },
+    {
+     "localized_name": "color",
+     "name": "color",
+     "type": "COLOR",
+     "link": null,
+     "widget": {
+      "name": "color"
+     }
+    },
+    {
+     "localized_name": "position",
+     "name": "position",
+     "type": "COMBO",
+     "link": null,
+     "widget": {
+      "name": "position"
+     }
+    },
+    {
+     "localized_name": "align",
+     "name": "align",
+     "type": "COMBO",
+     "link": null,
+     "widget": {
+      "name": "align"
+     }
+    },
+    {
+     "localized_name": "outline",
+     "name": "outline",
+     "type": "BOOLEAN",
+     "link": null,
+     "widget": {
+      "name": "outline"
+     }
+    }
+   ],
+   "outputs": [
+    {
+     "localized_name": "IMAGE",
+     "name": "IMAGE",
+     "type": "IMAGE",
+     "links": [
+      994
+     ]
+    }
+   ],
+   "widgets_values": [
+    "\n\n\n\n\n\n\n\n\n\n\n\n\n\n\nCan't Relate",
+    3.6,
+    "#ffffff",
+    "top",
+    "center",
+    false
+   ],
+   "widgets_values_named": {
+    "text": "\n\n\n\n\n\n\n\n\n\n\n\n\n\n\nCan't Relate",
+    "font_size": 3.6,
+    "color": "#ffffff",
+    "position": "top",
+    "align": "center",
+    "outline": false
+   },
+   "title": "END CARD: the song"
+  },
+  {
+   "id": 455,
+   "type": "TextOverlay",
+   "pos": [
+    3000,
+    8510
+   ],
+   "size": [
+    420,
+    250
+   ],
+   "flags": {},
+   "order": 0,
+   "mode": 0,
+   "properties": {
+    "Node name for S&R": "TextOverlay",
+    "cnr_id": "comfy-core",
+    "sc": "seg.card"
+   },
+   "inputs": [
+    {
+     "localized_name": "images",
+     "name": "images",
+     "type": "IMAGE",
+     "link": 994
+    },
+    {
+     "localized_name": "text",
+     "name": "text",
+     "type": "STRING",
+     "link": null,
+     "widget": {
+      "name": "text"
+     }
+    },
+    {
+     "localized_name": "font_size",
+     "name": "font_size",
+     "type": "FLOAT",
+     "link": null,
+     "widget": {
+      "name": "font_size"
+     }
+    },
+    {
+     "localized_name": "color",
+     "name": "color",
+     "type": "COLOR",
+     "link": null,
+     "widget": {
+      "name": "color"
+     }
+    },
+    {
+     "localized_name": "position",
+     "name": "position",
+     "type": "COMBO",
+     "link": null,
+     "widget": {
+      "name": "position"
+     }
+    },
+    {
+     "localized_name": "align",
+     "name": "align",
+     "type": "COMBO",
+     "link": null,
+     "widget": {
+      "name": "align"
+     }
+    },
+    {
+     "localized_name": "outline",
+     "name": "outline",
+     "type": "BOOLEAN",
+     "link": null,
+     "widget": {
+      "name": "outline"
+     }
+    }
+   ],
+   "outputs": [
+    {
+     "localized_name": "IMAGE",
+     "name": "IMAGE",
+     "type": "IMAGE",
+     "links": [
+      995
+     ]
+    }
+   ],
+   "widgets_values": [
+    "\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\nOmah Lay",
+    2.8,
+    "#d0d0d0",
+    "top",
+    "center",
+    false
+   ],
+   "widgets_values_named": {
+    "text": "\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\nOmah Lay",
+    "font_size": 2.8,
+    "color": "#d0d0d0",
+    "position": "top",
+    "align": "center",
+    "outline": false
+   },
+   "title": "END CARD: the artists"
+  },
+  {
+   "id": 456,
+   "type": "ImageToMask",
+   "pos": [
+    3520,
+    8510
+   ],
+   "size": [
+    300,
+    80
+   ],
+   "flags": {},
+   "order": 0,
+   "mode": 0,
+   "properties": {
+    "Node name for S&R": "ImageToMask",
+    "cnr_id": "comfy-core",
+    "sc": "seg.card"
+   },
+   "inputs": [
+    {
+     "localized_name": "image",
+     "name": "image",
+     "type": "IMAGE",
+     "link": 995
+    },
+    {
+     "localized_name": "channel",
+     "name": "channel",
+     "type": "COMBO",
+     "link": null,
+     "widget": {
+      "name": "channel"
+     }
+    }
+   ],
+   "outputs": [
+    {
+     "localized_name": "MASK",
+     "name": "MASK",
+     "type": "MASK",
+     "links": [
+      1027
+     ]
+    }
+   ],
+   "widgets_values": [
+    "red"
+   ],
+   "widgets_values_named": {
+    "channel": "red"
+   },
+   "title": "End card: white lettering"
+  },
+  {
+   "id": 457,
+   "type": "ImageToMask",
+   "pos": [
+    4040,
+    8510
+   ],
+   "size": [
+    300,
+    80
+   ],
+   "flags": {},
+   "order": 0,
+   "mode": 0,
+   "properties": {
+    "Node name for S&R": "ImageToMask",
+    "cnr_id": "comfy-core",
+    "sc": "seg.card"
+   },
+   "inputs": [
+    {
+     "localized_name": "image",
+     "name": "image",
+     "type": "IMAGE",
+     "link": 996
+    },
+    {
+     "localized_name": "channel",
+     "name": "channel",
+     "type": "COMBO",
+     "link": null,
+     "widget": {
+      "name": "channel"
+     }
+    }
+   ],
+   "outputs": [
+    {
+     "localized_name": "MASK",
+     "name": "MASK",
+     "type": "MASK",
+     "links": [
+      1030
+     ]
+    }
+   ],
+   "widgets_values": [
+    "red"
+   ],
+   "widgets_values_named": {
+    "channel": "red"
+   },
+   "title": "End card: red lettering"
+  },
+  {
+   "id": 458,
+   "type": "EmptyImage",
+   "pos": [
+    4560,
+    8510
+   ],
+   "size": [
+    300,
+    150
+   ],
+   "flags": {},
+   "order": 0,
+   "mode": 0,
+   "properties": {
+    "Node name for S&R": "EmptyImage",
+    "cnr_id": "comfy-core",
+    "sc": "seg.card"
+   },
+   "inputs": [
+    {
+     "localized_name": "width",
+     "name": "width",
+     "type": "INT",
+     "link": null,
+     "widget": {
+      "name": "width"
+     }
+    },
+    {
+     "localized_name": "height",
+     "name": "height",
+     "type": "INT",
+     "link": null,
+     "widget": {
+      "name": "height"
+     }
+    },
+    {
+     "localized_name": "batch_size",
+     "name": "batch_size",
+     "type": "INT",
+     "link": null,
+     "widget": {
+      "name": "batch_size"
+     }
+    },
+    {
+     "localized_name": "color",
+     "name": "color",
+     "type": "INT",
+     "link": null,
+     "widget": {
+      "name": "color"
+     }
+    }
+   ],
+   "outputs": [
+    {
+     "localized_name": "IMAGE",
+     "name": "IMAGE",
+     "type": "IMAGE",
+     "links": [
+      1026
+     ]
+    }
+   ],
+   "widgets_values": [
+    64,
+    64,
+    1,
+    16777215
+   ],
+   "widgets_values_named": {
+    "width": 64,
+    "height": 64,
+    "batch_size": 1,
+    "color": 16777215
+   },
+   "title": "End card: white"
+  },
+  {
+   "id": 459,
+   "type": "EmptyImage",
+   "pos": [
+    3000,
+    8850
+   ],
+   "size": [
+    300,
+    150
+   ],
+   "flags": {},
+   "order": 0,
+   "mode": 0,
+   "properties": {
+    "Node name for S&R": "EmptyImage",
+    "cnr_id": "comfy-core",
+    "sc": "seg.card"
+   },
+   "inputs": [
+    {
+     "localized_name": "width",
+     "name": "width",
+     "type": "INT",
+     "link": null,
+     "widget": {
+      "name": "width"
+     }
+    },
+    {
+     "localized_name": "height",
+     "name": "height",
+     "type": "INT",
+     "link": null,
+     "widget": {
+      "name": "height"
+     }
+    },
+    {
+     "localized_name": "batch_size",
+     "name": "batch_size",
+     "type": "INT",
+     "link": null,
+     "widget": {
+      "name": "batch_size"
+     }
+    },
+    {
+     "localized_name": "color",
+     "name": "color",
+     "type": "INT",
+     "link": null,
+     "widget": {
+      "name": "color"
+     }
+    }
+   ],
+   "outputs": [
+    {
+     "localized_name": "IMAGE",
+     "name": "IMAGE",
+     "type": "IMAGE",
+     "links": [
+      1029
+     ]
+    }
+   ],
+   "widgets_values": [
+    64,
+    64,
+    1,
+    12653087
+   ],
+   "widgets_values_named": {
+    "width": 64,
+    "height": 64,
+    "batch_size": 1,
+    "color": 12653087
+   },
+   "title": "END CARD: the red (the series red)"
+  },
+  {
+   "id": 460,
+   "type": "ImageFromBatch",
+   "pos": [
+    3520,
+    8850
+   ],
+   "size": [
+    270,
+    82
+   ],
+   "flags": {},
+   "order": 0,
+   "mode": 0,
+   "properties": {
+    "Node name for S&R": "ImageFromBatch",
+    "sc": "seg.card"
+   },
+   "inputs": [
+    {
+     "localized_name": "image",
+     "name": "image",
+     "type": "IMAGE",
+     "link": 997
+    },
+    {
+     "localized_name": "batch_index",
+     "name": "batch_index",
+     "type": "INT",
+     "widget": {
+      "name": "batch_index"
+     },
+     "link": null
+    },
+    {
+     "localized_name": "length",
+     "name": "length",
+     "type": "INT",
+     "widget": {
+      "name": "length"
+     },
+     "link": null
+    }
+   ],
+   "outputs": [
+    {
+     "localized_name": "IMAGE",
+     "name": "IMAGE",
+     "type": "IMAGE",
+     "links": [
+      1031
+     ]
+    }
+   ],
+   "title": "The last segment up to the end card",
+   "widgets_values": [
+    0,
+    62
+   ],
+   "widgets_values_named": {
+    "batch_index": 0,
+    "length": 62
+   }
+  },
+  {
+   "id": 461,
+   "type": "ImageFromBatch",
+   "pos": [
+    4040,
+    8850
+   ],
+   "size": [
+    270,
+    82
+   ],
+   "flags": {},
+   "order": 0,
+   "mode": 0,
+   "properties": {
+    "Node name for S&R": "ImageFromBatch",
+    "sc": "seg.card"
+   },
+   "inputs": [
+    {
+     "localized_name": "image",
+     "name": "image",
+     "type": "IMAGE",
+     "link": 998
+    },
+    {
+     "localized_name": "batch_index",
+     "name": "batch_index",
+     "type": "INT",
+     "widget": {
+      "name": "batch_index"
+     },
+     "link": null
+    },
+    {
+     "localized_name": "length",
+     "name": "length",
+     "type": "INT",
+     "widget": {
+      "name": "length"
+     },
+     "link": null
+    }
+   ],
+   "outputs": [
+    {
+     "localized_name": "IMAGE",
+     "name": "IMAGE",
+     "type": "IMAGE",
+     "links": [
+      999
+     ]
+    }
+   ],
+   "title": "Dim step 1",
+   "widgets_values": [
+    62,
+    3
+   ],
+   "widgets_values_named": {
+    "batch_index": 62,
+    "length": 3
+   }
+  },
+  {
+   "id": 462,
+   "type": "ImageBlend",
+   "pos": [
+    4560,
+    8850
+   ],
+   "size": [
+    300,
+    130
+   ],
+   "flags": {},
+   "order": 0,
+   "mode": 0,
+   "properties": {
+    "Node name for S&R": "ImageBlend",
+    "cnr_id": "comfy-core",
+    "sc": "seg.card"
+   },
+   "inputs": [
+    {
+     "localized_name": "image1",
+     "name": "image1",
+     "type": "IMAGE",
+     "link": 999
+    },
+    {
+     "localized_name": "image2",
+     "name": "image2",
+     "type": "IMAGE",
+     "link": 1000
+    },
+    {
+     "localized_name": "blend_factor",
+     "name": "blend_factor",
+     "type": "FLOAT",
+     "link": null,
+     "widget": {
+      "name": "blend_factor"
+     }
+    },
+    {
+     "localized_name": "blend_mode",
+     "name": "blend_mode",
+     "type": "COMBO",
+     "link": null,
+     "widget": {
+      "name": "blend_mode"
+     }
+    }
+   ],
+   "outputs": [
+    {
+     "localized_name": "IMAGE",
+     "name": "IMAGE",
+     "type": "IMAGE",
+     "links": [
+      1032
+     ]
+    }
+   ],
+   "widgets_values": [
+    0.076,
+    "normal"
+   ],
+   "widgets_values_named": {
+    "blend_factor": 0.076,
+    "blend_mode": "normal"
+   },
+   "title": "Dim step 1: darker"
+  },
+  {
+   "id": 463,
+   "type": "ImageFromBatch",
+   "pos": [
+    3000,
+    9090
+   ],
+   "size": [
+    270,
+    82
+   ],
+   "flags": {},
+   "order": 0,
+   "mode": 0,
+   "properties": {
+    "Node name for S&R": "ImageFromBatch",
+    "sc": "seg.card"
+   },
+   "inputs": [
+    {
+     "localized_name": "image",
+     "name": "image",
+     "type": "IMAGE",
+     "link": 1001
+    },
+    {
+     "localized_name": "batch_index",
+     "name": "batch_index",
+     "type": "INT",
+     "widget": {
+      "name": "batch_index"
+     },
+     "link": null
+    },
+    {
+     "localized_name": "length",
+     "name": "length",
+     "type": "INT",
+     "widget": {
+      "name": "length"
+     },
+     "link": null
+    }
+   ],
+   "outputs": [
+    {
+     "localized_name": "IMAGE",
+     "name": "IMAGE",
+     "type": "IMAGE",
+     "links": [
+      1002
+     ]
+    }
+   ],
+   "title": "Dim step 2",
+   "widgets_values": [
+    65,
+    3
+   ],
+   "widgets_values_named": {
+    "batch_index": 65,
+    "length": 3
+   }
+  },
+  {
+   "id": 464,
+   "type": "ImageBlend",
+   "pos": [
+    3520,
+    9090
+   ],
+   "size": [
+    300,
+    130
+   ],
+   "flags": {},
+   "order": 0,
+   "mode": 0,
+   "properties": {
+    "Node name for S&R": "ImageBlend",
+    "cnr_id": "comfy-core",
+    "sc": "seg.card"
+   },
+   "inputs": [
+    {
+     "localized_name": "image1",
+     "name": "image1",
+     "type": "IMAGE",
+     "link": 1002
+    },
+    {
+     "localized_name": "image2",
+     "name": "image2",
+     "type": "IMAGE",
+     "link": 1003
+    },
+    {
+     "localized_name": "blend_factor",
+     "name": "blend_factor",
+     "type": "FLOAT",
+     "link": null,
+     "widget": {
+      "name": "blend_factor"
+     }
+    },
+    {
+     "localized_name": "blend_mode",
+     "name": "blend_mode",
+     "type": "COMBO",
+     "link": null,
+     "widget": {
+      "name": "blend_mode"
+     }
+    }
+   ],
+   "outputs": [
+    {
+     "localized_name": "IMAGE",
+     "name": "IMAGE",
+     "type": "IMAGE",
+     "links": [
+      1033
+     ]
+    }
+   ],
+   "widgets_values": [
+    0.151,
+    "normal"
+   ],
+   "widgets_values_named": {
+    "blend_factor": 0.151,
+    "blend_mode": "normal"
+   },
+   "title": "Dim step 2: darker"
+  },
+  {
+   "id": 465,
+   "type": "ImageFromBatch",
+   "pos": [
+    4040,
+    9090
+   ],
+   "size": [
+    270,
+    82
+   ],
+   "flags": {},
+   "order": 0,
+   "mode": 0,
+   "properties": {
+    "Node name for S&R": "ImageFromBatch",
+    "sc": "seg.card"
+   },
+   "inputs": [
+    {
+     "localized_name": "image",
+     "name": "image",
+     "type": "IMAGE",
+     "link": 1004
+    },
+    {
+     "localized_name": "batch_index",
+     "name": "batch_index",
+     "type": "INT",
+     "widget": {
+      "name": "batch_index"
+     },
+     "link": null
+    },
+    {
+     "localized_name": "length",
+     "name": "length",
+     "type": "INT",
+     "widget": {
+      "name": "length"
+     },
+     "link": null
+    }
+   ],
+   "outputs": [
+    {
+     "localized_name": "IMAGE",
+     "name": "IMAGE",
+     "type": "IMAGE",
+     "links": [
+      1005
+     ]
+    }
+   ],
+   "title": "Dim step 3",
+   "widgets_values": [
+    68,
+    3
+   ],
+   "widgets_values_named": {
+    "batch_index": 68,
+    "length": 3
+   }
+  },
+  {
+   "id": 466,
+   "type": "ImageBlend",
+   "pos": [
+    4560,
+    9090
+   ],
+   "size": [
+    300,
+    130
+   ],
+   "flags": {},
+   "order": 0,
+   "mode": 0,
+   "properties": {
+    "Node name for S&R": "ImageBlend",
+    "cnr_id": "comfy-core",
+    "sc": "seg.card"
+   },
+   "inputs": [
+    {
+     "localized_name": "image1",
+     "name": "image1",
+     "type": "IMAGE",
+     "link": 1005
+    },
+    {
+     "localized_name": "image2",
+     "name": "image2",
+     "type": "IMAGE",
+     "link": 1006
+    },
+    {
+     "localized_name": "blend_factor",
+     "name": "blend_factor",
+     "type": "FLOAT",
+     "link": null,
+     "widget": {
+      "name": "blend_factor"
+     }
+    },
+    {
+     "localized_name": "blend_mode",
+     "name": "blend_mode",
+     "type": "COMBO",
+     "link": null,
+     "widget": {
+      "name": "blend_mode"
+     }
+    }
+   ],
+   "outputs": [
+    {
+     "localized_name": "IMAGE",
+     "name": "IMAGE",
+     "type": "IMAGE",
+     "links": [
+      1034
+     ]
+    }
+   ],
+   "widgets_values": [
+    0.227,
+    "normal"
+   ],
+   "widgets_values_named": {
+    "blend_factor": 0.227,
+    "blend_mode": "normal"
+   },
+   "title": "Dim step 3: darker"
+  },
+  {
+   "id": 467,
+   "type": "ImageFromBatch",
+   "pos": [
+    3000,
+    9310
+   ],
+   "size": [
+    270,
+    82
+   ],
+   "flags": {},
+   "order": 0,
+   "mode": 0,
+   "properties": {
+    "Node name for S&R": "ImageFromBatch",
+    "sc": "seg.card"
+   },
+   "inputs": [
+    {
+     "localized_name": "image",
+     "name": "image",
+     "type": "IMAGE",
+     "link": 1007
+    },
+    {
+     "localized_name": "batch_index",
+     "name": "batch_index",
+     "type": "INT",
+     "widget": {
+      "name": "batch_index"
+     },
+     "link": null
+    },
+    {
+     "localized_name": "length",
+     "name": "length",
+     "type": "INT",
+     "widget": {
+      "name": "length"
+     },
+     "link": null
+    }
+   ],
+   "outputs": [
+    {
+     "localized_name": "IMAGE",
+     "name": "IMAGE",
+     "type": "IMAGE",
+     "links": [
+      1008
+     ]
+    }
+   ],
+   "title": "Dim step 4",
+   "widgets_values": [
+    71,
+    3
+   ],
+   "widgets_values_named": {
+    "batch_index": 71,
+    "length": 3
+   }
+  },
+  {
+   "id": 468,
+   "type": "ImageBlend",
+   "pos": [
+    3520,
+    9310
+   ],
+   "size": [
+    300,
+    130
+   ],
+   "flags": {},
+   "order": 0,
+   "mode": 0,
+   "properties": {
+    "Node name for S&R": "ImageBlend",
+    "cnr_id": "comfy-core",
+    "sc": "seg.card"
+   },
+   "inputs": [
+    {
+     "localized_name": "image1",
+     "name": "image1",
+     "type": "IMAGE",
+     "link": 1008
+    },
+    {
+     "localized_name": "image2",
+     "name": "image2",
+     "type": "IMAGE",
+     "link": 1009
+    },
+    {
+     "localized_name": "blend_factor",
+     "name": "blend_factor",
+     "type": "FLOAT",
+     "link": null,
+     "widget": {
+      "name": "blend_factor"
+     }
+    },
+    {
+     "localized_name": "blend_mode",
+     "name": "blend_mode",
+     "type": "COMBO",
+     "link": null,
+     "widget": {
+      "name": "blend_mode"
+     }
+    }
+   ],
+   "outputs": [
+    {
+     "localized_name": "IMAGE",
+     "name": "IMAGE",
+     "type": "IMAGE",
+     "links": [
+      1035
+     ]
+    }
+   ],
+   "widgets_values": [
+    0.302,
+    "normal"
+   ],
+   "widgets_values_named": {
+    "blend_factor": 0.302,
+    "blend_mode": "normal"
+   },
+   "title": "Dim step 4: darker"
+  },
+  {
+   "id": 469,
+   "type": "ImageFromBatch",
+   "pos": [
+    4040,
+    9310
+   ],
+   "size": [
+    270,
+    82
+   ],
+   "flags": {},
+   "order": 0,
+   "mode": 0,
+   "properties": {
+    "Node name for S&R": "ImageFromBatch",
+    "sc": "seg.card"
+   },
+   "inputs": [
+    {
+     "localized_name": "image",
+     "name": "image",
+     "type": "IMAGE",
+     "link": 1010
+    },
+    {
+     "localized_name": "batch_index",
+     "name": "batch_index",
+     "type": "INT",
+     "widget": {
+      "name": "batch_index"
+     },
+     "link": null
+    },
+    {
+     "localized_name": "length",
+     "name": "length",
+     "type": "INT",
+     "widget": {
+      "name": "length"
+     },
+     "link": null
+    }
+   ],
+   "outputs": [
+    {
+     "localized_name": "IMAGE",
+     "name": "IMAGE",
+     "type": "IMAGE",
+     "links": [
+      1011
+     ]
+    }
+   ],
+   "title": "Dim step 5",
+   "widgets_values": [
+    74,
+    3
+   ],
+   "widgets_values_named": {
+    "batch_index": 74,
+    "length": 3
+   }
+  },
+  {
+   "id": 470,
+   "type": "ImageBlend",
+   "pos": [
+    4560,
+    9310
+   ],
+   "size": [
+    300,
+    130
+   ],
+   "flags": {},
+   "order": 0,
+   "mode": 0,
+   "properties": {
+    "Node name for S&R": "ImageBlend",
+    "cnr_id": "comfy-core",
+    "sc": "seg.card"
+   },
+   "inputs": [
+    {
+     "localized_name": "image1",
+     "name": "image1",
+     "type": "IMAGE",
+     "link": 1011
+    },
+    {
+     "localized_name": "image2",
+     "name": "image2",
+     "type": "IMAGE",
+     "link": 1012
+    },
+    {
+     "localized_name": "blend_factor",
+     "name": "blend_factor",
+     "type": "FLOAT",
+     "link": null,
+     "widget": {
+      "name": "blend_factor"
+     }
+    },
+    {
+     "localized_name": "blend_mode",
+     "name": "blend_mode",
+     "type": "COMBO",
+     "link": null,
+     "widget": {
+      "name": "blend_mode"
+     }
+    }
+   ],
+   "outputs": [
+    {
+     "localized_name": "IMAGE",
+     "name": "IMAGE",
+     "type": "IMAGE",
+     "links": [
+      1036
+     ]
+    }
+   ],
+   "widgets_values": [
+    0.378,
+    "normal"
+   ],
+   "widgets_values_named": {
+    "blend_factor": 0.378,
+    "blend_mode": "normal"
+   },
+   "title": "Dim step 5: darker"
+  },
+  {
+   "id": 471,
+   "type": "ImageFromBatch",
+   "pos": [
+    3000,
+    9530
+   ],
+   "size": [
+    270,
+    82
+   ],
+   "flags": {},
+   "order": 0,
+   "mode": 0,
+   "properties": {
+    "Node name for S&R": "ImageFromBatch",
+    "sc": "seg.card"
+   },
+   "inputs": [
+    {
+     "localized_name": "image",
+     "name": "image",
+     "type": "IMAGE",
+     "link": 1013
+    },
+    {
+     "localized_name": "batch_index",
+     "name": "batch_index",
+     "type": "INT",
+     "widget": {
+      "name": "batch_index"
+     },
+     "link": null
+    },
+    {
+     "localized_name": "length",
+     "name": "length",
+     "type": "INT",
+     "widget": {
+      "name": "length"
+     },
+     "link": null
+    }
+   ],
+   "outputs": [
+    {
+     "localized_name": "IMAGE",
+     "name": "IMAGE",
+     "type": "IMAGE",
+     "links": [
+      1014
+     ]
+    }
+   ],
+   "title": "Dim step 6",
+   "widgets_values": [
+    77,
+    3
+   ],
+   "widgets_values_named": {
+    "batch_index": 77,
+    "length": 3
+   }
+  },
+  {
+   "id": 472,
+   "type": "ImageBlend",
+   "pos": [
+    3520,
+    9530
+   ],
+   "size": [
+    300,
+    130
+   ],
+   "flags": {},
+   "order": 0,
+   "mode": 0,
+   "properties": {
+    "Node name for S&R": "ImageBlend",
+    "cnr_id": "comfy-core",
+    "sc": "seg.card"
+   },
+   "inputs": [
+    {
+     "localized_name": "image1",
+     "name": "image1",
+     "type": "IMAGE",
+     "link": 1014
+    },
+    {
+     "localized_name": "image2",
+     "name": "image2",
+     "type": "IMAGE",
+     "link": 1015
+    },
+    {
+     "localized_name": "blend_factor",
+     "name": "blend_factor",
+     "type": "FLOAT",
+     "link": null,
+     "widget": {
+      "name": "blend_factor"
+     }
+    },
+    {
+     "localized_name": "blend_mode",
+     "name": "blend_mode",
+     "type": "COMBO",
+     "link": null,
+     "widget": {
+      "name": "blend_mode"
+     }
+    }
+   ],
+   "outputs": [
+    {
+     "localized_name": "IMAGE",
+     "name": "IMAGE",
+     "type": "IMAGE",
+     "links": [
+      1037
+     ]
+    }
+   ],
+   "widgets_values": [
+    0.453,
+    "normal"
+   ],
+   "widgets_values_named": {
+    "blend_factor": 0.453,
+    "blend_mode": "normal"
+   },
+   "title": "Dim step 6: darker"
+  },
+  {
+   "id": 473,
+   "type": "ImageFromBatch",
+   "pos": [
+    4040,
+    9530
+   ],
+   "size": [
+    270,
+    82
+   ],
+   "flags": {},
+   "order": 0,
+   "mode": 0,
+   "properties": {
+    "Node name for S&R": "ImageFromBatch",
+    "sc": "seg.card"
+   },
+   "inputs": [
+    {
+     "localized_name": "image",
+     "name": "image",
+     "type": "IMAGE",
+     "link": 1016
+    },
+    {
+     "localized_name": "batch_index",
+     "name": "batch_index",
+     "type": "INT",
+     "widget": {
+      "name": "batch_index"
+     },
+     "link": null
+    },
+    {
+     "localized_name": "length",
+     "name": "length",
+     "type": "INT",
+     "widget": {
+      "name": "length"
+     },
+     "link": null
+    }
+   ],
+   "outputs": [
+    {
+     "localized_name": "IMAGE",
+     "name": "IMAGE",
+     "type": "IMAGE",
+     "links": [
+      1017
+     ]
+    }
+   ],
+   "title": "Dim step 7",
+   "widgets_values": [
+    80,
+    3
+   ],
+   "widgets_values_named": {
+    "batch_index": 80,
+    "length": 3
+   }
+  },
+  {
+   "id": 474,
+   "type": "ImageBlend",
+   "pos": [
+    4560,
+    9530
+   ],
+   "size": [
+    300,
+    130
+   ],
+   "flags": {},
+   "order": 0,
+   "mode": 0,
+   "properties": {
+    "Node name for S&R": "ImageBlend",
+    "cnr_id": "comfy-core",
+    "sc": "seg.card"
+   },
+   "inputs": [
+    {
+     "localized_name": "image1",
+     "name": "image1",
+     "type": "IMAGE",
+     "link": 1017
+    },
+    {
+     "localized_name": "image2",
+     "name": "image2",
+     "type": "IMAGE",
+     "link": 1018
+    },
+    {
+     "localized_name": "blend_factor",
+     "name": "blend_factor",
+     "type": "FLOAT",
+     "link": null,
+     "widget": {
+      "name": "blend_factor"
+     }
+    },
+    {
+     "localized_name": "blend_mode",
+     "name": "blend_mode",
+     "type": "COMBO",
+     "link": null,
+     "widget": {
+      "name": "blend_mode"
+     }
+    }
+   ],
+   "outputs": [
+    {
+     "localized_name": "IMAGE",
+     "name": "IMAGE",
+     "type": "IMAGE",
+     "links": [
+      1038
+     ]
+    }
+   ],
+   "widgets_values": [
+    0.529,
+    "normal"
+   ],
+   "widgets_values_named": {
+    "blend_factor": 0.529,
+    "blend_mode": "normal"
+   },
+   "title": "Dim step 7: darker"
+  },
+  {
+   "id": 475,
+   "type": "ImageFromBatch",
+   "pos": [
+    3000,
+    9750
+   ],
+   "size": [
+    270,
+    82
+   ],
+   "flags": {},
+   "order": 0,
+   "mode": 0,
+   "properties": {
+    "Node name for S&R": "ImageFromBatch",
+    "sc": "seg.card"
+   },
+   "inputs": [
+    {
+     "localized_name": "image",
+     "name": "image",
+     "type": "IMAGE",
+     "link": 1019
+    },
+    {
+     "localized_name": "batch_index",
+     "name": "batch_index",
+     "type": "INT",
+     "widget": {
+      "name": "batch_index"
+     },
+     "link": null
+    },
+    {
+     "localized_name": "length",
+     "name": "length",
+     "type": "INT",
+     "widget": {
+      "name": "length"
+     },
+     "link": null
+    }
+   ],
+   "outputs": [
+    {
+     "localized_name": "IMAGE",
+     "name": "IMAGE",
+     "type": "IMAGE",
+     "links": [
+      1020
+     ]
+    }
+   ],
+   "title": "Dim step 8",
+   "widgets_values": [
+    83,
+    3
+   ],
+   "widgets_values_named": {
+    "batch_index": 83,
+    "length": 3
+   }
+  },
+  {
+   "id": 476,
+   "type": "ImageBlend",
+   "pos": [
+    3520,
+    9750
+   ],
+   "size": [
+    300,
+    130
+   ],
+   "flags": {},
+   "order": 0,
+   "mode": 0,
+   "properties": {
+    "Node name for S&R": "ImageBlend",
+    "cnr_id": "comfy-core",
+    "sc": "seg.card"
+   },
+   "inputs": [
+    {
+     "localized_name": "image1",
+     "name": "image1",
+     "type": "IMAGE",
+     "link": 1020
+    },
+    {
+     "localized_name": "image2",
+     "name": "image2",
+     "type": "IMAGE",
+     "link": 1021
+    },
+    {
+     "localized_name": "blend_factor",
+     "name": "blend_factor",
+     "type": "FLOAT",
+     "link": null,
+     "widget": {
+      "name": "blend_factor"
+     }
+    },
+    {
+     "localized_name": "blend_mode",
+     "name": "blend_mode",
+     "type": "COMBO",
+     "link": null,
+     "widget": {
+      "name": "blend_mode"
+     }
+    }
+   ],
+   "outputs": [
+    {
+     "localized_name": "IMAGE",
+     "name": "IMAGE",
+     "type": "IMAGE",
+     "links": [
+      1039
+     ]
+    }
+   ],
+   "widgets_values": [
+    0.604,
+    "normal"
+   ],
+   "widgets_values_named": {
+    "blend_factor": 0.604,
+    "blend_mode": "normal"
+   },
+   "title": "Dim step 8: darker"
+  },
+  {
+   "id": 477,
+   "type": "ImageFromBatch",
+   "pos": [
+    4040,
+    9750
+   ],
+   "size": [
+    270,
+    82
+   ],
+   "flags": {},
+   "order": 0,
+   "mode": 0,
+   "properties": {
+    "Node name for S&R": "ImageFromBatch",
+    "sc": "seg.card"
+   },
+   "inputs": [
+    {
+     "localized_name": "image",
+     "name": "image",
+     "type": "IMAGE",
+     "link": 1022
+    },
+    {
+     "localized_name": "batch_index",
+     "name": "batch_index",
+     "type": "INT",
+     "widget": {
+      "name": "batch_index"
+     },
+     "link": null
+    },
+    {
+     "localized_name": "length",
+     "name": "length",
+     "type": "INT",
+     "widget": {
+      "name": "length"
+     },
+     "link": null
+    }
+   ],
+   "outputs": [
+    {
+     "localized_name": "IMAGE",
+     "name": "IMAGE",
+     "type": "IMAGE",
+     "links": [
+      1023
+     ]
+    }
+   ],
+   "title": "The closing seconds",
+   "widgets_values": [
+    86,
+    89
+   ],
+   "widgets_values_named": {
+    "batch_index": 86,
+    "length": 89
+   }
+  },
+  {
+   "id": 478,
+   "type": "ImageBlend",
+   "pos": [
+    4560,
+    9750
+   ],
+   "size": [
+    300,
+    130
+   ],
+   "flags": {},
+   "order": 0,
+   "mode": 0,
+   "properties": {
+    "Node name for S&R": "ImageBlend",
+    "cnr_id": "comfy-core",
+    "sc": "seg.card"
+   },
+   "inputs": [
+    {
+     "localized_name": "image1",
+     "name": "image1",
+     "type": "IMAGE",
+     "link": 1023
+    },
+    {
+     "localized_name": "image2",
+     "name": "image2",
+     "type": "IMAGE",
+     "link": 1024
+    },
+    {
+     "localized_name": "blend_factor",
+     "name": "blend_factor",
+     "type": "FLOAT",
+     "link": null,
+     "widget": {
+      "name": "blend_factor"
+     }
+    },
+    {
+     "localized_name": "blend_mode",
+     "name": "blend_mode",
+     "type": "COMBO",
+     "link": null,
+     "widget": {
+      "name": "blend_mode"
+     }
+    }
+   ],
+   "outputs": [
+    {
+     "localized_name": "IMAGE",
+     "name": "IMAGE",
+     "type": "IMAGE",
+     "links": [
+      1025
+     ]
+    }
+   ],
+   "widgets_values": [
+    0.68,
+    "normal"
+   ],
+   "widgets_values_named": {
+    "blend_factor": 0.68,
+    "blend_mode": "normal"
+   },
+   "title": "The closing seconds, dimmed"
+  },
+  {
+   "id": 479,
+   "type": "ImageCompositeMasked",
+   "pos": [
+    3000,
+    9970
+   ],
+   "size": [
+    300,
+    150
+   ],
+   "flags": {},
+   "order": 0,
+   "mode": 0,
+   "properties": {
+    "Node name for S&R": "ImageCompositeMasked",
+    "cnr_id": "comfy-core",
+    "sc": "seg.card"
+   },
+   "inputs": [
+    {
+     "localized_name": "destination",
+     "name": "destination",
+     "type": "IMAGE",
+     "link": 1025
+    },
+    {
+     "localized_name": "source",
+     "name": "source",
+     "type": "IMAGE",
+     "link": 1026
+    },
+    {
+     "localized_name": "x",
+     "name": "x",
+     "type": "INT",
+     "link": null,
+     "widget": {
+      "name": "x"
+     }
+    },
+    {
+     "localized_name": "y",
+     "name": "y",
+     "type": "INT",
+     "link": null,
+     "widget": {
+      "name": "y"
+     }
+    },
+    {
+     "localized_name": "resize_source",
+     "name": "resize_source",
+     "type": "BOOLEAN",
+     "link": null,
+     "widget": {
+      "name": "resize_source"
+     }
+    },
+    {
+     "localized_name": "mask",
+     "name": "mask",
+     "type": "MASK",
+     "link": 1027,
+     "shape": 7
+    }
+   ],
+   "outputs": [
+    {
+     "localized_name": "IMAGE",
+     "name": "IMAGE",
+     "type": "IMAGE",
+     "links": [
+      1028
+     ]
+    }
+   ],
+   "widgets_values": [
+    0,
+    0,
+    true
+   ],
+   "widgets_values_named": {
+    "x": 0,
+    "y": 0,
+    "resize_source": true
+   },
+   "title": "The card: white lettering on the picture"
+  },
+  {
+   "id": 480,
+   "type": "ImageCompositeMasked",
+   "pos": [
+    3520,
+    9970
+   ],
+   "size": [
+    300,
+    150
+   ],
+   "flags": {},
+   "order": 0,
+   "mode": 0,
+   "properties": {
+    "Node name for S&R": "ImageCompositeMasked",
+    "cnr_id": "comfy-core",
+    "sc": "seg.card"
+   },
+   "inputs": [
+    {
+     "localized_name": "destination",
+     "name": "destination",
+     "type": "IMAGE",
+     "link": 1028
+    },
+    {
+     "localized_name": "source",
+     "name": "source",
+     "type": "IMAGE",
+     "link": 1029
+    },
+    {
+     "localized_name": "x",
+     "name": "x",
+     "type": "INT",
+     "link": null,
+     "widget": {
+      "name": "x"
+     }
+    },
+    {
+     "localized_name": "y",
+     "name": "y",
+     "type": "INT",
+     "link": null,
+     "widget": {
+      "name": "y"
+     }
+    },
+    {
+     "localized_name": "resize_source",
+     "name": "resize_source",
+     "type": "BOOLEAN",
+     "link": null,
+     "widget": {
+      "name": "resize_source"
+     }
+    },
+    {
+     "localized_name": "mask",
+     "name": "mask",
+     "type": "MASK",
+     "link": 1030,
+     "shape": 7
+    }
+   ],
+   "outputs": [
+    {
+     "localized_name": "IMAGE",
+     "name": "IMAGE",
+     "type": "IMAGE",
+     "links": [
+      1040
+     ]
+    }
+   ],
+   "widgets_values": [
+    0,
+    0,
+    true
+   ],
+   "widgets_values_named": {
+    "x": 0,
+    "y": 0,
+    "resize_source": true
+   },
+   "title": "The card: red lettering on the picture"
+  },
+  {
+   "id": 481,
+   "type": "BatchImagesNode",
+   "pos": [
+    4040,
+    9970
+   ],
+   "size": [
+    300,
+    280
+   ],
+   "flags": {},
+   "order": 0,
+   "mode": 0,
+   "properties": {
+    "Node name for S&R": "BatchImagesNode",
+    "cnr_id": "comfy-core",
+    "sc": "seg.card"
+   },
+   "inputs": [
+    {
+     "name": "images",
+     "type": "COMFY_AUTOGROW_V3",
+     "link": null
+    },
+    {
+     "localized_name": "image0",
+     "name": "images.image0",
+     "type": "IMAGE",
+     "link": 1031
+    },
+    {
+     "localized_name": "image1",
+     "name": "images.image1",
+     "type": "IMAGE",
+     "link": 1032,
+     "shape": 7
+    },
+    {
+     "localized_name": "image2",
+     "name": "images.image2",
+     "type": "IMAGE",
+     "link": 1033,
+     "shape": 7
+    },
+    {
+     "localized_name": "image3",
+     "name": "images.image3",
+     "type": "IMAGE",
+     "link": 1034,
+     "shape": 7
+    },
+    {
+     "localized_name": "image4",
+     "name": "images.image4",
+     "type": "IMAGE",
+     "link": 1035,
+     "shape": 7
+    },
+    {
+     "localized_name": "image5",
+     "name": "images.image5",
+     "type": "IMAGE",
+     "link": 1036,
+     "shape": 7
+    },
+    {
+     "localized_name": "image6",
+     "name": "images.image6",
+     "type": "IMAGE",
+     "link": 1037,
+     "shape": 7
+    },
+    {
+     "localized_name": "image7",
+     "name": "images.image7",
+     "type": "IMAGE",
+     "link": 1038,
+     "shape": 7
+    },
+    {
+     "localized_name": "image8",
+     "name": "images.image8",
+     "type": "IMAGE",
+     "link": 1039,
+     "shape": 7
+    },
+    {
+     "localized_name": "image9",
+     "name": "images.image9",
+     "type": "IMAGE",
+     "link": 1040,
+     "shape": 7
+    },
+    {
+     "localized_name": "image10",
+     "name": "images.image10",
+     "type": "IMAGE",
+     "link": null,
+     "shape": 7
+    }
+   ],
+   "outputs": [
+    {
+     "localized_name": "IMAGE",
+     "name": "IMAGE",
+     "type": "IMAGE",
+     "links": [
+      1041
+     ]
+    }
+   ],
+   "widgets_values": [],
+   "widgets_values_named": {},
+   "title": "The last segment with its end card"
+  },
+  {
+   "id": 482,
    "type": "SaveVideo",
    "pos": [
     5260,
@@ -33807,7 +36150,7 @@
      "localized_name": "video",
      "name": "video",
      "type": "VIDEO",
-     "link": 994
+     "link": 1043
     },
     {
      "localized_name": "filename_prefix",
@@ -33870,7 +36213,7 @@
    }
   },
   {
-   "id": 453,
+   "id": 483,
    "type": "MarkdownNote",
    "pos": [
     -2700,
@@ -33890,10 +36233,10 @@
    "outputs": [],
    "title": "Sound+Color: read me",
    "widgets_values": [
-    "## Can't Relate — the whole song, in one Run\n\n**Before the first Run** put `soundcolor_jaga-jaga_03.mp3` (the whole song) in ComfyUI's **input** folder, or upload it in **THE SONG**.\n\n**1. Check the style first.** Right-click **THE PICTURE** box and choose **Queue selected output nodes** (or select it and press the run-selected button). Only the picture is made (a minute or two). Don't like it? Edit **LOOK** or **PICTURE**, or change the number in **Picture seed**, and do it again.\n\n**2. Run.** Press **Run**: the picture is reused, then 26 segments of 4 bars are filmed in order (3 minutes of footage, several hours on a 12 GB laptop) and stitched as they finish.\n\n**3. Your video is ONE file:** `output/sound-color/jaga-jaga/03-FILM_00001_.mp4`, the whole song with its sound. The folder `03-parts` next to it only holds safety copies of each segment and the picture (so a crash after hours does not lose everything); ignore or delete it.\n\n**THE PICTURE is a character sheet**: just him (and anyone else in the song) on a plain background, in this song's style. Every segment copies the character and the style from it; the places come from each segment's own text. A picture of a whole scene here would pull every shot back to that scene.\n\n**The shots are chained:** every segment starts on the exact frame the one before ended on, so the film flows on instead of restarting. If the picture slowly degrades over a long film, set **Chain the shots** to false (every segment then starts fresh).\n\n**The end credit** (a film by, then the song and its artists) is drawn over the last 5 seconds by the two **END CREDIT** boxes in the last segment. To change the words, change them in both boxes the same way.\n\n**Your own character picture instead:** select **Your own CHARACTER picture**, press Ctrl+B to switch it on, pick the file, and set **Make the picture here** to false.\n\n**A scene picture you already have:** select **A SCENE picture of your own**, press Ctrl+B, pick the file, and set **Pin the scene picture into segment 1** to true. Segment 1 then shows exactly that picture at the frame in the box under it (now 0; 0 = the film starts on it, [2960, 6540, 2200, 1970] = segment 1 ends on it). Only segment 1 uses it.\n\n**Put it on the site:** upload `03-FILM_00001_.mp4` to `incoming/jaga-jaga` on GitHub.\n\nOut of memory? Lower **megapixels** in **Film size** to 0.3."
+    "## Can't Relate — the whole song, in one Run\n\n**Before the first Run** put `soundcolor_jaga-jaga_03.mp3` (the whole song) in ComfyUI's **input** folder, or upload it in **THE SONG**.\n\n**1. Check the style first.** Right-click **THE PICTURE** box and choose **Queue selected output nodes** (or select it and press the run-selected button). Only the picture is made (a minute or two). Don't like it? Edit **LOOK** or **PICTURE**, or change the number in **Picture seed**, and do it again.\n\n**2. Run.** Press **Run**: the picture is reused, then 26 segments of 4 bars are filmed in order (3 minutes of footage, several hours on a 12 GB laptop) and stitched as they finish.\n\n**3. Your video is ONE file:** `output/sound-color/jaga-jaga/03-FILM_00001_.mp4`, the whole song with its sound. The folder `03-parts` next to it only holds safety copies of each segment and the picture (so a crash after hours does not lose everything); ignore or delete it.\n\n**THE PICTURE is a character sheet**: just him (and anyone else in the song) on a plain background, in this song's style. Every segment copies the character and the style from it; the places come from each segment's own text. A picture of a whole scene here would pull every shot back to that scene.\n\n**The shots are chained:** every segment starts on the exact frame the one before ended on, so the film flows on instead of restarting. If the picture slowly degrades over a long film, set **Chain the shots** to false (every segment then starts fresh).\n\n**The end card:** as the film closes the picture dims and, centred, it reads A FILM BY / the name / MUSIC / the song / its artists, for the last 5 seconds. Its boxes are under the last segment, titled **END CARD**; you can edit the words there (keep the blank lines above them: they set the height).\n\n**Your own character picture instead:** select **Your own CHARACTER picture**, press Ctrl+B to switch it on, pick the file, and set **Make the picture here** to false.\n\n**A scene picture you already have:** select **A SCENE picture of your own**, press Ctrl+B, pick the file, and set **Pin the scene picture into segment 1** to true. Segment 1 then shows exactly that picture at the frame in the box under it (now 0; 0 = the film starts on it, [2960, 6540, 2200, 3770] = segment 1 ends on it). Only segment 1 uses it.\n\n**Put it on the site:** upload `03-FILM_00001_.mp4` to `incoming/jaga-jaga` on GitHub.\n\nOut of memory? Lower **megapixels** in **Film size** to 0.3."
    ],
    "widgets_values_named": {
-    "text": "## Can't Relate — the whole song, in one Run\n\n**Before the first Run** put `soundcolor_jaga-jaga_03.mp3` (the whole song) in ComfyUI's **input** folder, or upload it in **THE SONG**.\n\n**1. Check the style first.** Right-click **THE PICTURE** box and choose **Queue selected output nodes** (or select it and press the run-selected button). Only the picture is made (a minute or two). Don't like it? Edit **LOOK** or **PICTURE**, or change the number in **Picture seed**, and do it again.\n\n**2. Run.** Press **Run**: the picture is reused, then 26 segments of 4 bars are filmed in order (3 minutes of footage, several hours on a 12 GB laptop) and stitched as they finish.\n\n**3. Your video is ONE file:** `output/sound-color/jaga-jaga/03-FILM_00001_.mp4`, the whole song with its sound. The folder `03-parts` next to it only holds safety copies of each segment and the picture (so a crash after hours does not lose everything); ignore or delete it.\n\n**THE PICTURE is a character sheet**: just him (and anyone else in the song) on a plain background, in this song's style. Every segment copies the character and the style from it; the places come from each segment's own text. A picture of a whole scene here would pull every shot back to that scene.\n\n**The shots are chained:** every segment starts on the exact frame the one before ended on, so the film flows on instead of restarting. If the picture slowly degrades over a long film, set **Chain the shots** to false (every segment then starts fresh).\n\n**The end credit** (a film by, then the song and its artists) is drawn over the last 5 seconds by the two **END CREDIT** boxes in the last segment. To change the words, change them in both boxes the same way.\n\n**Your own character picture instead:** select **Your own CHARACTER picture**, press Ctrl+B to switch it on, pick the file, and set **Make the picture here** to false.\n\n**A scene picture you already have:** select **A SCENE picture of your own**, press Ctrl+B, pick the file, and set **Pin the scene picture into segment 1** to true. Segment 1 then shows exactly that picture at the frame in the box under it (now 0; 0 = the film starts on it, [2960, 6540, 2200, 1970] = segment 1 ends on it). Only segment 1 uses it.\n\n**Put it on the site:** upload `03-FILM_00001_.mp4` to `incoming/jaga-jaga` on GitHub.\n\nOut of memory? Lower **megapixels** in **Film size** to 0.3."
+    "text": "## Can't Relate — the whole song, in one Run\n\n**Before the first Run** put `soundcolor_jaga-jaga_03.mp3` (the whole song) in ComfyUI's **input** folder, or upload it in **THE SONG**.\n\n**1. Check the style first.** Right-click **THE PICTURE** box and choose **Queue selected output nodes** (or select it and press the run-selected button). Only the picture is made (a minute or two). Don't like it? Edit **LOOK** or **PICTURE**, or change the number in **Picture seed**, and do it again.\n\n**2. Run.** Press **Run**: the picture is reused, then 26 segments of 4 bars are filmed in order (3 minutes of footage, several hours on a 12 GB laptop) and stitched as they finish.\n\n**3. Your video is ONE file:** `output/sound-color/jaga-jaga/03-FILM_00001_.mp4`, the whole song with its sound. The folder `03-parts` next to it only holds safety copies of each segment and the picture (so a crash after hours does not lose everything); ignore or delete it.\n\n**THE PICTURE is a character sheet**: just him (and anyone else in the song) on a plain background, in this song's style. Every segment copies the character and the style from it; the places come from each segment's own text. A picture of a whole scene here would pull every shot back to that scene.\n\n**The shots are chained:** every segment starts on the exact frame the one before ended on, so the film flows on instead of restarting. If the picture slowly degrades over a long film, set **Chain the shots** to false (every segment then starts fresh).\n\n**The end card:** as the film closes the picture dims and, centred, it reads A FILM BY / the name / MUSIC / the song / its artists, for the last 5 seconds. Its boxes are under the last segment, titled **END CARD**; you can edit the words there (keep the blank lines above them: they set the height).\n\n**Your own character picture instead:** select **Your own CHARACTER picture**, press Ctrl+B to switch it on, pick the file, and set **Make the picture here** to false.\n\n**A scene picture you already have:** select **A SCENE picture of your own**, press Ctrl+B, pick the file, and set **Pin the scene picture into segment 1** to true. Segment 1 then shows exactly that picture at the frame in the box under it (now 0; 0 = the film starts on it, [2960, 6540, 2200, 3770] = segment 1 ends on it). Only segment 1 uses it.\n\n**Put it on the site:** upload `03-FILM_00001_.mp4` to `incoming/jaga-jaga` on GitHub.\n\nOut of memory? Lower **megapixels** in **Film size** to 0.3."
    },
    "color": "#432",
    "bgcolor": "#653"
@@ -41782,39 +44125,39 @@
   ],
   [
    986,
-   449,
+   447,
+   0,
+   448,
+   0,
+   "IMAGE"
+  ],
+  [
+   987,
+   448,
    0,
    450,
    0,
    "IMAGE"
   ],
   [
-   987,
-   442,
-   0,
+   988,
    447,
    0,
-   "IMAGE"
-  ],
-  [
-   988,
-   442,
-   0,
-   448,
-   0,
+   450,
+   1,
    "IMAGE"
   ],
   [
    989,
    448,
    0,
-   449,
+   451,
    0,
    "IMAGE"
   ],
   [
    990,
-   447,
+   449,
    0,
    451,
    1,
@@ -41824,20 +44167,412 @@
    991,
    450,
    0,
-   451,
-   2,
+   452,
+   0,
    "IMAGE"
   ],
   [
    992,
+   452,
+   0,
+   453,
+   0,
+   "IMAGE"
+  ],
+  [
+   993,
+   453,
+   0,
+   454,
+   0,
+   "IMAGE"
+  ],
+  [
+   994,
+   454,
+   0,
+   455,
+   0,
+   "IMAGE"
+  ],
+  [
+   995,
+   455,
+   0,
+   456,
+   0,
+   "IMAGE"
+  ],
+  [
+   996,
    451,
+   0,
+   457,
+   0,
+   "IMAGE"
+  ],
+  [
+   997,
+   442,
+   0,
+   460,
+   0,
+   "IMAGE"
+  ],
+  [
+   998,
+   442,
+   0,
+   461,
+   0,
+   "IMAGE"
+  ],
+  [
+   999,
+   461,
+   0,
+   462,
+   0,
+   "IMAGE"
+  ],
+  [
+   1000,
+   447,
+   0,
+   462,
+   1,
+   "IMAGE"
+  ],
+  [
+   1001,
+   442,
+   0,
+   463,
+   0,
+   "IMAGE"
+  ],
+  [
+   1002,
+   463,
+   0,
+   464,
+   0,
+   "IMAGE"
+  ],
+  [
+   1003,
+   447,
+   0,
+   464,
+   1,
+   "IMAGE"
+  ],
+  [
+   1004,
+   442,
+   0,
+   465,
+   0,
+   "IMAGE"
+  ],
+  [
+   1005,
+   465,
+   0,
+   466,
+   0,
+   "IMAGE"
+  ],
+  [
+   1006,
+   447,
+   0,
+   466,
+   1,
+   "IMAGE"
+  ],
+  [
+   1007,
+   442,
+   0,
+   467,
+   0,
+   "IMAGE"
+  ],
+  [
+   1008,
+   467,
+   0,
+   468,
+   0,
+   "IMAGE"
+  ],
+  [
+   1009,
+   447,
+   0,
+   468,
+   1,
+   "IMAGE"
+  ],
+  [
+   1010,
+   442,
+   0,
+   469,
+   0,
+   "IMAGE"
+  ],
+  [
+   1011,
+   469,
+   0,
+   470,
+   0,
+   "IMAGE"
+  ],
+  [
+   1012,
+   447,
+   0,
+   470,
+   1,
+   "IMAGE"
+  ],
+  [
+   1013,
+   442,
+   0,
+   471,
+   0,
+   "IMAGE"
+  ],
+  [
+   1014,
+   471,
+   0,
+   472,
+   0,
+   "IMAGE"
+  ],
+  [
+   1015,
+   447,
+   0,
+   472,
+   1,
+   "IMAGE"
+  ],
+  [
+   1016,
+   442,
+   0,
+   473,
+   0,
+   "IMAGE"
+  ],
+  [
+   1017,
+   473,
+   0,
+   474,
+   0,
+   "IMAGE"
+  ],
+  [
+   1018,
+   447,
+   0,
+   474,
+   1,
+   "IMAGE"
+  ],
+  [
+   1019,
+   442,
+   0,
+   475,
+   0,
+   "IMAGE"
+  ],
+  [
+   1020,
+   475,
+   0,
+   476,
+   0,
+   "IMAGE"
+  ],
+  [
+   1021,
+   447,
+   0,
+   476,
+   1,
+   "IMAGE"
+  ],
+  [
+   1022,
+   442,
+   0,
+   477,
+   0,
+   "IMAGE"
+  ],
+  [
+   1023,
+   477,
+   0,
+   478,
+   0,
+   "IMAGE"
+  ],
+  [
+   1024,
+   447,
+   0,
+   478,
+   1,
+   "IMAGE"
+  ],
+  [
+   1025,
+   478,
+   0,
+   479,
+   0,
+   "IMAGE"
+  ],
+  [
+   1026,
+   458,
+   0,
+   479,
+   1,
+   "IMAGE"
+  ],
+  [
+   1027,
+   456,
+   0,
+   479,
+   5,
+   "MASK"
+  ],
+  [
+   1028,
+   479,
+   0,
+   480,
+   0,
+   "IMAGE"
+  ],
+  [
+   1029,
+   459,
+   0,
+   480,
+   1,
+   "IMAGE"
+  ],
+  [
+   1030,
+   457,
+   0,
+   480,
+   5,
+   "MASK"
+  ],
+  [
+   1031,
+   460,
+   0,
+   481,
+   1,
+   "IMAGE"
+  ],
+  [
+   1032,
+   462,
+   0,
+   481,
+   2,
+   "IMAGE"
+  ],
+  [
+   1033,
+   464,
+   0,
+   481,
+   3,
+   "IMAGE"
+  ],
+  [
+   1034,
+   466,
+   0,
+   481,
+   4,
+   "IMAGE"
+  ],
+  [
+   1035,
+   468,
+   0,
+   481,
+   5,
+   "IMAGE"
+  ],
+  [
+   1036,
+   470,
+   0,
+   481,
+   6,
+   "IMAGE"
+  ],
+  [
+   1037,
+   472,
+   0,
+   481,
+   7,
+   "IMAGE"
+  ],
+  [
+   1038,
+   474,
+   0,
+   481,
+   8,
+   "IMAGE"
+  ],
+  [
+   1039,
+   476,
+   0,
+   481,
+   9,
+   "IMAGE"
+  ],
+  [
+   1040,
+   480,
+   0,
+   481,
+   10,
+   "IMAGE"
+  ],
+  [
+   1041,
+   481,
    0,
    443,
    0,
    "IMAGE"
   ],
   [
-   993,
+   1042,
    18,
    0,
    437,
@@ -41845,10 +44580,10 @@
    "AUDIO"
   ],
   [
-   994,
+   1043,
    437,
    0,
-   452,
+   482,
    0,
    "VIDEO"
   ]
@@ -42212,7 +44947,7 @@
     2960,
     6540,
     2200,
-    1970
+    3770
    ],
    "color": "#3f789e",
    "font_size": 24,

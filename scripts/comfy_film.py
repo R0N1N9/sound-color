@@ -36,7 +36,9 @@ SEED = ROOT / 'scripts' / 'comfy' / 'h3_film_seed.json'
 FPS = 24
 TARGET = 9.5            # seconds a segment aims for
 MAX_GEN = 362           # frames: the longest H3 was trained on
-CREDIT = 5              # seconds the end credit (song and artists) shows as the film closes
+CREDIT = 5              # seconds the end card holds as the film closes
+CREDIT_FADE = 1         # seconds the picture takes to dim before it
+CARD = (1728, 972)      # the end card is drawn at this size and scaled onto the frames
 
 CONTINUE = ("This shot carries straight on from the last frame of the shot before: start from that exact moment "
             "and flow into what happens below, without jumping back.")
@@ -157,40 +159,139 @@ def _inp(name, typ, widget=False, opt=False):
     return i
 
 
-def text_overlay_proto():
-    """Draw Text Overlay (core): the end credit over the film's last seconds."""
-    named = {'text': '', 'font_size': 4.5, 'color': '#ffffff', 'position': 'bottom', 'align': 'left', 'outline': True}
-    return {'id': 0, 'type': 'TextOverlay', 'pos': [0, 0], 'size': [420, 280], 'flags': {}, 'order': 0, 'mode': 0,
-            'properties': {'Node name for S&R': 'TextOverlay', 'cnr_id': 'comfy-core', 'sc': 'seg.credit'},
-            'inputs': [_inp('images', 'IMAGE'), _inp('text', 'STRING', widget=True), _inp('font_size', 'FLOAT', widget=True),
-                       _inp('color', 'COLOR', widget=True), _inp('position', 'COMBO', widget=True),
-                       _inp('align', 'COMBO', widget=True), _inp('outline', 'BOOLEAN', widget=True)],
-            'outputs': [{'localized_name': 'images', 'name': 'images', 'type': 'IMAGE', 'links': []}],
-            'widgets_values': list(named.values()), 'widgets_values_named': named}
+def mk(type_, ins, out, widgets=None, size=(300, 120)):
+    """A core node in the workflow file's form. ins: (name, type, 'w' widget | 'o' optional | '')."""
+    widgets = widgets or {}
+    return {'id': 0, 'type': type_, 'pos': [0, 0], 'size': list(size), 'flags': {}, 'order': 0, 'mode': 0,
+            'properties': {'Node name for S&R': type_, 'cnr_id': 'comfy-core'},
+            'inputs': [_inp(n, ty, widget='w' in f, opt='o' in f) for n, ty, f in ins],
+            'outputs': [{'localized_name': out, 'name': out, 'type': out, 'links': []}],
+            'widgets_values': list(widgets.values()), 'widgets_values_named': dict(widgets)}
 
 
-def batch_images_proto():
-    return {'id': 0, 'type': 'BatchImagesNode', 'pos': [0, 0], 'size': [270, 110], 'flags': {}, 'order': 0, 'mode': 0,
-            'properties': {'Node name for S&R': 'BatchImagesNode', 'cnr_id': 'comfy-core', 'sc': 'seg.creditjoin'},
-            'inputs': [{'name': 'images', 'type': 'COMFY_AUTOGROW_V3', 'link': None}, _inp('images.image0', 'IMAGE'),
-                       _inp('images.image1', 'IMAGE', opt=True), _inp('images.image2', 'IMAGE', opt=True)],
-            'outputs': [{'localized_name': 'IMAGE', 'name': 'IMAGE', 'type': 'IMAGE', 'links': []}]}
+def text_overlay(text, size, color):
+    return mk('TextOverlay', [('images', 'IMAGE', ''), ('text', 'STRING', 'w'), ('font_size', 'FLOAT', 'w'), ('color', 'COLOR', 'w'),
+                              ('position', 'COMBO', 'w'), ('align', 'COMBO', 'w'), ('outline', 'BOOLEAN', 'w')], 'IMAGE',
+              {'text': text, 'font_size': size, 'color': color, 'position': 'top', 'align': 'center', 'outline': False}, (420, 250))
 
 
-def credit_lines(plan, film, track):
-    """The end credit as (red pass, white pass). The overlay node draws one colour, so the whole
-    credit is drawn in red and then again in white without the red part of the name: same font,
-    left-aligned, so the white lands exactly on the red and only that part stays red.
-    Plain ASCII: the node's built-in font has no accented letters."""
-    def plain(x):
-        return unicodedata.normalize('NFKD', ' '.join(x.split())).encode('ascii', 'ignore').decode()
+def empty_image(w, h, color):
+    return mk('EmptyImage', [('width', 'INT', 'w'), ('height', 'INT', 'w'), ('batch_size', 'INT', 'w'), ('color', 'INT', 'w')], 'IMAGE',
+              {'width': w, 'height': h, 'batch_size': 1, 'color': color}, (300, 150))
+
+
+def composite(x=0, y=0, resize=False):
+    return mk('ImageCompositeMasked', [('destination', 'IMAGE', ''), ('source', 'IMAGE', ''), ('x', 'INT', 'w'), ('y', 'INT', 'w'),
+                                       ('resize_source', 'BOOLEAN', 'w'), ('mask', 'MASK', 'o')], 'IMAGE',
+              {'x': x, 'y': y, 'resize_source': resize}, (300, 150))
+
+
+def blend(factor):
+    return mk('ImageBlend', [('image1', 'IMAGE', ''), ('image2', 'IMAGE', ''), ('blend_factor', 'FLOAT', 'w'), ('blend_mode', 'COMBO', 'w')],
+              'IMAGE', {'blend_factor': round(factor, 3), 'blend_mode': 'normal'}, (300, 130))
+
+
+def to_mask():
+    return mk('ImageToMask', [('image', 'IMAGE', ''), ('channel', 'COMBO', 'w')], 'MASK', {'channel': 'red'}, (300, 80))
+
+
+def batch_images(n):
+    node = mk('BatchImagesNode', [], 'IMAGE', size=(300, 60 + 22 * n))
+    node['inputs'] = [{'name': 'images', 'type': 'COMFY_AUTOGROW_V3', 'link': None}] + \
+        [_inp(f'images.image{i}', 'IMAGE', opt=i > 0) for i in range(n + 1)]
+    return node
+
+
+def plain(x):
+    """Plain ASCII: the text node's built-in font has no accented letters."""
+    return unicodedata.normalize('NFKD', ' '.join(x.split())).encode('ascii', 'ignore').decode()
+
+
+def split_x(size, white, red):
+    """Where, on the card, the white part of the name ends and the red part begins (centred, letter-spaced)."""
+    px = max(1, int(round(size / 100 * CARD[1])))
+    a, b = ' '.join(white), ' '.join(white + red)
+    try:
+        from PIL import ImageFont
+        f = ImageFont.load_default(size=px)
+        la, lb, sp = f.getlength(a), f.getlength(b), f.getlength(' ')
+    except Exception:  # no Pillow: its default font's average widths
+        w = lambda s: px * (0.613 * len(s.replace(' ', '')) + 0.219 * s.count(' '))
+        la, lb, sp = w(a), w(b), px * 0.219
+    return int(round(CARD[0] / 2 - lb / 2 + la + sp / 2))
+
+
+def end_card(g, plan, film, track, decode, video, frames, made, ox, oy):
+    """The end card over the film's last seconds: the picture dims, then, centred,
+    A FILM BY / the maker's name (two colours) / MUSIC / the song / its artists.
+    All core nodes. The card is drawn once, white on black, and used as a mask, so the lettering
+    is clean (no outline); the two-colour name is one centred word cut in two at split_x."""
+    white, red = [x.upper() for x in plan.get('film_by', ['', ''])]
     artist = plain(track['artist'])
     artist = artist.title() if artist.isupper() else artist
-    white, red = plan.get('film_by', ['', ''])
-    music = film.get('credit', f'Music: "{plain(track["title"])}" by {artist}')
-    if not white:
-        return music, music
-    return f'A film by {white}{red}\n{music}', f'A film by {white}\n{music}'
+    title = film.get('credit_title', plain(track['title']))
+    nodes = []
+
+    def add(node, title_, role='seg.card'):
+        n = g.add(node, title=title_)
+        n['properties']['sc'] = role
+        nodes.append(n)
+        return n
+    nl = lambda n: '\n' * n
+    dim = 0.68
+    black = add(empty_image(*CARD, 0), 'End card: black')
+    word = add(text_overlay(nl(5) + ' '.join(white + red), 7.5, '#ffffff'), 'END CARD: the name (the blank lines set its height)')
+    g.wire(black, 0, word, 'images')
+    xb = split_x(7.5, white, red) if red else CARD[0]
+    cut = add(empty_image(max(1, xb), CARD[1], 0), 'End card: where the red part begins')
+    wword = add(composite(xb, 0), 'End card: the white part of the name')
+    g.wire(word, 0, wword, 'destination'); g.wire(black, 0, wword, 'source')
+    rword = add(composite(0, 0), 'End card: the red part of the name')
+    g.wire(word, 0, rword, 'destination'); g.wire(cut, 0, rword, 'source')
+    last = wword
+    for text, n, size, color, ttl in ((film.get('credit_by', 'A FILM BY'), 14, 2.1, '#9a9a9a', 'END CARD: a film by'),
+                                      ('MUSIC', 24, 2.1, '#9a9a9a', 'END CARD: music'),
+                                      (title, 15, 3.6, '#ffffff', 'END CARD: the song'),
+                                      (artist, 21, 2.8, '#d0d0d0', 'END CARD: the artists')):
+        o = add(text_overlay(nl(n) + text, size, color), ttl)
+        g.wire(last, 0, o, 'images')
+        last = o
+    mw = add(to_mask(), 'End card: white lettering'); g.wire(last, 0, mw, 'image')
+    mr = add(to_mask(), 'End card: red lettering'); g.wire(rword, 0, mr, 'image')
+    cwhite = add(empty_image(64, 64, 0xffffff), 'End card: white')
+    cred = add(empty_image(64, 64, 0xc1121f), 'END CARD: the red (the series red)')
+    # the frames: untouched, then dimming in steps, then held dim under the card
+    hold = min(CREDIT * FPS, frames // 2)
+    steps = 8
+    per = max(1, min(CREDIT_FADE * FPS, frames - hold - 1) // steps)
+    n1 = frames - hold
+    n0 = n1 - steps * per
+    parts = []
+    a = add(copy.deepcopy(PIC_FIRST), 'The last segment up to the end card'); widget(a, 'batch_index', 0); widget(a, 'length', n0)
+    g.wire(decode, 0, a, 'image'); parts.append(a)
+    for i in range(steps):
+        f = add(copy.deepcopy(PIC_FIRST), f'Dim step {i + 1}'); widget(f, 'batch_index', n0 + i * per); widget(f, 'length', per)
+        b = add(blend(dim * (i + 1) / (steps + 1)), f'Dim step {i + 1}: darker')
+        g.wire(decode, 0, f, 'image'); g.wire(f, 0, b, 'image1'); g.wire(black, 0, b, 'image2'); parts.append(b)
+    h = add(copy.deepcopy(PIC_FIRST), 'The closing seconds'); widget(h, 'batch_index', n1); widget(h, 'length', made - n1)
+    hb = add(blend(dim), 'The closing seconds, dimmed')
+    g.wire(decode, 0, h, 'image'); g.wire(h, 0, hb, 'image1'); g.wire(black, 0, hb, 'image2')
+    hw = add(composite(0, 0, True), 'The card: white lettering on the picture')
+    g.wire(hb, 0, hw, 'destination'); g.wire(cwhite, 0, hw, 'source'); g.wire(mw, 0, hw, 'mask')
+    hr = add(composite(0, 0, True), 'The card: red lettering on the picture')
+    g.wire(hw, 0, hr, 'destination'); g.wire(cred, 0, hr, 'source'); g.wire(mr, 0, hr, 'mask')
+    parts.append(hr)
+    join = add(batch_images(len(parts)), 'The last segment with its end card')
+    for i, part in enumerate(parts):
+        g.wire(part, 0, join, f'images.image{i}')
+    g.wire(join, 0, video, 'images')
+    # laid out in rows under the last segment
+    per_row, y = 4, oy
+    for i, n in enumerate(nodes):
+        if i % per_row == 0 and i:
+            y += max(m['size'][1] for m in nodes[i - per_row:i]) + 90
+        n['pos'] = [ox + (i % per_row) * 520, y]
+    return y + max(m['size'][1] for m in nodes[-per_row:]) + 60
 
 
 def look_of(plan, film):
@@ -241,6 +342,8 @@ def build(slug, number):
         seed_edges.append((by_id[o], os_, by_id[t], by_id[t]['inputs'][ts]['name']))
 
     g = Graph(seed)
+    global PIC_FIRST
+    PIC_FIRST = proto['pic_first']
     num = f'{number:02d}'
     out = {}
     # shared parts keep their wiring
@@ -311,7 +414,7 @@ def build(slug, number):
     cols, col_w, row_h = 4, 2400, 1250
     # each segment: its text and timing, then H3, then sampling, then trim/save/stitch
     seg_cols = [(0, ['seg.text', 'seg.prompt', 'seg.not', 'seg.gate', 'seg.audio']), (700, ['seg.h3', 'seg.from', 'seg.guide', 'seg.chain']),
-                (1160, ['seg.guider', 'seg.sampler', 'seg.decode', 'seg.video', 'seg.creditA', 'seg.creditB', 'seg.credit', 'seg.credit2', 'seg.creditjoin']), (1620, ['seg.trim', 'seg.cat', 'seg.save'])]
+                (1160, ['seg.guider', 'seg.sampler', 'seg.decode', 'seg.video']), (1620, ['seg.trim', 'seg.cat', 'seg.save'])]
     seg_size = {'seg.text': [620, 330], 'seg.save': [480, 420]}
     groups = []
     running = None
@@ -342,16 +445,7 @@ def build(slug, number):
                 x['type'] = 'CONDITIONING'
             for r in ('seg.from', 'seg.guide', 'seg.chain'):
                 s[r]['properties']['sc'] = r
-        credit = credit_lines(plan, film, track) if k == len(segs) - 1 else None
-        if credit:
-            s['seg.creditA'] = g.add(proto['pic_first'], title='The last segment before the credit')
-            s['seg.creditB'] = g.add(proto['pic_first'], title='The closing seconds')
-            s['seg.credit'] = g.add(text_overlay_proto(), title='END CREDIT, red pass (only the red part of the name stays visible)')
-            s['seg.credit2'] = g.add(text_overlay_proto(), title='END CREDIT: a film by, the song and its artists (white, on top)')
-            s['seg.credit2']['properties']['sc'] = 'seg.credit2'
-            s['seg.creditjoin'] = g.add(batch_images_proto(), title='Back together')
-            for r in ('seg.creditA', 'seg.creditB'):
-                s[r]['properties']['sc'] = r
+        credit = k == len(segs) - 1
         for cx, roles in seg_cols:
             y = oy + 40
             for r in roles:
@@ -399,21 +493,7 @@ def build(slug, number):
             g.wire(s['seg.chain'], 0, s['seg.guider'], 'conditioning')
         prev = (s['seg.decode'], frames, L)
         if credit:
-            n0 = frames - min(CREDIT * FPS, frames // 2)   # the credit runs to the end of the film
-            widget(s['seg.creditA'], 'batch_index', 0)
-            widget(s['seg.creditA'], 'length', n0)
-            widget(s['seg.creditB'], 'batch_index', n0)
-            widget(s['seg.creditB'], 'length', L - n0)
-            widget(s['seg.credit'], 'text', credit[0])
-            widget(s['seg.credit'], 'color', '#c1121f')
-            widget(s['seg.credit2'], 'text', credit[1])
-            g.wire(s['seg.credit'], 0, s['seg.credit2'], 'images')
-            g.wire(s['seg.decode'], 0, s['seg.creditA'], 'image')
-            g.wire(s['seg.decode'], 0, s['seg.creditB'], 'image')
-            g.wire(s['seg.creditB'], 0, s['seg.credit'], 'images')
-            g.wire(s['seg.creditA'], 0, s['seg.creditjoin'], 'images.image0')
-            g.wire(s['seg.credit2'], 0, s['seg.creditjoin'], 'images.image1')
-            g.wire(s['seg.creditjoin'], 0, s['seg.video'], 'images')
+            card_bottom = end_card(g, plan, film, track, s['seg.decode'], s['seg.video'], frames, L, ox, oy + row_h - 20)
         widget(s['seg.text'], 'value', text)
         widget(s['seg.h3'], 'length', L)
         widget(s['seg.audio'], 'start_index', round(start, 4))
@@ -428,7 +508,7 @@ def build(slug, number):
         groups.append({'id': len(groups) + 2, 'title': f'Segment {k + 1:02d} · {clock(start)} to {clock(start + dur)}',
                        'bounding': [ox - 40, oy - 60, col_w - 200, row_h - 120], 'color': '#3f789e' if k % 2 else '#444',
                        'font_size': 24, 'flags': {}})
-    groups[-1]['bounding'][3] += 840   # room for the end credit under the last segment
+    groups[-1]['bounding'][3] = card_bottom - groups[-1]['bounding'][1]   # room for the end card under the last segment
     if len(segs) > 1:
         g.wire(S['song'], 0, running, 'complete_audio')
     fin = g.add(proto['final'], title=f'THE FILM: the whole song as ONE video, saves as {num}-FILM')
@@ -458,8 +538,9 @@ def build(slug, number):
         f"**The shots are chained:** every segment starts on the exact frame the one before ended on, so the film flows on "
         f"instead of restarting. If the picture slowly degrades over a long film, set **Chain the shots** to false "
         f"(every segment then starts fresh).\n\n"
-        f"**The end credit** (a film by, then the song and its artists) is drawn over the last {CREDIT} seconds by the two "
-        f"**END CREDIT** boxes in the last segment. To change the words, change them in both boxes the same way.\n\n"
+        f"**The end card:** as the film closes the picture dims and, centred, it reads A FILM BY / the name / MUSIC / the song / "
+        f"its artists, for the last {CREDIT} seconds. Its boxes are under the last segment, titled **END CARD**; "
+        f"you can edit the words there (keep the blank lines above them: they set the height).\n\n"
         f"**Your own character picture instead:** select **Your own CHARACTER picture**, press Ctrl+B to switch it on, "
         f"pick the file, and set **Make the picture here** to false.\n\n"
         f"**A scene picture you already have:** select **A SCENE picture of your own**, press Ctrl+B, pick the file, and set "
