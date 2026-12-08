@@ -416,6 +416,7 @@ body.idle #dock:not(:focus-within) { opacity: 0; }
 #vr-help ol, #vr-help ul { margin: 0; padding-left: 1.25rem; }
 #vr-help li { margin: 0.25rem 0; }
 #vr-help a { color: var(--paper); text-underline-offset: 0.2em; }
+#other-road a { color: inherit; text-underline-offset: 0.2em; }
 #vr-help .here-url { overflow-wrap: anywhere; }
 .qr-row { display: flex; flex-wrap: wrap; gap: 1rem 1.25rem; align-items: flex-start; }
 .qr-row ul { flex: 1 1 14rem; }

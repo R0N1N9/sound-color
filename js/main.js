@@ -27,9 +27,11 @@ const PILLARS = {
 
 const getJSON = (url) => fetch(url, { cache: 'no-cache' }).then((r) => (r.ok ? r.json() : Promise.reject(r.status)));
 
-// ?list=<slug> opens a side playlist from data/lists/; without it, the main one
-const asked = new URLSearchParams(location.search).get('list') || '';
-const slug = /^[a-z0-9][a-z0-9-]*$/.test(asked) ? asked : '';
+// HOME opens when the address has no ?list=; ?list=<slug> opens a side playlist
+// from data/lists/, and ?list=ronin opens Rōnin (data/playlist.json)
+const HOME = 'jaga-jaga';
+const asked = new URLSearchParams(location.search).get('list') ?? HOME;
+const slug = asked !== 'ronin' && /^[a-z0-9][a-z0-9-]*$/.test(asked) ? asked : '';
 let playlist, notes, analysis, treatments, others, clips;
 const optional = (url, none = {}) => getJSON(url).catch(() => none);
 try {
@@ -262,7 +264,7 @@ $('#open-list').addEventListener('click', () => list.showModal());
 
 // ---------- the playlists menu ----------
 
-// Rōnin is the main road; side playlists come from data/lists.json. A static
+// Rōnin is the main road; side playlists come from data/lists.json; HOME opens first. A static
 // site cannot read Spotify or write to itself, so adding a playlist hands a
 // filled-in request to GitHub, where the "Add playlist" workflow imports it.
 const REPO = 'R0N1N9/sound-color';
@@ -271,11 +273,19 @@ for (const o of [{ slug: '', name: 'Rōnin', main: true }, ...others]) {
   const here = o.slug === slug;
   const count = here ? tracks.length : o.tracks;
   const a = el('a', '', o.name);
-  a.href = o.slug ? `?list=${o.slug}` : location.pathname;
+  a.href = o.slug === HOME ? location.pathname : `?list=${o.slug || 'ronin'}`;
   if (here) a.setAttribute('aria-current', 'page');
   const li = el('li');
-  li.append(a, el('span', 'by', [o.main && 'the main road', count && `${count} songs`, here && 'playing now'].filter(Boolean).join(' · ')));
+  li.append(a, el('span', 'by', [o.main && 'the main road', o.slug === HOME && 'opens first', count && `${count} songs`, here && 'playing now'].filter(Boolean).join(' · ')));
   $('#roads').append(li);
+}
+// the opening links across: from the home playlist to Rōnin, and back
+const home = others.find((o) => o.slug === HOME);
+if (home && (slug === HOME || !slug)) {
+  const road = $('#other-road a');
+  road.textContent = slug ? 'Or watch Rōnin, the main road' : `Or watch ${home.name}`;
+  road.href = slug ? '?list=ronin' : location.pathname;
+  $('#other-road').hidden = false;
 }
 $('#shotlist').href = `prompts.html${slug ? `?list=${slug}` : ''}`;
 $('#open-menu').addEventListener('click', () => menu.showModal());
@@ -809,7 +819,7 @@ navigator.xr?.isSessionSupported('immersive-vr').then((ok) => {
 }).catch(() => {});
 
 function vrHelp() {
-  const url = location.origin + location.pathname + (slug ? `?list=${slug}` : '');
+  const url = location.origin + location.pathname + (slug === HOME ? '' : `?list=${slug || 'ronin'}`);
   for (const n of document.querySelectorAll('.here-url')) n.textContent = url.replace(/^https?:\/\//, '');
   $('#send-quest').href = `https://www.oculus.com/open_url/?url=${encodeURIComponent(url)}`;
   if (window.qrcode && !$('#qr').firstChild) {
