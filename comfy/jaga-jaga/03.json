@@ -901,10 +901,10 @@
    ],
    "title": "LOOK: art style, the man, the world (used by the picture and every segment)",
    "widgets_values": [
-    "Rotoscoped animation traced over live action: real-looking people, streets and cars turned into flat cel-shaded colour with bold hand-drawn outlines that wobble and boil from frame to frame, posterised shadows in two or three flat tones, a drained, washed-out palette of cold greys, pale concrete and faded blue, as if the colour has been turned down; the only saturated colour that ever appears is a dark blood red. Restless handheld documentary camera on the beat: snap zooms, fast push-ins, rack focus, whip pans, low angles, over-the-shoulder and first-person views, a cut on every phrase.\nTHE MAN: a lone wanderer in a slim black turtleneck, black boots, slim black pants, black gloves, and a dark earthy colored half cropped cloak draped over his left shoulder and a wide black conical hat, a katana at his hip, his black face always in a shadowy silhouette with black hair, with the sides of his head shaved.\nHIS WORLD: his black SUV parked at the edge of a grey city of concrete and glass, a sleeping bag folded in the back and a camera on the dashboard; the streets are crowded with people, all drained grey. A thin dark red thread is tied around his left gloved wrist."
+    "Rotoscoped animation traced over live action: real-looking people, streets and cars turned into flat cel-shaded colour with bold hand-drawn outlines that wobble and boil from frame to frame, posterised shadows in two or three flat tones, a drained, washed-out palette of cold greys, pale concrete and faded blue, as if the colour has been turned down; the only saturated colour that ever appears is a dark blood red. Restless handheld documentary camera on the beat: snap zooms, fast push-ins, rack focus, whip pans, low angles, over-the-shoulder and first-person views, a cut on every phrase. Flashbacks break in as the same traced style in full warm saturated colour, golden light, smooth and confident; the present is always drained grey.\nTHE MAN: a lone wanderer in a slim black turtleneck, black boots, slim black pants, black gloves, and a dark earthy colored half cropped cloak draped over his left shoulder and a wide black conical hat, a katana at his hip, his black face always in a shadowy silhouette with black hair, with the sides of his head shaved.\nHIS SUV: a black retro-futuristic electric SUV, like a Hyundai Ioniq 5: crisp angular body with sharp diagonal creases, flat boxy 1980s-hatchback proportions, square pixel-grid LED headlights and taillights, a clamshell bonnet, large flat-faced aero wheels\nHIS WORLD: his black SUV parked at the edge of a grey city of concrete and glass, a sleeping bag folded in the back and a camera on the dashboard; the streets are crowded with people, all drained grey. A thin dark red thread is tied around his left gloved wrist."
    ],
    "widgets_values_named": {
-    "value": "Rotoscoped animation traced over live action: real-looking people, streets and cars turned into flat cel-shaded colour with bold hand-drawn outlines that wobble and boil from frame to frame, posterised shadows in two or three flat tones, a drained, washed-out palette of cold greys, pale concrete and faded blue, as if the colour has been turned down; the only saturated colour that ever appears is a dark blood red. Restless handheld documentary camera on the beat: snap zooms, fast push-ins, rack focus, whip pans, low angles, over-the-shoulder and first-person views, a cut on every phrase.\nTHE MAN: a lone wanderer in a slim black turtleneck, black boots, slim black pants, black gloves, and a dark earthy colored half cropped cloak draped over his left shoulder and a wide black conical hat, a katana at his hip, his black face always in a shadowy silhouette with black hair, with the sides of his head shaved.\nHIS WORLD: his black SUV parked at the edge of a grey city of concrete and glass, a sleeping bag folded in the back and a camera on the dashboard; the streets are crowded with people, all drained grey. A thin dark red thread is tied around his left gloved wrist."
+    "value": "Rotoscoped animation traced over live action: real-looking people, streets and cars turned into flat cel-shaded colour with bold hand-drawn outlines that wobble and boil from frame to frame, posterised shadows in two or three flat tones, a drained, washed-out palette of cold greys, pale concrete and faded blue, as if the colour has been turned down; the only saturated colour that ever appears is a dark blood red. Restless handheld documentary camera on the beat: snap zooms, fast push-ins, rack focus, whip pans, low angles, over-the-shoulder and first-person views, a cut on every phrase. Flashbacks break in as the same traced style in full warm saturated colour, golden light, smooth and confident; the present is always drained grey.\nTHE MAN: a lone wanderer in a slim black turtleneck, black boots, slim black pants, black gloves, and a dark earthy colored half cropped cloak draped over his left shoulder and a wide black conical hat, a katana at his hip, his black face always in a shadowy silhouette with black hair, with the sides of his head shaved.\nHIS SUV: a black retro-futuristic electric SUV, like a Hyundai Ioniq 5: crisp angular body with sharp diagonal creases, flat boxy 1980s-hatchback proportions, square pixel-grid LED headlights and taillights, a clamshell bonnet, large flat-faced aero wheels\nHIS WORLD: his black SUV parked at the edge of a grey city of concrete and glass, a sleeping bag folded in the back and a camera on the dashboard; the streets are crowded with people, all drained grey. A thin dark red thread is tied around his left gloved wrist."
    },
    "color": "#322",
    "bgcolor": "#533"
@@ -2293,10 +2293,10 @@
    ],
    "title": "Put the picture into the film (true = segment 1 lands on it)",
    "widgets_values": [
-    true
+    false
    ],
    "widgets_values_named": {
-    "value": true
+    "value": false
    }
   },
   {
@@ -2380,12 +2380,12 @@
     }
    ],
    "widgets_values": [
-    168
+    0
    ],
    "widgets_values_named": {
-    "frame_idx": 168
+    "frame_idx": 0
    },
-   "title": "Frame of segment 1 that IS the picture (0 = very first frame, 168 = its last)"
+   "title": "Frame of segment 1 that IS the picture (0 = very first frame, 0 = its last)"
   },
   {
    "id": 34,
@@ -4277,10 +4277,10 @@
     }
    ],
    "widgets_values": [
-    "CUT 1: low angle: he steps out of the SUV onto the pavement and pulls his cloak over his shoulder. CUT 2: wide shot: he walks into a crowded street, people streaming past him on every side, all grey."
+    "CUT 1: extreme close-up: he presses his gloved fingertips hard into his palm and feels nothing. CUT 2: medium shot: for one beat his body is drawn as an empty outline, hollow inside, then fills back in with flat black."
    ],
    "widgets_values_named": {
-    "value": "CUT 1: low angle: he steps out of the SUV onto the pavement and pulls his cloak over his shoulder. CUT 2: wide shot: he walks into a crowded street, people streaming past him on every side, all grey."
+    "value": "CUT 1: extreme close-up: he presses his gloved fingertips hard into his palm and feels nothing. CUT 2: medium shot: for one beat his body is drawn as an empty outline, hollow inside, then fills back in with flat black."
    },
    "title": "Segment 03: what happens (0:14.1 to 0:21.2)"
   },
@@ -5260,10 +5260,10 @@
     }
    ],
    "widgets_values": [
-    "CUT 1: tracking shot beside him through the crowd. CUT 2: snap zoom: a woman turns and talks to him, but only a scribble of pencil lines comes out of her mouth and hangs in the air. CUT 3: close-up: the brim of his hat, no reaction."
+    "CUT 1: high angle: he sits on the tailgate of his SUV tying his boots, every movement slow and heavy, half a beat behind the music. CUT 2: close-up: he stares at nothing, the outlines of his hat and shoulders barely holding together."
    ],
    "widgets_values_named": {
-    "value": "CUT 1: tracking shot beside him through the crowd. CUT 2: snap zoom: a woman turns and talks to him, but only a scribble of pencil lines comes out of her mouth and hangs in the air. CUT 3: close-up: the brim of his hat, no reaction."
+    "value": "CUT 1: high angle: he sits on the tailgate of his SUV tying his boots, every movement slow and heavy, half a beat behind the music. CUT 2: close-up: he stares at nothing, the outlines of his hat and shoulders barely holding together."
    },
    "title": "Segment 04: what happens (0:21.2 to 0:28.2)"
   },
@@ -6243,10 +6243,10 @@
     }
    ],
    "widgets_values": [
-    "CUT 1: over-the-shoulder: two friends laugh and talk at him; their words are tangled scribbles floating between them. CUT 2: first-person view: he looks from face to face, the outlines boiling, the sound muffled."
+    "CUT 1: FLASHBACK in full warm colour: he drives his SUV with the windows down, three friends laughing in the seats, golden sunset light. CUT 2: close-up: his hand drumming the wheel on the beat, sure of himself, his friends singing along."
    ],
    "widgets_values_named": {
-    "value": "CUT 1: over-the-shoulder: two friends laugh and talk at him; their words are tangled scribbles floating between them. CUT 2: first-person view: he looks from face to face, the outlines boiling, the sound muffled."
+    "value": "CUT 1: FLASHBACK in full warm colour: he drives his SUV with the windows down, three friends laughing in the seats, golden sunset light. CUT 2: close-up: his hand drumming the wheel on the beat, sure of himself, his friends singing along."
    },
    "title": "Segment 05: what happens (0:28.2 to 0:35.3)"
   },
@@ -7226,10 +7226,10 @@
     }
    ],
    "widgets_values": [
-    "CUT 1: wide shot: a clear sheet of glass stands between him and the crowd, following him wherever he walks. CUT 2: close-up: he presses his gloved palm flat against the glass; on the other side, people pass without looking."
+    "CUT 1: back to grey: the same shot of the driver's seat, but the passenger seats are empty. CUT 2: first-person view: his hands on the wheel, still, the road ahead drained of colour."
    ],
    "widgets_values_named": {
-    "value": "CUT 1: wide shot: a clear sheet of glass stands between him and the crowd, following him wherever he walks. CUT 2: close-up: he presses his gloved palm flat against the glass; on the other side, people pass without looking."
+    "value": "CUT 1: back to grey: the same shot of the driver's seat, but the passenger seats are empty. CUT 2: first-person view: his hands on the wheel, still, the road ahead drained of colour."
    },
    "title": "Segment 06: what happens (0:35.3 to 0:42.3)"
   },
@@ -8209,10 +8209,10 @@
     }
    ],
    "widgets_values": [
-    "CUT 1: whip pan into a street party: people dance in a circle to the music, loose and happy. CUT 2: medium shot: he stands in the middle of the circle and tries a few dance steps, stiff and slow, half a beat behind."
+    "CUT 1: wide shot: he sits at a table with his friends; they laugh and talk at him, but only tangled scribbles of pencil line come out of their mouths and hang in the air. CUT 2: close-up: the brim of his hat, no reaction."
    ],
    "widgets_values_named": {
-    "value": "CUT 1: whip pan into a street party: people dance in a circle to the music, loose and happy. CUT 2: medium shot: he stands in the middle of the circle and tries a few dance steps, stiff and slow, half a beat behind."
+    "value": "CUT 1: wide shot: he sits at a table with his friends; they laugh and talk at him, but only tangled scribbles of pencil line come out of their mouths and hang in the air. CUT 2: close-up: the brim of his hat, no reaction."
    },
    "title": "Segment 07: what happens (0:42.3 to 0:49.4)"
   },
@@ -9192,10 +9192,10 @@
     }
    ],
    "widgets_values": [
-    "CUT 1: low angle: the dancers spin around him faster and faster in grey blurs. CUT 2: close-up: his feet stop. CUT 3: high angle pulling up: he stands still while the circle turns around him."
+    "CUT 1: over-the-shoulder: a friend claps him on the shoulder and asks if he is all right, the question a scribble; he nods. CUT 2: medium shot: as he nods, his body fades to an empty outline, hollow, and nobody at the table notices."
    ],
    "widgets_values_named": {
-    "value": "CUT 1: low angle: the dancers spin around him faster and faster in grey blurs. CUT 2: close-up: his feet stop. CUT 3: high angle pulling up: he stands still while the circle turns around him."
+    "value": "CUT 1: over-the-shoulder: a friend claps him on the shoulder and asks if he is all right, the question a scribble; he nods. CUT 2: medium shot: as he nods, his body fades to an empty outline, hollow, and nobody at the table notices."
    },
    "title": "Segment 08: what happens (0:49.4 to 0:56.5)"
   },
@@ -10175,10 +10175,10 @@
     }
    ],
    "widgets_values": [
-    "CUT 1: close-up: he lifts his camera to his eye. CUT 2: first-person view through the viewfinder: every face in the crowd is a smudged grey scribble; he turns the focus ring and nothing sharpens."
+    "CUT 1: wide shot: a clear sheet of glass stands between him and his friends, following him wherever he moves. CUT 2: close-up: he presses his gloved palm flat against the glass; on the other side they keep laughing without looking."
    ],
    "widgets_values_named": {
-    "value": "CUT 1: close-up: he lifts his camera to his eye. CUT 2: first-person view through the viewfinder: every face in the crowd is a smudged grey scribble; he turns the focus ring and nothing sharpens."
+    "value": "CUT 1: wide shot: a clear sheet of glass stands between him and his friends, following him wherever he moves. CUT 2: close-up: he presses his gloved palm flat against the glass; on the other side they keep laughing without looking."
    },
    "title": "Segment 09: what happens (0:56.5 to 1:03.5)"
   },
@@ -11158,10 +11158,10 @@
     }
    ],
    "widgets_values": [
-    "CUT 1: medium shot: he lowers the camera, and the glass sheet is back in front of him. CUT 2: rack focus to his reflection in the glass: just the hat and the black shadow where his face should be."
+    "CUT 1: FLASHBACK in full warm colour: he dances at the centre of a party circle, loose and confident, his cloak swinging, everyone cheering him on. CUT 2: low angle: he spins and lands on the beat, laughing."
    ],
    "widgets_values_named": {
-    "value": "CUT 1: medium shot: he lowers the camera, and the glass sheet is back in front of him. CUT 2: rack focus to his reflection in the glass: just the hat and the black shadow where his face should be."
+    "value": "CUT 1: FLASHBACK in full warm colour: he dances at the centre of a party circle, loose and confident, his cloak swinging, everyone cheering him on. CUT 2: low angle: he spins and lands on the beat, laughing."
    },
    "title": "Segment 10: what happens (1:03.5 to 1:10.6)"
   },
@@ -12141,10 +12141,10 @@
     }
    ],
    "widgets_values": [
-    "CUT 1: wide shot: the crowd thins and the street empties, person by person, until the pavement is bare. CUT 2: high angle: he is the only figure left in the grey city, small in the frame."
+    "CUT 1: back to grey: the same party circle now; he stands in the middle and tries a few steps, stiff and slow, half a beat behind. CUT 2: high angle pulling up: the dancers spin around him in grey blurs while he stands still."
    ],
    "widgets_values_named": {
-    "value": "CUT 1: wide shot: the crowd thins and the street empties, person by person, until the pavement is bare. CUT 2: high angle: he is the only figure left in the grey city, small in the frame."
+    "value": "CUT 1: back to grey: the same party circle now; he stands in the middle and tries a few steps, stiff and slow, half a beat behind. CUT 2: high angle pulling up: the dancers spin around him in grey blurs while he stands still."
    },
    "title": "Segment 11: what happens (1:10.6 to 1:17.7)"
   },
@@ -13124,10 +13124,10 @@
     }
    ],
    "widgets_values": [
-    "CUT 1: slow push-in on a dark shop window: in the reflection, small white eyes open one by one, watching him. CUT 2: close-up: he turns his head; the window is empty."
+    "CUT 1: close-up: he lifts his camera to his eye. CUT 2: first-person view through the viewfinder: every friend's face is a smudged grey scribble; he turns the focus ring and nothing sharpens."
    ],
    "widgets_values_named": {
-    "value": "CUT 1: slow push-in on a dark shop window: in the reflection, small white eyes open one by one, watching him. CUT 2: close-up: he turns his head; the window is empty."
+    "value": "CUT 1: close-up: he lifts his camera to his eye. CUT 2: first-person view through the viewfinder: every friend's face is a smudged grey scribble; he turns the focus ring and nothing sharpens."
    },
    "title": "Segment 12: what happens (1:17.7 to 1:24.7)"
   },
@@ -14107,10 +14107,10 @@
     }
    ],
    "widgets_values": [
-    "CUT 1: low angle: in every window of the tall glass buildings above him, small white eyes open and watch. CUT 2: over-the-shoulder: the outlines of the street begin to wobble and boil harder on each beat."
+    "CUT 1: FLASHBACK in full warm colour: he photographs his friends laughing together, every face sharp and bright. CUT 2: back to grey: close-up on that photo in his gloved hand, its colour fading to grey as he holds it."
    ],
    "widgets_values_named": {
-    "value": "CUT 1: low angle: in every window of the tall glass buildings above him, small white eyes open and watch. CUT 2: over-the-shoulder: the outlines of the street begin to wobble and boil harder on each beat."
+    "value": "CUT 1: FLASHBACK in full warm colour: he photographs his friends laughing together, every face sharp and bright. CUT 2: back to grey: close-up on that photo in his gloved hand, its colour fading to grey as he holds it."
    },
    "title": "Segment 13: what happens (1:24.7 to 1:31.8)"
   },
@@ -15090,10 +15090,10 @@
     }
    ],
    "widgets_values": [
-    "CUT 1: wide shot: the empty people's outlines left on the pavement stand up as the demons (tall flickering rotoscoped silhouettes whose outlines boil and jitter like bad tracing, filled with flat black, featureless, with small white eyes, stylized, never gory). CUT 2: snap zoom onto his gloved hand moving to the hilt of his katana."
+    "CUT 1: wide shot: his friends wave and walk away one by one, and the street empties person by person. CUT 2: high angle: he is the only figure left in the grey city, small in the frame."
    ],
    "widgets_values_named": {
-    "value": "CUT 1: wide shot: the empty people's outlines left on the pavement stand up as the demons (tall flickering rotoscoped silhouettes whose outlines boil and jitter like bad tracing, filled with flat black, featureless, with small white eyes, stylized, never gory). CUT 2: snap zoom onto his gloved hand moving to the hilt of his katana."
+    "value": "CUT 1: wide shot: his friends wave and walk away one by one, and the street empties person by person. CUT 2: high angle: he is the only figure left in the grey city, small in the frame."
    },
    "title": "Segment 14: what happens (1:31.8 to 1:38.8)"
   },
@@ -16073,10 +16073,10 @@
     }
    ],
    "widgets_values": [
-    "CUT 1: medium shot: the demons (tall flickering rotoscoped silhouettes whose outlines boil and jitter like bad tracing, filled with flat black, featureless, with small white eyes, stylized, never gory) close in from every side; he draws his katana and plants his feet. CUT 2: low angle: he stands his ground, his cloak snapping in the wind."
+    "CUT 1: slow push-in on a dark shop window: in the reflection, small white eyes open one by one, watching him. CUT 2: close-up: he turns his head; the window is empty."
    ],
    "widgets_values_named": {
-    "value": "CUT 1: medium shot: the demons (tall flickering rotoscoped silhouettes whose outlines boil and jitter like bad tracing, filled with flat black, featureless, with small white eyes, stylized, never gory) close in from every side; he draws his katana and plants his feet. CUT 2: low angle: he stands his ground, his cloak snapping in the wind."
+    "value": "CUT 1: slow push-in on a dark shop window: in the reflection, small white eyes open one by one, watching him. CUT 2: close-up: he turns his head; the window is empty."
    },
    "title": "Segment 15: what happens (1:38.8 to 1:45.9)"
   },
@@ -17056,10 +17056,10 @@
     }
    ],
    "widgets_values": [
-    "CUT 1: whip pan: one of the demons (tall flickering rotoscoped silhouettes whose outlines boil and jitter like bad tracing, filled with flat black, featureless, with small white eyes, stylized, never gory) lunges; he blocks it with his katana and does not step back. CUT 2: extreme close-up: the dark red thread on his wrist pulled tight as he grips the hilt."
+    "CUT 1: low angle: in every window of the tall glass buildings above him, small white eyes open and watch. CUT 2: over-the-shoulder: the outlines of the street begin to wobble and boil harder on each beat."
    ],
    "widgets_values_named": {
-    "value": "CUT 1: whip pan: one of the demons (tall flickering rotoscoped silhouettes whose outlines boil and jitter like bad tracing, filled with flat black, featureless, with small white eyes, stylized, never gory) lunges; he blocks it with his katana and does not step back. CUT 2: extreme close-up: the dark red thread on his wrist pulled tight as he grips the hilt."
+    "value": "CUT 1: low angle: in every window of the tall glass buildings above him, small white eyes open and watch. CUT 2: over-the-shoulder: the outlines of the street begin to wobble and boil harder on each beat."
    },
    "title": "Segment 16: what happens (1:45.9 to 1:53.0)"
   },
@@ -18039,10 +18039,10 @@
     }
    ],
    "widgets_values": [
-    "CUT 1: wide shot: the demons (tall flickering rotoscoped silhouettes whose outlines boil and jitter like bad tracing, filled with flat black, featureless, with small white eyes, stylized, never gory) strike together and the glass sheet shatters around him into pieces that hang in the air. CUT 2: medium shot: he is knocked down to one knee among the floating shards."
+    "CUT 1: wide shot: the empty outlines of people left on the pavement stand up as the demons (tall flickering rotoscoped silhouettes whose outlines boil and jitter like bad tracing, filled with flat black, featureless, with small white eyes, stylized, never gory). CUT 2: snap zoom onto his gloved hand moving to the hilt of his katana, trembling."
    ],
    "widgets_values_named": {
-    "value": "CUT 1: wide shot: the demons (tall flickering rotoscoped silhouettes whose outlines boil and jitter like bad tracing, filled with flat black, featureless, with small white eyes, stylized, never gory) strike together and the glass sheet shatters around him into pieces that hang in the air. CUT 2: medium shot: he is knocked down to one knee among the floating shards."
+    "value": "CUT 1: wide shot: the empty outlines of people left on the pavement stand up as the demons (tall flickering rotoscoped silhouettes whose outlines boil and jitter like bad tracing, filled with flat black, featureless, with small white eyes, stylized, never gory). CUT 2: snap zoom onto his gloved hand moving to the hilt of his katana, trembling."
    },
    "title": "Segment 17: what happens (1:53.0 to 2:00.0)"
   },
@@ -19022,10 +19022,10 @@
     }
    ],
    "widgets_values": [
-    "CUT 1: close-up: his gloved hand on the pavement. CUT 2: low angle: he pushes himself back up, katana raised, and cuts through the demons (tall flickering rotoscoped silhouettes whose outlines boil and jitter like bad tracing, filled with flat black, featureless, with small white eyes, stylized, never gory) in one sweeping arc; their outlines scatter like broken pencil lines."
+    "CUT 1: medium shot: the demons (tall flickering rotoscoped silhouettes whose outlines boil and jitter like bad tracing, filled with flat black, featureless, with small white eyes, stylized, never gory) close in from every side; he draws his katana, but it hangs heavy in his hands, his arms shaking. CUT 2: low angle: he plants his feet anyway, his cloak snapping in the wind."
    ],
    "widgets_values_named": {
-    "value": "CUT 1: close-up: his gloved hand on the pavement. CUT 2: low angle: he pushes himself back up, katana raised, and cuts through the demons (tall flickering rotoscoped silhouettes whose outlines boil and jitter like bad tracing, filled with flat black, featureless, with small white eyes, stylized, never gory) in one sweeping arc; their outlines scatter like broken pencil lines."
+    "value": "CUT 1: medium shot: the demons (tall flickering rotoscoped silhouettes whose outlines boil and jitter like bad tracing, filled with flat black, featureless, with small white eyes, stylized, never gory) close in from every side; he draws his katana, but it hangs heavy in his hands, his arms shaking. CUT 2: low angle: he plants his feet anyway, his cloak snapping in the wind."
    },
    "title": "Segment 18: what happens (2:00.0 to 2:07.0)"
   },
@@ -20005,10 +20005,10 @@
     }
    ],
    "widgets_values": [
-    "CUT 1: overhead shot: he stands alone at the centre of the empty street, breathing hard, the shards of glass falling slowly around him. CUT 2: close-up: the shadow under his hat, exhausted."
+    "CUT 1: whip pan: one of the demons (tall flickering rotoscoped silhouettes whose outlines boil and jitter like bad tracing, filled with flat black, featureless, with small white eyes, stylized, never gory) lunges; he barely blocks it and is shoved back a step. CUT 2: extreme close-up: the dark red thread on his wrist pulled tight as his grip slips on the hilt."
    ],
    "widgets_values_named": {
-    "value": "CUT 1: overhead shot: he stands alone at the centre of the empty street, breathing hard, the shards of glass falling slowly around him. CUT 2: close-up: the shadow under his hat, exhausted."
+    "value": "CUT 1: whip pan: one of the demons (tall flickering rotoscoped silhouettes whose outlines boil and jitter like bad tracing, filled with flat black, featureless, with small white eyes, stylized, never gory) lunges; he barely blocks it and is shoved back a step. CUT 2: extreme close-up: the dark red thread on his wrist pulled tight as his grip slips on the hilt."
    },
    "title": "Segment 19: what happens (2:07.0 to 2:14.1)"
   },
@@ -20988,10 +20988,10 @@
     }
    ],
    "widgets_values": [
-    "CUT 1: wide shot: night; he walks back to his SUV through the dark grey city. CUT 2: medium shot: he climbs up onto the roof of the SUV and sits, katana across his knees."
+    "CUT 1: wide shot: the demons (tall flickering rotoscoped silhouettes whose outlines boil and jitter like bad tracing, filled with flat black, featureless, with small white eyes, stylized, never gory) strike together and the glass sheet shatters around him into pieces that hang in the air. CUT 2: medium shot: he is knocked down to one knee among the floating shards, leaning on his katana."
    ],
    "widgets_values_named": {
-    "value": "CUT 1: wide shot: night; he walks back to his SUV through the dark grey city. CUT 2: medium shot: he climbs up onto the roof of the SUV and sits, katana across his knees."
+    "value": "CUT 1: wide shot: the demons (tall flickering rotoscoped silhouettes whose outlines boil and jitter like bad tracing, filled with flat black, featureless, with small white eyes, stylized, never gory) strike together and the glass sheet shatters around him into pieces that hang in the air. CUT 2: medium shot: he is knocked down to one knee among the floating shards, leaning on his katana."
    },
    "title": "Segment 20: what happens (2:14.1 to 2:21.2)"
   },
@@ -21971,10 +21971,10 @@
     }
    ],
    "widgets_values": [
-    "CUT 1: low angle: he lies back on the roof of the SUV and looks up. CUT 2: first-person view: above the dark city the sky opens into the universe, endless stars and a slow spiral galaxy."
+    "CUT 1: close-up: his gloved hand on the pavement, shaking; he tries to rise and only half makes it. CUT 2: wide shot: the demons (tall flickering rotoscoped silhouettes whose outlines boil and jitter like bad tracing, filled with flat black, featureless, with small white eyes, stylized, never gory) circle him slowly and wait, in no hurry; he lowers his blade, losing hope."
    ],
    "widgets_values_named": {
-    "value": "CUT 1: low angle: he lies back on the roof of the SUV and looks up. CUT 2: first-person view: above the dark city the sky opens into the universe, endless stars and a slow spiral galaxy."
+    "value": "CUT 1: close-up: his gloved hand on the pavement, shaking; he tries to rise and only half makes it. CUT 2: wide shot: the demons (tall flickering rotoscoped silhouettes whose outlines boil and jitter like bad tracing, filled with flat black, featureless, with small white eyes, stylized, never gory) circle him slowly and wait, in no hurry; he lowers his blade, losing hope."
    },
    "title": "Segment 21: what happens (2:21.2 to 2:28.2)"
   },
@@ -22954,10 +22954,10 @@
     }
    ],
    "widgets_values": [
-    "CUT 1: close-up: the dark red thread on his wrist lifts by itself and points up toward the stars. CUT 2: wide shot: he sits up and follows it with his eyes, the thread reaching up into the night."
+    "CUT 1: wide shot: night; he drags himself back to his SUV through the dark grey city. CUT 2: medium shot: he climbs onto the roof of the SUV and collapses there, katana beside him."
    ],
    "widgets_values_named": {
-    "value": "CUT 1: close-up: the dark red thread on his wrist lifts by itself and points up toward the stars. CUT 2: wide shot: he sits up and follows it with his eyes, the thread reaching up into the night."
+    "value": "CUT 1: wide shot: night; he drags himself back to his SUV through the dark grey city. CUT 2: medium shot: he climbs onto the roof of the SUV and collapses there, katana beside him."
    },
    "title": "Segment 22: what happens (2:28.2 to 2:35.3)"
   },
@@ -23937,10 +23937,10 @@
     }
    ],
    "widgets_values": [
-    "CUT 1: slow push-in: a faint light falls over him from the sky as he keeps looking up, still. CUT 2: close-up: starlight across the brim of his hat; for the first time the outlines around him stop boiling and hold still."
+    "CUT 1: low angle: he gets to his knees on the roof and looks up. CUT 2: first-person view: above the dark city the sky opens onto the universe, endless stars and a slow spiral galaxy. CUT 3: close-up: his gloved hands reach up, begging."
    ],
    "widgets_values_named": {
-    "value": "CUT 1: slow push-in: a faint light falls over him from the sky as he keeps looking up, still. CUT 2: close-up: starlight across the brim of his hat; for the first time the outlines around him stop boiling and hold still."
+    "value": "CUT 1: low angle: he gets to his knees on the roof and looks up. CUT 2: first-person view: above the dark city the sky opens onto the universe, endless stars and a slow spiral galaxy. CUT 3: close-up: his gloved hands reach up, begging."
    },
    "title": "Segment 23: what happens (2:35.3 to 2:42.3)"
   },
@@ -24920,10 +24920,10 @@
     }
    ],
    "widgets_values": [
-    "CUT 1: wide shot: dawn; the city fills with people again, still grey. CUT 2: medium shot: he walks back into the crowd, the glass sheet beside him again, but thinner now, almost clear."
+    "CUT 1: slow push-in: a faint light falls over him from the sky; the dark red thread on his wrist lifts toward it. CUT 2: close-up: in the light, a little colour starts to come back into his gloved hands."
    ],
    "widgets_values_named": {
-    "value": "CUT 1: wide shot: dawn; the city fills with people again, still grey. CUT 2: medium shot: he walks back into the crowd, the glass sheet beside him again, but thinner now, almost clear."
+    "value": "CUT 1: slow push-in: a faint light falls over him from the sky; the dark red thread on his wrist lifts toward it. CUT 2: close-up: in the light, a little colour starts to come back into his gloved hands."
    },
    "title": "Segment 24: what happens (2:42.3 to 2:49.4)"
   },
@@ -25903,10 +25903,10 @@
     }
    ],
    "widgets_values": [
-    "CUT 1: over-the-shoulder: one stranger in the crowd stops and looks straight at him. CUT 2: close-up: he nods once; the stranger nods back, and for a moment a little colour comes back to the stranger's face."
+    "CUT 1: medium shot: the light flickers, once, twice, and goes out. CUT 2: close-up: the dark red thread falls slack against his wrist. CUT 3: wide shot: he stays on his knees on the roof in the dark, head bowed."
    ],
    "widgets_values_named": {
-    "value": "CUT 1: over-the-shoulder: one stranger in the crowd stops and looks straight at him. CUT 2: close-up: he nods once; the stranger nods back, and for a moment a little colour comes back to the stranger's face."
+    "value": "CUT 1: medium shot: the light flickers, once, twice, and goes out. CUT 2: close-up: the dark red thread falls slack against his wrist. CUT 3: wide shot: he stays on his knees on the roof in the dark, head bowed."
    },
    "title": "Segment 25: what happens (2:49.4 to 2:56.5)"
   },
@@ -26886,10 +26886,10 @@
     }
    ],
    "widgets_values": [
-    "CUT 1: slow push-in on the dark red thread around his wrist as he walks. CUT 2: the camera pulls far back and up: him, small in the grey crowd, the faint white eyes of the demons (tall flickering rotoscoped silhouettes whose outlines boil and jitter like bad tracing, filled with flat black, featureless, with small white eyes, stylized, never gory) still watching from one dark window."
+    "CUT 1: wide shot: dawn; he walks back into the grey crowd, numb, his body an empty outline that nobody notices. CUT 2: the camera pulls far back and up: him, small among the people, the faint white eyes of the demons (tall flickering rotoscoped silhouettes whose outlines boil and jitter like bad tracing, filled with flat black, featureless, with small white eyes, stylized, never gory) still watching from one dark window."
    ],
    "widgets_values_named": {
-    "value": "CUT 1: slow push-in on the dark red thread around his wrist as he walks. CUT 2: the camera pulls far back and up: him, small in the grey crowd, the faint white eyes of the demons (tall flickering rotoscoped silhouettes whose outlines boil and jitter like bad tracing, filled with flat black, featureless, with small white eyes, stylized, never gory) still watching from one dark window."
+    "value": "CUT 1: wide shot: dawn; he walks back into the grey crowd, numb, his body an empty outline that nobody notices. CUT 2: the camera pulls far back and up: him, small among the people, the faint white eyes of the demons (tall flickering rotoscoped silhouettes whose outlines boil and jitter like bad tracing, filled with flat black, featureless, with small white eyes, stylized, never gory) still watching from one dark window."
    },
    "title": "Segment 26: what happens (2:56.5 to 3:03.6)"
   },
@@ -27933,10 +27933,10 @@
    "outputs": [],
    "title": "Sound+Color: read me",
    "widgets_values": [
-    "## Can't Relate — the whole song, in one Run\n\n**Before the first Run** put `soundcolor_jaga-jaga_03.mp3` (the whole song) in ComfyUI's **input** folder, or upload it in **THE SONG**.\n\n**1. Check the style first.** Right-click **THE PICTURE** box and choose **Queue selected output nodes** (or select it and press the run-selected button). Only the picture is made (a minute or two). Don't like it? Edit **LOOK** or **PICTURE**, or change the number in **Picture seed**, and do it again.\n\n**2. Run.** Press **Run**: the picture is reused, then 26 segments of 4 bars are filmed in order (3 minutes of footage, several hours on a 12 GB laptop), each saved as `03-KK`, and **THE FILM** saves the whole song as `03` in `output/sound-color/jaga-jaga/`.\n\n**Your own picture instead:** select **Your own picture**, press Ctrl+B to switch it on, pick the file, and set **Make the picture here** to false. It is then the look of every segment.\n\n**The picture as a frame of the film:** with **Put the picture into the film** true, segment 1 lands exactly on the picture at the frame in the box under it (168 = segment 1 ends on it, after the opening; 0 = the film starts on it). False = segment 1 is free.\n\n**Put it on the site:** upload `03_00001_.mp4` (THE FILM) to `incoming/jaga-jaga` on GitHub.\n\nOut of memory? Lower **megapixels** in **Film size** to 0.3."
+    "## Can't Relate — the whole song, in one Run\n\n**Before the first Run** put `soundcolor_jaga-jaga_03.mp3` (the whole song) in ComfyUI's **input** folder, or upload it in **THE SONG**.\n\n**1. Check the style first.** Right-click **THE PICTURE** box and choose **Queue selected output nodes** (or select it and press the run-selected button). Only the picture is made (a minute or two). Don't like it? Edit **LOOK** or **PICTURE**, or change the number in **Picture seed**, and do it again.\n\n**2. Run.** Press **Run**: the picture is reused, then 26 segments of 4 bars are filmed in order (3 minutes of footage, several hours on a 12 GB laptop), each saved as `03-KK`, and **THE FILM** saves the whole song as `03` in `output/sound-color/jaga-jaga/`.\n\n**Your own picture instead:** select **Your own picture**, press Ctrl+B to switch it on, pick the file, and set **Make the picture here** to false. It is then the look of every segment.\n\n**The picture as a frame of the film:** with **Put the picture into the film** true, segment 1 lands exactly on the picture at the frame in the box under it (0 = segment 1 ends on it, after the opening; 0 = the film starts on it). False = segment 1 is free.\n\n**Put it on the site:** upload `03_00001_.mp4` (THE FILM) to `incoming/jaga-jaga` on GitHub.\n\nOut of memory? Lower **megapixels** in **Film size** to 0.3."
    ],
    "widgets_values_named": {
-    "text": "## Can't Relate — the whole song, in one Run\n\n**Before the first Run** put `soundcolor_jaga-jaga_03.mp3` (the whole song) in ComfyUI's **input** folder, or upload it in **THE SONG**.\n\n**1. Check the style first.** Right-click **THE PICTURE** box and choose **Queue selected output nodes** (or select it and press the run-selected button). Only the picture is made (a minute or two). Don't like it? Edit **LOOK** or **PICTURE**, or change the number in **Picture seed**, and do it again.\n\n**2. Run.** Press **Run**: the picture is reused, then 26 segments of 4 bars are filmed in order (3 minutes of footage, several hours on a 12 GB laptop), each saved as `03-KK`, and **THE FILM** saves the whole song as `03` in `output/sound-color/jaga-jaga/`.\n\n**Your own picture instead:** select **Your own picture**, press Ctrl+B to switch it on, pick the file, and set **Make the picture here** to false. It is then the look of every segment.\n\n**The picture as a frame of the film:** with **Put the picture into the film** true, segment 1 lands exactly on the picture at the frame in the box under it (168 = segment 1 ends on it, after the opening; 0 = the film starts on it). False = segment 1 is free.\n\n**Put it on the site:** upload `03_00001_.mp4` (THE FILM) to `incoming/jaga-jaga` on GitHub.\n\nOut of memory? Lower **megapixels** in **Film size** to 0.3."
+    "text": "## Can't Relate — the whole song, in one Run\n\n**Before the first Run** put `soundcolor_jaga-jaga_03.mp3` (the whole song) in ComfyUI's **input** folder, or upload it in **THE SONG**.\n\n**1. Check the style first.** Right-click **THE PICTURE** box and choose **Queue selected output nodes** (or select it and press the run-selected button). Only the picture is made (a minute or two). Don't like it? Edit **LOOK** or **PICTURE**, or change the number in **Picture seed**, and do it again.\n\n**2. Run.** Press **Run**: the picture is reused, then 26 segments of 4 bars are filmed in order (3 minutes of footage, several hours on a 12 GB laptop), each saved as `03-KK`, and **THE FILM** saves the whole song as `03` in `output/sound-color/jaga-jaga/`.\n\n**Your own picture instead:** select **Your own picture**, press Ctrl+B to switch it on, pick the file, and set **Make the picture here** to false. It is then the look of every segment.\n\n**The picture as a frame of the film:** with **Put the picture into the film** true, segment 1 lands exactly on the picture at the frame in the box under it (0 = segment 1 ends on it, after the opening; 0 = the film starts on it). False = segment 1 is free.\n\n**Put it on the site:** upload `03_00001_.mp4` (THE FILM) to `incoming/jaga-jaga` on GitHub.\n\nOut of memory? Lower **megapixels** in **Film size** to 0.3."
    },
    "color": "#432",
    "bgcolor": "#653"

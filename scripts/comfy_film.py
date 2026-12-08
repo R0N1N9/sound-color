@@ -142,7 +142,10 @@ def look_of(plan, film):
     """This song's art style, the man (the same in every song) and his world in this song."""
     if 'look' in film:
         return film['look']
-    return '\n'.join([film['style'], f"THE MAN: {film.get('man', plan['man'])}", film['place']])
+    parts = [film['style'], f"THE MAN: {film.get('man', plan['man'])}"]
+    if plan.get('suv') and 'suv' in json.dumps(film).lower():
+        parts.append(f"HIS SUV: {plan['suv']}")   # the same car in every song that has it
+    return '\n'.join(parts + [film['place']])
 
 
 def build(slug, number):
@@ -203,7 +206,7 @@ def build(slug, number):
     land = f1 - f0 - 1 if film.get('land', 'end') == 'end' else 0
     S['first_on'] = g.add(proto['make_picture'], title='Put the picture into the film (true = segment 1 lands on it)')
     S['first_on']['properties']['sc'] = 'first_on'
-    widget(S['first_on'], 'value', True)
+    widget(S['first_on'], 'value', film.get('land', 'end') != 'none')   # "land": "none" = the picture only sets the look
     S['first_guide'] = g.add(add_guide_proto(), title=f'Frame of segment 1 that IS the picture (0 = very first frame, {land} = its last)')
     widget(S['first_guide'], 'frame_idx', land)
     sw = g.add(proto['picture'], title='Segment 1 with or without the picture as a frame')
