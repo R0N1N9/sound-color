@@ -1,8 +1,8 @@
 {
  "id": "38c74831-1e82-5756-97a3-881cd027b67b",
  "revision": 0,
- "last_node_id": 416,
- "last_link_id": 914,
+ "last_node_id": 421,
+ "last_link_id": 920,
  "config": {},
  "extra": {
   "ds": {
@@ -299,7 +299,7 @@
       870,
       882,
       893,
-      907
+      906
      ]
     }
    ],
@@ -1358,7 +1358,7 @@
       804,
       841,
       878,
-      913
+      919
      ]
     }
    ],
@@ -2558,7 +2558,7 @@
       798,
       835,
       872,
-      909
+      908
      ]
     }
    ],
@@ -28979,8 +28979,8 @@
      "name": "VIDEO",
      "type": "VIDEO",
      "links": [
-      902,
-      903
+      901,
+      902
      ]
     }
    ],
@@ -29426,7 +29426,7 @@
      "type": "IMAGE",
      "links": [
       857,
-      904
+      903
      ]
     }
    ],
@@ -29855,8 +29855,8 @@
      "name": "STRING",
      "type": "STRING",
      "links": [
-      898,
-      899
+      897,
+      898
      ]
     }
    ],
@@ -29959,7 +29959,7 @@
      "localized_name": "video",
      "name": "video",
      "type": "VIDEO",
-     "link": 896
+     "link": 895
     },
     {
      "localized_name": "start_time",
@@ -29995,8 +29995,8 @@
      "name": "VIDEO",
      "type": "VIDEO",
      "links": [
-      895,
-      901
+      894,
+      900
      ]
     }
    ],
@@ -30035,7 +30035,7 @@
      "localized_name": "value",
      "name": "value",
      "type": "*",
-     "link": 902
+     "link": 901
     }
    ],
    "outputs": [
@@ -30044,7 +30044,7 @@
      "name": "BOOLEAN",
      "type": "BOOLEAN",
      "links": [
-      897
+      896
      ]
     }
    ],
@@ -30076,21 +30076,21 @@
      "widget": {
       "name": "switch"
      },
-     "link": 897
+     "link": 896
     },
     {
      "localized_name": "on_false",
      "name": "on_false",
      "shape": 7,
      "type": "STRING",
-     "link": 898
+     "link": 897
     },
     {
      "localized_name": "on_true",
      "name": "on_true",
      "shape": 7,
      "type": "STRING",
-     "link": 899
+     "link": 898
     }
    ],
    "outputs": [
@@ -30099,7 +30099,7 @@
      "name": "output",
      "type": "STRING",
      "links": [
-      900
+      899
      ]
     }
    ],
@@ -30139,14 +30139,14 @@
      "localized_name": "video0",
      "name": "videos.video0",
      "type": "VIDEO",
-     "link": 903
+     "link": 902
     },
     {
      "localized_name": "video1",
      "name": "videos.video1",
      "shape": 7,
      "type": "VIDEO",
-     "link": 901
+     "link": 900
     },
     {
      "localized_name": "video2",
@@ -30169,7 +30169,7 @@
      "name": "complete_audio",
      "shape": 7,
      "type": "AUDIO",
-     "link": 913
+     "link": 919
     }
    ],
    "outputs": [
@@ -30178,7 +30178,7 @@
      "name": "VIDEO",
      "type": "VIDEO",
      "links": [
-      914
+      920
      ]
     }
    ],
@@ -30214,7 +30214,7 @@
      "localized_name": "video",
      "name": "video",
      "type": "VIDEO",
-     "link": 895
+     "link": 894
     },
     {
      "localized_name": "filename_prefix",
@@ -30307,7 +30307,7 @@
      "localized_name": "conditioning",
      "name": "conditioning",
      "type": "CONDITIONING",
-     "link": 912
+     "link": 911
     }
    ],
    "outputs": [
@@ -30426,7 +30426,7 @@
      "widget": {
       "name": "prompt"
      },
-     "link": 900
+     "link": 899
     },
     {
      "localized_name": "width",
@@ -30551,8 +30551,8 @@
      "name": "positive",
      "type": "CONDITIONING",
      "links": [
-      905,
-      910
+      904,
+      909
      ]
     },
     {
@@ -30561,7 +30561,7 @@
      "type": "LATENT",
      "links": [
       891,
-      906
+      905
      ]
     }
    ],
@@ -30623,7 +30623,8 @@
      "name": "IMAGE",
      "type": "IMAGE",
      "links": [
-      894
+      913,
+      914
      ]
     }
    ],
@@ -30654,7 +30655,7 @@
      "localized_name": "images",
      "name": "images",
      "type": "IMAGE",
-     "link": 894
+     "link": 918
     },
     {
      "localized_name": "fps",
@@ -30719,7 +30720,7 @@
      "name": "VIDEO",
      "type": "VIDEO",
      "links": [
-      896
+      895
      ]
     }
    ],
@@ -30762,7 +30763,7 @@
      "localized_name": "image",
      "name": "image",
      "type": "IMAGE",
-     "link": 904
+     "link": 903
     },
     {
      "localized_name": "batch_index",
@@ -30789,7 +30790,7 @@
      "name": "IMAGE",
      "type": "IMAGE",
      "links": [
-      908
+      907
      ]
     }
    ],
@@ -30827,13 +30828,13 @@
      "localized_name": "positive",
      "name": "positive",
      "type": "CONDITIONING",
-     "link": 905
+     "link": 904
     },
     {
      "localized_name": "latent",
      "name": "latent",
      "type": "LATENT",
-     "link": 906
+     "link": 905
     },
     {
      "localized_name": "frame_idx",
@@ -30848,7 +30849,7 @@
      "localized_name": "vae",
      "name": "vae",
      "type": "VAE",
-     "link": 907,
+     "link": 906,
      "shape": 7
     },
     {
@@ -30862,7 +30863,7 @@
      "localized_name": "image",
      "name": "image",
      "type": "IMAGE",
-     "link": 908,
+     "link": 907,
      "shape": 7
     },
     {
@@ -30879,7 +30880,7 @@
      "name": "positive",
      "type": "CONDITIONING",
      "links": [
-      911
+      910
      ]
     }
    ],
@@ -30917,21 +30918,21 @@
      "widget": {
       "name": "switch"
      },
-     "link": 909
+     "link": 908
     },
     {
      "localized_name": "on_false",
      "name": "on_false",
      "shape": 7,
      "type": "CONDITIONING",
-     "link": 910
+     "link": 909
     },
     {
      "localized_name": "on_true",
      "name": "on_true",
      "shape": 7,
      "type": "CONDITIONING",
-     "link": 911
+     "link": 910
     }
    ],
    "outputs": [
@@ -30940,7 +30941,7 @@
      "name": "output",
      "type": "CONDITIONING",
      "links": [
-      912
+      911
      ]
     }
    ],
@@ -30954,6 +30955,410 @@
   },
   {
    "id": 415,
+   "type": "ImageFromBatch",
+   "pos": [
+    8960,
+    6104
+   ],
+   "size": [
+    270,
+    82
+   ],
+   "flags": {},
+   "order": 0,
+   "mode": 0,
+   "properties": {
+    "Node name for S&R": "ImageFromBatch",
+    "sc": "seg.creditA"
+   },
+   "inputs": [
+    {
+     "localized_name": "image",
+     "name": "image",
+     "type": "IMAGE",
+     "link": 913
+    },
+    {
+     "localized_name": "batch_index",
+     "name": "batch_index",
+     "type": "INT",
+     "widget": {
+      "name": "batch_index"
+     },
+     "link": null
+    },
+    {
+     "localized_name": "length",
+     "name": "length",
+     "type": "INT",
+     "widget": {
+      "name": "length"
+     },
+     "link": null
+    }
+   ],
+   "outputs": [
+    {
+     "localized_name": "IMAGE",
+     "name": "IMAGE",
+     "type": "IMAGE",
+     "links": [
+      916
+     ]
+    }
+   ],
+   "title": "The last segment before the credit",
+   "widgets_values": [
+    0,
+    162
+   ],
+   "widgets_values_named": {
+    "batch_index": 0,
+    "length": 162
+   }
+  },
+  {
+   "id": 416,
+   "type": "ImageFromBatch",
+   "pos": [
+    8960,
+    6256
+   ],
+   "size": [
+    270,
+    82
+   ],
+   "flags": {},
+   "order": 0,
+   "mode": 0,
+   "properties": {
+    "Node name for S&R": "ImageFromBatch",
+    "sc": "seg.creditB"
+   },
+   "inputs": [
+    {
+     "localized_name": "image",
+     "name": "image",
+     "type": "IMAGE",
+     "link": 914
+    },
+    {
+     "localized_name": "batch_index",
+     "name": "batch_index",
+     "type": "INT",
+     "widget": {
+      "name": "batch_index"
+     },
+     "link": null
+    },
+    {
+     "localized_name": "length",
+     "name": "length",
+     "type": "INT",
+     "widget": {
+      "name": "length"
+     },
+     "link": null
+    }
+   ],
+   "outputs": [
+    {
+     "localized_name": "IMAGE",
+     "name": "IMAGE",
+     "type": "IMAGE",
+     "links": [
+      915
+     ]
+    }
+   ],
+   "title": "The closing seconds",
+   "widgets_values": [
+    162,
+    132
+   ],
+   "widgets_values_named": {
+    "batch_index": 162,
+    "length": 132
+   }
+  },
+  {
+   "id": 417,
+   "type": "TextOverlay",
+   "pos": [
+    8960,
+    6408
+   ],
+   "size": [
+    420,
+    280
+   ],
+   "flags": {},
+   "order": 0,
+   "mode": 0,
+   "properties": {
+    "Node name for S&R": "TextOverlay",
+    "cnr_id": "comfy-core",
+    "sc": "seg.credit"
+   },
+   "inputs": [
+    {
+     "localized_name": "images",
+     "name": "images",
+     "type": "IMAGE",
+     "link": 915
+    },
+    {
+     "localized_name": "text",
+     "name": "text",
+     "type": "STRING",
+     "link": null,
+     "widget": {
+      "name": "text"
+     }
+    },
+    {
+     "localized_name": "font_size",
+     "name": "font_size",
+     "type": "FLOAT",
+     "link": null,
+     "widget": {
+      "name": "font_size"
+     }
+    },
+    {
+     "localized_name": "color",
+     "name": "color",
+     "type": "COLOR",
+     "link": null,
+     "widget": {
+      "name": "color"
+     }
+    },
+    {
+     "localized_name": "position",
+     "name": "position",
+     "type": "COMBO",
+     "link": null,
+     "widget": {
+      "name": "position"
+     }
+    },
+    {
+     "localized_name": "align",
+     "name": "align",
+     "type": "COMBO",
+     "link": null,
+     "widget": {
+      "name": "align"
+     }
+    },
+    {
+     "localized_name": "outline",
+     "name": "outline",
+     "type": "BOOLEAN",
+     "link": null,
+     "widget": {
+      "name": "outline"
+     }
+    }
+   ],
+   "outputs": [
+    {
+     "localized_name": "images",
+     "name": "images",
+     "type": "IMAGE",
+     "links": [
+      912
+     ]
+    }
+   ],
+   "widgets_values": [
+    "A film by RoninSec\nMusic: \"Jaga Jaga\" by Victony, Babyboy AV",
+    4.5,
+    "#c1121f",
+    "bottom",
+    "left",
+    true
+   ],
+   "widgets_values_named": {
+    "text": "A film by RoninSec\nMusic: \"Jaga Jaga\" by Victony, Babyboy AV",
+    "font_size": 4.5,
+    "color": "#c1121f",
+    "position": "bottom",
+    "align": "left",
+    "outline": true
+   },
+   "title": "END CREDIT, red pass (only the red part of the name stays visible)"
+  },
+  {
+   "id": 418,
+   "type": "TextOverlay",
+   "pos": [
+    8960,
+    6758
+   ],
+   "size": [
+    420,
+    280
+   ],
+   "flags": {},
+   "order": 0,
+   "mode": 0,
+   "properties": {
+    "Node name for S&R": "TextOverlay",
+    "cnr_id": "comfy-core",
+    "sc": "seg.credit2"
+   },
+   "inputs": [
+    {
+     "localized_name": "images",
+     "name": "images",
+     "type": "IMAGE",
+     "link": 912
+    },
+    {
+     "localized_name": "text",
+     "name": "text",
+     "type": "STRING",
+     "link": null,
+     "widget": {
+      "name": "text"
+     }
+    },
+    {
+     "localized_name": "font_size",
+     "name": "font_size",
+     "type": "FLOAT",
+     "link": null,
+     "widget": {
+      "name": "font_size"
+     }
+    },
+    {
+     "localized_name": "color",
+     "name": "color",
+     "type": "COLOR",
+     "link": null,
+     "widget": {
+      "name": "color"
+     }
+    },
+    {
+     "localized_name": "position",
+     "name": "position",
+     "type": "COMBO",
+     "link": null,
+     "widget": {
+      "name": "position"
+     }
+    },
+    {
+     "localized_name": "align",
+     "name": "align",
+     "type": "COMBO",
+     "link": null,
+     "widget": {
+      "name": "align"
+     }
+    },
+    {
+     "localized_name": "outline",
+     "name": "outline",
+     "type": "BOOLEAN",
+     "link": null,
+     "widget": {
+      "name": "outline"
+     }
+    }
+   ],
+   "outputs": [
+    {
+     "localized_name": "images",
+     "name": "images",
+     "type": "IMAGE",
+     "links": [
+      917
+     ]
+    }
+   ],
+   "widgets_values": [
+    "A film by Ronin\nMusic: \"Jaga Jaga\" by Victony, Babyboy AV",
+    4.5,
+    "#ffffff",
+    "bottom",
+    "left",
+    true
+   ],
+   "widgets_values_named": {
+    "text": "A film by Ronin\nMusic: \"Jaga Jaga\" by Victony, Babyboy AV",
+    "font_size": 4.5,
+    "color": "#ffffff",
+    "position": "bottom",
+    "align": "left",
+    "outline": true
+   },
+   "title": "END CREDIT: a film by, the song and its artists (white, on top)"
+  },
+  {
+   "id": 419,
+   "type": "BatchImagesNode",
+   "pos": [
+    8960,
+    7108
+   ],
+   "size": [
+    270,
+    110
+   ],
+   "flags": {},
+   "order": 0,
+   "mode": 0,
+   "properties": {
+    "Node name for S&R": "BatchImagesNode",
+    "cnr_id": "comfy-core",
+    "sc": "seg.creditjoin"
+   },
+   "inputs": [
+    {
+     "name": "images",
+     "type": "COMFY_AUTOGROW_V3",
+     "link": null
+    },
+    {
+     "localized_name": "image0",
+     "name": "images.image0",
+     "type": "IMAGE",
+     "link": 916
+    },
+    {
+     "localized_name": "image1",
+     "name": "images.image1",
+     "type": "IMAGE",
+     "link": 917,
+     "shape": 7
+    },
+    {
+     "localized_name": "image2",
+     "name": "images.image2",
+     "type": "IMAGE",
+     "link": null,
+     "shape": 7
+    }
+   ],
+   "outputs": [
+    {
+     "localized_name": "IMAGE",
+     "name": "IMAGE",
+     "type": "IMAGE",
+     "links": [
+      918
+     ]
+    }
+   ],
+   "title": "Back together"
+  },
+  {
+   "id": 420,
    "type": "SaveVideo",
    "pos": [
     10060,
@@ -30974,7 +31379,7 @@
      "localized_name": "video",
      "name": "video",
      "type": "VIDEO",
-     "link": 914
+     "link": 920
     },
     {
      "localized_name": "filename_prefix",
@@ -31037,7 +31442,7 @@
    }
   },
   {
-   "id": 416,
+   "id": 421,
    "type": "MarkdownNote",
    "pos": [
     -2700,
@@ -31057,10 +31462,10 @@
    "outputs": [],
    "title": "Sound+Color: read me",
    "widgets_values": [
-    "## Jaga Jaga — the whole song, in one Run\n\n**Before the first Run** put `soundcolor_jaga-jaga_01.mp3` (the whole song) in ComfyUI's **input** folder, or upload it in **THE SONG**.\n\n**1. Check the style first.** Right-click **THE PICTURE** box and choose **Queue selected output nodes** (or select it and press the run-selected button). Only the picture is made (a minute or two). Don't like it? Edit **LOOK** or **PICTURE**, or change the number in **Picture seed**, and do it again.\n\n**2. Run.** Press **Run**: the picture is reused, then 24 segments of 4 bars are filmed in order (4 minutes of footage, several hours on a 12 GB laptop) and stitched as they finish.\n\n**3. Your video is ONE file:** `output/sound-color/jaga-jaga/01-FILM_00001_.mp4`, the whole song with its sound. The folder `01-parts` next to it only holds safety copies of each segment and the picture (so a crash after hours does not lose everything); ignore or delete it.\n\n**THE PICTURE is a character sheet**: just him (and anyone else in the song) on a plain background, in this song's style. Every segment copies the character and the style from it; the places come from each segment's own text. A picture of a whole scene here would pull every shot back to that scene.\n\n**The shots are chained:** every segment starts on the exact frame the one before ended on, so the film flows on instead of restarting. If the picture slowly degrades over a long film, set **Chain the shots** to false (every segment then starts fresh).\n\n**Your own character picture instead:** select **Your own CHARACTER picture**, press Ctrl+B to switch it on, pick the file, and set **Make the picture here** to false.\n\n**A scene picture you already have:** select **A SCENE picture of your own**, press Ctrl+B, pick the file, and set **Pin the scene picture into segment 1** to true. Segment 1 then shows exactly that picture at the frame in the box under it (now 236; 0 = the film starts on it, [7760, 5290, 2200, 1130] = segment 1 ends on it). Only segment 1 uses it.\n\n**Put it on the site:** upload `01-FILM_00001_.mp4` to `incoming/jaga-jaga` on GitHub.\n\nOut of memory? Lower **megapixels** in **Film size** to 0.3."
+    "## Jaga Jaga — the whole song, in one Run\n\n**Before the first Run** put `soundcolor_jaga-jaga_01.mp3` (the whole song) in ComfyUI's **input** folder, or upload it in **THE SONG**.\n\n**1. Check the style first.** Right-click **THE PICTURE** box and choose **Queue selected output nodes** (or select it and press the run-selected button). Only the picture is made (a minute or two). Don't like it? Edit **LOOK** or **PICTURE**, or change the number in **Picture seed**, and do it again.\n\n**2. Run.** Press **Run**: the picture is reused, then 24 segments of 4 bars are filmed in order (4 minutes of footage, several hours on a 12 GB laptop) and stitched as they finish.\n\n**3. Your video is ONE file:** `output/sound-color/jaga-jaga/01-FILM_00001_.mp4`, the whole song with its sound. The folder `01-parts` next to it only holds safety copies of each segment and the picture (so a crash after hours does not lose everything); ignore or delete it.\n\n**THE PICTURE is a character sheet**: just him (and anyone else in the song) on a plain background, in this song's style. Every segment copies the character and the style from it; the places come from each segment's own text. A picture of a whole scene here would pull every shot back to that scene.\n\n**The shots are chained:** every segment starts on the exact frame the one before ended on, so the film flows on instead of restarting. If the picture slowly degrades over a long film, set **Chain the shots** to false (every segment then starts fresh).\n\n**The end credit** (a film by, then the song and its artists) is drawn over the last 5 seconds by the two **END CREDIT** boxes in the last segment. To change the words, change them in both boxes the same way.\n\n**Your own character picture instead:** select **Your own CHARACTER picture**, press Ctrl+B to switch it on, pick the file, and set **Make the picture here** to false.\n\n**A scene picture you already have:** select **A SCENE picture of your own**, press Ctrl+B, pick the file, and set **Pin the scene picture into segment 1** to true. Segment 1 then shows exactly that picture at the frame in the box under it (now 236; 0 = the film starts on it, [7760, 5290, 2200, 1970] = segment 1 ends on it). Only segment 1 uses it.\n\n**Put it on the site:** upload `01-FILM_00001_.mp4` to `incoming/jaga-jaga` on GitHub.\n\nOut of memory? Lower **megapixels** in **Film size** to 0.3."
    ],
    "widgets_values_named": {
-    "text": "## Jaga Jaga — the whole song, in one Run\n\n**Before the first Run** put `soundcolor_jaga-jaga_01.mp3` (the whole song) in ComfyUI's **input** folder, or upload it in **THE SONG**.\n\n**1. Check the style first.** Right-click **THE PICTURE** box and choose **Queue selected output nodes** (or select it and press the run-selected button). Only the picture is made (a minute or two). Don't like it? Edit **LOOK** or **PICTURE**, or change the number in **Picture seed**, and do it again.\n\n**2. Run.** Press **Run**: the picture is reused, then 24 segments of 4 bars are filmed in order (4 minutes of footage, several hours on a 12 GB laptop) and stitched as they finish.\n\n**3. Your video is ONE file:** `output/sound-color/jaga-jaga/01-FILM_00001_.mp4`, the whole song with its sound. The folder `01-parts` next to it only holds safety copies of each segment and the picture (so a crash after hours does not lose everything); ignore or delete it.\n\n**THE PICTURE is a character sheet**: just him (and anyone else in the song) on a plain background, in this song's style. Every segment copies the character and the style from it; the places come from each segment's own text. A picture of a whole scene here would pull every shot back to that scene.\n\n**The shots are chained:** every segment starts on the exact frame the one before ended on, so the film flows on instead of restarting. If the picture slowly degrades over a long film, set **Chain the shots** to false (every segment then starts fresh).\n\n**Your own character picture instead:** select **Your own CHARACTER picture**, press Ctrl+B to switch it on, pick the file, and set **Make the picture here** to false.\n\n**A scene picture you already have:** select **A SCENE picture of your own**, press Ctrl+B, pick the file, and set **Pin the scene picture into segment 1** to true. Segment 1 then shows exactly that picture at the frame in the box under it (now 236; 0 = the film starts on it, [7760, 5290, 2200, 1130] = segment 1 ends on it). Only segment 1 uses it.\n\n**Put it on the site:** upload `01-FILM_00001_.mp4` to `incoming/jaga-jaga` on GitHub.\n\nOut of memory? Lower **megapixels** in **Film size** to 0.3."
+    "text": "## Jaga Jaga — the whole song, in one Run\n\n**Before the first Run** put `soundcolor_jaga-jaga_01.mp3` (the whole song) in ComfyUI's **input** folder, or upload it in **THE SONG**.\n\n**1. Check the style first.** Right-click **THE PICTURE** box and choose **Queue selected output nodes** (or select it and press the run-selected button). Only the picture is made (a minute or two). Don't like it? Edit **LOOK** or **PICTURE**, or change the number in **Picture seed**, and do it again.\n\n**2. Run.** Press **Run**: the picture is reused, then 24 segments of 4 bars are filmed in order (4 minutes of footage, several hours on a 12 GB laptop) and stitched as they finish.\n\n**3. Your video is ONE file:** `output/sound-color/jaga-jaga/01-FILM_00001_.mp4`, the whole song with its sound. The folder `01-parts` next to it only holds safety copies of each segment and the picture (so a crash after hours does not lose everything); ignore or delete it.\n\n**THE PICTURE is a character sheet**: just him (and anyone else in the song) on a plain background, in this song's style. Every segment copies the character and the style from it; the places come from each segment's own text. A picture of a whole scene here would pull every shot back to that scene.\n\n**The shots are chained:** every segment starts on the exact frame the one before ended on, so the film flows on instead of restarting. If the picture slowly degrades over a long film, set **Chain the shots** to false (every segment then starts fresh).\n\n**The end credit** (a film by, then the song and its artists) is drawn over the last 5 seconds by the two **END CREDIT** boxes in the last segment. To change the words, change them in both boxes the same way.\n\n**Your own character picture instead:** select **Your own CHARACTER picture**, press Ctrl+B to switch it on, pick the file, and set **Make the picture here** to false.\n\n**A scene picture you already have:** select **A SCENE picture of your own**, press Ctrl+B, pick the file, and set **Pin the scene picture into segment 1** to true. Segment 1 then shows exactly that picture at the frame in the box under it (now 236; 0 = the film starts on it, [7760, 5290, 2200, 1970] = segment 1 ends on it). Only segment 1 uses it.\n\n**Put it on the site:** upload `01-FILM_00001_.mp4` to `incoming/jaga-jaga` on GitHub.\n\nOut of memory? Lower **megapixels** in **Film size** to 0.3."
    },
    "color": "#432",
    "bgcolor": "#653"
@@ -38213,14 +38618,6 @@
   ],
   [
    894,
-   410,
-   0,
-   411,
-   0,
-   "IMAGE"
-  ],
-  [
-   895,
    402,
    0,
    406,
@@ -38228,7 +38625,7 @@
    "VIDEO"
   ],
   [
-   896,
+   895,
    411,
    0,
    402,
@@ -38236,7 +38633,7 @@
    "VIDEO"
   ],
   [
-   897,
+   896,
    403,
    0,
    404,
@@ -38244,7 +38641,7 @@
    "BOOLEAN"
   ],
   [
-   898,
+   897,
    400,
    0,
    404,
@@ -38252,7 +38649,7 @@
    "STRING"
   ],
   [
-   899,
+   898,
    400,
    0,
    404,
@@ -38260,7 +38657,7 @@
    "STRING"
   ],
   [
-   900,
+   899,
    404,
    0,
    409,
@@ -38268,7 +38665,7 @@
    "STRING"
   ],
   [
-   901,
+   900,
    402,
    0,
    405,
@@ -38276,7 +38673,7 @@
    "VIDEO"
   ],
   [
-   902,
+   901,
    389,
    0,
    403,
@@ -38284,7 +38681,7 @@
    "VIDEO"
   ],
   [
-   903,
+   902,
    389,
    0,
    405,
@@ -38292,7 +38689,7 @@
    "VIDEO"
   ],
   [
-   904,
+   903,
    394,
    0,
    412,
@@ -38300,7 +38697,7 @@
    "IMAGE"
   ],
   [
-   905,
+   904,
    409,
    0,
    413,
@@ -38308,7 +38705,7 @@
    "CONDITIONING"
   ],
   [
-   906,
+   905,
    409,
    1,
    413,
@@ -38316,7 +38713,7 @@
    "LATENT"
   ],
   [
-   907,
+   906,
    3,
    0,
    413,
@@ -38324,7 +38721,7 @@
    "VAE"
   ],
   [
-   908,
+   907,
    412,
    0,
    413,
@@ -38332,7 +38729,7 @@
    "IMAGE"
   ],
   [
-   909,
+   908,
    36,
    0,
    414,
@@ -38340,7 +38737,7 @@
    "BOOLEAN"
   ],
   [
-   910,
+   909,
    409,
    0,
    414,
@@ -38348,7 +38745,7 @@
    "CONDITIONING"
   ],
   [
-   911,
+   910,
    413,
    0,
    414,
@@ -38356,7 +38753,7 @@
    "CONDITIONING"
   ],
   [
-   912,
+   911,
    414,
    0,
    407,
@@ -38364,7 +38761,63 @@
    "CONDITIONING"
   ],
   [
+   912,
+   417,
+   0,
+   418,
+   0,
+   "IMAGE"
+  ],
+  [
    913,
+   410,
+   0,
+   415,
+   0,
+   "IMAGE"
+  ],
+  [
+   914,
+   410,
+   0,
+   416,
+   0,
+   "IMAGE"
+  ],
+  [
+   915,
+   416,
+   0,
+   417,
+   0,
+   "IMAGE"
+  ],
+  [
+   916,
+   415,
+   0,
+   419,
+   1,
+   "IMAGE"
+  ],
+  [
+   917,
+   418,
+   0,
+   419,
+   2,
+   "IMAGE"
+  ],
+  [
+   918,
+   419,
+   0,
+   411,
+   0,
+   "IMAGE"
+  ],
+  [
+   919,
    18,
    0,
    405,
@@ -38372,10 +38825,10 @@
    "AUDIO"
   ],
   [
-   914,
+   920,
    405,
    0,
-   415,
+   420,
    0,
    "VIDEO"
   ]
@@ -38713,7 +39166,7 @@
     7760,
     5290,
     2200,
-    1130
+    1970
    ],
    "color": "#3f789e",
    "font_size": 24,

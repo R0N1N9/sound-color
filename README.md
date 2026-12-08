@@ -100,6 +100,10 @@ the song's mp3 in the input folder as `soundcolor_<slug>_<nn>.mp3`:
    fed from the previous decode), so the film flows on instead of restarting
    from the character sheet; **Chain the shots** = false, or `"chain": false`
    in the plan, gives fresh starts.
+   The **end credit** ("A film by RoninSec", then the song and its artists)
+   is drawn over the last 5 seconds by two Draw Text Overlay nodes: the whole
+   credit in red, then again in white without the red part of the name
+   (`film_by` in the plan).
    A scene picture you already have can be pinned into segment 1 (an Add
    Guide node, off by default): switch on **A SCENE picture of your own** and
    its pin; `"land": "end"` in the song's plan makes the opening arrive on it.

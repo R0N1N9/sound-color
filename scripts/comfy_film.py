@@ -26,6 +26,7 @@ import copy
 import json
 import math
 import re
+import unicodedata
 import sys
 import uuid
 from pathlib import Path
@@ -35,6 +36,7 @@ SEED = ROOT / 'scripts' / 'comfy' / 'h3_film_seed.json'
 FPS = 24
 TARGET = 9.5            # seconds a segment aims for
 MAX_GEN = 362           # frames: the longest H3 was trained on
+CREDIT = 5              # seconds the end credit (song and artists) shows as the film closes
 
 CONTINUE = ("This shot carries straight on from the last frame of the shot before: start from that exact moment "
             "and flow into what happens below, without jumping back.")
@@ -144,6 +146,51 @@ def add_guide_proto():
                        inp('audio', 'AUDIO', opt=True)],
             'outputs': [{'localized_name': 'positive', 'name': 'positive', 'type': 'CONDITIONING', 'links': []}],
             'widgets_values': [0], 'widgets_values_named': {'frame_idx': 0}}
+
+
+def _inp(name, typ, widget=False, opt=False):
+    i = {'localized_name': name.split('.')[-1], 'name': name, 'type': typ, 'link': None}
+    if widget:
+        i['widget'] = {'name': name}
+    if opt:
+        i['shape'] = 7
+    return i
+
+
+def text_overlay_proto():
+    """Draw Text Overlay (core): the end credit over the film's last seconds."""
+    named = {'text': '', 'font_size': 4.5, 'color': '#ffffff', 'position': 'bottom', 'align': 'left', 'outline': True}
+    return {'id': 0, 'type': 'TextOverlay', 'pos': [0, 0], 'size': [420, 280], 'flags': {}, 'order': 0, 'mode': 0,
+            'properties': {'Node name for S&R': 'TextOverlay', 'cnr_id': 'comfy-core', 'sc': 'seg.credit'},
+            'inputs': [_inp('images', 'IMAGE'), _inp('text', 'STRING', widget=True), _inp('font_size', 'FLOAT', widget=True),
+                       _inp('color', 'COLOR', widget=True), _inp('position', 'COMBO', widget=True),
+                       _inp('align', 'COMBO', widget=True), _inp('outline', 'BOOLEAN', widget=True)],
+            'outputs': [{'localized_name': 'images', 'name': 'images', 'type': 'IMAGE', 'links': []}],
+            'widgets_values': list(named.values()), 'widgets_values_named': named}
+
+
+def batch_images_proto():
+    return {'id': 0, 'type': 'BatchImagesNode', 'pos': [0, 0], 'size': [270, 110], 'flags': {}, 'order': 0, 'mode': 0,
+            'properties': {'Node name for S&R': 'BatchImagesNode', 'cnr_id': 'comfy-core', 'sc': 'seg.creditjoin'},
+            'inputs': [{'name': 'images', 'type': 'COMFY_AUTOGROW_V3', 'link': None}, _inp('images.image0', 'IMAGE'),
+                       _inp('images.image1', 'IMAGE', opt=True), _inp('images.image2', 'IMAGE', opt=True)],
+            'outputs': [{'localized_name': 'IMAGE', 'name': 'IMAGE', 'type': 'IMAGE', 'links': []}]}
+
+
+def credit_lines(plan, film, track):
+    """The end credit as (red pass, white pass). The overlay node draws one colour, so the whole
+    credit is drawn in red and then again in white without the red part of the name: same font,
+    left-aligned, so the white lands exactly on the red and only that part stays red.
+    Plain ASCII: the node's built-in font has no accented letters."""
+    def plain(x):
+        return unicodedata.normalize('NFKD', ' '.join(x.split())).encode('ascii', 'ignore').decode()
+    artist = plain(track['artist'])
+    artist = artist.title() if artist.isupper() else artist
+    white, red = plan.get('film_by', ['', ''])
+    music = film.get('credit', f'Music: "{plain(track["title"])}" by {artist}')
+    if not white:
+        return music, music
+    return f'A film by {white}{red}\n{music}', f'A film by {white}\n{music}'
 
 
 def look_of(plan, film):
@@ -264,7 +311,7 @@ def build(slug, number):
     cols, col_w, row_h = 4, 2400, 1250
     # each segment: its text and timing, then H3, then sampling, then trim/save/stitch
     seg_cols = [(0, ['seg.text', 'seg.prompt', 'seg.not', 'seg.gate', 'seg.audio']), (700, ['seg.h3', 'seg.from', 'seg.guide', 'seg.chain']),
-                (1160, ['seg.guider', 'seg.sampler', 'seg.decode', 'seg.video']), (1620, ['seg.trim', 'seg.cat', 'seg.save'])]
+                (1160, ['seg.guider', 'seg.sampler', 'seg.decode', 'seg.video', 'seg.creditA', 'seg.creditB', 'seg.credit', 'seg.credit2', 'seg.creditjoin']), (1620, ['seg.trim', 'seg.cat', 'seg.save'])]
     seg_size = {'seg.text': [620, 330], 'seg.save': [480, 420]}
     groups = []
     running = None
@@ -295,6 +342,16 @@ def build(slug, number):
                 x['type'] = 'CONDITIONING'
             for r in ('seg.from', 'seg.guide', 'seg.chain'):
                 s[r]['properties']['sc'] = r
+        credit = credit_lines(plan, film, track) if k == len(segs) - 1 else None
+        if credit:
+            s['seg.creditA'] = g.add(proto['pic_first'], title='The last segment before the credit')
+            s['seg.creditB'] = g.add(proto['pic_first'], title='The closing seconds')
+            s['seg.credit'] = g.add(text_overlay_proto(), title='END CREDIT, red pass (only the red part of the name stays visible)')
+            s['seg.credit2'] = g.add(text_overlay_proto(), title='END CREDIT: a film by, the song and its artists (white, on top)')
+            s['seg.credit2']['properties']['sc'] = 'seg.credit2'
+            s['seg.creditjoin'] = g.add(batch_images_proto(), title='Back together')
+            for r in ('seg.creditA', 'seg.creditB'):
+                s[r]['properties']['sc'] = r
         for cx, roles in seg_cols:
             y = oy + 40
             for r in roles:
@@ -306,6 +363,8 @@ def build(slug, number):
             if not rd.startswith('seg.') or rd not in s or dst is not proto_seg[rd]:
                 continue  # the seed has two segments; copy the second one's wiring
             if rs.startswith('seg.'):
+                if credit and (rs, rd) == ('seg.decode', 'seg.video'):
+                    continue  # the last segment's frames pass through the end credit (wired below)
                 if (rs, rd) == ('seg.h3', 'seg.guider'):
                     continue  # the conditioning goes through a first-frame switch (wired below)
                 if src is not proto_seg.get(rs):
@@ -339,6 +398,22 @@ def build(slug, number):
             g.wire(s['seg.guide'], 0, s['seg.chain'], 'on_true')
             g.wire(s['seg.chain'], 0, s['seg.guider'], 'conditioning')
         prev = (s['seg.decode'], frames, L)
+        if credit:
+            n0 = frames - min(CREDIT * FPS, frames // 2)   # the credit runs to the end of the film
+            widget(s['seg.creditA'], 'batch_index', 0)
+            widget(s['seg.creditA'], 'length', n0)
+            widget(s['seg.creditB'], 'batch_index', n0)
+            widget(s['seg.creditB'], 'length', L - n0)
+            widget(s['seg.credit'], 'text', credit[0])
+            widget(s['seg.credit'], 'color', '#c1121f')
+            widget(s['seg.credit2'], 'text', credit[1])
+            g.wire(s['seg.credit'], 0, s['seg.credit2'], 'images')
+            g.wire(s['seg.decode'], 0, s['seg.creditA'], 'image')
+            g.wire(s['seg.decode'], 0, s['seg.creditB'], 'image')
+            g.wire(s['seg.creditB'], 0, s['seg.credit'], 'images')
+            g.wire(s['seg.creditA'], 0, s['seg.creditjoin'], 'images.image0')
+            g.wire(s['seg.credit2'], 0, s['seg.creditjoin'], 'images.image1')
+            g.wire(s['seg.creditjoin'], 0, s['seg.video'], 'images')
         widget(s['seg.text'], 'value', text)
         widget(s['seg.h3'], 'length', L)
         widget(s['seg.audio'], 'start_index', round(start, 4))
@@ -353,6 +428,7 @@ def build(slug, number):
         groups.append({'id': len(groups) + 2, 'title': f'Segment {k + 1:02d} · {clock(start)} to {clock(start + dur)}',
                        'bounding': [ox - 40, oy - 60, col_w - 200, row_h - 120], 'color': '#3f789e' if k % 2 else '#444',
                        'font_size': 24, 'flags': {}})
+    groups[-1]['bounding'][3] += 840   # room for the end credit under the last segment
     if len(segs) > 1:
         g.wire(S['song'], 0, running, 'complete_audio')
     fin = g.add(proto['final'], title=f'THE FILM: the whole song as ONE video, saves as {num}-FILM')
@@ -382,6 +458,8 @@ def build(slug, number):
         f"**The shots are chained:** every segment starts on the exact frame the one before ended on, so the film flows on "
         f"instead of restarting. If the picture slowly degrades over a long film, set **Chain the shots** to false "
         f"(every segment then starts fresh).\n\n"
+        f"**The end credit** (a film by, then the song and its artists) is drawn over the last {CREDIT} seconds by the two "
+        f"**END CREDIT** boxes in the last segment. To change the words, change them in both boxes the same way.\n\n"
         f"**Your own character picture instead:** select **Your own CHARACTER picture**, press Ctrl+B to switch it on, "
         f"pick the file, and set **Make the picture here** to false.\n\n"
         f"**A scene picture you already have:** select **A SCENE picture of your own**, press Ctrl+B, pick the file, and set "
