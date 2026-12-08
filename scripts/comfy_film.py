@@ -25,6 +25,7 @@ It reads:
 import copy
 import json
 import math
+import re
 import sys
 import uuid
 from pathlib import Path
@@ -35,7 +36,10 @@ FPS = 24
 TARGET = 9.5            # seconds a segment aims for
 MAX_GEN = 362           # frames: the longest H3 was trained on
 
-KEEP = ("Keep the man, his clothes, the colours and the art style exactly as in <Picture 1>. "
+KEEP = ("<Picture 1> is only a character sheet: copy the man's design and the drawing style from it, never its blank background or his pose. "
+        "His cloak is short and hangs over his left shoulder only, never a full cape. "
+        "The place, the action and the camera are only what the text below says, and the place changes from shot to shot. "
+        "Nothing holds still: he is always moving through the shot, the camera is always moving, and something around him is always in motion. "
         "<Audio 1> is the music: everything moves and every cut lands on its beat. "
         "No text, no lettering, no subtitles, no speech.")
 
@@ -139,13 +143,20 @@ def add_guide_proto():
 
 
 def look_of(plan, film):
-    """This song's art style, the man (the same in every song) and his world in this song."""
+    """This song's art style and the man (the same in every song). No place: a place in every
+    prompt pulls every shot back to it, so each segment names its own setting."""
     if 'look' in film:
         return film['look']
-    parts = [film['style'], f"THE MAN: {film.get('man', plan['man'])}"]
-    if plan.get('suv') and 'suv' in json.dumps(film).lower():
-        parts.append(f"HIS SUV: {plan['suv']}")   # the same car in every song that has it
-    return '\n'.join(parts + [film['place']])
+    return '\n'.join([film['style'], f"THE MAN: {film.get('man', plan['man'])}"])
+
+
+def cast_for(plan, film, text):
+    """Descriptions added only to the segments that mention them: his SUV (series-wide) and
+    the song's own cast ({"regex": "description"}), so nothing shows up where it does not belong."""
+    cast = dict(film.get('cast', {}))
+    if plan.get('suv'):
+        cast.setdefault(r'\bsuv\b', f"HIS SUV: {plan['suv']}")
+    return [d for rx, d in cast.items() if re.search(rx, text, re.I)]
 
 
 def build(slug, number):
@@ -195,7 +206,7 @@ def build(slug, number):
     widget(S['song'], 'audio', f'soundcolor_{slug}_{num}.mp3')
     widget(S['own_picture'], 'image', f'soundcolor_{slug}_{num}_picture.png')
     S['own_picture']['mode'] = 4   # bypassed until you want it (an empty Load Image stops the run)
-    widget(S['pic_save'], 'filename_prefix', f'sound-color/{slug}/{num}-picture')
+    widget(S['pic_save'], 'filename_prefix', f'sound-color/{slug}/{num}-parts/{num}-picture')
     widget(S['turbo'], 'value', True)
 
     # lay the shared parts out on the left: what you touch in START HERE, the machinery under it
@@ -203,11 +214,17 @@ def build(slug, number):
              'pic_save': [560, 560], 'own_picture': [420, 420], 'make_picture': [420, 80]}
     # the picture as a frame of the film: in segment 1, at the frame you choose (lazy: off = not computed)
     f0, f1 = segs[0]
-    land = f1 - f0 - 1 if film.get('land', 'end') == 'end' else 0
-    S['first_on'] = g.add(proto['make_picture'], title='Put the picture into the film (true = segment 1 lands on it)')
+    last = f1 - f0 - 1
+    land = last if film.get('land') == 'end' else 0   # "land": "end" = the opening arrives on the scene picture
+    S['own_picture']['title'] = 'Your own CHARACTER picture (used only when "Make the picture here" is false)'
+    S['scene_picture'] = g.add(proto['own_picture'], title='A SCENE picture of your own to pin into segment 1 (optional; Ctrl+B to switch on)')
+    S['scene_picture']['properties']['sc'] = 'scene_picture'
+    S['scene_picture']['mode'] = 4
+    widget(S['scene_picture'], 'image', f'soundcolor_{slug}_{num}_scene.png')
+    S['first_on'] = g.add(proto['make_picture'], title='Pin the scene picture into segment 1 (needs the scene picture switched on)')
     S['first_on']['properties']['sc'] = 'first_on'
-    widget(S['first_on'], 'value', film.get('land', 'end') != 'none')   # "land": "none" = the picture only sets the look
-    S['first_guide'] = g.add(add_guide_proto(), title=f'Frame of segment 1 that IS the picture (0 = very first frame, {land} = its last)')
+    widget(S['first_on'], 'value', False)
+    S['first_guide'] = g.add(add_guide_proto(), title=f'Frame of segment 1 that IS the scene picture (0 = very first frame, {last} = its last)')
     widget(S['first_guide'], 'frame_idx', land)
     sw = g.add(proto['picture'], title='Segment 1 with or without the picture as a frame')
     for x in sw['inputs'][1:] + sw['outputs']:
@@ -216,9 +233,9 @@ def build(slug, number):
     S['first_switch'] = sw
     g.wire(S['first_on'], 0, sw, 'switch')
     g.wire(S['vae'], 0, S['first_guide'], 'vae')
-    g.wire(S['picture'], 0, S['first_guide'], 'image')
+    g.wire(S['scene_picture'], 0, S['first_guide'], 'image')
     g.wire(S['first_guide'], 0, sw, 'on_true')
-    sizes.update({'first_on': [420, 80], 'first_guide': [420, 190]})
+    sizes.update({'first_on': [420, 80], 'first_guide': [420, 190], 'scene_picture': [420, 420]})
     for r, wh in sizes.items():
         S[r]['size'] = wh
 
@@ -229,8 +246,8 @@ def build(slug, number):
                 y += S[r].get('size', [300, 120])[1] + gap
         return y
     start_bottom = max(stack(-2700, -400, ['look', 'keep']),
-                       stack(-1940, -900, ['song', 'pic_text', 'make_picture', 'own_picture', 'first_on', 'first_guide']),
-                       stack(-1180, -900, ['pic_save', 'pic_noise', 'size', 'noise', 'turbo']))
+                       stack(-1940, -900, ['song', 'pic_text', 'make_picture', 'own_picture']),
+                       stack(-1180, -900, ['pic_save', 'scene_picture', 'first_on', 'first_guide', 'pic_noise', 'size', 'noise', 'turbo']))
     mach_top = start_bottom + 160
     for i, col in enumerate([['unet', 'clip', 'vae', 'audio_vae', 'model_note'], ['lora', 'model', 'steps', 'steps_full', 'steps_turbo'],
                              ['sampler', 'scheduler', 'seg_pre', 'pic_prompt', 'picture', 'first_switch'], ['pic_h3'],
@@ -250,6 +267,7 @@ def build(slug, number):
         start, dur = f0 / FPS, frames / FPS
         L = gen_length(frames)
         text = texts[min(len(texts) - 1, k * len(texts) // len(segs))]
+        text = '\n'.join(cast_for(plan, film, text) + [text])
         text = text.replace('{demons}', film.get('demons', plan.get('demons', 'dark shapes')))
         ox, oy = 600 + (k % cols) * col_w, -900 + (k // cols) * row_h
         s = {}
@@ -297,16 +315,16 @@ def build(slug, number):
         widget(s['seg.trim'], 'duration', round(dur, 6))
         name = f'{num}-{k + 1:02d}'
         seg_names.append(name)
-        widget(s['seg.save'], 'filename_prefix', f'sound-color/{slug}/{name}')
-        s['seg.save']['title'] = f'Segment {k + 1:02d}: saves as {name}'
+        widget(s['seg.save'], 'filename_prefix', f'sound-color/{slug}/{num}-parts/{name}')   # safety copies, out of the way
+        s['seg.save']['title'] = f'Segment {k + 1:02d}: safety copy in {num}-parts'
         running = s['seg.cat'] if k else s['seg.trim']
         groups.append({'id': len(groups) + 2, 'title': f'Segment {k + 1:02d} · {clock(start)} to {clock(start + dur)}',
                        'bounding': [ox - 40, oy - 60, col_w - 200, row_h - 120], 'color': '#3f789e' if k % 2 else '#444',
                        'font_size': 24, 'flags': {}})
     if len(segs) > 1:
         g.wire(S['song'], 0, running, 'complete_audio')
-    fin = g.add(proto['final'], title=f'THE FILM: the whole song, saves as {num}')
-    widget(fin, 'filename_prefix', f'sound-color/{slug}/{num}')
+    fin = g.add(proto['final'], title=f'THE FILM: the whole song as ONE video, saves as {num}-FILM')
+    widget(fin, 'filename_prefix', f'sound-color/{slug}/{num}-FILM')
     last = groups[-1]['bounding']
     fin['pos'] = [last[0] + last[2] + 100, last[1]]
     g.wire(running, 0, fin, 'video')
@@ -322,14 +340,19 @@ def build(slug, number):
         f"(or select it and press the run-selected button). Only the picture is made (a minute or two). "
         f"Don't like it? Edit **LOOK** or **PICTURE**, or change the number in **Picture seed**, and do it again.\n\n"
         f"**2. Run.** Press **Run**: the picture is reused, then {len(segs)} segments of {bars} bars are filmed in order "
-        f"({total_gen / 60:.0f} minutes of footage, several hours on a 12 GB laptop), each saved as `{num}-KK`, "
-        f"and **THE FILM** saves the whole song as `{num}` in `output/sound-color/{slug}/`.\n\n"
-        f"**Your own picture instead:** select **Your own picture**, press Ctrl+B to switch it on, pick the file, "
-        f"and set **Make the picture here** to false. It is then the look of every segment.\n\n"
-        f"**The picture as a frame of the film:** with **Put the picture into the film** true, segment 1 lands exactly on "
-        f"the picture at the frame in the box under it ({land} = segment 1 ends on it, after the opening; "
-        f"0 = the film starts on it). False = segment 1 is free.\n\n"
-        f"**Put it on the site:** upload `{num}_00001_.mp4` (THE FILM) to `incoming/{slug}` on GitHub.\n\n"
+        f"({total_gen / 60:.0f} minutes of footage, several hours on a 12 GB laptop) and stitched as they finish.\n\n"
+        f"**3. Your video is ONE file:** `output/sound-color/{slug}/{num}-FILM_00001_.mp4`, the whole song with its sound. "
+        f"The folder `{num}-parts` next to it only holds safety copies of each segment and the picture "
+        f"(so a crash after hours does not lose everything); ignore or delete it.\n\n"
+        f"**THE PICTURE is a character sheet**: just him (and anyone else in the song) on a plain background, in this song's "
+        f"style. Every segment copies the character and the style from it; the places come from each segment's own text. "
+        f"A picture of a whole scene here would pull every shot back to that scene.\n\n"
+        f"**Your own character picture instead:** select **Your own CHARACTER picture**, press Ctrl+B to switch it on, "
+        f"pick the file, and set **Make the picture here** to false.\n\n"
+        f"**A scene picture you already have:** select **A SCENE picture of your own**, press Ctrl+B, pick the file, and set "
+        f"**Pin the scene picture into segment 1** to true. Segment 1 then shows exactly that picture at the frame in the box "
+        f"under it (now {land}; 0 = the film starts on it, {last} = segment 1 ends on it). Only segment 1 uses it.\n\n"
+        f"**Put it on the site:** upload `{num}-FILM_00001_.mp4` to `incoming/{slug}` on GitHub.\n\n"
         f"Out of memory? Lower **megapixels** in **Film size** to 0.3.")
     widget(note, list(note['widgets_values_named'])[0], note_text)
     for r, title in (('song', f'THE SONG: soundcolor_{slug}_{num}.mp3 (the whole mp3)'),):
