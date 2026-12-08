@@ -121,10 +121,10 @@ def widget(n, name, value):
 
 
 def look_of(plan, film):
-    """This song's art style, the man and the red (the same in every song), and his world in this song."""
+    """This song's art style, the man (the same in every song) and his world in this song."""
     if 'look' in film:
         return film['look']
-    return '\n'.join(x for x in [film['style'], f"THE MAN: {film.get('man', plan['man'])}", plan.get('red', ''), film['place']] if x)
+    return '\n'.join([film['style'], f"THE MAN: {film.get('man', plan['man'])}", film['place']])
 
 
 def build(slug, number):
@@ -135,6 +135,9 @@ def build(slug, number):
     film = plan['songs'].get(tid)
     if not film:
         raise SystemExit(f'data/comfy/{slug}.json has nothing for song {number} ({track["title"]}, {tid})')
+    # the series' red shows at least once in every song (data/comfy/<slug>.json "red")
+    if plan.get('red') and not any('red' in x.lower() for x in [film.get('place', ''), film['picture'], *film['segments']]):
+        raise SystemExit(f'song {number} ({track["title"]}): no segment, place or picture has the red in it; add it somewhere')
     a = json.loads((ROOT / 'data' / 'analysis.json').read_text())[tid]
     length = track.get('ms', 0) / 1000 or a['length']
     segs, bars = segments(length, a['bpm'], a.get('downbeat', 0))
