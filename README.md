@@ -116,6 +116,10 @@ the song's mp3 in the input folder as `soundcolor_<slug>_<nn>.mp3`:
    A scene picture you already have can be pinned into segment 1 (an Add
    Guide node, off by default): switch on **A SCENE picture of your own** and
    its pin; `"land": "end"` in the song's plan makes the opening arrive on it.
+   A song's entry may carry its own `bpm` and `downbeat` (measured from the
+   full mp3; they win over `data/analysis.json`, which only hears the
+   30-second preview), and `credit_title` / `credit_artists` (a line, or a
+   list of lines) for the end card, e.g. an original artist and a cover artist.
 3. **Upload** THE FILM (`<nn>-FILM_00001_.mp4`) as it is, in a release tagged
    `<slug>` (see Video films, step 2); it plays as the song's one clip, in sync.
 

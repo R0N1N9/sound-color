@@ -229,6 +229,9 @@ def end_card(g, plan, film, track, decode, video, frames, made, ox, oy):
     white, red = [x.upper() for x in plan.get('film_by', ['', ''])]
     artist = plain(track['artist'])
     artist = artist.title() if artist.isupper() else artist
+    if film.get('credit_artists'):   # the song's own credit line(s), e.g. original artist and cover artist
+        c = film['credit_artists']
+        artist = c if isinstance(c, str) else '\n'.join(c)
     title = film.get('credit_title', plain(track['title']))
     nodes = []
 
@@ -342,9 +345,11 @@ def build(slug, number):
     # the series' red shows at least once in every song (data/comfy/<slug>.json "red")
     if plan.get('red') and not any('red' in x.lower() for x in [film.get('place', ''), film['picture'], *film['segments']]):
         raise SystemExit(f'song {number} ({track["title"]}): no segment, place or picture has the red in it; add it somewhere')
-    a = json.loads((ROOT / 'data' / 'analysis.json').read_text())[tid]
+    # tempo and first downbeat: the song's own "bpm" / "downbeat" (measured from the full mp3) win
+    # over data/analysis.json, which only hears Spotify's 30-second preview
+    a = json.loads((ROOT / 'data' / 'analysis.json').read_text()).get(tid, {})
     length = track.get('ms', 0) / 1000 or a['length']
-    segs, bars = segments(length, a['bpm'], a.get('downbeat', 0))
+    segs, bars = segments(length, film.get('bpm') or a['bpm'], film.get('downbeat', a.get('downbeat', 0)))
     texts = film['segments']
     seed = json.loads(SEED.read_text())
     by_id = {n['id']: n for n in seed['nodes']}
