@@ -310,6 +310,18 @@ def look_of(plan, film):
     return '\n'.join([film['style'], f"THE MAN: {film.get('man', plan['man'])}"])
 
 
+def fill(plan, film, s):
+    """{name} in any text becomes the song's or else the series' description of that name
+    ({demons}, {alchemist}, {woman}, {hat_off}, {suv}, {man}...), so a character is written once
+    in data/comfy/<slug>.json and every song that uses it follows when the workflows are rebuilt."""
+    def one(m):
+        v = film.get(m.group(1)) if isinstance(film.get(m.group(1)), str) else plan.get(m.group(1))
+        return v if isinstance(v, str) else m.group(0)
+    for _ in range(3):
+        s = re.sub(r'\{([a-z_]+)\}', one, s)
+    return s
+
+
 def cast_for(plan, film, text):
     """Descriptions added only to the segments that mention them: his SUV (series-wide) and
     the song's own cast ({"regex": "description"}), so nothing shows up where it does not belong."""
@@ -364,9 +376,9 @@ def build(slug, number):
         if rs in out and rd in out:
             g.wire(out[rs], slot, out[rd], name)
     S = out
-    widget(S['look'], 'value', look_of(plan, film))
-    widget(S['keep'], 'value', film.get('keep', KEEP))
-    widget(S['pic_text'], 'value', film['picture'])
+    widget(S['look'], 'value', fill(plan, film, look_of(plan, film)))
+    widget(S['keep'], 'value', fill(plan, film, film.get('keep', KEEP)))
+    widget(S['pic_text'], 'value', fill(plan, film, film['picture']))
     widget(S['song'], 'audio', f'soundcolor_{slug}_{num}.mp3')
     widget(S['own_picture'], 'image', f'soundcolor_{slug}_{num}_picture.png')
     S['own_picture']['mode'] = 4   # bypassed until you want it (an empty Load Image stops the run)
@@ -438,7 +450,7 @@ def build(slug, number):
         text = '\n'.join(cast_for(plan, film, text) + [text])
         if k:
             text = CONTINUE + '\n' + text
-        text = text.replace('{demons}', film.get('demons', plan.get('demons', 'dark shapes')))
+        text = fill(plan, film, text).replace('{demons}', 'dark shapes')
         ox, oy = 600 + (k % cols) * col_w, -900 + (k // cols) * row_h
         s = {}
         for r, n in proto_seg.items():
