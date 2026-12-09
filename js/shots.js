@@ -12,6 +12,9 @@ const el = (tag, cls, text) => {
 };
 const getJSON = (url, none) => fetch(url, { cache: 'no-cache' }).then((r) => (r.ok ? r.json() : none)).catch(() => none);
 
+// a song's title as a file name, the same as song_slug in scripts/comfy_film.py: 'Après Minuit (feat. Tiakola)' -> 'apres-minuit'
+const songSlug = (title) => title.replace(/\([^)]*\)/g, '').normalize('NFKD').replace(/[^\x00-\x7f]/g, '').toLowerCase()
+  .replace(/'/g, '').replace(/[^a-z0-9]+/g, '-').replace(/^-+|-+$/g, '');
 const REPO = 'R0N1N9/sound-color', BRANCH = 'claude/cool-cannon-rg9kgz';
 const asked = new URLSearchParams(location.search).get('list') || '';
 const slug = /^[a-z0-9][a-z0-9-]*$/.test(asked) ? asked : '';
@@ -92,7 +95,7 @@ list.tracks.forEach((t, i) => {
     a.href = `comfy/${folder}/${pad(n)}.json`;
     a.download = `soundcolor_${folder}_${pad(n)}_workflow.json`;
     f.append(el('h3', '', 'The whole song in one Run (ComfyUI, local MiniMax H3)'), a,
-      el('p', 'meta', `Put the song's mp3 in ComfyUI's input folder as soundcolor_${folder}_${pad(n)}.mp3. The workflow makes the reference picture, films every bar-aligned segment with it, and stitches the film over the whole song. Run just its THE PICTURE box first to check the style.`));
+      el('p', 'meta', `Put the song's mp3 in ComfyUI's input folder as soundcolor_${folder}_${songSlug(t.title)}.mp3. The workflow makes the reference picture, films every bar-aligned segment with it, and stitches the film over the whole song. Run just its THE PICTURE box first to check the style.`));
     if (films.film_by_mark) {
       const m = el('p', 'meta', 'Once, for every song: put this picture in the input folder too (the red mark on the end card): ');
       const k = el('a', '', films.film_by_mark); k.href = `comfy/${films.film_by_mark}`; k.download = films.film_by_mark; m.append(k); f.append(m);

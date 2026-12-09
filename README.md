@@ -83,7 +83,8 @@ the man and his world; its **picture**: the reference still; and its
 **segments**: what happens, in order), `python3 scripts/comfy_film.py <slug> <n>`
 writes `comfy/<slug>/<nn>.json`, a workflow for local MiniMax H3 (no credits)
 that the shot list links as "Download the ComfyUI workflow". In ComfyUI, with
-the song's mp3 in the input folder as `soundcolor_<slug>_<nn>.mp3`:
+the song's mp3 in the input folder as `soundcolor_<slug>_<song title>.mp3`
+(the title in lower case with dashes, e.g. `soundcolor_rosa_apres-minuit.mp3`):
 
 1. **The picture:** run just its THE PICTURE box (right-click, Queue selected
    output nodes). H3 makes a 5-frame still from look + picture; its seed is
