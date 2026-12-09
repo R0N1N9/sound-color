@@ -310,7 +310,8 @@ def look_of(plan, film):
     prompt pulls every shot back to it, so each segment names its own setting."""
     if 'look' in film:
         return film['look']
-    lines = [film['style'], f"THE MAN: {film.get('man', plan['man'])}"]
+    label = plan.get('hero_label', 'THE MAN')   # another series' lead may be a woman, a group, an animal...
+    lines = [film['style'], f"{label}: {film.get('man', plan['man'])}"]
     if plan.get('hat'):   # the exact shape of his hat, kept apart from the user's own words for him
         lines.append(f"HIS HAT: {plan['hat']}")
     return '\n'.join(lines)
@@ -354,9 +355,11 @@ def build(slug, number):
     film = plan['songs'].get(tid)
     if not film:
         raise SystemExit(f'data/comfy/{slug}.json has nothing for song {number} ({track["title"]}, {tid})')
-    # the series' red shows at least once in every song (data/comfy/<slug>.json "red")
-    if plan.get('red') and not any('red' in x.lower() for x in [film.get('place', ''), film['picture'], *film['segments']]):
-        raise SystemExit(f'song {number} ({track["title"]}): no segment, place or picture has the red in it; add it somewhere')
+    # the series' motif shows at least once in every song: "must_show" is a regex
+    # (Jaga Jaga has none and falls back to its "red")
+    must = plan.get('must_show') or (r'\bred\b' if plan.get('red') else None)
+    if must and not any(re.search(must, x, re.I) for x in [film.get('place', ''), film['picture'], *film['segments']]):
+        raise SystemExit(f'song {number} ({track["title"]}): no segment, place or picture has the series motif ({must}); add it somewhere')
     # tempo and first downbeat: the song's own "bpm" / "downbeat" (measured from the full mp3) win
     # over data/analysis.json, which only hears Spotify's 30-second preview
     a = json.loads((ROOT / 'data' / 'analysis.json').read_text()).get(tid, {})
@@ -394,7 +397,7 @@ def build(slug, number):
             g.wire(out[rs], slot, out[rd], name)
     S = out
     widget(S['look'], 'value', fill(plan, film, look_of(plan, film)))
-    widget(S['keep'], 'value', fill(plan, film, film.get('keep', KEEP)))
+    widget(S['keep'], 'value', fill(plan, film, film.get('keep', plan.get('keep', KEEP))))
     widget(S['pic_text'], 'value', fill(plan, film, film['picture']))
     mp3 = film.get('mp3') or f'soundcolor_{slug}_{num}.mp3'   # a song may name its own mp3
     widget(S['song'], 'audio', mp3)

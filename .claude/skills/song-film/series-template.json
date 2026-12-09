@@ -1,0 +1,25 @@
+{
+  "about": "One paragraph: what this series/album is about, its mood, and how its songs connect.",
+  "man": "THE LEAD, in the user's own words: clothes, silhouette, hair, what they carry. Identical in every song.",
+  "hero_label": "THE MAN",
+  "must_show": "\\bred\\b",
+  "motif": "The series' one constant (a colour, an object, a symbol): how it may appear, at least once in every song, never in every shot.",
+  "demons": "the enemies (what they look like and what weapons they carry; stylized, never gory)",
+  "film_by": ["Ronin", "Sec"],
+  "film_by_mark": "soundcolor_roninsec_kanji.png",
+  "songs": {
+    "SPOTIFY_TRACK_ID": {
+      "title": "Song title",
+      "about": "The agreed story of this song, beat by beat.",
+      "style": "This song's art style: medium, texture, palette, lighting, how the camera moves.",
+      "picture": "Character sheet: the lead (and anyone else in this song), full body, mid-stride, on a plain empty <colour> background with nothing else in the frame. No text.",
+      "cast": {
+        "\\b(friend|alchemist)\\b": "FULL DESCRIPTION, added only to segments that mention them"
+      },
+      "segments": [
+        "SETTING: a faded paper page that becomes <the first place>. CUT 1: extreme close-up: a single drop of black ink falls onto a yellowed paper page and blooms outward. CUT 2: an unseen brush draws <the first scene> in ink lines like an old Japanese ink painting. CUT 3: the song's own style washes in and <the first action>.",
+        "SETTING: <a new place>. CUT 1: <shot type>: <action, the lead moving>. CUT 2: ... CUT 3: ..."
+      ]
+    }
+  }
+}
