@@ -62,7 +62,7 @@ other model), and the site edits them to the song:
    up to 25 MB a file), named `06-03.mp4` for song 6, shot 3, or `06.mp4` for
    one video covering the whole song. The numbers only set the order.
    **Big files** (a whole ComfyUI film, up to 2 GB each): on GitHub, Releases >
-   Draft a new release, type a new tag named after the playlist (`jaga-jaga`),
+   Draft a new release, type a new tag named after the playlist (`rosa`),
    drag the videos in and Publish. ComfyUI's own name works as it is
    (`03-FILM_00001_.mp4` is song 3, the whole song). The import fetches them,
    then deletes the release and its tag so the tag can be used again.
@@ -150,7 +150,7 @@ tracks of a playlist.
 ## Side playlists
 
 Rōnin is the main road. Smaller playlists get the same treatment at
-`?list=<slug>`. The page opens on `HOME` in `js/main.js` (now Jaga Jaga);
+`?list=<slug>`. The page opens on `HOME` in `js/main.js` (now Rosa, `data/lists/rosa.json`, whose films are planned in `data/comfy/rosa.json`);
 `?list=ronin` opens Rōnin, and the opening screen links to the other one:
 
 ```bash

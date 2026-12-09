@@ -1,8 +1,8 @@
 #!/usr/bin/env python3
 """Writes a ready-to-run ComfyUI workflow that films a whole song in one go.
 
-    python3 scripts/comfy_film.py jaga-jaga 1        # -> comfy/jaga-jaga/01.json
-    python3 scripts/comfy_film.py jaga-jaga all
+    python3 scripts/comfy_film.py rosa 1             # -> comfy/rosa/01.json
+    python3 scripts/comfy_film.py rosa all
 
 The workflow (local MiniMax H3, no credits) does everything after one Run:
   1. makes the reference picture from the song's LOOK and PICTURE text

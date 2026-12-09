@@ -1,5 +1,5 @@
 {
- "id": "2d777d07-8a33-53b6-b7e5-16803b8a5740",
+ "id": "567f6778-d65d-5228-b6bd-7af77f7b66b4",
  "revision": 0,
  "last_node_id": 485,
  "last_link_id": 1045,
@@ -874,11 +874,11 @@
    ],
    "title": "Your own CHARACTER picture (used only when \"Make the picture here\" is false)",
    "widgets_values": [
-    "soundcolor_jaga-jaga_03_picture.png",
+    "soundcolor_rosa_03_picture.png",
     "image"
    ],
    "widgets_values_named": {
-    "image": "soundcolor_jaga-jaga_03_picture.png",
+    "image": "soundcolor_rosa_03_picture.png",
     "upload": "image"
    }
   },
@@ -1386,13 +1386,13 @@
      ]
     }
    ],
-   "title": "THE SONG: soundcolor_jaga-jaga_03.mp3 (the whole mp3)",
+   "title": "THE SONG: soundcolor_rosa_03.mp3 (the whole mp3)",
    "widgets_values": [
-    "soundcolor_jaga-jaga_03.mp3",
+    "soundcolor_rosa_03.mp3",
     ""
    ],
    "widgets_values_named": {
-    "audio": "soundcolor_jaga-jaga_03.mp3",
+    "audio": "soundcolor_rosa_03.mp3",
     "upload": ""
    }
   },
@@ -2137,10 +2137,10 @@
    ],
    "title": "THE PICTURE (check it before the long run)",
    "widgets_values": [
-    "sound-color/jaga-jaga/03-parts/03-picture"
+    "sound-color/rosa/03-parts/03-picture"
    ],
    "widgets_values_named": {
-    "filename_prefix": "sound-color/jaga-jaga/03-parts/03-picture"
+    "filename_prefix": "sound-color/rosa/03-parts/03-picture"
    }
   },
   {
@@ -2325,11 +2325,11 @@
    ],
    "title": "A SCENE picture of your own to pin into segment 1 (optional; Ctrl+B to switch on)",
    "widgets_values": [
-    "soundcolor_jaga-jaga_03_scene.png",
+    "soundcolor_rosa_03_scene.png",
     "image"
    ],
    "widgets_values_named": {
-    "image": "soundcolor_jaga-jaga_03_scene.png",
+    "image": "soundcolor_rosa_03_scene.png",
     "upload": "image"
    }
   },
@@ -2930,13 +2930,13 @@
     }
    ],
    "widgets_values": [
-    "sound-color/jaga-jaga/03-parts/03-01",
+    "sound-color/rosa/03-parts/03-01",
     "auto",
     "auto",
     "auto"
    ],
    "widgets_values_named": {
-    "filename_prefix": "sound-color/jaga-jaga/03-parts/03-01",
+    "filename_prefix": "sound-color/rosa/03-parts/03-01",
     "format": "auto",
     "format.codec": "auto",
     "codec": "auto"
@@ -3916,13 +3916,13 @@
     }
    ],
    "widgets_values": [
-    "sound-color/jaga-jaga/03-parts/03-02",
+    "sound-color/rosa/03-parts/03-02",
     "auto",
     "auto",
     "auto"
    ],
    "widgets_values_named": {
-    "filename_prefix": "sound-color/jaga-jaga/03-parts/03-02",
+    "filename_prefix": "sound-color/rosa/03-parts/03-02",
     "format": "auto",
     "format.codec": "auto",
     "codec": "auto"
@@ -5115,13 +5115,13 @@
     }
    ],
    "widgets_values": [
-    "sound-color/jaga-jaga/03-parts/03-03",
+    "sound-color/rosa/03-parts/03-03",
     "auto",
     "auto",
     "auto"
    ],
    "widgets_values_named": {
-    "filename_prefix": "sound-color/jaga-jaga/03-parts/03-03",
+    "filename_prefix": "sound-color/rosa/03-parts/03-03",
     "format": "auto",
     "format.codec": "auto",
     "codec": "auto"
@@ -6314,13 +6314,13 @@
     }
    ],
    "widgets_values": [
-    "sound-color/jaga-jaga/03-parts/03-04",
+    "sound-color/rosa/03-parts/03-04",
     "auto",
     "auto",
     "auto"
    ],
    "widgets_values_named": {
-    "filename_prefix": "sound-color/jaga-jaga/03-parts/03-04",
+    "filename_prefix": "sound-color/rosa/03-parts/03-04",
     "format": "auto",
     "format.codec": "auto",
     "codec": "auto"
@@ -7513,13 +7513,13 @@
     }
    ],
    "widgets_values": [
-    "sound-color/jaga-jaga/03-parts/03-05",
+    "sound-color/rosa/03-parts/03-05",
     "auto",
     "auto",
     "auto"
    ],
    "widgets_values_named": {
-    "filename_prefix": "sound-color/jaga-jaga/03-parts/03-05",
+    "filename_prefix": "sound-color/rosa/03-parts/03-05",
     "format": "auto",
     "format.codec": "auto",
     "codec": "auto"
@@ -8712,13 +8712,13 @@
     }
    ],
    "widgets_values": [
-    "sound-color/jaga-jaga/03-parts/03-06",
+    "sound-color/rosa/03-parts/03-06",
     "auto",
     "auto",
     "auto"
    ],
    "widgets_values_named": {
-    "filename_prefix": "sound-color/jaga-jaga/03-parts/03-06",
+    "filename_prefix": "sound-color/rosa/03-parts/03-06",
     "format": "auto",
     "format.codec": "auto",
     "codec": "auto"
@@ -9911,13 +9911,13 @@
     }
    ],
    "widgets_values": [
-    "sound-color/jaga-jaga/03-parts/03-07",
+    "sound-color/rosa/03-parts/03-07",
     "auto",
     "auto",
     "auto"
    ],
    "widgets_values_named": {
-    "filename_prefix": "sound-color/jaga-jaga/03-parts/03-07",
+    "filename_prefix": "sound-color/rosa/03-parts/03-07",
     "format": "auto",
     "format.codec": "auto",
     "codec": "auto"
@@ -11110,13 +11110,13 @@
     }
    ],
    "widgets_values": [
-    "sound-color/jaga-jaga/03-parts/03-08",
+    "sound-color/rosa/03-parts/03-08",
     "auto",
     "auto",
     "auto"
    ],
    "widgets_values_named": {
-    "filename_prefix": "sound-color/jaga-jaga/03-parts/03-08",
+    "filename_prefix": "sound-color/rosa/03-parts/03-08",
     "format": "auto",
     "format.codec": "auto",
     "codec": "auto"
@@ -12309,13 +12309,13 @@
     }
    ],
    "widgets_values": [
-    "sound-color/jaga-jaga/03-parts/03-09",
+    "sound-color/rosa/03-parts/03-09",
     "auto",
     "auto",
     "auto"
    ],
    "widgets_values_named": {
-    "filename_prefix": "sound-color/jaga-jaga/03-parts/03-09",
+    "filename_prefix": "sound-color/rosa/03-parts/03-09",
     "format": "auto",
     "format.codec": "auto",
     "codec": "auto"
@@ -13508,13 +13508,13 @@
     }
    ],
    "widgets_values": [
-    "sound-color/jaga-jaga/03-parts/03-10",
+    "sound-color/rosa/03-parts/03-10",
     "auto",
     "auto",
     "auto"
    ],
    "widgets_values_named": {
-    "filename_prefix": "sound-color/jaga-jaga/03-parts/03-10",
+    "filename_prefix": "sound-color/rosa/03-parts/03-10",
     "format": "auto",
     "format.codec": "auto",
     "codec": "auto"
@@ -14707,13 +14707,13 @@
     }
    ],
    "widgets_values": [
-    "sound-color/jaga-jaga/03-parts/03-11",
+    "sound-color/rosa/03-parts/03-11",
     "auto",
     "auto",
     "auto"
    ],
    "widgets_values_named": {
-    "filename_prefix": "sound-color/jaga-jaga/03-parts/03-11",
+    "filename_prefix": "sound-color/rosa/03-parts/03-11",
     "format": "auto",
     "format.codec": "auto",
     "codec": "auto"
@@ -15906,13 +15906,13 @@
     }
    ],
    "widgets_values": [
-    "sound-color/jaga-jaga/03-parts/03-12",
+    "sound-color/rosa/03-parts/03-12",
     "auto",
     "auto",
     "auto"
    ],
    "widgets_values_named": {
-    "filename_prefix": "sound-color/jaga-jaga/03-parts/03-12",
+    "filename_prefix": "sound-color/rosa/03-parts/03-12",
     "format": "auto",
     "format.codec": "auto",
     "codec": "auto"
@@ -17105,13 +17105,13 @@
     }
    ],
    "widgets_values": [
-    "sound-color/jaga-jaga/03-parts/03-13",
+    "sound-color/rosa/03-parts/03-13",
     "auto",
     "auto",
     "auto"
    ],
    "widgets_values_named": {
-    "filename_prefix": "sound-color/jaga-jaga/03-parts/03-13",
+    "filename_prefix": "sound-color/rosa/03-parts/03-13",
     "format": "auto",
     "format.codec": "auto",
     "codec": "auto"
@@ -18304,13 +18304,13 @@
     }
    ],
    "widgets_values": [
-    "sound-color/jaga-jaga/03-parts/03-14",
+    "sound-color/rosa/03-parts/03-14",
     "auto",
     "auto",
     "auto"
    ],
    "widgets_values_named": {
-    "filename_prefix": "sound-color/jaga-jaga/03-parts/03-14",
+    "filename_prefix": "sound-color/rosa/03-parts/03-14",
     "format": "auto",
     "format.codec": "auto",
     "codec": "auto"
@@ -19503,13 +19503,13 @@
     }
    ],
    "widgets_values": [
-    "sound-color/jaga-jaga/03-parts/03-15",
+    "sound-color/rosa/03-parts/03-15",
     "auto",
     "auto",
     "auto"
    ],
    "widgets_values_named": {
-    "filename_prefix": "sound-color/jaga-jaga/03-parts/03-15",
+    "filename_prefix": "sound-color/rosa/03-parts/03-15",
     "format": "auto",
     "format.codec": "auto",
     "codec": "auto"
@@ -20702,13 +20702,13 @@
     }
    ],
    "widgets_values": [
-    "sound-color/jaga-jaga/03-parts/03-16",
+    "sound-color/rosa/03-parts/03-16",
     "auto",
     "auto",
     "auto"
    ],
    "widgets_values_named": {
-    "filename_prefix": "sound-color/jaga-jaga/03-parts/03-16",
+    "filename_prefix": "sound-color/rosa/03-parts/03-16",
     "format": "auto",
     "format.codec": "auto",
     "codec": "auto"
@@ -21901,13 +21901,13 @@
     }
    ],
    "widgets_values": [
-    "sound-color/jaga-jaga/03-parts/03-17",
+    "sound-color/rosa/03-parts/03-17",
     "auto",
     "auto",
     "auto"
    ],
    "widgets_values_named": {
-    "filename_prefix": "sound-color/jaga-jaga/03-parts/03-17",
+    "filename_prefix": "sound-color/rosa/03-parts/03-17",
     "format": "auto",
     "format.codec": "auto",
     "codec": "auto"
@@ -23100,13 +23100,13 @@
     }
    ],
    "widgets_values": [
-    "sound-color/jaga-jaga/03-parts/03-18",
+    "sound-color/rosa/03-parts/03-18",
     "auto",
     "auto",
     "auto"
    ],
    "widgets_values_named": {
-    "filename_prefix": "sound-color/jaga-jaga/03-parts/03-18",
+    "filename_prefix": "sound-color/rosa/03-parts/03-18",
     "format": "auto",
     "format.codec": "auto",
     "codec": "auto"
@@ -24299,13 +24299,13 @@
     }
    ],
    "widgets_values": [
-    "sound-color/jaga-jaga/03-parts/03-19",
+    "sound-color/rosa/03-parts/03-19",
     "auto",
     "auto",
     "auto"
    ],
    "widgets_values_named": {
-    "filename_prefix": "sound-color/jaga-jaga/03-parts/03-19",
+    "filename_prefix": "sound-color/rosa/03-parts/03-19",
     "format": "auto",
     "format.codec": "auto",
     "codec": "auto"
@@ -25498,13 +25498,13 @@
     }
    ],
    "widgets_values": [
-    "sound-color/jaga-jaga/03-parts/03-20",
+    "sound-color/rosa/03-parts/03-20",
     "auto",
     "auto",
     "auto"
    ],
    "widgets_values_named": {
-    "filename_prefix": "sound-color/jaga-jaga/03-parts/03-20",
+    "filename_prefix": "sound-color/rosa/03-parts/03-20",
     "format": "auto",
     "format.codec": "auto",
     "codec": "auto"
@@ -26697,13 +26697,13 @@
     }
    ],
    "widgets_values": [
-    "sound-color/jaga-jaga/03-parts/03-21",
+    "sound-color/rosa/03-parts/03-21",
     "auto",
     "auto",
     "auto"
    ],
    "widgets_values_named": {
-    "filename_prefix": "sound-color/jaga-jaga/03-parts/03-21",
+    "filename_prefix": "sound-color/rosa/03-parts/03-21",
     "format": "auto",
     "format.codec": "auto",
     "codec": "auto"
@@ -27896,13 +27896,13 @@
     }
    ],
    "widgets_values": [
-    "sound-color/jaga-jaga/03-parts/03-22",
+    "sound-color/rosa/03-parts/03-22",
     "auto",
     "auto",
     "auto"
    ],
    "widgets_values_named": {
-    "filename_prefix": "sound-color/jaga-jaga/03-parts/03-22",
+    "filename_prefix": "sound-color/rosa/03-parts/03-22",
     "format": "auto",
     "format.codec": "auto",
     "codec": "auto"
@@ -29095,13 +29095,13 @@
     }
    ],
    "widgets_values": [
-    "sound-color/jaga-jaga/03-parts/03-23",
+    "sound-color/rosa/03-parts/03-23",
     "auto",
     "auto",
     "auto"
    ],
    "widgets_values_named": {
-    "filename_prefix": "sound-color/jaga-jaga/03-parts/03-23",
+    "filename_prefix": "sound-color/rosa/03-parts/03-23",
     "format": "auto",
     "format.codec": "auto",
     "codec": "auto"
@@ -30294,13 +30294,13 @@
     }
    ],
    "widgets_values": [
-    "sound-color/jaga-jaga/03-parts/03-24",
+    "sound-color/rosa/03-parts/03-24",
     "auto",
     "auto",
     "auto"
    ],
    "widgets_values_named": {
-    "filename_prefix": "sound-color/jaga-jaga/03-parts/03-24",
+    "filename_prefix": "sound-color/rosa/03-parts/03-24",
     "format": "auto",
     "format.codec": "auto",
     "codec": "auto"
@@ -31493,13 +31493,13 @@
     }
    ],
    "widgets_values": [
-    "sound-color/jaga-jaga/03-parts/03-25",
+    "sound-color/rosa/03-parts/03-25",
     "auto",
     "auto",
     "auto"
    ],
    "widgets_values_named": {
-    "filename_prefix": "sound-color/jaga-jaga/03-parts/03-25",
+    "filename_prefix": "sound-color/rosa/03-parts/03-25",
     "format": "auto",
     "format.codec": "auto",
     "codec": "auto"
@@ -32691,13 +32691,13 @@
     }
    ],
    "widgets_values": [
-    "sound-color/jaga-jaga/03-parts/03-26",
+    "sound-color/rosa/03-parts/03-26",
     "auto",
     "auto",
     "auto"
    ],
    "widgets_values_named": {
-    "filename_prefix": "sound-color/jaga-jaga/03-parts/03-26",
+    "filename_prefix": "sound-color/rosa/03-parts/03-26",
     "format": "auto",
     "format.codec": "auto",
     "codec": "auto"
@@ -36328,13 +36328,13 @@
    ],
    "title": "THE FILM: the whole song as ONE video, saves as 03-FILM",
    "widgets_values": [
-    "sound-color/jaga-jaga/03-FILM",
+    "sound-color/rosa/03-FILM",
     "auto",
     "auto",
     "auto"
    ],
    "widgets_values_named": {
-    "filename_prefix": "sound-color/jaga-jaga/03-FILM",
+    "filename_prefix": "sound-color/rosa/03-FILM",
     "format": "auto",
     "format.codec": "auto",
     "codec": "auto"
@@ -36361,10 +36361,10 @@
    "outputs": [],
    "title": "Sound+Color: read me",
    "widgets_values": [
-    "## Can't Relate — the whole song, in one Run\n\n**Before the first Run** put `soundcolor_jaga-jaga_03.mp3` (the whole song) in ComfyUI's **input** folder, or upload it in **THE SONG**. Also put `soundcolor_roninsec_kanji.png` there once (the red mark on the end card; the same file for every song).\n\n**1. Check the style first.** Right-click **THE PICTURE** box and choose **Queue selected output nodes** (or select it and press the run-selected button). Only the picture is made (a minute or two). Don't like it? Edit **LOOK** or **PICTURE**, or change the number in **Picture seed**, and do it again.\n\n**2. Run.** Press **Run**: the picture is reused, then 26 segments of 4 bars are filmed in order (3 minutes of footage, several hours on a 12 GB laptop) and stitched as they finish.\n\n**3. Your video is ONE file:** `output/sound-color/jaga-jaga/03-FILM_00001_.mp4`, the whole song with its sound. The folder `03-parts` next to it only holds safety copies of each segment and the picture (so a crash after hours does not lose everything); ignore or delete it.\n\n**THE PICTURE is a character sheet**: just him (and anyone else in the song) on a plain background, in this song's style. Every segment copies the character and the style from it; the places come from each segment's own text. A picture of a whole scene here would pull every shot back to that scene.\n\n**The shots are chained:** every segment starts on the exact frame the one before ended on, so the film flows on instead of restarting. If the picture slowly degrades over a long film, set **Chain the shots** to false (every segment then starts fresh).\n\n**The end card:** as the film closes the picture dims and, centred, it reads A FILM BY / the name / MUSIC / the song / its artists, for the last 5 seconds. Its boxes are under the last segment, titled **END CARD**; you can edit the words there (keep the blank lines above them: they set the height).\n\n**Your own character picture instead:** select **Your own CHARACTER picture**, press Ctrl+B to switch it on, pick the file, and set **Make the picture here** to false.\n\n**A scene picture you already have:** select **A SCENE picture of your own**, press Ctrl+B, pick the file, and set **Pin the scene picture into segment 1** to true. Segment 1 then shows exactly that picture at the frame in the box under it (now 0; 0 = the film starts on it, [2960, 6540, 2200, 4090] = segment 1 ends on it). Only segment 1 uses it.\n\n**Put it on the site:** upload `03-FILM_00001_.mp4` to `incoming/jaga-jaga` on GitHub.\n\nOut of memory? Lower **megapixels** in **Film size** to 0.3."
+    "## Can't Relate — the whole song, in one Run\n\n**Before the first Run** put `soundcolor_rosa_03.mp3` (the whole song) in ComfyUI's **input** folder, or upload it in **THE SONG**. Also put `soundcolor_roninsec_kanji.png` there once (the red mark on the end card; the same file for every song).\n\n**1. Check the style first.** Right-click **THE PICTURE** box and choose **Queue selected output nodes** (or select it and press the run-selected button). Only the picture is made (a minute or two). Don't like it? Edit **LOOK** or **PICTURE**, or change the number in **Picture seed**, and do it again.\n\n**2. Run.** Press **Run**: the picture is reused, then 26 segments of 4 bars are filmed in order (3 minutes of footage, several hours on a 12 GB laptop) and stitched as they finish.\n\n**3. Your video is ONE file:** `output/sound-color/rosa/03-FILM_00001_.mp4`, the whole song with its sound. The folder `03-parts` next to it only holds safety copies of each segment and the picture (so a crash after hours does not lose everything); ignore or delete it.\n\n**THE PICTURE is a character sheet**: just him (and anyone else in the song) on a plain background, in this song's style. Every segment copies the character and the style from it; the places come from each segment's own text. A picture of a whole scene here would pull every shot back to that scene.\n\n**The shots are chained:** every segment starts on the exact frame the one before ended on, so the film flows on instead of restarting. If the picture slowly degrades over a long film, set **Chain the shots** to false (every segment then starts fresh).\n\n**The end card:** as the film closes the picture dims and, centred, it reads A FILM BY / the name / MUSIC / the song / its artists, for the last 5 seconds. Its boxes are under the last segment, titled **END CARD**; you can edit the words there (keep the blank lines above them: they set the height).\n\n**Your own character picture instead:** select **Your own CHARACTER picture**, press Ctrl+B to switch it on, pick the file, and set **Make the picture here** to false.\n\n**A scene picture you already have:** select **A SCENE picture of your own**, press Ctrl+B, pick the file, and set **Pin the scene picture into segment 1** to true. Segment 1 then shows exactly that picture at the frame in the box under it (now 0; 0 = the film starts on it, [2960, 6540, 2200, 4090] = segment 1 ends on it). Only segment 1 uses it.\n\n**Put it on the site:** upload `03-FILM_00001_.mp4` to `incoming/rosa` on GitHub.\n\nOut of memory? Lower **megapixels** in **Film size** to 0.3."
    ],
    "widgets_values_named": {
-    "text": "## Can't Relate — the whole song, in one Run\n\n**Before the first Run** put `soundcolor_jaga-jaga_03.mp3` (the whole song) in ComfyUI's **input** folder, or upload it in **THE SONG**. Also put `soundcolor_roninsec_kanji.png` there once (the red mark on the end card; the same file for every song).\n\n**1. Check the style first.** Right-click **THE PICTURE** box and choose **Queue selected output nodes** (or select it and press the run-selected button). Only the picture is made (a minute or two). Don't like it? Edit **LOOK** or **PICTURE**, or change the number in **Picture seed**, and do it again.\n\n**2. Run.** Press **Run**: the picture is reused, then 26 segments of 4 bars are filmed in order (3 minutes of footage, several hours on a 12 GB laptop) and stitched as they finish.\n\n**3. Your video is ONE file:** `output/sound-color/jaga-jaga/03-FILM_00001_.mp4`, the whole song with its sound. The folder `03-parts` next to it only holds safety copies of each segment and the picture (so a crash after hours does not lose everything); ignore or delete it.\n\n**THE PICTURE is a character sheet**: just him (and anyone else in the song) on a plain background, in this song's style. Every segment copies the character and the style from it; the places come from each segment's own text. A picture of a whole scene here would pull every shot back to that scene.\n\n**The shots are chained:** every segment starts on the exact frame the one before ended on, so the film flows on instead of restarting. If the picture slowly degrades over a long film, set **Chain the shots** to false (every segment then starts fresh).\n\n**The end card:** as the film closes the picture dims and, centred, it reads A FILM BY / the name / MUSIC / the song / its artists, for the last 5 seconds. Its boxes are under the last segment, titled **END CARD**; you can edit the words there (keep the blank lines above them: they set the height).\n\n**Your own character picture instead:** select **Your own CHARACTER picture**, press Ctrl+B to switch it on, pick the file, and set **Make the picture here** to false.\n\n**A scene picture you already have:** select **A SCENE picture of your own**, press Ctrl+B, pick the file, and set **Pin the scene picture into segment 1** to true. Segment 1 then shows exactly that picture at the frame in the box under it (now 0; 0 = the film starts on it, [2960, 6540, 2200, 4090] = segment 1 ends on it). Only segment 1 uses it.\n\n**Put it on the site:** upload `03-FILM_00001_.mp4` to `incoming/jaga-jaga` on GitHub.\n\nOut of memory? Lower **megapixels** in **Film size** to 0.3."
+    "text": "## Can't Relate — the whole song, in one Run\n\n**Before the first Run** put `soundcolor_rosa_03.mp3` (the whole song) in ComfyUI's **input** folder, or upload it in **THE SONG**. Also put `soundcolor_roninsec_kanji.png` there once (the red mark on the end card; the same file for every song).\n\n**1. Check the style first.** Right-click **THE PICTURE** box and choose **Queue selected output nodes** (or select it and press the run-selected button). Only the picture is made (a minute or two). Don't like it? Edit **LOOK** or **PICTURE**, or change the number in **Picture seed**, and do it again.\n\n**2. Run.** Press **Run**: the picture is reused, then 26 segments of 4 bars are filmed in order (3 minutes of footage, several hours on a 12 GB laptop) and stitched as they finish.\n\n**3. Your video is ONE file:** `output/sound-color/rosa/03-FILM_00001_.mp4`, the whole song with its sound. The folder `03-parts` next to it only holds safety copies of each segment and the picture (so a crash after hours does not lose everything); ignore or delete it.\n\n**THE PICTURE is a character sheet**: just him (and anyone else in the song) on a plain background, in this song's style. Every segment copies the character and the style from it; the places come from each segment's own text. A picture of a whole scene here would pull every shot back to that scene.\n\n**The shots are chained:** every segment starts on the exact frame the one before ended on, so the film flows on instead of restarting. If the picture slowly degrades over a long film, set **Chain the shots** to false (every segment then starts fresh).\n\n**The end card:** as the film closes the picture dims and, centred, it reads A FILM BY / the name / MUSIC / the song / its artists, for the last 5 seconds. Its boxes are under the last segment, titled **END CARD**; you can edit the words there (keep the blank lines above them: they set the height).\n\n**Your own character picture instead:** select **Your own CHARACTER picture**, press Ctrl+B to switch it on, pick the file, and set **Make the picture here** to false.\n\n**A scene picture you already have:** select **A SCENE picture of your own**, press Ctrl+B, pick the file, and set **Pin the scene picture into segment 1** to true. Segment 1 then shows exactly that picture at the frame in the box under it (now 0; 0 = the film starts on it, [2960, 6540, 2200, 4090] = segment 1 ends on it). Only segment 1 uses it.\n\n**Put it on the site:** upload `03-FILM_00001_.mp4` to `incoming/rosa` on GitHub.\n\nOut of memory? Lower **megapixels** in **Film size** to 0.3."
    },
    "color": "#432",
    "bgcolor": "#653"

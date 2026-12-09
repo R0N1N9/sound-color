@@ -29,7 +29,7 @@ const getJSON = (url) => fetch(url, { cache: 'no-cache' }).then((r) => (r.ok ? r
 
 // HOME opens when the address has no ?list=; ?list=<slug> opens a side playlist
 // from data/lists/, and ?list=ronin opens Rōnin (data/playlist.json)
-const HOME = 'jaga-jaga';
+const HOME = 'rosa';
 const asked = new URLSearchParams(location.search).get('list') ?? HOME;
 const slug = asked !== 'ronin' && /^[a-z0-9][a-z0-9-]*$/.test(asked) ? asked : '';
 let playlist, notes, analysis, treatments, others, clips;
