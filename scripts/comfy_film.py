@@ -1,7 +1,7 @@
 #!/usr/bin/env python3
 """Writes a ready-to-run ComfyUI workflow that films a whole song in one go.
 
-    python3 scripts/comfy_film.py rosa 1             # -> comfy/rosa/01.json
+    python3 scripts/comfy_film.py rosa 1             # -> comfy/rosa/jaga-jaga01.json (the next build: jaga-jaga02.json)
     python3 scripts/comfy_film.py rosa all
 
 The workflow (local MiniMax H3, no credits) does everything after one Run:
@@ -605,10 +605,24 @@ def build(slug, number):
     wf.update({'id': str(uuid.uuid5(uuid.NAMESPACE_URL, f'sound-color/{slug}/{num}')), 'revision': 0, 'last_node_id': g.next_id - 1,
                'last_link_id': len(links), 'nodes': g.nodes, 'links': links, 'groups': groups})
     wf['extra'] = {'ds': {'scale': 0.35, 'offset': [3000, 1200]}}
-    dest = ROOT / 'comfy' / slug / f'{num}.json'
-    dest.parent.mkdir(parents=True, exist_ok=True)
-    dest.write_text(json.dumps(wf, indent=1, ensure_ascii=False))
-    print(f'{dest.relative_to(ROOT)}: {track["title"]}, {len(segs)} segments of {bars} bars, {len(g.nodes)} nodes')
+    # named by the song, with a version: meridian01.json, then meridian02.json ... Older versions are
+    # kept (user's choice); a rebuild that changes nothing makes no new file. latest.json tells the
+    # site which file is the newest for each song.
+    folder = ROOT / 'comfy' / slug
+    folder.mkdir(parents=True, exist_ok=True)
+    name = song_slug(track['title'])
+    done = sorted(int(m.group(1)) for f in folder.glob(f'{name}*.json') if (m := re.fullmatch(re.escape(name) + r'(\d+)\.json', f.name)))
+    text = json.dumps(wf, indent=1, ensure_ascii=False)
+    dest = folder / f'{name}{done[-1]:02d}.json' if done else None
+    fresh = not (dest and dest.read_text() == text)
+    if fresh:
+        dest = folder / f'{name}{(done[-1] if done else 0) + 1:02d}.json'
+        dest.write_text(text)
+    index = folder / 'latest.json'
+    latest = json.loads(index.read_text()) if index.exists() else {}
+    latest[track['id']] = dest.name
+    index.write_text(json.dumps(latest, indent=1, ensure_ascii=False) + '\n')
+    print(f'{dest.relative_to(ROOT)}{"" if fresh else " (unchanged)"}: {track["title"]}, {len(segs)} segments of {bars} bars, {len(g.nodes)} nodes')
     return dest
 
 

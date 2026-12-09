@@ -34,6 +34,8 @@ const plan = shots || {
   songs: {},
 };
 const folder = slug || 'ronin';
+// the newest workflow file of each song (by Spotify id), written by scripts/comfy_film.py
+const latest = await getJSON(`comfy/${folder}/latest.json`, {});
 document.title = `${list.name} shot list · Sound+Color`;
 $('#title').textContent = `${list.name}: shot list`;
 $('#lede').textContent = `Prompts for every song, for ComfyUI or any video model. Each song is split into its story beats and then into shots sized to the music. ${shots ? '' : 'This playlist has no hand-written beats yet, so its prompts come from each song\'s scene idea.'}`;
@@ -89,11 +91,12 @@ list.tracks.forEach((t, i) => {
   if (film) {
     // the same as scripts/comfy_film.py: this song's art style, the man (every song), his world
     const look = film.look || [film.style, `THE MAN: ${film.man || films.man}`].join('\n');
-    // the whole song in one ComfyUI run: scripts/comfy_film.py writes comfy/<slug>/NN.json
+    // the whole song in one ComfyUI run: scripts/comfy_film.py writes comfy/<slug>/<song><version>.json and lists the newest in latest.json
     const f = el('div', 'film');
     const a = el('a', 'button', 'Download the ComfyUI workflow');
-    a.href = `comfy/${folder}/${pad(n)}.json`;
-    a.download = `soundcolor_${folder}_${pad(n)}_workflow.json`;
+    const file = latest[t.id] || `${songSlug(t.title)}01.json`;
+    a.href = `comfy/${folder}/${file}`;
+    a.download = file;
     f.append(el('h3', '', 'The whole song in one Run (ComfyUI, local MiniMax H3)'), a,
       el('p', 'meta', `Put the song's mp3 in ComfyUI's input folder as soundcolor_${folder}_${songSlug(t.title)}.mp3. The workflow makes the reference picture, films every bar-aligned segment with it, and stitches the film over the whole song. Run just its THE PICTURE box first to check the style.`));
     if (films.film_by_mark) {

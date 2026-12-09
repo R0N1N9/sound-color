@@ -81,7 +81,9 @@ other model), and the site edits them to the song:
 For a song with an entry in `data/comfy/<slug>.json` (its **look**: art style,
 the man and his world; its **picture**: the reference still; and its
 **segments**: what happens, in order), `python3 scripts/comfy_film.py <slug> <n>`
-writes `comfy/<slug>/<nn>.json`, a workflow for local MiniMax H3 (no credits)
+writes `comfy/<slug>/<song><version>.json` (`meridian01.json`; a later build that
+changes anything writes `meridian02.json` and keeps the old one; `latest.json`
+names the newest for the site), a workflow for local MiniMax H3 (no credits)
 that the shot list links as "Download the ComfyUI workflow". In ComfyUI, with
 the song's mp3 in the input folder as `soundcolor_<slug>_<song title>.mp3`
 (the title in lower case with dashes, e.g. `soundcolor_rosa_apres-minuit.mp3`):
