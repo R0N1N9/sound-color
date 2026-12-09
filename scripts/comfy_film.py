@@ -43,11 +43,11 @@ CARD = (1728, 972)      # the end card is drawn at this size and scaled onto the
 CONTINUE = ("This shot carries straight on from the last frame of the shot before: start from that exact moment "
             "and flow into what happens below, without jumping back.")
 
-KEEP = ("<Picture 1> is only a character sheet: copy the man's design and the drawing style from it. Never show its blank background or its pose, "
-        "and never cut back to him simply standing in the middle of the frame. "
+KEEP = ("<Picture 1> is only a character sheet: copy the man's design and the drawing style from it. Never show its blank background or its pose; "
+        "he stands still only where the text says so. "
         "His cloak is short and hangs over his left shoulder only, never a full cape. "
         "The place, the action and the camera are only what the text below says, and the place changes from shot to shot. "
-        "Vary the pace as the text says: he runs, walks, crouches, turns or stands still while the world moves around him; the camera keeps moving. "
+        "Pace is mixed: often he stands still or walks; he runs only where the text says so, and then it is a real, fast run: long strides, arms pumping, the ground and background rushing past, never slow-motion running or running in place. The camera keeps moving. "
         "<Audio 1> is the music: everything moves and every cut lands on its beat. "
         "No text, no lettering, no subtitles, no speech.")
 
