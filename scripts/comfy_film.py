@@ -334,11 +334,20 @@ def cast_for(plan, film, text):
     return [d for rx, d in cast.items() if re.search(rx, text, re.I)]
 
 
+def load_plan(slug):
+    """The shared characters and series rules (data/comfy/characters.json), then the playlist's
+    own plan (data/comfy/<slug>.json), whose keys win."""
+    shared = ROOT / 'data' / 'comfy' / 'characters.json'
+    base = json.loads(shared.read_text()) if shared.exists() else {}
+    base.pop('about', None)
+    return {**base, **json.loads((ROOT / 'data' / 'comfy' / f'{slug}.json').read_text())}
+
+
 def build(slug, number):
     plist = json.loads((ROOT / 'data' / 'lists' / f'{slug}.json').read_text())
     track = plist['tracks'][number - 1]
     tid = track['id']
-    plan = json.loads((ROOT / 'data' / 'comfy' / f'{slug}.json').read_text())
+    plan = load_plan(slug)
     film = plan['songs'].get(tid)
     if not film:
         raise SystemExit(f'data/comfy/{slug}.json has nothing for song {number} ({track["title"]}, {tid})')
