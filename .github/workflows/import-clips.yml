@@ -7,7 +7,7 @@ name: Import clips
 #
 # Bigger files (a whole film straight out of ComfyUI, up to 2 GB) go in a
 # release instead: Releases > Draft a new release, a new tag named after the
-# playlist (jaga-jaga, or ronin), drag the videos in, Publish. They are
+# playlist (rosa, jaga-jaga or ronin), drag the videos in, Publish. They are
 # imported the same way, then the release and its tag are deleted, so the
 # same tag can be used again next time.
 on:
@@ -41,7 +41,7 @@ jobs:
           TAG: ${{ github.event.release.tag_name }}
         run: |
           slug="${TAG%%/*}"
-          case "$slug" in ''|*[!a-z0-9-]*) echo "The tag should be the playlist's short name, like jaga-jaga"; exit 1;; esac
+          case "$slug" in ''|*[!a-z0-9-]*) echo "The tag should be the playlist's short name, like rosa"; exit 1;; esac
           mkdir -p "incoming/$slug"
           gh release download "$TAG" --dir "incoming/$slug"
           ls -la "incoming/$slug"
