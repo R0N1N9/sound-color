@@ -307,7 +307,8 @@ def look_of(plan, film):
     prompt pulls every shot back to it, so each segment names its own setting."""
     if 'look' in film:
         return film['look']
-    return '\n'.join([film['style'], f"THE MAN: {film.get('man', plan['man'])}"])
+    label = plan.get('hero_label', 'THE MAN')   # another series' lead may be a woman, a group, an animal...
+    return '\n'.join([film['style'], f"{label}: {film.get('man', plan['man'])}"])
 
 
 def cast_for(plan, film, text):
@@ -327,9 +328,11 @@ def build(slug, number):
     film = plan['songs'].get(tid)
     if not film:
         raise SystemExit(f'data/comfy/{slug}.json has nothing for song {number} ({track["title"]}, {tid})')
-    # the series' red shows at least once in every song (data/comfy/<slug>.json "red")
-    if plan.get('red') and not any('red' in x.lower() for x in [film.get('place', ''), film['picture'], *film['segments']]):
-        raise SystemExit(f'song {number} ({track["title"]}): no segment, place or picture has the red in it; add it somewhere')
+    # the series' motif shows at least once in every song: "must_show" is a regex
+    # (Jaga Jaga has none and falls back to its "red")
+    must = plan.get('must_show') or (r'\bred\b' if plan.get('red') else None)
+    if must and not any(re.search(must, x, re.I) for x in [film.get('place', ''), film['picture'], *film['segments']]):
+        raise SystemExit(f'song {number} ({track["title"]}): no segment, place or picture has the series motif ({must}); add it somewhere')
     a = json.loads((ROOT / 'data' / 'analysis.json').read_text())[tid]
     length = track.get('ms', 0) / 1000 or a['length']
     segs, bars = segments(length, a['bpm'], a.get('downbeat', 0))
@@ -365,7 +368,7 @@ def build(slug, number):
             g.wire(out[rs], slot, out[rd], name)
     S = out
     widget(S['look'], 'value', look_of(plan, film))
-    widget(S['keep'], 'value', film.get('keep', KEEP))
+    widget(S['keep'], 'value', film.get('keep', plan.get('keep', KEEP)))
     widget(S['pic_text'], 'value', film['picture'])
     widget(S['song'], 'audio', f'soundcolor_{slug}_{num}.mp3')
     widget(S['own_picture'], 'image', f'soundcolor_{slug}_{num}_picture.png')

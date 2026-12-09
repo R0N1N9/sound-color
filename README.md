@@ -114,6 +114,10 @@ the song's mp3 in the input folder as `soundcolor_<slug>_<nn>.mp3`:
 3. **Upload** THE FILM (`<nn>-FILM_00001_.mp4`) to `incoming/<slug>/`; it plays as
    the song's one clip, in sync.
 
+The whole process (story first, the film rules, a new series or album, the
+ComfyUI steps) is written down for Claude in `.claude/skills/song-film/`;
+`series-template.json` there is a blank series to start a new album from.
+
 The parts come from `scripts/comfy/h3_film_seed.json`, built in ComfyUI from
 the official MiniMax H3 reference-to-video template (MIT); every node carries
 its role in `properties.sc`.
