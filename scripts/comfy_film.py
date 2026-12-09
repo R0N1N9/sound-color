@@ -319,7 +319,7 @@ def look_of(plan, film):
 
 def fill(plan, film, s):
     """{name} in any text becomes the song's or else the series' description of that name
-    ({demons}, {alchemist}, {woman}, {hat_off}, {suv}, {man}...), so a character is written once
+    ({demons}, {alchemist}, {woman}, {healer}, {hat_off}, {suv}, {man}...), so a character is written once
     in data/comfy/<slug>.json and every song that uses it follows when the workflows are rebuilt."""
     def one(m):
         v = film.get(m.group(1)) if isinstance(film.get(m.group(1)), str) else plan.get(m.group(1))
