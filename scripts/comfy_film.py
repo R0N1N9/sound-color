@@ -310,7 +310,10 @@ def look_of(plan, film):
     prompt pulls every shot back to it, so each segment names its own setting."""
     if 'look' in film:
         return film['look']
-    return '\n'.join([film['style'], f"THE MAN: {film.get('man', plan['man'])}"])
+    lines = [film['style'], f"THE MAN: {film.get('man', plan['man'])}"]
+    if plan.get('hat'):   # the exact shape of his hat, kept apart from the user's own words for him
+        lines.append(f"HIS HAT: {plan['hat']}")
+    return '\n'.join(lines)
 
 
 def fill(plan, film, s):
