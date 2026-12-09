@@ -19,7 +19,8 @@ const [list, shots, analysis, treatments, clips, films] = await Promise.all([
   getJSON(slug ? `data/lists/${slug}.json` : 'data/playlist.json', { name: 'Rōnin', tracks: [] }),
   getJSON(`data/shots/${slug || 'ronin'}.json`, null),
   getJSON('data/analysis.json', {}), getJSON('data/treatments.json', {}), getJSON('data/clips.json', {}),
-  getJSON(`data/comfy/${slug || 'ronin'}.json`, { songs: {} }),
+  Promise.all([getJSON('data/comfy/characters.json', {}), getJSON(`data/comfy/${slug || 'ronin'}.json`, { songs: {} })])
+    .then(([shared, own]) => ({ ...shared, ...own })),
 ]);
 
 const plan = shots || {
