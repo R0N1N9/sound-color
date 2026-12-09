@@ -393,7 +393,8 @@ def build(slug, number):
     widget(S['look'], 'value', fill(plan, film, look_of(plan, film)))
     widget(S['keep'], 'value', fill(plan, film, film.get('keep', KEEP)))
     widget(S['pic_text'], 'value', fill(plan, film, film['picture']))
-    widget(S['song'], 'audio', f'soundcolor_{slug}_{num}.mp3')
+    mp3 = film.get('mp3') or f'soundcolor_{slug}_{num}.mp3'   # a song may name its own mp3
+    widget(S['song'], 'audio', mp3)
     widget(S['own_picture'], 'image', f'soundcolor_{slug}_{num}_picture.png')
     S['own_picture']['mode'] = 4   # bypassed until you want it (an empty Load Image stops the run)
     widget(S['pic_save'], 'filename_prefix', f'sound-color/{slug}/{num}-parts/{num}-picture')
@@ -558,7 +559,7 @@ def build(slug, number):
     total_gen = sum(gen_length(f1 - f0) for f0, f1 in segs) / FPS
     note_text = (
         f"## {track['title']} — the whole song, in one Run\n\n"
-        f"**Before the first Run** put `soundcolor_{slug}_{num}.mp3` (the whole song) in ComfyUI's **input** folder, "
+        f"**Before the first Run** put `{mp3}` (the whole song) in ComfyUI's **input** folder, "
         f"or upload it in **THE SONG**."
         + (f" Also put `{plan['film_by_mark']}` there once (the red mark on the end card; the same file for every song)." if plan.get('film_by_mark') else '')
         + "\n\n"
@@ -587,7 +588,7 @@ def build(slug, number):
         f"**Put it on the site:** upload `{num}-FILM_00001_.mp4` to `incoming/{slug}` on GitHub.\n\n"
         f"Out of memory? Lower **megapixels** in **Film size** to 0.3.")
     widget(note, list(note['widgets_values_named'])[0], note_text)
-    for r, title in (('song', f'THE SONG: soundcolor_{slug}_{num}.mp3 (the whole mp3)'),):
+    for r, title in (('song', f'THE SONG: {mp3} (the whole mp3)'),):
         S[r]['title'] = title
     links = g.finish()
     groups.insert(0, {'id': 1, 'title': 'START HERE: the song, the look, the picture', 'bounding': [-2740, -1000, 2200, start_bottom + 1040],
