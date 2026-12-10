@@ -313,6 +313,8 @@ def look_of(plan, film):
     lines = [film['style'], f"THE MAN: {film.get('man', plan['man'])}"]
     if plan.get('hat'):   # the exact shape of his hat, kept apart from the user's own words for him
         lines.append(f"HIS HAT: {plan['hat']}")
+    if plan.get('stature'):
+        lines.append(f"HIS HEIGHT: {plan['stature']}")
     if plan.get('chest_pack'):   # his gear as the Rōnin; an early flashback (the Agent) says it is not there yet
         lines.append(f"HIS CHEST PACK: {plan['chest_pack']}")
     return '\n'.join(lines)
