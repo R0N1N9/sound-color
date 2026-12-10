@@ -1,6 +1,6 @@
 {
  "id": "767g8L405Jnsmyl8rsErlL",
- "name": "Rosa",
+ "name": "Rosa Deserti",
  "url": "https://open.spotify.com/playlist/767g8L405Jnsmyl8rsErlL",
  "story": {
   "subtitle": "Rosa",
@@ -20,16 +20,6 @@
    "title": "Jaga Jaga",
    "artist": "Victony, Babyboy AV",
    "ms": 226000
-  },
-  {
-   "cover": "https://image-cdn-fa.spotifycdn.com/image/ab67616d0000b2734272d95e66df0e8859cc4952",
-   "color": "#8c3600",
-   "year": "2023",
-   "preview": "https://p.scdn.co/mp3-preview/389ef074dd93ffea354ed043241b14147e1f3f2e",
-   "id": "09FcXaLu1BdrRNgxyBi6p5",
-   "title": "Meridian",
-   "artist": "Dave, Tiakola",
-   "ms": 255160
   },
   {
    "cover": "https://image-cdn-fa.spotifycdn.com/image/ab67616d0000b273bbe50a8ff3d89aa6daeabf8c",
@@ -52,6 +42,26 @@
    "ms": 177013
   },
   {
+   "cover": "https://image-cdn-fa.spotifycdn.com/image/ab67616d0000b2734272d95e66df0e8859cc4952",
+   "color": "#8c3600",
+   "year": "2023",
+   "preview": "https://p.scdn.co/mp3-preview/389ef074dd93ffea354ed043241b14147e1f3f2e",
+   "id": "09FcXaLu1BdrRNgxyBi6p5",
+   "title": "Meridian",
+   "artist": "Dave, Tiakola",
+   "ms": 255160
+  },
+  {
+   "cover": "https://image-cdn-fa.spotifycdn.com/image/ab67616d0000b2738471bff5344bd04f60ac834a",
+   "color": "#9f0003",
+   "year": "2022",
+   "preview": "https://p.scdn.co/mp3-preview/aabefb52203e4958e8a3a8cbe6810ab0fedbc46d",
+   "id": "32FVH23yFXr8Z0sfjRw4It",
+   "title": "Wo Noor",
+   "artist": "AP Dhillon",
+   "ms": 199420
+  },
+  {
    "id": "3AqXknt2P2FDcgasp4VVNI",
    "title": "Something About Us (instrumental)",
    "artist": "Kaminsky",
@@ -60,6 +70,46 @@
    "color": "#082040",
    "year": "2013",
    "preview": "https://p.scdn.co/mp3-preview/d3d3e99e7fa1c15a6761c7a9be3d34362d46cb4d"
+  },
+  {
+   "cover": "https://image-cdn-fa.spotifycdn.com/image/ab67616d0000b2739f36e704df884d3e9e15e0d0",
+   "color": "#4d545b",
+   "year": "2024",
+   "preview": "https://p.scdn.co/mp3-preview/21ef17446b906b4c335450a712e8b05f2e8ed100",
+   "id": "07Zu8R2QhoM5OmxHvVGvXe",
+   "title": "DJ Longchamp (Morena)",
+   "artist": "DJ Longchamp",
+   "ms": 211513
+  },
+  {
+   "cover": "https://image-cdn-fa.spotifycdn.com/image/ab67616d0000b273ecec6ec082ed977d6d0315d2",
+   "color": "#98194c",
+   "year": "2020",
+   "preview": "https://p.scdn.co/mp3-preview/237fc2590cab5289c3367af3cc56b3e226fe57c1",
+   "id": "6NLD3MEG76JQTXZXdmewgI",
+   "title": "One More Rush",
+   "artist": "Baril",
+   "ms": 312888
+  },
+  {
+   "id": "4AaxQoxiMKoei9qQ4iN2pl",
+   "title": "Milkshake",
+   "artist": "Lalo Ebratt",
+   "ms": 241787,
+   "cover": "https://image-cdn-ak.spotifycdn.com/image/ab67616d0000b273a5556e6c076769a63945318b",
+   "color": "#991a3d",
+   "year": "2019",
+   "preview": "https://p.scdn.co/mp3-preview/47d5f366a075614a07e9fe14364e44b525dc54af"
+  },
+  {
+   "id": "5naBxlfM61rL6tE42fQiL9",
+   "title": "Instantané",
+   "artist": "Paradis",
+   "ms": 381706,
+   "cover": "https://image-cdn-fa.spotifycdn.com/image/ab67616d0000b2731c8a8c45fe4eeb0b21f461a1",
+   "color": "#005686",
+   "year": "2016",
+   "preview": "https://p.scdn.co/mp3-preview/d1f9714ce16a2929ab6c072772de5bdc6d4d8e77"
   }
  ]
 }
