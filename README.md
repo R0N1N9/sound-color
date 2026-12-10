@@ -120,10 +120,10 @@ the song's mp3 in the input folder as `soundcolor_<slug>_<song title>.mp3`
    Guide node, off by default): switch on **A SCENE picture of your own** and
    its pin; `"land": "end"` in the song's plan makes the opening arrive on it.
    **Characters are shared by every playlist:** the Rōnin, his head without
-   the hat, the Alchemist, the Artist, the Valkyrie, the SUV, the demons, the red rule and the
+   the hat, the Alchemist, the Artist, the Valkyrie, the Healer, the DJ, the SUV, the demons, the red rule and the
    end card's name live once in `data/comfy/characters.json`. A playlist's plan,
    or one song in it, can override any of them with a key of the same name, and
-   any text can use one as `{alchemist}`, `{artist}`, `{hat_off}` and so on.
+   any text can use one as `{alchemist}`, `{artist}`, `{healer}`, `{hat_off}` and so on.
    Change one there and rebuild (`... <slug> all`), and every film follows.
    A song's entry may carry its own `bpm` and `downbeat` (measured from the
    full mp3; they win over `data/analysis.json`, which only hears the
@@ -131,6 +131,10 @@ the song's mp3 in the input folder as `soundcolor_<slug>_<song title>.mp3`
    list of lines) for the end card, and `mp3` (its own mp3 file name in ComfyUI's input folder), e.g. an original artist and a cover artist.
 3. **Upload** THE FILM (`<nn>-FILM_00001_.mp4`) as it is, in a release tagged
    `<slug>` (see Video films, step 2); it plays as the song's one clip, in sync.
+
+The whole process (story first, the film rules, a new series or album, the
+ComfyUI steps) is written down for Claude in `.claude/skills/song-film/`;
+`series-template.json` there is a blank series to start a new album from.
 
 The parts come from `scripts/comfy/h3_film_seed.json`, built in ComfyUI from
 the official MiniMax H3 reference-to-video template (MIT); every node carries
