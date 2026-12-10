@@ -20,7 +20,7 @@ click-by-click steps.
 | One song's style, picture, cast, segments | `data/comfy/<slug>.json` → `songs` → `<spotify id>` |
 | The playlist (order, length) | `data/lists/<slug>.json` (made by the site's Playlists menu → "Add playlist" issue) |
 | Tempo and first downbeat | `data/analysis.json` (filled by `scripts/analyze.py`) |
-| The generated workflow | `comfy/<slug>/<nn>.json` (never hand-edit: regenerate) |
+| The generated workflow | `comfy/<slug>/<song><version>.json`, old versions kept; `comfy/<slug>/latest.json` names the newest (never hand-edit: regenerate) |
 | The H3 node templates | `scripts/comfy/h3_film_seed.json` |
 | A blank series to copy | `.claude/skills/song-film/series-template.json` |
 
@@ -130,16 +130,22 @@ This file is the memory of how the films are made. During any session:
 ## Building
 
 ```bash
-python3 scripts/comfy_film.py <slug> <n>     # song n of the playlist → comfy/<slug>/<nn>.json
+python3 scripts/comfy_film.py <slug> <n>     # song n → comfy/<slug>/<song><version>.json (meridian05.json); latest.json names the newest
 python3 scripts/comfy_film.py <slug> all     # every song that has an entry
 ```
 
 It prints the segment count; match `segments` to it. It stops with a message if
 the motif is missing or a segment would be too long for H3.
 
-Series-level keys the script reads: `man`, `hero_label`, `keep`, `suv` (added
-only to segments that say "SUV"), `demons`, `must_show` / `red`, `film_by`,
-`film_by_mark`. Song-level: `style`, `picture`, `segments`, `cast`, `demons`,
+Series-level keys the script reads: `man`, `hero_label`, `keep`, `hat`,
+`boots`, `ear_cuff`, `stature`, `chest_pack` (each added to every shot's look
+after `man`, kept apart from the user's own words), `suv` (added only to
+segments that say "SUV"), `agent` (who he was before the Rōnin: swapped in for
+any segment that says "early flashback" or "the Agent", without the hat, cloak,
+katana, armband, chest pack or ear cuff; a plain "flashback" keeps the Rōnin),
+`demons`, `must_show` / `red`, `film_by`, `film_by_mark`. Shared characters live
+in `data/comfy/characters.json`; for Rosa Deserti, mirror every change in
+`R0N1N9/rosadeserti` (see `CLAUDE.md`). Song-level: `style`, `picture`, `segments`, `cast`, `demons`,
 `keep`, `man`, `land` ("end" = segment 1 lands on a pinned scene picture),
 `chain`, `credit_title`, `credit_by`.
 
@@ -148,7 +154,7 @@ only to segments that say "SUV"), `demons`, `must_show` / `red`, `film_by`,
 1. Put the whole song as `soundcolor_<slug>_<nn>.mp3` in ComfyUI's `input`
    folder (and, once, the end-card mark `soundcolor_roninsec_kanji.png` from
    `comfy/`).
-2. Drag `comfy/<slug>/<nn>.json` into ComfyUI.
+2. Drag the song's newest workflow (`comfy/<slug>/latest.json` names it) into ComfyUI.
 3. Check the style first: right-click **THE PICTURE** → **Queue selected output
    nodes**. Adjust LOOK/PICTURE or the picture seed until it's right.
 4. Press **Run** (several hours on the laptop). Out of memory → lower
