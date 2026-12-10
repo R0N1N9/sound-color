@@ -140,6 +140,9 @@ h2 { font-size: clamp(2.6rem, 7.5vw, 5.75rem); }
   margin: 0.75rem 0 0;
 }
 
+/* a longer mark, such as 砂漠の薔薇, stays within the screen */
+.intro .kanji[data-long] { font-size: clamp(3.5rem, 11vh, 6.5rem); }
+
 .kanji {
   position: sticky;
   top: 8vh;
@@ -598,6 +601,7 @@ body[data-fx="felt"] #fx::before { display: block; background: var(--noise); bac
 @media (max-width: 640px) {
   h1 { font-size: clamp(3rem, 17vw, 4.5rem); }
   .intro .kanji { font-size: clamp(3rem, 9vh, 4.5rem); }
+  .intro .kanji[data-long] { font-size: clamp(2.2rem, 7vh, 3.4rem); }
 }
 
 .subtitle {
