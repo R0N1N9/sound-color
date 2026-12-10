@@ -313,6 +313,8 @@ def look_of(plan, film):
     lines = [film['style'], f"THE MAN: {film.get('man', plan['man'])}"]
     if plan.get('hat'):   # the exact shape of his hat, kept apart from the user's own words for him
         lines.append(f"HIS HAT: {plan['hat']}")
+    if plan.get('chest_pack'):   # his gear as the Rōnin; an early flashback (the Agent) says it is not there yet
+        lines.append(f"HIS CHEST PACK: {plan['chest_pack']}")
     return '\n'.join(lines)
 
 
@@ -329,11 +331,15 @@ def fill(plan, film, s):
 
 
 def cast_for(plan, film, text):
-    """Descriptions added only to the segments that mention them: his SUV (series-wide) and
+    """Descriptions added only to the segments that mention them: his SUV and the Agent (series-wide) and
     the song's own cast ({"regex": "description"}), so nothing shows up where it does not belong."""
     cast = dict(film.get('cast', {}))
     if plan.get('suv'):
         cast.setdefault(r'\bsuv\b', f"HIS SUV: {plan['suv']}")
+    if plan.get('agent'):   # "early flashback" means who he was before the Rōnin; a plain "flashback" keeps the Rōnin
+        cast.setdefault(r'\b(early flashbacks?|the agent)\b',
+                        "EARLY FLASHBACK: in this shot he is not yet the Rōnin; he is " + plan['agent'] +
+                        " This replaces the man's hat, cloak, katana, armband and chest pack in this shot only.")
     return [d for rx, d in cast.items() if re.search(rx, text, re.I)]
 
 
