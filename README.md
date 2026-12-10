@@ -34,7 +34,7 @@ npx serve .
 
 ## Who is in the films
 
-The ronin (straw hat, cloak, sword) is in every film. Sometimes on foot,
+The Rōnin (straw hat, cloak, sword) is in every film. Sometimes on foot,
 sometimes driving the SUV, sometimes camped out of it with the tailgate up,
 sometimes sitting beside it. Sometimes dancing, sometimes taking a
 photograph. `js/kit.js` has all of these for both kinds of film: `walker`,
@@ -42,7 +42,7 @@ photograph. `js/kit.js` has all of these for both kinds of film: `walker`,
 `shoot3d` for 3D.
 
 Jaga Jaga's films follow one man through a different art style in every song:
-the ronin bare-headed. His hat falls when his mind breaks and goes back on
+the Rōnin bare-headed. His hat falls when his mind breaks and goes back on
 near the end; while he is unwell he has a second outline out of step with the
 first; his demons are his own shape with white eyes. `soul`, `hat`, `demon`,
 `soul3d` and `demon3d` in `js/kit.js` draw them. The story, act by act, is in
@@ -117,7 +117,7 @@ the song's mp3 in the input folder as `soundcolor_<slug>_<nn>.mp3`:
    Guide node, off by default): switch on **A SCENE picture of your own** and
    its pin; `"land": "end"` in the song's plan makes the opening arrive on it.
    **Characters are shared by every playlist:** the Rōnin, his head without
-   the hat, the alchemist, the artist, the valkyrie, the SUV, the demons, the red rule and the
+   the hat, the Alchemist, the Artist, the Valkyrie, the SUV, the demons, the red rule and the
    end card's name live once in `data/comfy/characters.json`. A playlist's plan,
    or one song in it, can override any of them with a key of the same name, and
    any text can use one as `{alchemist}`, `{artist}`, `{hat_off}` and so on.
