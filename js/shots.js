@@ -90,7 +90,8 @@ list.tracks.forEach((t, i) => {
   const film = films.songs?.[t.id];
   if (film) {
     // the same as scripts/comfy_film.py: this song's art style, the man (every song), his world
-    const look = film.look || [film.style, `THE MAN: ${film.man || films.man}`].join('\n');
+    const look = film.look || [film.style, `THE MAN: ${film.man || films.man}`,
+      ...(films.hat ? [`HIS HAT: ${films.hat}`] : []), ...(films.boots ? [`HIS BOOTS: ${films.boots}`] : [])].join('\n');
     // the whole song in one ComfyUI run: scripts/comfy_film.py writes comfy/<slug>/<song><version>.json and lists the newest in latest.json
     const f = el('div', 'film');
     const a = el('a', 'button', 'Download the ComfyUI workflow');
