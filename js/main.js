@@ -97,7 +97,6 @@ const say = (sel, text) => { if (text) $(sel).textContent = text; };
 say('.intro .subtitle', story.subtitle || (slug && playlist.name));
 say('.intro .lede', story.lede);
 say('.intro .kanji', story.kanji);
-if ((story.kanji || '').length > 2) $('.intro .kanji').dataset.long = '';
 say('.outro h2', story.outro);
 say('.outro .lede', story.outroLede);
 if (slug) document.title = `${story.title || playlist.name} · ${TITLE}`;
