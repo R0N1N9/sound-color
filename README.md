@@ -128,7 +128,7 @@ the song's mp3 in the input folder as `soundcolor_<slug>_<song title>.mp3`
    A song's entry may carry its own `bpm` and `downbeat` (measured from the
    full mp3; they win over `data/analysis.json`, which only hears the
    30-second preview), and `credit_title` / `credit_artists` (a line, or a
-   list of lines) for the end card, e.g. an original artist and a cover artist.
+   list of lines) for the end card, and `mp3` (its own mp3 file name in ComfyUI's input folder), e.g. an original artist and a cover artist.
 3. **Upload** THE FILM (`<nn>-FILM_00001_.mp4`) as it is, in a release tagged
    `<slug>` (see Video films, step 2); it plays as the song's one clip, in sync.
 
