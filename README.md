@@ -126,6 +126,21 @@ the song's mp3 in the input folder as `soundcolor_<slug>_<nn>.mp3`:
    full mp3; they win over `data/analysis.json`, which only hears the
    30-second preview), and `credit_title` / `credit_artists` (a line, or a
    list of lines) for the end card, and `mp3` (its own mp3 file name in ComfyUI's input folder), e.g. an original artist and a cover artist.
+   **If it stops partway** (out of memory on a 12 GB card, say), only the
+   segment being filmed is lost. With ComfyUI still open, press Run again:
+   the film's seed is fixed, so every finished segment is reused and it goes
+   on from the one that failed. If ComfyUI itself closed, find the first
+   segment missing from `<nn>-parts` (K) and run
+   `python3 scripts/comfy_film.py <slug> <n> --resume K --parts <that folder>`.
+   It writes `comfy/<slug>/resume/<nn>-from-KK.json` (not committed), which
+   loads the picture and segments 1 to K-1 straight from the output folder
+   and films K onwards into a new `<nn>-FILM`, the whole song as usual. Every
+   segment saves the exact frame the next one starts on (`<nn>-KK-next.png`
+   in `<nn>-parts`), so the join is seamless; a run from before that was
+   saved restarts from the last frame of part K-1 instead (it films that
+   frame again and trims it off). `--parts` picks the newest copy of each
+   file and finds which of the two applies; without it, `--seam last`
+   chooses the second.
 3. **Upload** THE FILM (`<nn>-FILM_00001_.mp4`) as it is, in a release tagged
    `<slug>` (see Video films, step 2); it plays as the song's one clip, in sync.
 
