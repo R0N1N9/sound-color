@@ -111,6 +111,36 @@
    "color": "#005686",
    "year": "2016",
    "preview": "https://p.scdn.co/mp3-preview/d1f9714ce16a2929ab6c072772de5bdc6d4d8e77"
+  },
+  {
+   "id": "7FR1HYWJCeiKTEGrcfGbem",
+   "title": "Gaia",
+   "artist": "Nariaki, 5lack",
+   "ms": 308778,
+   "cover": "https://image-cdn-fa.spotifycdn.com/image/ab67616d0000b273a45b58db5fbdb1013e9f9b04",
+   "color": "#645100",
+   "year": "2019",
+   "preview": "https://p.scdn.co/mp3-preview/019f01f8ae6940b255adaab5695bfe752afb4170"
+  },
+  {
+   "id": "6Mvcq6hzXQvDyruJZYdDJm",
+   "title": "Sukidakara",
+   "artist": "UMI",
+   "ms": 159666,
+   "cover": "https://image-cdn-fa.spotifycdn.com/image/ab67616d0000b273434fca871f8262f28c5a1481",
+   "color": "#675000",
+   "year": "2019",
+   "preview": "https://p.scdn.co/mp3-preview/11bf53fbad40582efe8e8e7be2d9ab1055ef4e0e"
+  },
+  {
+   "id": "6PGoSes0D9eUDeeAafB2As",
+   "title": "LOVE. FEAT. ZACARI.",
+   "artist": "Kendrick Lamar, Zacari",
+   "ms": 213400,
+   "cover": "https://image-cdn-fa.spotifycdn.com/image/ab67616d0000b2738b52c6b9bc4e43d873869699",
+   "color": "#9f0000",
+   "year": "2017",
+   "preview": "https://p.scdn.co/mp3-preview/70e57d78cc283866f5d5f2a42deeaffad474309b"
   }
  ]
 }
