@@ -140,7 +140,8 @@ the motif is missing or a segment would be too long for H3.
 Series-level keys the script reads: `man`, `hero_label`, `keep`, `hat`,
 `boots`, `ear_cuff`, `armband`, `stature` (each added to every shot's look
 after `man`, kept apart from the user's own words), `suv` (added only to
-segments that say "SUV"), `agent` (who he was before the Rōnin: swapped in for
+segments that say "SUV"), `dance_hat` (added only to segments where someone
+dances or embraces: his hat brim stays clear of his partner's face), `agent` (who he was before the Rōnin: swapped in for
 any segment that says "early flashback" or "the Agent", without the hat, cloak,
 katana, armband or ear cuff; a plain "flashback" keeps the Rōnin),
 `demons`, `must_show` / `red`, `film_by`, `film_by_mark`. Shared characters live
