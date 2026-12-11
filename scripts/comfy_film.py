@@ -364,6 +364,8 @@ def look_of(plan, film):
         lines.append(f"HIS BOOTS: {plan['boots']}")
     if plan.get('ear_cuff'):   # user's detail of 2026-12-10; the Agent (early flashback) doesn't have it yet
         lines.append(f"HIS EAR CUFF: {plan['ear_cuff']}")
+    if plan.get('armband'):   # user's choice of 2026-12-11: in every shot, not only where a segment names it
+        lines.append(f"HIS ARMBAND: {plan['armband']}")
     if plan.get('stature'):
         lines.append(f"HIS HEIGHT: {plan['stature']}")
     return '\n'.join(lines)

@@ -138,7 +138,7 @@ It prints the segment count; match `segments` to it. It stops with a message if
 the motif is missing or a segment would be too long for H3.
 
 Series-level keys the script reads: `man`, `hero_label`, `keep`, `hat`,
-`boots`, `ear_cuff`, `stature` (each added to every shot's look
+`boots`, `ear_cuff`, `armband`, `stature` (each added to every shot's look
 after `man`, kept apart from the user's own words), `suv` (added only to
 segments that say "SUV"), `agent` (who he was before the Rōnin: swapped in for
 any segment that says "early flashback" or "the Agent", without the hat, cloak,
