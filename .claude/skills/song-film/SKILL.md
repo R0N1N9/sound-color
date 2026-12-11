@@ -147,7 +147,14 @@ katana, armband, chest pack or ear cuff; a plain "flashback" keeps the Rōnin),
 in `data/comfy/characters.json`; for Rosa Deserti, mirror every change in
 `R0N1N9/rosadeserti` (see `CLAUDE.md`). Song-level: `style`, `picture`, `segments`, `cast`, `demons`,
 `keep`, `man`, `land` ("end" = segment 1 lands on a pinned scene picture),
-`chain`, `credit_title`, `credit_by`.
+`chain`, `credit_title`, `credit_by`, `file` (the song's file name for its
+workflows and mp3, so a Spotify rename doesn't change them: Morena has `"file": "morena"`).
+
+After a crash: pressing Run again in a ComfyUI that survived reuses the finished
+segments (the seed is fixed). If ComfyUI itself died,
+`python3 scripts/comfy_film.py <slug> <n> --resume K --parts <the NN-parts folder>`
+writes `comfy/<slug>/resume/<song>-from-KK.json` (not kept in git), which loads
+segments 1..K-1 and films K onwards.
 
 ## Steps to give the user (ComfyUI)
 
