@@ -78,7 +78,18 @@ SHEET_FRAME = ("THIS PICTURE: a character reference picture for this film, drawn
                "Full body from head to feet, the whole figure in frame with space around it, standing upright and relaxed, "
                "arms held a little away from the body. Only him. No text, no lettering.")
 SHEET_SIZE = (768, 1344)   # portrait: a full standing figure
-CAST_FRAME = SHEET_FRAME.replace('Only him.', 'Only this one figure (or, for a group of the same kind, just one of them).')
+# a featured character's sheet (user, 2026-12-11: the Artist got a hat and the dog's sheet came out as a man, so the
+# subject comes first, the pose suits people and animals alike, and nothing of the man leaks in)
+CAST_FRAME = ("THIS PICTURE: a character reference picture for this film of {label} alone, and nobody and nothing else: "
+              "the description above, exactly, and only that. {kind} "
+              "Drawn in exactly the film's own style, medium, texture, palette and light described below, as if it were a "
+              "frame of the film; crisp clear shapes, every detail of the description easy to read, the whole body in frame "
+              "with space around it, in a calm natural three-quarter view, on a plain empty background in the film's palette. "
+              "No text, no lettering.")
+CAST_PERSON = ("Not the man with the wide conical hat: no conical hat, no cloak, no katana, no red armband, no ear cuff, "
+               "and no hat at all unless the description gives one.")
+CAST_ANIMAL = "An animal, not a person: no people, no clothes, no hat; only the animal itself, in a natural pose for it."
+ANIMAL = re.compile(r'\b(dog|cat|owl|bird|horse|fox|wolf|animal|creature|kraken)\b', re.I)
 MAX_REFS = 9               # H3 takes up to 9 reference pictures
 # series characters (data/comfy/characters.json) that get a reference sheet whenever a song's cast uses them
 SHEET_CAST = ('alchemist', 'artist', 'healer', 'valkyrie', 'dj', 'dog')
@@ -662,9 +673,12 @@ def build(slug, number, resume=None, parts_dir=None, seam=None):
 
     cast_pic = {}
     for i, (key, label, desc, rx) in enumerate(cast):
-        cast_pic[key] = pic_pass(g, S, proto, title=f'Sheet: {label.title()}', text=film['style'] + '\n' + CAST_FRAME + '\n' + desc,
+        cast_pic[key] = pic_pass(g, S, proto, title=f'Sheet: {label.title()}', text=desc + '\n' + CAST_FRAME.format(label=label, kind=CAST_ANIMAL if ANIMAL.search(label) else CAST_PERSON)
+                                 + '\nTHE FILM\'S STYLE: ' + film['style'],
                                  seed_key=f'sound-color/{slug}/cast/{key}', prefix=f'sound-color/{slug}/{num}-sheet/{key}',
-                                 x=sheet_x + (n_views + i) * 620, y=sheet_y, size=SHEET_SIZE, sc=f'cast.{key}')
+                                 x=sheet_x + (n_views + i) * 620, y=sheet_y,
+                                 size=None if ANIMAL.search(label) else SHEET_SIZE,   # an animal: landscape, like the film
+                                 sc=f'cast.{key}')
 
     def ref_plan(txt, here):
         """The reference pictures after the song's picture (<Picture 1>) for a shot with this text, and the lines
