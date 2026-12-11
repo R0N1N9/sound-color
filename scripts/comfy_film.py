@@ -364,10 +364,10 @@ def look_of(plan, film):
         lines.append(f"HIS BOOTS: {plan['boots']}")
     if plan.get('ear_cuff'):   # user's detail of 2026-12-10; the Agent (early flashback) doesn't have it yet
         lines.append(f"HIS EAR CUFF: {plan['ear_cuff']}")
+    if plan.get('armband'):   # user's choice of 2026-12-11: in every shot, not only where a segment names it
+        lines.append(f"HIS ARMBAND: {plan['armband']}")
     if plan.get('stature'):
         lines.append(f"HIS HEIGHT: {plan['stature']}")
-    if plan.get('chest_pack'):   # his gear as the Rōnin; an early flashback (the Agent) says it is not there yet
-        lines.append(f"HIS CHEST PACK: {plan['chest_pack']}")
     return '\n'.join(lines)
 
 
@@ -389,10 +389,12 @@ def cast_for(plan, film, text):
     cast = dict(film.get('cast', {}))
     if plan.get('suv'):
         cast.setdefault(r'\bsuv\b', f"HIS SUV: {plan['suv']}")
+    if plan.get('dance_hat'):   # user's feedback of 2026-12-11: his brim was hitting his partners' faces, so no hat on his head when he dances close
+        cast.setdefault(r'\b(danc\w*|kizomba|slow dances?|embrace)\b', f"HIS HAT WHEN HE DANCES: {plan['dance_hat']}")
     if plan.get('agent'):   # "early flashback" means who he was before the Rōnin; a plain "flashback" keeps the Rōnin
         cast.setdefault(r'\b(early flashbacks?|the agent)\b',
                         "EARLY FLASHBACK: in this shot he is not yet the Rōnin; he is " + plan['agent'] +
-                        " This replaces the man's hat, cloak, katana, armband, chest pack and ear cuff in this shot only.")
+                        " This replaces the man's hat, cloak, katana, armband and ear cuff in this shot only.")
     return [d for rx, d in cast.items() if re.search(rx, text, re.I)]
 
 
