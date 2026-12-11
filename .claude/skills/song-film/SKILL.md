@@ -121,6 +121,20 @@ This file is the memory of how the films are made. During any session:
   `<Picture 2>` to `<Picture 4>`, made in the same Run with fixed seeds, so it is
   the same in every film; early flashbacks (the Agent) and bare-body shots leave
   it out.
+- Every character featured in a film gets a reference sheet too (user,
+  2026-12-11), made in the same Run, one view each, and only the shots they are
+  in get it (up to 9 pictures a shot). Automatic for the series characters (the
+  Alchemist, the Artist, the Healer, the Valkyrie, the DJ, the dog) wherever a
+  song's `cast` uses their `{placeholder}`, and for the Agent; a song adds its
+  own creatures or enemies with `"sheets": [cast regex, ...]`. Crowds and "each a
+  different" people never get one: they must vary.
+- Mix clean cuts and unbroken takes (user, 2026-12-11). A segment is a clean cut
+  by default. Start a segment's text with `ONE TAKE:` to make it carry straight
+  on from the segment before, with no cut at the join and none inside it (write
+  its moves as "then, without a cut, the camera moves on: ..." rather than
+  CUT 1/2/3). Use it where the action continues in the same place (a duel, a
+  dance, a walk that goes on); cut where the place or the moment changes. Aim
+  for a few per film, not long runs of them: each one chains, and chains drift.
 - A film can be restarted from any segment (`--resume K`), after a crash or to
   redo the end of a film.
 - Every film closes with the end card: the picture dims, then A FILM BY /
@@ -161,7 +175,8 @@ katana, armband or ear cuff; a plain "flashback" keeps the Rōnin),
 `demons`, `must_show` / `red`, `film_by`, `film_by_mark`, `start` ("still", the
 default, or "chain"), `sheet` (false = no reference sheet), `no_sheet` (a regex of
 segments that leave the sheet out; the default catches early flashbacks, the Agent
-and bare-body shots). Shared characters live
+and bare-body shots), `sheet_cast` (the series characters that get a sheet).
+Song-level `sheets`: the song's own cast regexes that get a sheet. Shared characters live
 in `data/comfy/characters.json`; for Rosa Deserti, mirror every change in
 `R0N1N9/rosadeserti` (see `CLAUDE.md`). Song-level: `style`, `picture`, `segments`, `cast`, `demons`,
 `keep`, `man`, `land` ("end" = segment 1 lands on a pinned scene picture),
@@ -169,11 +184,13 @@ in `data/comfy/characters.json`; for Rosa Deserti, mirror every change in
 workflows and mp3, so a Spotify rename doesn't change them: Morena has `"file": "morena"`).
 
 What a film workflow holds: HIS REFERENCE SHEET (far left: three 5-frame H3
-passes, front from his text, side and back copying the front, fixed seeds; a
-switch takes the user's own three pictures instead), START HERE, the machinery,
+passes, front from his text, side and back copying the front, then one per
+featured character, fixed seeds; a switch takes the user's own three pictures
+of him instead), START HERE, the machinery,
 the STORYBOARD (above the segments: one 5-frame H3 still per segment 2..N, made
-from the segment's SETTING and CUT 1 with the picture and the sheet as
-references, saved to `<nn>-board`), and the segments (each pins its still as
+from the segment's SETTING and CUT 1 with the picture and the sheets as
+references, saved to `<nn>-board`; none for a ONE TAKE segment, which starts
+on the last frame of the one before), and the segments (each pins its still as
 frame 0 with MiniMax H3 Add Guide, and gets the picture, the sheet and its
 stretch of the song). Segment 1 (the ink intro) has no still.
 
