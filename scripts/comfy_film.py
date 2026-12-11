@@ -1,8 +1,10 @@
 #!/usr/bin/env python3
 """Writes a ready-to-run ComfyUI workflow that films a whole song in one go.
 
-    python3 scripts/comfy_film.py rosa 1             # -> comfy/rosa/01.json
+    python3 scripts/comfy_film.py rosa 1             # -> comfy/rosa/jaga-jaga01.json (the next build: jaga-jaga02.json)
     python3 scripts/comfy_film.py rosa all
+    python3 scripts/comfy_film.py rosa 3 --resume 7  # -> comfy/rosa/resume/apres-minuit-from-07.json
+    python3 scripts/comfy_film.py rosa 3 --resume 7 --parts "C:/ComfyUI/output/sound-color/rosa/03-parts"
 
 The workflow (local MiniMax H3, no credits) does everything after one Run:
   1. makes the reference picture from the song's LOOK and PICTURE text
@@ -14,6 +16,19 @@ The workflow (local MiniMax H3, no credits) does everything after one Run:
   3. stitches the segments, frame-exact, over the whole song and saves the film.
 Each segment is stitched in before the next one starts (a gate on its prompt
 waits for the stitch), so memory stays at about two segments' frames.
+
+A crash (often out of memory) loses only the segment it was filming:
+  - the film's seed is fixed, so if ComfyUI is still running, pressing Run again
+    reuses every segment it already finished and goes on from there;
+  - if ComfyUI itself died, --resume K writes a second workflow that loads
+    segments 1..K-1 from the NN-parts folder instead of filming them again and
+    films K onwards. Every segment also saves the exact frame the next one starts
+    on (NN-KK-next) so the resumed film joins without a seam. A run made before
+    that frame was saved resumes from the last frame of part K-1 instead
+    (found automatically with --parts, or forced with --seam last), filming one
+    extra frame and trimming it so the join is still frame-exact.
+  --parts DIR  the NN-parts folder on your computer: picks the newest copy of
+               each file (_00001_, _00002_ ...) and checks they are all there.
 
 It reads:
   data/comfy/<slug>.json      look, picture and segment texts per song (by Spotify id)
@@ -169,6 +184,31 @@ def mk(type_, ins, out, widgets=None, size=(300, 120)):
             'widgets_values': list(widgets.values()), 'widgets_values_named': dict(widgets)}
 
 
+def load_video(name):
+    """Load Video; "<path> [output]" reads from ComfyUI's output folder."""
+    return mk('LoadVideo', [('file', 'COMBO', 'w')], 'VIDEO', {'file': name, 'upload': 'video'}, (420, 120))
+
+
+def video_frames():
+    node = mk('GetVideoComponents', [('video', 'VIDEO', '')], 'IMAGE', size=(300, 150))
+    node['outputs'] = [{'localized_name': n, 'name': n, 'type': t, 'links': []}
+                       for n, t in (('images', 'IMAGE'), ('audio', 'AUDIO'), ('fps', 'FLOAT'), ('bit_depth', 'COMBO'), ('color_space', 'COMBO'))]
+    return node
+
+
+def scan_parts(folder, num):
+    """The newest copy of each file in an NN-parts folder: {'03-07': '03-07_00002_.mp4', ...}."""
+    d = Path(folder)
+    if not d.is_dir():
+        raise SystemExit(f'--parts: no folder {folder}')
+    best = {}
+    for f in d.iterdir():
+        m = re.fullmatch(rf'({num}-(?:\d\d(?:-next)?|picture))_(\d+)_\.(mp4|png)', f.name)
+        if m and (m[1] not in best or int(m[2]) > best[m[1]][0]):
+            best[m[1]] = (int(m[2]), f.name)
+    return {k: v[1] for k, v in best.items()}
+
+
 def text_overlay(text, size, color):
     return mk('TextOverlay', [('images', 'IMAGE', ''), ('text', 'STRING', 'w'), ('font_size', 'FLOAT', 'w'), ('color', 'COLOR', 'w'),
                               ('position', 'COMBO', 'w'), ('align', 'COMBO', 'w'), ('outline', 'BOOLEAN', 'w')], 'IMAGE',
@@ -205,6 +245,12 @@ def batch_images(n):
 def plain(x):
     """Plain ASCII: the text node's built-in font has no accented letters."""
     return unicodedata.normalize('NFKD', ' '.join(x.split())).encode('ascii', 'ignore').decode()
+
+
+def song_slug(title):
+    """The song's title as a file name: 'Après Minuit (feat. Tiakola)' -> 'apres-minuit'."""
+    t = plain(re.sub(r"\([^)]*\)", '', title)).lower().replace("'", '')
+    return re.sub(r'[^a-z0-9]+', '-', t).strip('-')
 
 
 def split_x(size, white, red):
@@ -310,15 +356,24 @@ def look_of(plan, film):
     prompt pulls every shot back to it, so each segment names its own setting."""
     if 'look' in film:
         return film['look']
-    lines = [film['style'], f"THE MAN: {film.get('man', plan['man'])}"]
+    label = plan.get('hero_label', 'THE MAN')   # another series' lead may be a woman, a group, an animal...
+    lines = [film['style'], f"{label}: {film.get('man', plan['man'])}"]
     if plan.get('hat'):   # the exact shape of his hat, kept apart from the user's own words for him
         lines.append(f"HIS HAT: {plan['hat']}")
+    if plan.get('boots'):   # the shape of his boots, kept apart from the user's own words in the same way
+        lines.append(f"HIS BOOTS: {plan['boots']}")
+    if plan.get('ear_cuff'):   # user's detail of 2026-12-10; the Agent (early flashback) doesn't have it yet
+        lines.append(f"HIS EAR CUFF: {plan['ear_cuff']}")
+    if plan.get('stature'):
+        lines.append(f"HIS HEIGHT: {plan['stature']}")
+    if plan.get('chest_pack'):   # his gear as the Rōnin; an early flashback (the Agent) says it is not there yet
+        lines.append(f"HIS CHEST PACK: {plan['chest_pack']}")
     return '\n'.join(lines)
 
 
 def fill(plan, film, s):
     """{name} in any text becomes the song's or else the series' description of that name
-    ({demons}, {alchemist}, {woman}, {hat_off}, {suv}, {man}...), so a character is written once
+    ({demons}, {alchemist}, {artist}, {healer}, {hat_off}, {suv}, {man}...), so a character is written once
     in data/comfy/<slug>.json and every song that uses it follows when the workflows are rebuilt."""
     def one(m):
         v = film.get(m.group(1)) if isinstance(film.get(m.group(1)), str) else plan.get(m.group(1))
@@ -329,11 +384,15 @@ def fill(plan, film, s):
 
 
 def cast_for(plan, film, text):
-    """Descriptions added only to the segments that mention them: his SUV (series-wide) and
+    """Descriptions added only to the segments that mention them: his SUV and the Agent (series-wide) and
     the song's own cast ({"regex": "description"}), so nothing shows up where it does not belong."""
     cast = dict(film.get('cast', {}))
     if plan.get('suv'):
         cast.setdefault(r'\bsuv\b', f"HIS SUV: {plan['suv']}")
+    if plan.get('agent'):   # "early flashback" means who he was before the Rōnin; a plain "flashback" keeps the Rōnin
+        cast.setdefault(r'\b(early flashbacks?|the agent)\b',
+                        "EARLY FLASHBACK: in this shot he is not yet the Rōnin; he is " + plan['agent'] +
+                        " This replaces the man's hat, cloak, katana, armband, chest pack and ear cuff in this shot only.")
     return [d for rx, d in cast.items() if re.search(rx, text, re.I)]
 
 
@@ -346,7 +405,7 @@ def load_plan(slug):
     return {**base, **json.loads((ROOT / 'data' / 'comfy' / f'{slug}.json').read_text())}
 
 
-def build(slug, number):
+def build(slug, number, resume=None, parts_dir=None, seam=None):
     plist = json.loads((ROOT / 'data' / 'lists' / f'{slug}.json').read_text())
     track = plist['tracks'][number - 1]
     tid = track['id']
@@ -354,15 +413,33 @@ def build(slug, number):
     film = plan['songs'].get(tid)
     if not film:
         raise SystemExit(f'data/comfy/{slug}.json has nothing for song {number} ({track["title"]}, {tid})')
-    # the series' red shows at least once in every song (data/comfy/<slug>.json "red")
-    if plan.get('red') and not any('red' in x.lower() for x in [film.get('place', ''), film['picture'], *film['segments']]):
-        raise SystemExit(f'song {number} ({track["title"]}): no segment, place or picture has the red in it; add it somewhere')
+    # the song's files are named by its title; a song's own "file" wins, so a Spotify rename
+    # ('DJ Longchamp (Morena)') doesn't rename its workflows or its mp3
+    fname = film.get('file') or song_slug(track['title'])
+    # the series' motif shows at least once in every song: "must_show" is a regex
+    # (Jaga Jaga has none and falls back to its "red")
+    must = plan.get('must_show') or (r'\bred\b' if plan.get('red') else None)
+    if must and not any(re.search(must, x, re.I) for x in [film.get('place', ''), film['picture'], *film['segments']]):
+        raise SystemExit(f'song {number} ({track["title"]}): no segment, place or picture has the series motif ({must}); add it somewhere')
     # tempo and first downbeat: the song's own "bpm" / "downbeat" (measured from the full mp3) win
     # over data/analysis.json, which only hears Spotify's 30-second preview
     a = json.loads((ROOT / 'data' / 'analysis.json').read_text()).get(tid, {})
     length = track.get('ms', 0) / 1000 or a['length']
     segs, bars = segments(length, film.get('bpm') or a['bpm'], film.get('downbeat', a.get('downbeat', 0)))
     texts = film['segments']
+    num = f'{number:02d}'
+    R = resume or 0                      # 0 = a normal run; K = load parts 1..K-1, film K onwards
+    if R and not 2 <= R <= len(segs):
+        raise SystemExit(f'--resume takes a segment from 2 to {len(segs)} (segment 1 has nothing to resume from)')
+    found = scan_parts(parts_dir, num) if parts_dir else {}
+
+    def saved(name, ext):
+        """A file the earlier run saved in NN-parts, as Load Video / Load Image can read it from the output folder."""
+        if parts_dir and name not in found:
+            raise SystemExit(f'{parts_dir} has no {name}_NNNNN_.{ext}: resume from an earlier segment')
+        return f'sound-color/{slug}/{num}-parts/{found.get(name, name + "_00001_." + ext)} [output]'
+    if R:
+        seam = seam or ('last' if parts_dir and f'{num}-{R - 1:02d}-next' not in found else 'png')
     seed = json.loads(SEED.read_text())
     by_id = {n['id']: n for n in seed['nodes']}
     seg_nodes = [n for n in seed['nodes'] if n['properties'].get('sc', '').startswith('seg.')]
@@ -383,7 +460,6 @@ def build(slug, number):
     PIC_FIRST = proto['pic_first']
     global OWN_PICTURE
     OWN_PICTURE = proto['own_picture']
-    num = f'{number:02d}'
     out = {}
     # shared parts keep their wiring
     for n in shared:
@@ -394,14 +470,23 @@ def build(slug, number):
             g.wire(out[rs], slot, out[rd], name)
     S = out
     widget(S['look'], 'value', fill(plan, film, look_of(plan, film)))
-    widget(S['keep'], 'value', fill(plan, film, film.get('keep', KEEP)))
+    widget(S['keep'], 'value', fill(plan, film, film.get('keep', plan.get('keep', KEEP))))
     widget(S['pic_text'], 'value', fill(plan, film, film['picture']))
-    mp3 = film.get('mp3') or f'soundcolor_{slug}_{num}.mp3'   # a song may name its own mp3
+    mp3 = film.get('mp3') or f"soundcolor_{slug}_{fname}.mp3"   # named by the song's title (user's choice); a song may name its own
     widget(S['song'], 'audio', mp3)
     widget(S['own_picture'], 'image', f'soundcolor_{slug}_{num}_picture.png')
     S['own_picture']['mode'] = 4   # bypassed until you want it (an empty Load Image stops the run)
     widget(S['pic_save'], 'filename_prefix', f'sound-color/{slug}/{num}-parts/{num}-picture')
     widget(S['turbo'], 'value', True)
+    # a fixed seed (one per song): pressing Run again after a crash reuses every segment ComfyUI already finished
+    widget(S['noise'], 'noise_seed', uuid.uuid5(uuid.NAMESPACE_URL, f'sound-color/{slug}/{tid}').int % 2 ** 48)
+    widget(S['noise'], 'control_after_generate', 'fixed')
+    S['noise']['title'] = 'Seed for the film (fixed, so Run after a crash goes on where it stopped; a new number = a new film)'
+    if R:   # the picture the first run made, from NN-parts, instead of making it again
+        widget(S['make_picture'], 'value', False)
+        S['own_picture']['mode'] = 0
+        widget(S['own_picture'], 'image', saved(f'{num}-picture', 'png'))
+        S['pic_save']['mode'] = 4
 
     # lay the shared parts out on the left: what you touch in START HERE, the machinery under it
     sizes = {'look': [700, 520], 'keep': [700, 200], 'pic_text': [700, 300], 'song': [420, 160],
@@ -411,30 +496,32 @@ def build(slug, number):
     last = f1 - f0 - 1
     land = last if film.get('land') == 'end' else 0   # "land": "end" = the opening arrives on the scene picture
     S['own_picture']['title'] = 'Your own CHARACTER picture (used only when "Make the picture here" is false)'
-    S['scene_picture'] = g.add(proto['own_picture'], title='A SCENE picture of your own to pin into segment 1 (optional; Ctrl+B to switch on)')
-    S['scene_picture']['properties']['sc'] = 'scene_picture'
-    S['scene_picture']['mode'] = 4
-    widget(S['scene_picture'], 'image', f'soundcolor_{slug}_{num}_scene.png')
-    S['first_on'] = g.add(proto['make_picture'], title='Pin the scene picture into segment 1 (needs the scene picture switched on)')
-    S['first_on']['properties']['sc'] = 'first_on'
-    widget(S['first_on'], 'value', False)
-    S['first_guide'] = g.add(add_guide_proto(), title=f'Frame of segment 1 that IS the scene picture (0 = very first frame, {last} = its last)')
-    widget(S['first_guide'], 'frame_idx', land)
-    sw = g.add(proto['picture'], title='Segment 1 with or without the picture as a frame')
-    for x in sw['inputs'][1:] + sw['outputs']:
-        x['type'] = 'CONDITIONING'
-    sw['properties']['sc'] = 'first_switch'
-    S['first_switch'] = sw
-    g.wire(S['first_on'], 0, sw, 'switch')
-    g.wire(S['vae'], 0, S['first_guide'], 'vae')
-    g.wire(S['scene_picture'], 0, S['first_guide'], 'image')
-    g.wire(S['first_guide'], 0, sw, 'on_true')
+    if not R:   # segment 1 only: not there when resuming
+        S['scene_picture'] = g.add(proto['own_picture'], title='A SCENE picture of your own to pin into segment 1 (optional; Ctrl+B to switch on)')
+        S['scene_picture']['properties']['sc'] = 'scene_picture'
+        S['scene_picture']['mode'] = 4
+        widget(S['scene_picture'], 'image', f'soundcolor_{slug}_{num}_scene.png')
+        S['first_on'] = g.add(proto['make_picture'], title='Pin the scene picture into segment 1 (needs the scene picture switched on)')
+        S['first_on']['properties']['sc'] = 'first_on'
+        widget(S['first_on'], 'value', False)
+        S['first_guide'] = g.add(add_guide_proto(), title=f'Frame of segment 1 that IS the scene picture (0 = very first frame, {last} = its last)')
+        widget(S['first_guide'], 'frame_idx', land)
+        sw = g.add(proto['picture'], title='Segment 1 with or without the picture as a frame')
+        for x in sw['inputs'][1:] + sw['outputs']:
+            x['type'] = 'CONDITIONING'
+        sw['properties']['sc'] = 'first_switch'
+        S['first_switch'] = sw
+        g.wire(S['first_on'], 0, sw, 'switch')
+        g.wire(S['vae'], 0, S['first_guide'], 'vae')
+        g.wire(S['scene_picture'], 0, S['first_guide'], 'image')
+        g.wire(S['first_guide'], 0, sw, 'on_true')
     S['chain_on'] = g.add(proto['make_picture'], title='Chain the shots: each starts on the last frame of the one before (false = fresh starts)')
     S['chain_on']['properties']['sc'] = 'chain_on'
     widget(S['chain_on'], 'value', film.get('chain', True))
     sizes.update({'first_on': [420, 80], 'first_guide': [420, 190], 'scene_picture': [420, 420], 'chain_on': [420, 80]})
     for r, wh in sizes.items():
-        S[r]['size'] = wh
+        if r in S:
+            S[r]['size'] = wh
 
     def stack(x, y, roles, gap=60):
         for r in roles:
@@ -453,7 +540,7 @@ def build(slug, number):
 
     cols, col_w, row_h = 4, 2400, 1250
     # each segment: its text and timing, then H3, then sampling, then trim/save/stitch
-    seg_cols = [(0, ['seg.text', 'seg.prompt', 'seg.not', 'seg.gate', 'seg.audio']), (700, ['seg.h3', 'seg.from', 'seg.guide', 'seg.chain']),
+    seg_cols = [(0, ['seg.text', 'seg.prompt', 'seg.not', 'seg.gate', 'seg.audio']), (700, ['seg.h3', 'seg.from', 'seg.next', 'seg.guide', 'seg.chain']),
                 (1160, ['seg.guider', 'seg.sampler', 'seg.decode', 'seg.video']), (1620, ['seg.trim', 'seg.cat', 'seg.save'])]
     seg_size = {'seg.text': [620, 330], 'seg.save': [480, 420]}
     groups = []
@@ -463,13 +550,31 @@ def build(slug, number):
     for k, (f0, f1) in enumerate(segs):
         frames = f1 - f0
         start, dur = f0 / FPS, frames / FPS
-        L = gen_length(frames)
+        ox, oy = 600 + (k % cols) * col_w, -900 + (k // cols) * row_h
+        name = f'{num}-{k + 1:02d}'
+        if k < R - 1:
+            # resuming: this segment was filmed by the run that crashed; load its safety copy
+            load = g.add(load_video(saved(name, 'mp4')), title=f'Segment {k + 1:02d}: loaded from {num}-parts (already filmed)')
+            load['pos'] = [ox, oy + 40]
+            if k:
+                cat = g.add(proto_seg['seg.cat'], title=f'Stitch segment {k + 1:02d} on')
+                cat['pos'] = [ox + 560, oy + 40]
+                g.wire(running, 0, cat, 'videos.video0')
+                g.wire(load, 0, cat, 'videos.video1')
+            running = cat if k else load
+            prev = (load, frames, None)
+            seg_names.append(name)
+            groups.append({'id': len(groups) + 2, 'title': f'Segment {k + 1:02d} · {clock(start)} to {clock(start + dur)} (already filmed)',
+                           'bounding': [ox - 40, oy - 60, 1200, 400], 'color': '#3a5a3a', 'font_size': 24, 'flags': {}})
+            continue
+        # resuming from the last frame of a part (no saved next frame): film one frame earlier and trim it off
+        off = 1 if R and k == R - 1 and seam == 'last' else 0
+        L = gen_length(frames + off)
         text = texts[min(len(texts) - 1, k * len(texts) // len(segs))]
         text = '\n'.join(cast_for(plan, film, text) + [text])
         if k:
             text = CONTINUE + '\n' + text
         text = fill(plan, film, text).replace('{demons}', 'dark shapes')
-        ox, oy = 600 + (k % cols) * col_w, -900 + (k // cols) * row_h
         s = {}
         for r, n in proto_seg.items():
             if k == 0 and r in ('seg.not', 'seg.gate', 'seg.cat'):
@@ -479,12 +584,17 @@ def build(slug, number):
                 s[r]['size'] = list(seg_size[r])
         if k:
             s['seg.from'] = g.add(proto['pic_first'], title=f'The frame segment {k:02d} ended on')
+            if not (R and k == R - 1):   # saved, so a crash in this segment can resume exactly here
+                s['seg.next'] = g.add(proto['pic_save'], title=f'Segment {k:02d}: the frame segment {k + 1:02d} starts on (for a resume)')
+                s['seg.next']['properties']['sc'] = 'seg.next'
+                widget(s['seg.next'], 'filename_prefix', f'sound-color/{slug}/{num}-parts/{num}-{k:02d}-next')
             s['seg.guide'] = g.add(add_guide_proto(), title='Start this segment on that frame')
             s['seg.chain'] = g.add(proto['picture'], title='Chained or fresh start')
             for x in s['seg.chain']['inputs'][1:] + s['seg.chain']['outputs']:
                 x['type'] = 'CONDITIONING'
             for r in ('seg.from', 'seg.guide', 'seg.chain'):
                 s[r]['properties']['sc'] = r
+            s['seg.from']['size'] = [300, 100]
         credit = k == len(segs) - 1
         for cx, roles in seg_cols:
             y = oy + 40
@@ -520,9 +630,29 @@ def build(slug, number):
             g.wire(running, 0, s['seg.cat'], 'videos.video0')
             # chain: this segment's first frame is the frame the one before would have shown next
             pdec, pframes, pmade = prev
-            widget(s['seg.from'], 'batch_index', min(pframes, pmade - 1))
-            widget(s['seg.from'], 'length', 1)
-            g.wire(pdec, 0, s['seg.from'], 'image')
+            if pmade is not None:
+                widget(s['seg.from'], 'batch_index', min(pframes, pmade - 1))
+                widget(s['seg.from'], 'length', 1)
+                g.wire(pdec, 0, s['seg.from'], 'image')
+                g.wire(s['seg.from'], 0, s['seg.next'], 'images')
+            elif seam == 'png':   # resuming: the frame the crashed run saved for this segment
+                pic = g.add(OWN_PICTURE, title=f'The frame segment {k + 1:02d} starts on (saved by the run that crashed)', mode=0)
+                pic['properties']['sc'] = 'seg.from'
+                widget(pic, 'image', saved(f'{num}-{k:02d}-next', 'png'))
+                pic['pos'] = s['seg.from']['pos']
+                g.nodes.remove(s['seg.from'])
+                s['seg.from'] = pic
+            else:                 # resuming from the last frame of the part before (this segment films it again, then trims it)
+                tail = g.add(proto['seg.trim'], title=f'The end of segment {k:02d}')
+                widget(tail, 'start_time', round(max(0, pframes - 2) / FPS, 6))
+                widget(tail, 'duration', 0)
+                g.wire(pdec, 0, tail, 'video')
+                comp = g.add(video_frames(), title=f'Segment {k:02d}: its frames')
+                g.wire(tail, 0, comp, 'video')
+                widget(s['seg.from'], 'batch_index', 4095)   # the last one
+                widget(s['seg.from'], 'length', 1)
+                g.wire(comp, 0, s['seg.from'], 'image')
+                tail['pos'], comp['pos'] = [ox + 360, oy + 40], [ox + 360, oy + 300]
             g.wire(s['seg.h3'], 0, s['seg.guide'], 'positive')
             g.wire(s['seg.h3'], 1, s['seg.guide'], 'latent')
             g.wire(S['vae'], 0, s['seg.guide'], 'vae')
@@ -531,16 +661,16 @@ def build(slug, number):
             g.wire(s['seg.h3'], 0, s['seg.chain'], 'on_false')
             g.wire(s['seg.guide'], 0, s['seg.chain'], 'on_true')
             g.wire(s['seg.chain'], 0, s['seg.guider'], 'conditioning')
-        prev = (s['seg.decode'], frames, L)
+        prev = (s['seg.decode'], frames + off, L)
         if credit:
-            card_bottom = end_card(g, plan, film, track, s['seg.decode'], s['seg.video'], frames, L, ox, oy + row_h - 20)
+            card_bottom = end_card(g, plan, film, track, s['seg.decode'], s['seg.video'], frames + off, L, ox, oy + row_h - 20)
         widget(s['seg.text'], 'value', text)
         widget(s['seg.h3'], 'length', L)
-        widget(s['seg.audio'], 'start_index', round(start, 4))
+        widget(s['seg.audio'], 'start_index', round(start - off / FPS, 4))
         widget(s['seg.audio'], 'duration', round(L / FPS, 4))
-        widget(s['seg.trim'], 'start_time', 0)
+        widget(s['seg.trim'], 'start_time', round(off / FPS, 6))
         widget(s['seg.trim'], 'duration', round(dur, 6))
-        name = f'{num}-{k + 1:02d}'
+        name = f'{num}-{k + 1:02d}'   # (the wiring loop above reuses the name "name")
         seg_names.append(name)
         widget(s['seg.save'], 'filename_prefix', f'sound-color/{slug}/{num}-parts/{name}')   # safety copies, out of the way
         s['seg.save']['title'] = f'Segment {k + 1:02d}: safety copy in {num}-parts'
@@ -561,6 +691,13 @@ def build(slug, number):
     S['note'] = note
     total_gen = sum(gen_length(f1 - f0) for f0, f1 in segs) / FPS
     note_text = (
+        (f"## RESUMING from segment {R:02d} of {len(segs)}\n\n"
+         f"Segments 01 to {R - 1:02d} and the picture are loaded from `output/sound-color/{slug}/{num}-parts` (green boxes); "
+         f"segment {R:02d} starts on " + ("the frame the crashed run saved for it" if seam == 'png' else
+                                             f"the last frame of segment {R - 1:02d} (it films that frame again and trims it off)")
+         + f". Just press **Run**: THE FILM is saved as a new `{num}-FILM` with the whole song, as usual. "
+         f"Load Video / Load Image may show those file names in red (they are not in the input folder); that is fine.\n\n---\n\n"
+         if R else '') +
         f"## {track['title']} — the whole song, in one Run\n\n"
         f"**Before the first Run** put `{mp3}` (the whole song) in ComfyUI's **input** folder, "
         f"or upload it in **THE SONG**."
@@ -573,7 +710,11 @@ def build(slug, number):
         f"({total_gen / 60:.0f} minutes of footage, several hours on a 12 GB laptop) and stitched as they finish.\n\n"
         f"**3. Your video is ONE file:** `output/sound-color/{slug}/{num}-FILM_00001_.mp4`, the whole song with its sound. "
         f"The folder `{num}-parts` next to it only holds safety copies of each segment and the picture "
-        f"(so a crash after hours does not lose everything); ignore or delete it.\n\n"
+        f"(so a crash after hours does not lose everything); keep it until the film is saved.\n\n"
+        f"**It stopped partway (out of memory)?** If ComfyUI is still open, just press **Run** again: the seed is fixed, so "
+        f"every segment it finished is reused and it goes on from the one that failed. If ComfyUI closed, run "
+        f"`python3 scripts/comfy_film.py {slug} {number} --resume K --parts <the {num}-parts folder>` with K = the first "
+        f"segment missing from `{num}-parts`, and open the workflow it writes: it loads the finished segments and films the rest.\n\n"
         f"**THE PICTURE is a character sheet**: just him (and anyone else in the song) on a plain background, in this song's "
         f"style. Every segment copies the character and the style from it; the places come from each segment's own text. "
         f"A picture of a whole scene here would pull every shot back to that scene.\n\n"
@@ -602,17 +743,48 @@ def build(slug, number):
     wf.update({'id': str(uuid.uuid5(uuid.NAMESPACE_URL, f'sound-color/{slug}/{num}')), 'revision': 0, 'last_node_id': g.next_id - 1,
                'last_link_id': len(links), 'nodes': g.nodes, 'links': links, 'groups': groups})
     wf['extra'] = {'ds': {'scale': 0.35, 'offset': [3000, 1200]}}
-    dest = ROOT / 'comfy' / slug / f'{num}.json'
-    dest.parent.mkdir(parents=True, exist_ok=True)
-    dest.write_text(json.dumps(wf, indent=1, ensure_ascii=False))
-    print(f'{dest.relative_to(ROOT)}: {track["title"]}, {len(segs)} segments of {bars} bars, {len(g.nodes)} nodes')
+    if R:   # a resume workflow is a one-off, kept out of git (.gitignore): resume/<song>-from-KK.json
+        dest = ROOT / 'comfy' / slug / 'resume' / f'{fname}-from-{R:02d}.json'
+        dest.parent.mkdir(parents=True, exist_ok=True)
+        dest.write_text(json.dumps(wf, indent=1, ensure_ascii=False))
+        print(f'{dest.relative_to(ROOT)}: {track["title"]}, {len(segs)} segments of {bars} bars, {len(g.nodes)} nodes')
+        return dest
+    # named by the song, with a version: meridian01.json, then meridian02.json ... Older versions are
+    # kept (user's choice); a rebuild that changes nothing makes no new file. latest.json tells the
+    # site which file is the newest for each song.
+    folder = ROOT / 'comfy' / slug
+    folder.mkdir(parents=True, exist_ok=True)
+    name = fname
+    done = sorted(int(m.group(1)) for f in folder.glob(f'{name}*.json') if (m := re.fullmatch(re.escape(name) + r'(\d+)\.json', f.name)))
+    text = json.dumps(wf, indent=1, ensure_ascii=False)
+    dest = folder / f'{name}{done[-1]:02d}.json' if done else None
+    fresh = not (dest and dest.read_text() == text)
+    if fresh:
+        dest = folder / f'{name}{(done[-1] if done else 0) + 1:02d}.json'
+        dest.write_text(text)
+    index = folder / 'latest.json'
+    latest = json.loads(index.read_text()) if index.exists() else {}
+    latest[track['id']] = dest.name
+    index.write_text(json.dumps(latest, indent=1, ensure_ascii=False) + '\n')
+    print(f'{dest.relative_to(ROOT)}{"" if fresh else " (unchanged)"}: {track["title"]}, {len(segs)} segments of {bars} bars, {len(g.nodes)} nodes')
     return dest
 
 
 if __name__ == '__main__':
-    if len(sys.argv) != 3:
+    args, opts = [], {}
+    it = iter(sys.argv[1:])
+    for a in it:
+        if a in ('--resume', '--parts', '--seam'):
+            opts[a[2:]] = next(it, None)
+        else:
+            args.append(a)
+    if len(args) != 2 or None in opts.values() or opts.get('seam', 'png') not in ('png', 'last') \
+            or ('resume' in opts and (args[1] == 'all' or not opts['resume'].isdigit())):
         sys.exit(__doc__)
-    slug, which = sys.argv[1], sys.argv[2]
+    slug, which = args
+    if 'resume' in opts:
+        build(slug, int(which), int(opts['resume']), opts.get('parts'), opts.get('seam'))
+        sys.exit()
     if which == 'all':
         plist = json.loads((ROOT / 'data' / 'lists' / f'{slug}.json').read_text())
         film = json.loads((ROOT / 'data' / 'comfy' / f'{slug}.json').read_text())['songs']

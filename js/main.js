@@ -90,7 +90,8 @@ if (playlist.url) {
 }
 
 // a playlist's own words for the opening and closing cards, written by hand
-// under "story" in its file: { subtitle, lede, kanji, outro, outroLede }
+// under "story" in its file: { title, subtitle, lede, kanji, outro, outroLede }
+// (title: the project's own name when it differs from the Spotify playlist's)
 const story = playlist.story || {};
 const say = (sel, text) => { if (text) $(sel).textContent = text; };
 say('.intro .subtitle', story.subtitle || (slug && playlist.name));
@@ -98,7 +99,7 @@ say('.intro .lede', story.lede);
 say('.intro .kanji', story.kanji);
 say('.outro h2', story.outro);
 say('.outro .lede', story.outroLede);
-if (slug) document.title = `${playlist.name} · ${TITLE}`;
+if (slug) document.title = `${story.title || playlist.name} · ${TITLE}`;
 
 // ---------- build the chapters ----------
 

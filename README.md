@@ -34,7 +34,7 @@ npx serve .
 
 ## Who is in the films
 
-The ronin (straw hat, cloak, sword) is in every film. Sometimes on foot,
+The Rōnin (straw hat, cloak, sword) is in every film. Sometimes on foot,
 sometimes driving the SUV, sometimes camped out of it with the tailgate up,
 sometimes sitting beside it. Sometimes dancing, sometimes taking a
 photograph. `js/kit.js` has all of these for both kinds of film: `walker`,
@@ -42,7 +42,7 @@ photograph. `js/kit.js` has all of these for both kinds of film: `walker`,
 `shoot3d` for 3D.
 
 Jaga Jaga's films follow one man through a different art style in every song:
-the ronin bare-headed. His hat falls when his mind breaks and goes back on
+the Rōnin bare-headed. His hat falls when his mind breaks and goes back on
 near the end; while he is unwell he has a second outline out of step with the
 first; his demons are his own shape with white eyes. `soul`, `hat`, `demon`,
 `soul3d` and `demon3d` in `js/kit.js` draw them. The story, act by act, is in
@@ -81,9 +81,12 @@ other model), and the site edits them to the song:
 For a song with an entry in `data/comfy/<slug>.json` (its **look**: art style,
 the man and his world; its **picture**: the reference still; and its
 **segments**: what happens, in order), `python3 scripts/comfy_film.py <slug> <n>`
-writes `comfy/<slug>/<nn>.json`, a workflow for local MiniMax H3 (no credits)
+writes `comfy/<slug>/<song><version>.json` (`meridian01.json`; a later build that
+changes anything writes `meridian02.json` and keeps the old one; `latest.json`
+names the newest for the site), a workflow for local MiniMax H3 (no credits)
 that the shot list links as "Download the ComfyUI workflow". In ComfyUI, with
-the song's mp3 in the input folder as `soundcolor_<slug>_<nn>.mp3`:
+the song's mp3 in the input folder as `soundcolor_<slug>_<song title>.mp3`
+(the title in lower case with dashes, e.g. `soundcolor_rosa_apres-minuit.mp3`):
 
 1. **The picture:** run just its THE PICTURE box (right-click, Queue selected
    output nodes). H3 makes a 5-frame still from look + picture; its seed is
@@ -117,17 +120,36 @@ the song's mp3 in the input folder as `soundcolor_<slug>_<nn>.mp3`:
    Guide node, off by default): switch on **A SCENE picture of your own** and
    its pin; `"land": "end"` in the song's plan makes the opening arrive on it.
    **Characters are shared by every playlist:** the Rōnin, his head without
-   the hat, the alchemist, the woman, the SUV, the demons, the red rule and the
+   the hat, the Alchemist, the Artist, the Valkyrie, the Healer, the DJ, the SUV, the demons, the red rule and the
    end card's name live once in `data/comfy/characters.json`. A playlist's plan,
    or one song in it, can override any of them with a key of the same name, and
-   any text can use one as `{alchemist}`, `{woman}`, `{hat_off}` and so on.
+   any text can use one as `{alchemist}`, `{artist}`, `{healer}`, `{hat_off}` and so on.
    Change one there and rebuild (`... <slug> all`), and every film follows.
    A song's entry may carry its own `bpm` and `downbeat` (measured from the
    full mp3; they win over `data/analysis.json`, which only hears the
    30-second preview), and `credit_title` / `credit_artists` (a line, or a
    list of lines) for the end card, and `mp3` (its own mp3 file name in ComfyUI's input folder), e.g. an original artist and a cover artist.
+   **If it stops partway** (out of memory on a 12 GB card, say), only the
+   segment being filmed is lost. With ComfyUI still open, press Run again:
+   the film's seed is fixed, so every finished segment is reused and it goes
+   on from the one that failed. If ComfyUI itself closed, find the first
+   segment missing from `<nn>-parts` (K) and run
+   `python3 scripts/comfy_film.py <slug> <n> --resume K --parts <that folder>`.
+   It writes `comfy/<slug>/resume/<nn>-from-KK.json` (not committed), which
+   loads the picture and segments 1 to K-1 straight from the output folder
+   and films K onwards into a new `<nn>-FILM`, the whole song as usual. Every
+   segment saves the exact frame the next one starts on (`<nn>-KK-next.png`
+   in `<nn>-parts`), so the join is seamless; a run from before that was
+   saved restarts from the last frame of part K-1 instead (it films that
+   frame again and trims it off). `--parts` picks the newest copy of each
+   file and finds which of the two applies; without it, `--seam last`
+   chooses the second.
 3. **Upload** THE FILM (`<nn>-FILM_00001_.mp4`) as it is, in a release tagged
    `<slug>` (see Video films, step 2); it plays as the song's one clip, in sync.
+
+The whole process (story first, the film rules, a new series or album, the
+ComfyUI steps) is written down for Claude in `.claude/skills/song-film/`;
+`series-template.json` there is a blank series to start a new album from.
 
 The parts come from `scripts/comfy/h3_film_seed.json`, built in ComfyUI from
 the official MiniMax H3 reference-to-video template (MIT); every node carries

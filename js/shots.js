@@ -12,6 +12,9 @@ const el = (tag, cls, text) => {
 };
 const getJSON = (url, none) => fetch(url, { cache: 'no-cache' }).then((r) => (r.ok ? r.json() : none)).catch(() => none);
 
+// a song's title as a file name, the same as song_slug in scripts/comfy_film.py: 'Après Minuit (feat. Tiakola)' -> 'apres-minuit'
+const songSlug = (title) => title.replace(/\([^)]*\)/g, '').normalize('NFKD').replace(/[^\x00-\x7f]/g, '').toLowerCase()
+  .replace(/'/g, '').replace(/[^a-z0-9]+/g, '-').replace(/^-+|-+$/g, '');
 const REPO = 'R0N1N9/sound-color', BRANCH = 'claude/cool-cannon-rg9kgz';
 const asked = new URLSearchParams(location.search).get('list') || '';
 const slug = /^[a-z0-9][a-z0-9-]*$/.test(asked) ? asked : '';
@@ -31,6 +34,8 @@ const plan = shots || {
   songs: {},
 };
 const folder = slug || 'ronin';
+// the newest workflow file of each song (by Spotify id), written by scripts/comfy_film.py
+const latest = await getJSON(`comfy/${folder}/latest.json`, {});
 document.title = `${list.name} shot list · Sound+Color`;
 $('#title').textContent = `${list.name}: shot list`;
 $('#lede').textContent = `Prompts for every song, for ComfyUI or any video model. Each song is split into its story beats and then into shots sized to the music. ${shots ? '' : 'This playlist has no hand-written beats yet, so its prompts come from each song\'s scene idea.'}`;
@@ -85,14 +90,16 @@ list.tracks.forEach((t, i) => {
   const film = films.songs?.[t.id];
   if (film) {
     // the same as scripts/comfy_film.py: this song's art style, the man (every song), his world
-    const look = film.look || [film.style, `THE MAN: ${film.man || films.man}`].join('\n');
-    // the whole song in one ComfyUI run: scripts/comfy_film.py writes comfy/<slug>/NN.json
+    const look = film.look || [film.style, `THE MAN: ${film.man || films.man}`,
+      ...(films.hat ? [`HIS HAT: ${films.hat}`] : []), ...(films.boots ? [`HIS BOOTS: ${films.boots}`] : [])].join('\n');
+    // the whole song in one ComfyUI run: scripts/comfy_film.py writes comfy/<slug>/<song><version>.json and lists the newest in latest.json
     const f = el('div', 'film');
     const a = el('a', 'button', 'Download the ComfyUI workflow');
-    a.href = `comfy/${folder}/${pad(n)}.json`;
-    a.download = `soundcolor_${folder}_${pad(n)}_workflow.json`;
+    const file = latest[t.id] || `${songSlug(t.title)}01.json`;
+    a.href = `comfy/${folder}/${file}`;
+    a.download = file;
     f.append(el('h3', '', 'The whole song in one Run (ComfyUI, local MiniMax H3)'), a,
-      el('p', 'meta', `Put the song's mp3 in ComfyUI's input folder as soundcolor_${folder}_${pad(n)}.mp3. The workflow makes the reference picture, films every bar-aligned segment with it, and stitches the film over the whole song. Run just its THE PICTURE box first to check the style.`));
+      el('p', 'meta', `Put the song's mp3 in ComfyUI's input folder as soundcolor_${folder}_${songSlug(t.title)}.mp3. The workflow makes the reference picture, films every bar-aligned segment with it, and stitches the film over the whole song. Run just its THE PICTURE box first to check the style.`));
     if (films.film_by_mark) {
       const m = el('p', 'meta', 'Once, for every song: put this picture in the input folder too (the red mark on the end card): ');
       const k = el('a', '', films.film_by_mark); k.href = `comfy/${films.film_by_mark}`; k.download = films.film_by_mark; m.append(k); f.append(m);
