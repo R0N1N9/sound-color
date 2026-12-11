@@ -366,8 +366,6 @@ def look_of(plan, film):
         lines.append(f"HIS EAR CUFF: {plan['ear_cuff']}")
     if plan.get('stature'):
         lines.append(f"HIS HEIGHT: {plan['stature']}")
-    if plan.get('chest_pack'):   # his gear as the Rōnin; an early flashback (the Agent) says it is not there yet
-        lines.append(f"HIS CHEST PACK: {plan['chest_pack']}")
     return '\n'.join(lines)
 
 
@@ -392,7 +390,7 @@ def cast_for(plan, film, text):
     if plan.get('agent'):   # "early flashback" means who he was before the Rōnin; a plain "flashback" keeps the Rōnin
         cast.setdefault(r'\b(early flashbacks?|the agent)\b',
                         "EARLY FLASHBACK: in this shot he is not yet the Rōnin; he is " + plan['agent'] +
-                        " This replaces the man's hat, cloak, katana, armband, chest pack and ear cuff in this shot only.")
+                        " This replaces the man's hat, cloak, katana, armband and ear cuff in this shot only.")
     return [d for rx, d in cast.items() if re.search(rx, text, re.I)]
 
 
