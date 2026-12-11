@@ -126,7 +126,9 @@ This file is the memory of how the films are made. During any session:
   neutral reference style pulled them out of the film's look), one view each, and only the shots they are
   in get it (up to 9 pictures a shot). Automatic for the series characters (the
   Alchemist, the Artist, the Healer, the Valkyrie, the DJ, the dog) wherever a
-  song's `cast` uses their `{placeholder}`, and for the Agent; a song adds its
+  song's `cast` uses their `{placeholder}`, for the Agent and for his SUV
+  (retro-futuristic, drawn in each film's style: user, 2026-12-11; `"sheet_suv":
+  false` turns its sheet off); a song adds its
   own creatures or enemies with `"sheets": [cast regex, ...]`. Crowds and "each a
   different" people never get one: they must vary. A sheet's prompt puts the
   character's own description first, says none of the man's gear (hat, cloak,

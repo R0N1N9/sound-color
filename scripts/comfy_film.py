@@ -89,6 +89,8 @@ CAST_FRAME = ("THIS PICTURE: a character reference picture for this film of {lab
 CAST_PERSON = ("Not the man with the wide conical hat: no conical hat, no cloak, no katana, no red armband, no ear cuff, "
                "and no hat at all unless the description gives one.")
 CAST_ANIMAL = "An animal, not a person: no people, no clothes, no hat; only the animal itself, in a natural pose for it."
+CAST_VEHICLE = "A vehicle on its own: no people in or around it; the whole vehicle in a three-quarter view from the front."
+VEHICLE = re.compile(r'\b(suv|car|truck|motorbike|boat|ship|plane|train)\b', re.I)
 ANIMAL = re.compile(r'\b(dog|cat|owl|bird|horse|fox|wolf|animal|creature|kraken)\b', re.I)
 MAX_REFS = 9               # H3 takes up to 9 reference pictures
 # series characters (data/comfy/characters.json) that get a reference sheet whenever a song's cast uses them
@@ -123,6 +125,8 @@ def cast_sheets(plan, film):
             out.append((key, label_of(text), text, rx))
     if plan.get('agent'):
         out.append(('agent', label_of(plan['agent']), plan['agent'], r'\b(early flashbacks?|the agent)\b'))
+    if plan.get('suv') and plan.get('sheet_suv', True):   # his SUV, drawn in the song's style (user, 2026-12-11: retro-futuristic)
+        out.append(('suv', 'HIS SUV', 'HIS SUV: ' + plan['suv'], r'\bsuv\b'))
     return out
 
 # shots where his usual gear must not be forced on him: the Agent (early flashbacks) and bare-body shots
@@ -673,11 +677,11 @@ def build(slug, number, resume=None, parts_dir=None, seam=None):
 
     cast_pic = {}
     for i, (key, label, desc, rx) in enumerate(cast):
-        cast_pic[key] = pic_pass(g, S, proto, title=f'Sheet: {label.title()}', text=desc + '\n' + CAST_FRAME.format(label=label, kind=CAST_ANIMAL if ANIMAL.search(label) else CAST_PERSON)
+        cast_pic[key] = pic_pass(g, S, proto, title=f'Sheet: {label.title()}', text=desc + '\n' + CAST_FRAME.format(label=label, kind=CAST_ANIMAL if ANIMAL.search(label) else CAST_VEHICLE if VEHICLE.search(label) else CAST_PERSON)
                                  + '\nTHE FILM\'S STYLE: ' + film['style'],
                                  seed_key=f'sound-color/{slug}/cast/{key}', prefix=f'sound-color/{slug}/{num}-sheet/{key}',
                                  x=sheet_x + (n_views + i) * 620, y=sheet_y,
-                                 size=None if ANIMAL.search(label) else SHEET_SIZE,   # an animal: landscape, like the film
+                                 size=None if ANIMAL.search(label) or VEHICLE.search(label) else SHEET_SIZE,   # an animal or a vehicle: landscape, like the film
                                  sc=f'cast.{key}')
 
     def ref_plan(txt, here):
