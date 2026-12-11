@@ -10,9 +10,12 @@ The workflow (local MiniMax H3, no credits) does everything after one Run:
   1. makes the reference picture from the song's LOOK and PICTURE text
      (a fixed seed, so it is made once and then reused; Run just that box first
      to check the style before the long run),
+  1b. makes the lead's reference sheet (front, side, back; fixed seeds, so the same in every film)
+     and a storyboard still for each segment after the first (its place and first cut),
   2. cuts the whole song into bar-aligned segments of about 9.5 s, and films
      each one with the picture as <Picture 1> and that stretch of the song as
-     <Audio 1>, saving each segment as NN-KK (the names the site imports),
+     <Audio 1> and the sheet as <Picture 2> to <Picture 4>, each starting on its own still
+     (independent shots: no drift, any one can be redone), saving each segment as NN-KK,
   3. stitches the segments, frame-exact, over the whole song and saves the film.
 Each segment is stitched in before the next one starts (a gate on its prompt
 waits for the stitch), so memory stays at about two segments' frames.
@@ -58,6 +61,26 @@ CARD = (1728, 972)      # the end card is drawn at this size and scaled onto the
 CONTINUE = ("This shot carries straight on from the last frame of the shot before: start from that exact moment "
             "and flow into what happens below, without jumping back.")
 
+STILL = ("This shot opens on its storyboard still, already set as its very first frame: start from exactly that picture "
+         "and move on into what happens below.")
+
+# the lead's reference sheet: three pictures made once (front, side, back) by comfy/<slug>/sheetNN.json and put in
+# ComfyUI's input folder; every shot gets them as <Picture 2> to <Picture 4>, so his look stops drifting
+SHEET_VIEWS = (('front', 'from the front'), ('side', 'from his left side, in profile'), ('back', 'from behind'))
+SHEET = ("<Picture 2>, <Picture 3> and <Picture 4> show the man from the front, the side and the back: copy his face, build, "
+         "hat, clothes, armband and gear from them exactly, but never their plain background, their pose or their drawing style; "
+         "the drawing style is <Picture 1>'s.")
+PIC_SHEET = ("<Picture 1>, <Picture 2> and <Picture 3> show the man from the front, the side and the back: draw exactly him, "
+             "his face, build, hat, clothes, armband and gear, but in this song's own drawing style and palette, never theirs.")
+SHEET_STYLE = ("A clean character reference drawing for an animated film: flat even light, crisp clear shapes, every part of "
+               "his outfit and gear easy to read, on a plain light grey background with nothing else in the frame. "
+               "Full body from the top of the hat to the boots, the whole figure in frame with space around it, standing upright "
+               "and relaxed, arms held a little away from the body. Only him. No text, no lettering.")
+SHEET_SIZE = (768, 1344)   # portrait: a full standing figure
+
+# shots where his usual gear must not be forced on him: the Agent (early flashbacks) and bare-body shots
+NO_SHEET = r'\b(early flashbacks?|the agent|body bare|bare[- ]?(body|chest|chested)|naked|shirtless)\b'
+
 KEEP = ("<Picture 1> is only a character sheet: copy the man's design and the drawing style from it. Never show its blank background or its pose; "
         "he stands still only where the text says so. "
         "His cloak is short and hangs over his left shoulder only, never a full cape. "
@@ -89,6 +112,23 @@ def gen_length(frames):
     if n > MAX_GEN:
         raise SystemExit(f'a segment of {frames} frames is longer than H3 can make ({MAX_GEN})')
     return n
+
+
+def ref_slots(node, n):
+    """Give an H3 node ref_images.ref_image_0 .. _n (the autogrow input grows a slot per picture)."""
+    ins = node['inputs']
+    have = [i['name'] for i in ins]
+    at = max(k for k, i in enumerate(ins) if i['name'].startswith('ref_images.'))
+    for j in range(n + 1):
+        name = f'ref_images.ref_image_{j}'
+        if name not in have:
+            at += 1
+            ins.insert(at, {'localized_name': f'ref_image_{j}', 'name': name, 'shape': 7, 'type': 'IMAGE', 'link': None})
+
+
+def first_cut(text):
+    """The setting and the first cut of a segment: what its storyboard still shows."""
+    return re.split(r'\bCUT 2\b', text)[0].strip()
 
 
 def clock(s):
@@ -517,7 +557,39 @@ def build(slug, number, resume=None, parts_dir=None, seam=None):
         g.wire(S['vae'], 0, S['first_guide'], 'vae')
         g.wire(S['scene_picture'], 0, S['first_guide'], 'image')
         g.wire(S['first_guide'], 0, sw, 'on_true')
-    S['chain_on'] = g.add(proto['make_picture'], title='Chain the shots: each starts on the last frame of the one before (false = fresh starts)')
+    # how each shot after the first starts: "still" (default) = on its own storyboard still, so shots are filmed
+    # independently and a bad one can be redone alone; "chain" = on the last frame of the shot before
+    start_mode = film.get('start', plan.get('start', 'still'))
+    if start_mode not in ('still', 'chain'):
+        raise SystemExit(f'"start" is "still" or "chain", not {start_mode!r}')
+    # the lead's reference sheet (front, side, back), the same three files for every song of the series
+    use_sheet = plan.get('sheet', True) and bool(plan.get('man'))
+    no_sheet = plan.get('no_sheet', NO_SHEET)
+    sheet_x, sheet_y = -4760, -900
+    if use_sheet:   # made here in the same Run by default; or his three pictures of your own from the input folder
+        made = sheet_views(g, S, proto, plan, slug, sheet_x, sheet_y)
+        S['make_sheet'] = g.add(proto['make_picture'], title='Make his reference sheet here (false = use your own three pictures below)')
+        S['make_sheet']['properties']['sc'] = 'make_sheet'
+        widget(S['make_sheet'], 'value', True)
+        for view, how in SHEET_VIEWS:
+            own = g.add(proto['own_picture'], title=f'Your own picture of him {how} (used only when "Make his reference sheet" is false; Ctrl+B to switch on)', mode=4)
+            own['properties']['sc'] = f'own_sheet_{view}'
+            widget(own, 'image', f'soundcolor_{slug}_sheet_{view}.png')
+            own['size'] = [420, 420]
+            S[f'own_sheet_{view}'] = own
+            sw = g.add(proto['picture'], title=f'His sheet {view}: made here or your own')
+            sw['properties']['sc'] = f'sheet_{view}'
+            g.wire(S['make_sheet'], 0, sw, 'switch')
+            g.wire(made[view], 0, sw, 'on_true')
+            g.wire(own, 0, sw, 'on_false')
+            S[f'sheet_{view}'] = sw
+        ref_slots(S['pic_h3'], len(SHEET_VIEWS))
+        for j, (view, _) in enumerate(SHEET_VIEWS):
+            g.wire(S[f'sheet_{view}'], 0, S['pic_h3'], f'ref_images.ref_image_{j}')
+        widget(S['pic_text'], 'value', PIC_SHEET + '\n' + S['pic_text']['widgets_values_named']['value'])
+    S['chain_on'] = g.add(proto['make_picture'], title=(
+        'Pin each shot\'s storyboard still as its first frame (false = shots start from the text alone)' if start_mode == 'still'
+        else 'Chain the shots: each starts on the last frame of the one before (false = fresh starts)'))
     S['chain_on']['properties']['sc'] = 'chain_on'
     widget(S['chain_on'], 'value', film.get('chain', True))
     sizes.update({'first_on': [420, 80], 'first_guide': [420, 190], 'scene_picture': [420, 420], 'chain_on': [420, 80]})
@@ -533,11 +605,12 @@ def build(slug, number, resume=None, parts_dir=None, seam=None):
         return y
     start_bottom = max(stack(-2700, -400, ['look', 'keep']),
                        stack(-1940, -900, ['song', 'pic_text', 'make_picture', 'own_picture', 'chain_on']),
-                       stack(-1180, -900, ['pic_save', 'scene_picture', 'first_on', 'first_guide', 'pic_noise', 'size', 'noise', 'turbo']))
+                       stack(-1180, -900, ['pic_save', 'scene_picture', 'first_on', 'first_guide', 'pic_noise', 'size', 'noise', 'turbo']),
+                       stack(-500, -900, ['make_sheet', 'own_sheet_front', 'own_sheet_side', 'own_sheet_back']))
     mach_top = start_bottom + 160
     for i, col in enumerate([['unet', 'clip', 'vae', 'audio_vae', 'model_note'], ['lora', 'model', 'steps', 'steps_full', 'steps_turbo'],
                              ['sampler', 'scheduler', 'seg_pre', 'pic_prompt', 'picture', 'first_switch'], ['pic_h3'],
-                             ['pic_guider', 'pic_sampler', 'pic_decode', 'pic_first']]):
+                             ['pic_guider', 'pic_sampler', 'pic_decode', 'pic_first', 'sheet_front', 'sheet_side', 'sheet_back']]):
         stack(-2700 + i * 680, mach_top + 60, col)
 
     cols, col_w, row_h = 4, 2400, 1250
@@ -549,6 +622,69 @@ def build(slug, number, resume=None, parts_dir=None, seam=None):
     running = None
     prev = None   # (decode node, frames used, frames made) of the segment before
     seg_names = []
+
+    def refs(h3, here):
+        """The song's picture as <Picture 1> and, unless this shot is the Agent or bare-bodied, the sheet as 2 to 4."""
+        if not (use_sheet and here):
+            return
+        ref_slots(h3, len(SHEET_VIEWS) + 1)
+        for j, (view, _) in enumerate(SHEET_VIEWS, 1):
+            g.wire(S[f'sheet_{view}'], 0, h3, f'ref_images.ref_image_{j}')
+
+    # the storyboard: one still per shot after the first, laid out in rows above the segments,
+    # so it can be made, checked and redone (a new number in its seed) before the long run
+    board = [k for k in range(max(1, R - 1), len(segs))] if start_mode == 'still' else []
+    per_row, still_w, still_h = 8, 620, 1500
+    board_rows = -(-len(board) // per_row)
+    board_top = -900 - board_rows * still_h - 300
+
+    def make_still(k, raw, here):
+        i = board.index(k)
+        x, y = 600 + (i % per_row) * still_w, board_top + 100 + (i // per_row) * still_h
+        n = {}
+        n['text'] = g.add(proto['pic_text'], title=f'Still {k + 1:02d}: the first moment of segment {k + 1:02d}', size=[560, 300])
+        n['prompt'] = g.add(proto['pic_prompt'])
+        n['h3'] = g.add(proto['pic_h3'], title=f'Still {k + 1:02d}: MiniMax H3 (5 frames)')
+        n['noise'] = g.add(proto['pic_noise'], title=f'Still {k + 1:02d} seed (change the number for a new still)')
+        n['guider'] = g.add(proto['pic_guider'])
+        n['sampler'] = g.add(proto['pic_sampler'])
+        n['decode'] = g.add(proto['pic_decode'])
+        n['first'] = g.add(proto['pic_first'], title=f'Still {k + 1:02d}: first frame')
+        n['save'] = g.add(proto['pic_save'], title=f'STILL {k + 1:02d} (segment {k + 1:02d} starts on it)', size=[560, 380])
+        for r, node in n.items():
+            node['properties']['sc'] = f'still.{r}'
+        g.wire(S['look'], 0, n['prompt'], 'string_a')
+        g.wire(n['text'], 0, n['prompt'], 'string_b')
+        for src, inp in (('clip', 'clip'), ('vae', 'vae'), ('audio_vae', 'audio_vae')):
+            g.wire(S[src], 0, n['h3'], inp)
+        g.wire(n['prompt'], 0, n['h3'], 'prompt')
+        g.wire(S['size'], 0, n['h3'], 'width')
+        g.wire(S['size'], 1, n['h3'], 'height')
+        g.wire(S['picture'], 0, n['h3'], 'ref_images.ref_image_0')
+        refs(n['h3'], here)
+        g.wire(S['model'], 0, n['guider'], 'model')
+        g.wire(n['h3'], 0, n['guider'], 'conditioning')
+        g.wire(n['noise'], 0, n['sampler'], 'noise')
+        g.wire(n['guider'], 0, n['sampler'], 'guider')
+        g.wire(S['sampler'], 0, n['sampler'], 'sampler')
+        g.wire(S['scheduler'], 0, n['sampler'], 'sigmas')
+        g.wire(n['h3'], 1, n['sampler'], 'latent_image')
+        g.wire(n['sampler'], 0, n['decode'], 'samples')
+        g.wire(S['vae'], 0, n['decode'], 'vae')
+        g.wire(n['decode'], 0, n['first'], 'image')
+        g.wire(n['first'], 0, n['save'], 'images')
+        widget(n['text'], 'value', raw)
+        widget(n['noise'], 'noise_seed', uuid.uuid5(uuid.NAMESPACE_URL, f'sound-color/{slug}/{tid}/still/{k + 1}').int % 2 ** 48)
+        widget(n['noise'], 'control_after_generate', 'fixed')
+        widget(n['save'], 'filename_prefix', f'sound-color/{slug}/{num}-board/{num}-{k + 1:02d}')
+        for r in ('text', 'noise', 'save'):
+            n[r]['pos'] = [x, y]
+            y += n[r]['size'][1] + 60
+        for r in ('prompt', 'h3', 'guider', 'sampler', 'decode', 'first'):   # machinery, folded away
+            n[r]['pos'] = [x, y]
+            n[r]['flags'] = {'collapsed': True}
+            y += 50
+        return n['first']
     for k, (f0, f1) in enumerate(segs):
         frames = f1 - f0
         start, dur = f0 / FPS, frames / FPS
@@ -570,13 +706,24 @@ def build(slug, number, resume=None, parts_dir=None, seam=None):
                            'bounding': [ox - 40, oy - 60, 1200, 400], 'color': '#3a5a3a', 'font_size': 24, 'flags': {}})
             continue
         # resuming from the last frame of a part (no saved next frame): film one frame earlier and trim it off
-        off = 1 if R and k == R - 1 and seam == 'last' else 0
+        still = k in board
+        off = 1 if R and k == R - 1 and seam == 'last' and not still else 0
         L = gen_length(frames + off)
-        text = texts[min(len(texts) - 1, k * len(texts) // len(segs))]
-        text = '\n'.join(cast_for(plan, film, text) + [text])
+        raw = texts[min(len(texts) - 1, k * len(texts) // len(segs))]
+        here = not re.search(no_sheet, raw, re.I)
+        sheet_line = [SHEET] if use_sheet and here else []
+        text = '\n'.join(cast_for(plan, film, raw) + sheet_line + [raw])
         if k:
-            text = CONTINUE + '\n' + text
+            text = (STILL if still else CONTINUE) + '\n' + text
         text = fill(plan, film, text).replace('{demons}', 'dark shapes')
+        if still:   # the still: this segment's place and first cut, as one frame of the film
+            first = first_cut(raw)
+            still_text = fill(plan, film, '\n'.join(
+                ["One still frame from a film: the very first moment of the shot below, drawn in <Picture 1>'s style. "
+                 "<Picture 1> is only a character sheet: copy the man's design and the drawing style from it, never its blank "
+                 "background or its pose. A full scene, the place and the action as the text says. No text, no lettering."]
+                + cast_for(plan, film, first) + sheet_line + [first])).replace('{demons}', 'dark shapes')
+            still_first = make_still(k, still_text, here)
         s = {}
         for r, n in proto_seg.items():
             if k == 0 and r in ('seg.not', 'seg.gate', 'seg.cat'):
@@ -584,19 +731,22 @@ def build(slug, number, resume=None, parts_dir=None, seam=None):
             s[r] = g.add(n, title=n.get('title') if r != 'seg.text' else f'Segment {k + 1:02d}: what happens ({clock(start)} to {clock(start + dur)})')
             if r in seg_size:
                 s[r]['size'] = list(seg_size[r])
-        if k:
+        if k and not still:
             s['seg.from'] = g.add(proto['pic_first'], title=f'The frame segment {k:02d} ended on')
             if not (R and k == R - 1):   # saved, so a crash in this segment can resume exactly here
                 s['seg.next'] = g.add(proto['pic_save'], title=f'Segment {k:02d}: the frame segment {k + 1:02d} starts on (for a resume)')
                 s['seg.next']['properties']['sc'] = 'seg.next'
                 widget(s['seg.next'], 'filename_prefix', f'sound-color/{slug}/{num}-parts/{num}-{k:02d}-next')
-            s['seg.guide'] = g.add(add_guide_proto(), title='Start this segment on that frame')
-            s['seg.chain'] = g.add(proto['picture'], title='Chained or fresh start')
+        if k:
+            s['seg.guide'] = g.add(add_guide_proto(), title='Start this segment on its still' if still else 'Start this segment on that frame')
+            s['seg.chain'] = g.add(proto['picture'], title='Pinned still or text-only start' if still else 'Chained or fresh start')
             for x in s['seg.chain']['inputs'][1:] + s['seg.chain']['outputs']:
                 x['type'] = 'CONDITIONING'
-            for r in ('seg.from', 'seg.guide', 'seg.chain'):
+            for r in ('seg.guide', 'seg.chain') if still else ('seg.from', 'seg.guide', 'seg.chain'):
                 s[r]['properties']['sc'] = r
-            s['seg.from']['size'] = [300, 100]
+            if not still:
+                s['seg.from']['size'] = [300, 100]
+        refs(s['seg.h3'], here)
         credit = k == len(segs) - 1
         for cx, roles in seg_cols:
             y = oy + 40
@@ -632,7 +782,9 @@ def build(slug, number, resume=None, parts_dir=None, seam=None):
             g.wire(running, 0, s['seg.cat'], 'videos.video0')
             # chain: this segment's first frame is the frame the one before would have shown next
             pdec, pframes, pmade = prev
-            if pmade is not None:
+            if still:
+                pass      # independent: it starts on its own still, not on the segment before
+            elif pmade is not None:
                 widget(s['seg.from'], 'batch_index', min(pframes, pmade - 1))
                 widget(s['seg.from'], 'length', 1)
                 g.wire(pdec, 0, s['seg.from'], 'image')
@@ -658,7 +810,7 @@ def build(slug, number, resume=None, parts_dir=None, seam=None):
             g.wire(s['seg.h3'], 0, s['seg.guide'], 'positive')
             g.wire(s['seg.h3'], 1, s['seg.guide'], 'latent')
             g.wire(S['vae'], 0, s['seg.guide'], 'vae')
-            g.wire(s['seg.from'], 0, s['seg.guide'], 'image')
+            g.wire(still_first if still else s['seg.from'], 0, s['seg.guide'], 'image')
             g.wire(S['chain_on'], 0, s['seg.chain'], 'switch')
             g.wire(s['seg.h3'], 0, s['seg.chain'], 'on_false')
             g.wire(s['seg.guide'], 0, s['seg.chain'], 'on_true')
@@ -695,22 +847,29 @@ def build(slug, number, resume=None, parts_dir=None, seam=None):
     note_text = (
         (f"## RESUMING from segment {R:02d} of {len(segs)}\n\n"
          f"Segments 01 to {R - 1:02d} and the picture are loaded from `output/sound-color/{slug}/{num}-parts` (green boxes); "
-         f"segment {R:02d} starts on " + ("the frame the crashed run saved for it" if seam == 'png' else
+         f"segment {R:02d} starts on " + ("its storyboard still" if board else "the frame the crashed run saved for it" if seam == 'png' else
                                              f"the last frame of segment {R - 1:02d} (it films that frame again and trims it off)")
          + f". Just press **Run**: THE FILM is saved as a new `{num}-FILM` with the whole song, as usual. "
          f"Load Video / Load Image may show those file names in red (they are not in the input folder); that is fine.\n\n---\n\n"
          if R else '') +
-        f"## {track['title']} — the whole song, in one Run\n\n"
+        f"## {track['title']}: the whole song, in one Run\n\n"
         f"**Before the first Run** put `{mp3}` (the whole song) in ComfyUI's **input** folder, "
         f"or upload it in **THE SONG**."
         + (f" Also put `{plan['film_by_mark']}` there once (the red mark on the end card; the same file for every song)." if plan.get('film_by_mark') else '')
         + "\n\n"
-        f"**1. Check the style first.** Right-click **THE PICTURE** box and choose **Queue selected output nodes** "
-        f"(or select it and press the run-selected button). Only the picture is made (a minute or two). "
-        f"Don't like it? Edit **LOOK** or **PICTURE**, or change the number in **Picture seed**, and do it again.\n\n"
-        f"**2. Run.** Press **Run**: the picture is reused, then {len(segs)} segments of {bars} bars are filmed in order "
+        f"**Just press Run.** Everything is made in that one Run, with no stops to approve anything: his reference sheet"
+        + (", the picture, a storyboard still for each segment, then" if board else ", the picture, then")
+        + f" the {len(segs)} segments, stitched into the film. The checks below are optional.\n\n"
+        f"**Optional: check the look first.** Right-click **THE PICTURE** (or one of **HIS SHEET** pictures) and choose "
+        f"**Queue selected output nodes**: only that is made (a minute or two). Don't like it? Edit the text, or change the "
+        f"number in its seed, and do it again. Run reuses what you already made.\n\n"
+        + (f"**Optional: check the storyboard.** The purple **STORYBOARD** group above the segments has one still per segment "
+           f"(02 to {len(segs):02d}); each segment starts on its still. To see them before the long run, click the group's title, "
+           f"right-click a selected box and choose **Queue selected output nodes**; they land in `output/sound-color/{slug}/{num}-board`. "
+           f"A still you don't like: change the number in its seed or its text and queue it again.\n\n" if board else '')
+        + f"**The Run:** {len(segs)} segments of {bars} bars, filmed in order "
         f"({total_gen / 60:.0f} minutes of footage, several hours on a 12 GB laptop) and stitched as they finish.\n\n"
-        f"**3. Your video is ONE file:** `output/sound-color/{slug}/{num}-FILM_00001_.mp4`, the whole song with its sound. "
+        f"**Your video is ONE file:** `output/sound-color/{slug}/{num}-FILM_00001_.mp4`, the whole song with its sound. "
         f"The folder `{num}-parts` next to it only holds safety copies of each segment and the picture "
         f"(so a crash after hours does not lose everything); keep it until the film is saved.\n\n"
         f"**It stopped partway (out of memory)?** If ComfyUI is still open, just press **Run** again: the seed is fixed, so "
@@ -720,10 +879,19 @@ def build(slug, number, resume=None, parts_dir=None, seam=None):
         f"**THE PICTURE is a character sheet**: just him (and anyone else in the song) on a plain background, in this song's "
         f"style. Every segment copies the character and the style from it; the places come from each segment's own text. "
         f"A picture of a whole scene here would pull every shot back to that scene.\n\n"
-        f"**The shots are chained:** every segment starts on the exact frame the one before ended on, so the film flows on "
-        f"instead of restarting. If the picture slowly degrades over a long film, set **Chain the shots** to false "
-        f"(every segment then starts fresh).\n\n"
-        f"**The end card:** as the film closes the picture dims and, centred, it reads A FILM BY / the name / MUSIC / the song / "
+        + (f"**Each shot stands on its own:** every segment starts on its storyboard still and is filmed from it, the music "
+           f"and its text, not from the end of the segment before, so his look can't drift over the film and a bad segment "
+           f"can be redone alone: change its still (above) or the seed, and press Run; the others are reused. "
+           f"The cut between segments lands on the bar.\n\n" if board else
+           f"**The shots are chained:** every segment starts on the exact frame the one before ended on, so the film flows on "
+           f"instead of restarting. If the picture slowly degrades over a long film, set **Chain the shots** to false "
+           f"(every segment then starts fresh).\n\n")
+        + (f"**His reference sheet:** every segment also gets three pictures of him (front, side, back, in the brown group on "
+           f"the far left), so his face, hat, clothes and armband stay the same in every shot; early flashbacks and bare-body "
+           f"shots leave them out. Their seeds are fixed, so every film makes the same three. To use drawings of your own "
+           f"instead, set **Make his reference sheet here** to false, select the three **Your own picture of him** boxes, "
+           f"press Ctrl+B and pick the files.\n\n" if use_sheet else '')
+        + f"**The end card:** as the film closes the picture dims and, centred, it reads A FILM BY / the name / MUSIC / the song / "
         f"its artists, for the last {CREDIT} seconds. Its boxes are under the last segment, titled **END CARD**; "
         f"you can edit the words there (keep the blank lines above them: they set the height).\n\n"
         f"**Your own character picture instead:** select **Your own CHARACTER picture**, press Ctrl+B to switch it on, "
@@ -737,10 +905,20 @@ def build(slug, number, resume=None, parts_dir=None, seam=None):
     for r, title in (('song', f'THE SONG: {mp3} (the whole mp3)'),):
         S[r]['title'] = title
     links = g.finish()
-    groups.insert(0, {'id': 1, 'title': 'START HERE: the song, the look, the picture', 'bounding': [-2740, -1000, 2200, start_bottom + 1040],
+    if use_sheet:
+        groups.append({'id': 0, 'title': 'HIS REFERENCE SHEET: front, side, back (made in the same Run; every shot copies him from it)',
+                       'bounding': [sheet_x - 40, sheet_y - 100, 3 * 620 + 40, 2000], 'color': '#8a5a2b', 'font_size': 28, 'flags': {}})
+    if board:
+        groups.append({'id': len(groups) + 2, 'title': f'STORYBOARD: the still each segment starts on (make and check these first)',
+                       'bounding': [560, board_top, per_row * still_w + 40, board_rows * still_h + 160],
+                       'color': '#6a4a8a', 'font_size': 28, 'flags': {}})
+    groups.insert(0, {'id': 1, 'title': 'START HERE: the song, the look, the picture' + (', his reference sheet' if use_sheet else ''),
+                      'bounding': [-2740, -1000, 2200 + (520 if use_sheet else 0), start_bottom + 1040],
                       'color': '#8a5a2b', 'font_size': 28, 'flags': {}})
     groups.insert(1, {'id': len(groups) + 2, 'title': 'The machinery (shared by every segment: no need to touch)',
                       'bounding': [-2740, mach_top, 3240, 2200], 'color': '#444', 'font_size': 24, 'flags': {}})
+    for i, gp in enumerate(groups, 1):
+        gp['id'] = i
     wf = {k: v for k, v in seed.items() if k not in ('nodes', 'links', 'groups')}
     wf.update({'id': str(uuid.uuid5(uuid.NAMESPACE_URL, f'sound-color/{slug}/{num}')), 'revision': 0, 'last_node_id': g.next_id - 1,
                'last_link_id': len(links), 'nodes': g.nodes, 'links': links, 'groups': groups})
@@ -770,6 +948,69 @@ def build(slug, number, resume=None, parts_dir=None, seam=None):
     index.write_text(json.dumps(latest, indent=1, ensure_ascii=False) + '\n')
     print(f'{dest.relative_to(ROOT)}{"" if fresh else " (unchanged)"}: {track["title"]}, {len(segs)} segments of {bars} bars, {len(g.nodes)} nodes')
     return dest
+
+
+def sheet_views(g, S, proto, plan, slug, x0, y0):
+    """The lead's reference sheet, made in the workflow (fixed seeds and the same text in every film, so it comes out
+    the same each time): the front from his text, then the side and the back copying the front, so all three are the
+    same man. Returns {view: the node whose output 0 is that picture}."""
+    look = look_of(plan, {'style': SHEET_STYLE})
+    if plan.get('hat_off'):
+        look += f"\nHIS HAIR (hidden under the hat here): {plan['hat_off']}"
+    label = plan.get('hero_label', 'THE MAN').lower()
+    made, front, x = {}, None, x0
+    for i, (view, how) in enumerate(SHEET_VIEWS):
+        n = {}
+        n['text'] = g.add(proto['pic_text'], title=f'SHEET {view.upper()}: what this view shows', size=[560, 520])
+        n['prompt'] = g.add(proto['pic_prompt'])
+        n['h3'] = g.add(proto['pic_h3'], title=f'Sheet {view}: MiniMax H3 (5 frames)')
+        n['noise'] = g.add(proto['pic_noise'], title=f'Sheet {view} seed (change the number for a new one)')
+        n['guider'] = g.add(proto['pic_guider'])
+        n['sampler'] = g.add(proto['pic_sampler'])
+        n['decode'] = g.add(proto['pic_decode'])
+        n['first'] = g.add(proto['pic_first'])
+        n['save'] = g.add(proto['pic_save'], title=f'HIS SHEET: {how.upper()}', size=[560, 900])
+        for r, node in n.items():
+            node['properties']['sc'] = f'sheet.{view}.{r}'
+        widget(n['text'], 'value', look + '\n' + (
+            f"This view: {label} seen {how}." if not i else
+            f"<Picture 1> is {label} from the front: draw exactly the same man, the same face, build, hat, clothes, armband "
+            f"and gear, in the same drawing style and light, on the same plain light grey background. This view: {label} seen {how}, "
+            f"the same relaxed upright stance."))
+        g.wire(n['text'], 0, n['prompt'], 'string_b')
+        for src in ('clip', 'vae', 'audio_vae'):
+            g.wire(S[src], 0, n['h3'], src)
+        g.wire(n['prompt'], 0, n['h3'], 'prompt')
+        widget(n['h3'], 'width', SHEET_SIZE[0])
+        widget(n['h3'], 'height', SHEET_SIZE[1])
+        if front is not None:
+            g.wire(front, 0, n['h3'], 'ref_images.ref_image_0')
+        g.wire(S['model'], 0, n['guider'], 'model')
+        g.wire(n['h3'], 0, n['guider'], 'conditioning')
+        g.wire(n['noise'], 0, n['sampler'], 'noise')
+        g.wire(n['guider'], 0, n['sampler'], 'guider')
+        g.wire(S['sampler'], 0, n['sampler'], 'sampler')
+        g.wire(S['scheduler'], 0, n['sampler'], 'sigmas')
+        g.wire(n['h3'], 1, n['sampler'], 'latent_image')
+        g.wire(n['sampler'], 0, n['decode'], 'samples')
+        g.wire(S['vae'], 0, n['decode'], 'vae')
+        g.wire(n['decode'], 0, n['first'], 'image')
+        g.wire(n['first'], 0, n['save'], 'images')
+        widget(n['noise'], 'noise_seed', uuid.uuid5(uuid.NAMESPACE_URL, f'sound-color/{slug}/sheet/{view}').int % 2 ** 48)
+        widget(n['noise'], 'control_after_generate', 'fixed')
+        widget(n['save'], 'filename_prefix', f'sound-color/{slug}/sheet/{view}')
+        y = y0
+        for r in ('text', 'noise', 'save'):
+            n[r]['pos'] = [x, y]
+            y += n[r]['size'][1] + 60
+        for r in ('prompt', 'h3', 'guider', 'sampler', 'decode', 'first'):
+            n[r]['pos'] = [x, y]
+            n[r]['flags'] = {'collapsed': True}
+            y += 50
+        front = front or n['first']
+        made[view] = n['first']
+        x += 620
+    return made
 
 
 if __name__ == '__main__':

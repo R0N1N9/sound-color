@@ -108,7 +108,21 @@ This file is the memory of how the films are made. During any session:
 **Output**
 - One finished mp4 per song (`NN-FILM`); the `NN-parts` folder only holds safety
   copies.
-- Shots are chained (each starts on the last frame of the one before); keep it on.
+- One Run makes the whole film with no stops for approval (user, 2026-12-11): his
+  reference sheet, the song's picture, a storyboard still per segment, the
+  segments and the stitched film. Checking the picture or the stills first is
+  optional, never required.
+- Each segment after the first starts on its own storyboard still and is filmed
+  independently, not from the last frame of the one before (since 2026-12-11:
+  chaining made his look drift and meant a bad segment could not be redone
+  alone). The cut between segments lands on the bar. `"start": "chain"` on a
+  song or the series brings back last-frame chaining.
+- Every shot gets the lead's reference sheet (front, side, back) as
+  `<Picture 2>` to `<Picture 4>`, made in the same Run with fixed seeds, so it is
+  the same in every film; early flashbacks (the Agent) and bare-body shots leave
+  it out.
+- A film can be restarted from any segment (`--resume K`), after a crash or to
+  redo the end of a film.
 - Every film closes with the end card: the picture dims, then A FILM BY /
   RONINSEC (Ronin white, Sec red, 浪人 in red between) / MUSIC / the song / its
   artists.
@@ -144,15 +158,28 @@ segments that say "SUV"), `dance_hat` (added only to segments where someone
 dances or embraces: his hat hangs on his back or is off, never on his head), `agent` (who he was before the Rōnin: swapped in for
 any segment that says "early flashback" or "the Agent", without the hat, cloak,
 katana, armband or ear cuff; a plain "flashback" keeps the Rōnin),
-`demons`, `must_show` / `red`, `film_by`, `film_by_mark`. Shared characters live
+`demons`, `must_show` / `red`, `film_by`, `film_by_mark`, `start` ("still", the
+default, or "chain"), `sheet` (false = no reference sheet), `no_sheet` (a regex of
+segments that leave the sheet out; the default catches early flashbacks, the Agent
+and bare-body shots). Shared characters live
 in `data/comfy/characters.json`; for Rosa Deserti, mirror every change in
 `R0N1N9/rosadeserti` (see `CLAUDE.md`). Song-level: `style`, `picture`, `segments`, `cast`, `demons`,
 `keep`, `man`, `land` ("end" = segment 1 lands on a pinned scene picture),
 `chain`, `credit_title`, `credit_by`, `file` (the song's file name for its
 workflows and mp3, so a Spotify rename doesn't change them: Morena has `"file": "morena"`).
 
+What a film workflow holds: HIS REFERENCE SHEET (far left: three 5-frame H3
+passes, front from his text, side and back copying the front, fixed seeds; a
+switch takes the user's own three pictures instead), START HERE, the machinery,
+the STORYBOARD (above the segments: one 5-frame H3 still per segment 2..N, made
+from the segment's SETTING and CUT 1 with the picture and the sheet as
+references, saved to `<nn>-board`), and the segments (each pins its still as
+frame 0 with MiniMax H3 Add Guide, and gets the picture, the sheet and its
+stretch of the song). Segment 1 (the ink intro) has no still.
+
 After a crash: pressing Run again in a ComfyUI that survived reuses the finished
-segments (the seed is fixed). If ComfyUI itself died,
+segments (the seed is fixed). If ComfyUI itself died, or the user wants to redo a
+film from a given segment,
 `python3 scripts/comfy_film.py <slug> <n> --resume K --parts <the NN-parts folder>`
 writes `comfy/<slug>/resume/<song>-from-KK.json` (not kept in git), which loads
 segments 1..K-1 and films K onwards.
@@ -163,9 +190,13 @@ segments 1..K-1 and films K onwards.
    folder (and, once, the end-card mark `soundcolor_roninsec_kanji.png` from
    `comfy/`).
 2. Drag the song's newest workflow (`comfy/<slug>/latest.json` names it) into ComfyUI.
-3. Check the style first: right-click **THE PICTURE** → **Queue selected output
-   nodes**. Adjust LOOK/PICTURE or the picture seed until it's right.
-4. Press **Run** (several hours on the laptop). Out of memory → lower
+3. Press **Run** (several hours on the laptop): everything is made in that one
+   Run. Optional: first right-click **THE PICTURE** or select the STORYBOARD
+   group → **Queue selected output nodes** to check them. Out of memory → lower
    **megapixels** in **Film size** to 0.3.
+4. Speed (on their PC, once): launch ComfyUI with `--use-sage-attention` after
+   installing a SageAttention wheel that matches their PyTorch and CUDA; keep
+   PyTorch and ComfyUI current (CUDA 13 builds were about 2x faster in a 4090
+   test; not measured on 12 GB).
 5. The film is `output/sound-color/<slug>/<nn>-FILM_00001_.mp4`; upload it to
    `incoming/<slug>/` on GitHub to put it on the site.
