@@ -209,6 +209,8 @@ film from a given segment,
 `python3 scripts/comfy_film.py <slug> <n> --resume K --parts <the NN-parts folder>`
 writes `comfy/<slug>/resume/<song>-from-KK.json` (not kept in git), which loads
 segments 1..K-1 and films K onwards.
+Every segment finished but no film was saved: `python3 scripts/comfy_film.py <slug> <n> --stitch`
+writes `comfy/<slug>/resume/<song>-stitch.json`, which only joins the parts and the song into `<nn>-FILM`.
 
 ## Steps to give the user (ComfyUI)
 

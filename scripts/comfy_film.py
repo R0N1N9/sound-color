@@ -5,6 +5,7 @@
     python3 scripts/comfy_film.py rosa all
     python3 scripts/comfy_film.py rosa 3 --resume 7  # -> comfy/rosa/resume/apres-minuit-from-07.json
     python3 scripts/comfy_film.py rosa 3 --resume 7 --parts "C:/ComfyUI/output/sound-color/rosa/03-parts"
+    python3 scripts/comfy_film.py rosa 3 --stitch    # -> comfy/rosa/resume/apres-minuit-stitch.json (every segment done, no film)
 
 The workflow (local MiniMax H3, no credits) does everything after one Run:
   1. makes the reference picture from the song's LOOK and PICTURE text
@@ -1071,11 +1072,70 @@ def sheet_views(g, S, proto, plan, film, slug, num, x0, y0):
     return made
 
 
+def build_stitch(slug, number, parts_dir=None):
+    """comfy/<slug>/resume/<song>-stitch.json: only stitches the finished segments in NN-parts (and the whole song)
+    into NN-FILM, for a run that filmed every segment but stopped before the film was saved. Films nothing."""
+    plist = json.loads((ROOT / 'data' / 'lists' / f'{slug}.json').read_text())
+    track = plist['tracks'][number - 1]
+    plan = load_plan(slug)
+    film = plan['songs'][track['id']]
+    fname = film.get('file') or song_slug(track['title'])
+    a = json.loads((ROOT / 'data' / 'analysis.json').read_text()).get(track['id'], {})
+    length = track.get('ms', 0) / 1000 or a['length']
+    segs, _ = segments(length, film.get('bpm') or a['bpm'], film.get('downbeat', a.get('downbeat', 0)))
+    num = f'{number:02d}'
+    found = scan_parts(parts_dir, num) if parts_dir else {}
+    seed = json.loads(SEED.read_text())
+    proto = {n['properties']['sc']: n for n in seed['nodes'] if n['properties'].get('sc')}
+    proto_cat = next(n for n in seed['nodes'] if n['properties'].get('sc') == 'seg.cat')
+    g = Graph(seed)
+    mp3 = film.get('mp3') or f"soundcolor_{slug}_{fname}.mp3"
+    song = g.add(proto['song'], title=f'THE SONG: {mp3} (the whole mp3)', pos=[-500, 0])
+    widget(song, 'audio', mp3)
+    running = None
+    for k in range(len(segs)):
+        name = f'{num}-{k + 1:02d}'
+        if parts_dir and name not in found:
+            raise SystemExit(f'{parts_dir} has no {name}_NNNNN_.mp4: that segment was not finished')
+        load = g.add(load_video(f'sound-color/{slug}/{num}-parts/{found.get(name, name + "_00001_.mp4")} [output]'),
+                     title=f'Segment {k + 1:02d}', pos=[(k % 6) * 480, (k // 6) * 520])
+        if running is None:
+            running = load
+            continue
+        cat = g.add(proto_cat, title=f'Stitch segment {k + 1:02d} on', pos=[(k % 6) * 480, (k // 6) * 520 + 200])
+        g.wire(running, 0, cat, 'videos.video0')
+        g.wire(load, 0, cat, 'videos.video1')
+        running = cat
+    g.wire(song, 0, running, 'complete_audio')
+    fin = g.add(proto['final'], title=f'THE FILM: saves as {num}-FILM', pos=[6 * 480, 0])
+    widget(fin, 'filename_prefix', f'sound-color/{slug}/{num}-FILM')
+    g.wire(running, 0, fin, 'video')
+    note = g.add(proto['note'], title='Sound+Color: stitch only (read me)', size=[600, 360], pos=[-1200, 0])
+    widget(note, list(note['widgets_values_named'])[0], (
+        f"## {track['title']}: stitch the finished segments into the film\n\n"
+        f"This films nothing. It loads the {len(segs)} segments from `output/sound-color/{slug}/{num}-parts`, joins them "
+        f"with the whole song and saves `output/sound-color/{slug}/{num}-FILM`. Press **Run** (a minute or two).\n\n"
+        f"A **Segment** box in red means that file name isn't there (a later run saved `_00002_` and so on): click the "
+        f"box's file name and pick the newest copy of that segment."))
+    links = g.finish()
+    wf = {k: v for k, v in seed.items() if k not in ('nodes', 'links', 'groups')}
+    wf.update({'id': str(uuid.uuid5(uuid.NAMESPACE_URL, f'sound-color/{slug}/{num}/stitch')), 'revision': 0,
+               'last_node_id': g.next_id - 1, 'last_link_id': len(links), 'nodes': g.nodes, 'links': links, 'groups': []})
+    wf['extra'] = {'ds': {'scale': 0.5, 'offset': [1400, 200]}}
+    dest = ROOT / 'comfy' / slug / 'resume' / f'{fname}-stitch.json'
+    dest.parent.mkdir(parents=True, exist_ok=True)
+    dest.write_text(json.dumps(wf, indent=1, ensure_ascii=False))
+    print(f'{dest.relative_to(ROOT)}: {track["title"]}, stitches {len(segs)} segments')
+    return dest
+
+
 if __name__ == '__main__':
     args, opts = [], {}
     it = iter(sys.argv[1:])
     for a in it:
-        if a in ('--resume', '--parts', '--seam'):
+        if a == '--stitch':
+            opts['stitch'] = True
+        elif a in ('--resume', '--parts', '--seam'):
             opts[a[2:]] = next(it, None)
         else:
             args.append(a)
@@ -1083,6 +1143,12 @@ if __name__ == '__main__':
             or ('resume' in opts and (args[1] == 'all' or not opts['resume'].isdigit())):
         sys.exit(__doc__)
     slug, which = args
+    if opts.get('stitch'):   # only stitch the finished segments into the film
+        plist = json.loads((ROOT / 'data' / 'lists' / f'{slug}.json').read_text())
+        songs = json.loads((ROOT / 'data' / 'comfy' / f'{slug}.json').read_text())['songs']
+        for i in ([int(which)] if which != 'all' else [i for i, t in enumerate(plist['tracks'], 1) if t['id'] in songs]):
+            build_stitch(slug, i, opts.get('parts'))
+        sys.exit()
     if 'resume' in opts:
         build(slug, int(which), int(opts['resume']), opts.get('parts'), opts.get('seam'))
         sys.exit()
