@@ -10,7 +10,7 @@ The workflow (local MiniMax H3, no credits) does everything after one Run:
   1. makes the reference picture from the song's LOOK and PICTURE text
      (a fixed seed, so it is made once and then reused; Run just that box first
      to check the style before the long run),
-  1b. makes the lead's reference sheet (front, side, back; fixed seeds, so the same in every film)
+  1b. makes the lead's reference sheet (front, side, back, drawn in the song's own style)
      and a storyboard still for each segment after the first (its place and first cut),
   2. cuts the whole song into bar-aligned segments of about 9.5 s, and films
      each one with the picture as <Picture 1> and that stretch of the song as
@@ -70,14 +70,15 @@ SHEET_VIEWS = (('front', 'from the front'), ('side', 'from his left side, in pro
 SHEET = ("<Picture 2>, <Picture 3> and <Picture 4> show the man from the front, the side and the back: copy his face, build, "
          "hat, clothes, armband and gear from them exactly, but never their plain background, their pose or their drawing style; "
          "the drawing style is <Picture 1>'s.")
-PIC_SHEET = ("<Picture 1>, <Picture 2> and <Picture 3> show the man from the front, the side and the back: draw exactly him, "
-             "his face, build, hat, clothes, armband and gear, but in this song's own drawing style and palette, never theirs.")
-SHEET_STYLE = ("A clean character reference drawing for an animated film: flat even light, crisp clear shapes, every part of "
-               "his outfit and gear easy to read, on a plain light grey background with nothing else in the frame. "
-               "Full body from the top of the hat to the boots, the whole figure in frame with space around it, standing upright "
-               "and relaxed, arms held a little away from the body. Only him. No text, no lettering.")
+# the sheets are drawn in the song's own style (user, 2026-12-11: sheets in a neutral reference style pulled the
+# characters out of the film's look), so they only fix the design, not a second style
+SHEET_FRAME = ("THIS PICTURE: a character reference picture for this film, drawn in exactly the film's own style, medium, texture, "
+               "palette and light described above, as if it were a frame of the film: crisp clear shapes, every part of the outfit "
+               "and gear easy to read, on a plain empty background in the film's palette with nothing else in the frame. "
+               "Full body from head to feet, the whole figure in frame with space around it, standing upright and relaxed, "
+               "arms held a little away from the body. Only him. No text, no lettering.")
 SHEET_SIZE = (768, 1344)   # portrait: a full standing figure
-CAST_STYLE = SHEET_STYLE.replace('Only him.', 'Only this one figure (or, for a group of the same kind, just one of them).')
+CAST_FRAME = SHEET_FRAME.replace('Only him.', 'Only this one figure (or, for a group of the same kind, just one of them).')
 MAX_REFS = 9               # H3 takes up to 9 reference pictures
 # series characters (data/comfy/characters.json) that get a reference sheet whenever a song's cast uses them
 SHEET_CAST = ('alchemist', 'artist', 'healer', 'valkyrie', 'dj', 'dog')
@@ -597,14 +598,16 @@ def build(slug, number, resume=None, parts_dir=None, seam=None):
     start_mode = film.get('start', plan.get('start', 'still'))
     if start_mode not in ('still', 'chain'):
         raise SystemExit(f'"start" is "still" or "chain", not {start_mode!r}')
-    # the lead's reference sheet (front, side, back), the same three files for every song of the series
-    use_sheet = plan.get('sheet', True) and bool(plan.get('man'))
+    # the lead's own three-view sheet is off by default (user, 2026-12-11: the characters looked and felt more like the
+    # described art style before the extra pictures; the song's PICTURE already shows him in its style); "sheet": true turns it on
+    use_sheet = plan.get('sheet', False) and bool(plan.get('man'))
     no_sheet = plan.get('no_sheet', NO_SHEET)
-    # everyone else featured in this song who gets a reference sheet (one view each), made in the same Run
-    cast = [c for c in cast_sheets(plan, film) if re.search(c[3], ' '.join(texts), re.I)] if use_sheet else []
-    sheet_x, sheet_y = -2900 - (3 + len(cast)) * 620, -900
+    # everyone else featured in this song who gets a reference sheet (one view each, in the song's style), made in the same Run
+    cast = [c for c in cast_sheets(plan, film) if re.search(c[3], ' '.join(texts), re.I)] if plan.get('cast_sheets', True) else []
+    n_views = len(SHEET_VIEWS) if use_sheet else 0
+    sheet_x, sheet_y = -2900 - (n_views + len(cast)) * 620, -900
     if use_sheet:   # made here in the same Run by default; or his three pictures of your own from the input folder
-        made = sheet_views(g, S, proto, plan, slug, sheet_x, sheet_y)
+        made = sheet_views(g, S, proto, plan, film, slug, num, sheet_x, sheet_y)
         S['make_sheet'] = g.add(proto['make_picture'], title='Make his reference sheet here (false = use your own three pictures below)')
         S['make_sheet']['properties']['sc'] = 'make_sheet'
         widget(S['make_sheet'], 'value', True)
@@ -620,10 +623,7 @@ def build(slug, number, resume=None, parts_dir=None, seam=None):
             g.wire(made[view], 0, sw, 'on_true')
             g.wire(own, 0, sw, 'on_false')
             S[f'sheet_{view}'] = sw
-        ref_slots(S['pic_h3'], len(SHEET_VIEWS))
-        for j, (view, _) in enumerate(SHEET_VIEWS):
-            g.wire(S[f'sheet_{view}'], 0, S['pic_h3'], f'ref_images.ref_image_{j}')
-        widget(S['pic_text'], 'value', PIC_SHEET + '\n' + S['pic_text']['widgets_values_named']['value'])
+        # THE PICTURE stays as it was before the sheets: text only, so it sets the song's look on its own
     S['chain_on'] = g.add(proto['make_picture'], title=(
         'Pin each shot\'s storyboard still as its first frame (false = shots start from the text alone)' if start_mode == 'still'
         else 'Chain the shots: each starts on the last frame of the one before (false = fresh starts)'))
@@ -662,9 +662,9 @@ def build(slug, number, resume=None, parts_dir=None, seam=None):
 
     cast_pic = {}
     for i, (key, label, desc, rx) in enumerate(cast):
-        cast_pic[key] = pic_pass(g, S, proto, title=f'Sheet: {label.title()}', text=CAST_STYLE + '\n' + desc,
-                                 seed_key=f'sound-color/{slug}/cast/{key}', prefix=f'sound-color/{slug}/sheet/{key}',
-                                 x=sheet_x + (3 + i) * 620, y=sheet_y, size=SHEET_SIZE, sc=f'cast.{key}')
+        cast_pic[key] = pic_pass(g, S, proto, title=f'Sheet: {label.title()}', text=film['style'] + '\n' + CAST_FRAME + '\n' + desc,
+                                 seed_key=f'sound-color/{slug}/cast/{key}', prefix=f'sound-color/{slug}/{num}-sheet/{key}',
+                                 x=sheet_x + (n_views + i) * 620, y=sheet_y, size=SHEET_SIZE, sc=f'cast.{key}')
 
     def ref_plan(txt, here):
         """The reference pictures after the song's picture (<Picture 1>) for a shot with this text, and the lines
@@ -906,9 +906,12 @@ def build(slug, number, resume=None, parts_dir=None, seam=None):
            f"**The shots are chained:** every segment starts on the exact frame the one before ended on, so the film flows on "
            f"instead of restarting. If the picture slowly degrades over a long film, set **Chain the shots** to false "
            f"(every segment then starts fresh).\n\n")
+        + (f"**Character sheets:** " + ', '.join(c[1].title() for c in cast) + f" each get one picture, drawn in this song's "
+           f"style (the brown group on the far left), and the shots they are in copy them, so they look the same all film.\n\n"
+           if cast else '')
         + (f"**His reference sheet:** every segment also gets three pictures of him (front, side, back, in the brown group on "
            f"the far left), so his face, hat, clothes and armband stay the same in every shot; early flashbacks and bare-body "
-           f"shots leave them out. Their seeds are fixed, so every film makes the same three. To use drawings of your own "
+           f"shots leave them out. They are drawn in this song's own style, so they fit the film, and their seeds are fixed. To use drawings of your own "
            f"instead, set **Make his reference sheet here** to false, select the three **Your own picture of him** boxes, "
            f"press Ctrl+B and pick the files.\n\n" if use_sheet else '')
         + f"**The end card:** as the film closes the picture dims and, centred, it reads A FILM BY / the name / MUSIC / the song / "
@@ -925,9 +928,10 @@ def build(slug, number, resume=None, parts_dir=None, seam=None):
     for r, title in (('song', f'THE SONG: {mp3} (the whole mp3)'),):
         S[r]['title'] = title
     links = g.finish()
-    if use_sheet:
-        groups.append({'id': 0, 'title': 'REFERENCE SHEETS: him from the front, side and back, then everyone else in this song (made in the same Run; every shot copies them)',
-                       'bounding': [sheet_x - 40, sheet_y - 100, (3 + len(cast)) * 620 + 40, 2000], 'color': '#8a5a2b', 'font_size': 28, 'flags': {}})
+    if use_sheet or cast:
+        groups.append({'id': 0, 'title': 'REFERENCE SHEETS: ' + ('him from the front, side and back, then ' if use_sheet else '')
+                       + 'the characters in this song, in its style (made in the same Run; the shots they are in copy them)',
+                       'bounding': [sheet_x - 40, sheet_y - 100, (n_views + len(cast)) * 620 + 40, 2000], 'color': '#8a5a2b', 'font_size': 28, 'flags': {}})
     if board:
         groups.append({'id': len(groups) + 2, 'title': f'STORYBOARD: the still each segment starts on (make and check these first)',
                        'bounding': [560, board_top, per_row * still_w + 40, board_rows * still_h + 160],
@@ -1026,11 +1030,11 @@ def pic_pass(g, S, proto, *, title, text, seed_key, prefix, x, y, size=None, ref
     return n['first']
 
 
-def sheet_views(g, S, proto, plan, slug, x0, y0):
+def sheet_views(g, S, proto, plan, film, slug, num, x0, y0):
     """The lead's reference sheet, made in the workflow (fixed seeds and the same text in every film, so it comes out
     the same each time): the front from his text, then the side and the back copying the front, so all three are the
     same man. Returns {view: the node whose output 0 is that picture}."""
-    look = look_of(plan, {'style': SHEET_STYLE})
+    look = look_of(plan, {'style': film['style'], **({'man': film['man']} if 'man' in film else {})}) + '\n' + SHEET_FRAME
     if plan.get('hat_off'):
         look += f"\nHIS HAIR (hidden under the hat here): {plan['hat_off']}"
     label = plan.get('hero_label', 'THE MAN').lower()
@@ -1039,10 +1043,10 @@ def sheet_views(g, S, proto, plan, slug, x0, y0):
         text = look + '\n' + (
             f"This view: {label} seen {how}." if not i else
             f"<Picture 1> is {label} from the front: draw exactly the same man, the same face, build, hat, clothes, armband "
-            f"and gear, in the same drawing style and light, on the same plain light grey background. This view: {label} seen {how}, "
+            f"and gear, in the same drawing style, palette and light, on the same plain background. This view: {label} seen {how}, "
             f"the same relaxed upright stance.")
         made[view] = pic_pass(g, S, proto, title=f'His sheet: {how}', text=text, seed_key=f'sound-color/{slug}/sheet/{view}',
-                              prefix=f'sound-color/{slug}/sheet/{view}', x=x, y=y0, size=SHEET_SIZE,
+                              prefix=f'sound-color/{slug}/{num}-sheet/{view}', x=x, y=y0, size=SHEET_SIZE,
                               refs=[front] if front else (), sc=f'sheet.{view}')
         front = front or made[view]
         x += 620

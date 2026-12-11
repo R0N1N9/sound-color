@@ -117,12 +117,13 @@ This file is the memory of how the films are made. During any session:
   chaining made his look drift and meant a bad segment could not be redone
   alone). The cut between segments lands on the bar. `"start": "chain"` on a
   song or the series brings back last-frame chaining.
-- Every shot gets the lead's reference sheet (front, side, back) as
-  `<Picture 2>` to `<Picture 4>`, made in the same Run with fixed seeds, so it is
-  the same in every film; early flashbacks (the Agent) and bare-body shots leave
-  it out.
+- THE PICTURE (the song's character sheet, `<Picture 1>`) sets the look of the
+  film and of him, from its text alone. The lead's own three-view sheet is off
+  by default (`"sheet": true` turns it on): with it the characters lost the
+  look and feel of the described art style (user, 2026-12-11).
 - Every character featured in a film gets a reference sheet too (user,
-  2026-12-11), made in the same Run, one view each, and only the shots they are
+  2026-12-11), made in the same Run in the song's own style and palette (a
+  neutral reference style pulled them out of the film's look), one view each, and only the shots they are
   in get it (up to 9 pictures a shot). Automatic for the series characters (the
   Alchemist, the Artist, the Healer, the Valkyrie, the DJ, the dog) wherever a
   song's `cast` uses their `{placeholder}`, and for the Agent; a song adds its
