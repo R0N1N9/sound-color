@@ -108,7 +108,49 @@ This file is the memory of how the films are made. During any session:
 **Output**
 - One finished mp4 per song (`NN-FILM`); the `NN-parts` folder only holds safety
   copies.
-- Shots are chained (each starts on the last frame of the one before); keep it on.
+- One Run makes the whole film with no stops for approval (user, 2026-12-11): his
+  reference sheet, the song's picture, a storyboard still per segment, the
+  segments and the stitched film. Checking the picture or the stills first is
+  optional, never required.
+- Each segment after the first starts on its own storyboard still and is filmed
+  independently, not from the last frame of the one before (since 2026-12-11:
+  chaining made his look drift and meant a bad segment could not be redone
+  alone). The cut between segments lands on the bar. `"start": "chain"` on a
+  song or the series brings back last-frame chaining.
+- THE PICTURE (the song's character sheet, `<Picture 1>`) sets the look of the
+  film and of him, from its text alone. The lead's own three-view sheet is off
+  by default (`"sheet": true` turns it on): with it the characters lost the
+  look and feel of the described art style (user, 2026-12-11).
+- Every character featured in a film gets a reference sheet too (user,
+  2026-12-11), made in the same Run in the song's own style and palette (a
+  neutral reference style pulled them out of the film's look), one view each, and only the shots they are
+  in get it (up to 9 pictures a shot). Automatic for the series characters (the
+  Alchemist, the Artist, the Healer, the Valkyrie, the DJ, the dog) wherever a
+  song's `cast` uses their `{placeholder}`, for the Agent and for his SUV
+  (retro-futuristic, drawn in each film's style: user, 2026-12-11; `"sheet_suv":
+  false` turns its sheet off); a song adds its
+  own creatures or enemies with `"sheets": [cast regex, ...]`. Crowds and "each a
+  different" people never get one: they must vary. A sheet's prompt puts the
+  film's style first, then the framing, then the character's description (with
+  the description first and the style last the sheets lost the look the user
+  liked, 2026-12-12), says none of the man's gear (hat, cloak,
+  katana, armband) unless described, and an animal is only the animal: an
+  early version borrowed "from the hat to the boots" and gave the Artist a hat
+  and turned her dog into a man (user, 2026-12-11).
+- Name his hat as little as possible outside `hat`: extra "the man in the wide
+  conical hat" phrases in every shot's look made the hat render too big (user,
+  2026-12-12). To say whose gear it is, say "the man" or "him".
+- Side and back views don't render reliably from a 5-frame H3 pass (user,
+  2026-12-11): don't rely on them; a sheet is one front three-quarter view.
+- Mix clean cuts and unbroken takes (user, 2026-12-11). A segment is a clean cut
+  by default. Start a segment's text with `ONE TAKE:` to make it carry straight
+  on from the segment before, with no cut at the join and none inside it (write
+  its moves as "then, without a cut, the camera moves on: ..." rather than
+  CUT 1/2/3). Use it where the action continues in the same place (a duel, a
+  dance, a walk that goes on); cut where the place or the moment changes. Aim
+  for a few per film, not long runs of them: each one chains, and chains drift.
+- A film can be restarted from any segment (`--resume K`), after a crash or to
+  redo the end of a film.
 - Every film closes with the end card: the picture dims, then A FILM BY /
   RONINSEC (Ronin white, Sec red, 浪人 in red between) / MUSIC / the song / its
   artists.
@@ -144,18 +186,36 @@ segments that say "SUV"), `dance_hat` (added only to segments where someone
 dances or embraces: his hat hangs on his back or is off, never on his head), `agent` (who he was before the Rōnin: swapped in for
 any segment that says "early flashback" or "the Agent", without the hat, cloak,
 katana, armband or ear cuff; a plain "flashback" keeps the Rōnin),
-`demons`, `must_show` / `red`, `film_by`, `film_by_mark`. Shared characters live
+`demons`, `must_show` / `red`, `film_by`, `film_by_mark`, `start` ("still", the
+default, or "chain"), `sheet` (false = no reference sheet), `no_sheet` (a regex of
+segments that leave the sheet out; the default catches early flashbacks, the Agent
+and bare-body shots), `sheet_cast` (the series characters that get a sheet).
+Song-level `sheets`: the song's own cast regexes that get a sheet. Shared characters live
 in `data/comfy/characters.json`; for Rosa Deserti, mirror every change in
 `R0N1N9/rosadeserti` (see `CLAUDE.md`). Song-level: `style`, `picture`, `segments`, `cast`, `demons`,
 `keep`, `man`, `land` ("end" = segment 1 lands on a pinned scene picture),
 `chain`, `credit_title`, `credit_by`, `file` (the song's file name for its
 workflows and mp3, so a Spotify rename doesn't change them: Morena has `"file": "morena"`).
 
+What a film workflow holds: HIS REFERENCE SHEET (far left: three 5-frame H3
+passes, front from his text, side and back copying the front, then one per
+featured character, fixed seeds; a switch takes the user's own three pictures
+of him instead), START HERE, the machinery,
+the STORYBOARD (above the segments: one 5-frame H3 still per segment 2..N, made
+from the segment's SETTING and CUT 1 with the picture and the sheets as
+references, saved to `<nn>-board`; none for a ONE TAKE segment, which starts
+on the last frame of the one before), and the segments (each pins its still as
+frame 0 with MiniMax H3 Add Guide, and gets the picture, the sheet and its
+stretch of the song). Segment 1 (the ink intro) has no still.
+
 After a crash: pressing Run again in a ComfyUI that survived reuses the finished
-segments (the seed is fixed). If ComfyUI itself died,
+segments (the seed is fixed). If ComfyUI itself died, or the user wants to redo a
+film from a given segment,
 `python3 scripts/comfy_film.py <slug> <n> --resume K --parts <the NN-parts folder>`
 writes `comfy/<slug>/resume/<song>-from-KK.json` (not kept in git), which loads
 segments 1..K-1 and films K onwards.
+Every segment finished but no film was saved: `python3 scripts/comfy_film.py <slug> <n> --stitch`
+writes `comfy/<slug>/resume/<song>-stitch.json`, which only joins the parts and the song into `<nn>-FILM`.
 
 ## Steps to give the user (ComfyUI)
 
@@ -163,9 +223,13 @@ segments 1..K-1 and films K onwards.
    folder (and, once, the end-card mark `soundcolor_roninsec_kanji.png` from
    `comfy/`).
 2. Drag the song's newest workflow (`comfy/<slug>/latest.json` names it) into ComfyUI.
-3. Check the style first: right-click **THE PICTURE** → **Queue selected output
-   nodes**. Adjust LOOK/PICTURE or the picture seed until it's right.
-4. Press **Run** (several hours on the laptop). Out of memory → lower
+3. Press **Run** (several hours on the laptop): everything is made in that one
+   Run. Optional: first right-click **THE PICTURE** or select the STORYBOARD
+   group → **Queue selected output nodes** to check them. Out of memory → lower
    **megapixels** in **Film size** to 0.3.
+4. Speed (on their PC, once): launch ComfyUI with `--use-sage-attention` after
+   installing a SageAttention wheel that matches their PyTorch and CUDA; keep
+   PyTorch and ComfyUI current (CUDA 13 builds were about 2x faster in a 4090
+   test; not measured on 12 GB).
 5. The film is `output/sound-color/<slug>/<nn>-FILM_00001_.mp4`; upload it to
    `incoming/<slug>/` on GitHub to put it on the site.
