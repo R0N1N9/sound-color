@@ -81,14 +81,12 @@ SHEET_FRAME = ("THIS PICTURE: a character reference picture for this film, drawn
 SHEET_SIZE = (768, 1344)   # portrait: a full standing figure
 # a featured character's sheet (user, 2026-12-11: the Artist got a hat and the dog's sheet came out as a man, so the
 # subject comes first, the pose suits people and animals alike, and nothing of the man leaks in)
-CAST_FRAME = ("THIS PICTURE: a character reference picture for this film of {label} alone, and nobody and nothing else: "
-              "the description above, exactly, and only that. {kind} "
-              "Drawn in exactly the film's own style, medium, texture, palette and light described below, as if it were a "
-              "frame of the film; crisp clear shapes, every detail of the description easy to read, the whole body in frame "
-              "with space around it, in a calm natural three-quarter view, on a plain empty background in the film's palette. "
-              "No text, no lettering.")
-CAST_PERSON = ("Not the man with the wide conical hat: no conical hat, no cloak, no katana, no red armband, no ear cuff, "
-               "and no hat at all unless the description gives one.")
+CAST_FRAME = ("THIS PICTURE: a character reference picture for this film, drawn in exactly the film's own style, medium, "
+              "texture, palette and light described above, as if it were a frame of the film: crisp clear shapes, every part of "
+              "{label}'s look easy to read, the whole body in frame with space around it, in a calm natural three-quarter view, "
+              "on a plain empty background in the film's palette. Only {label}, nobody and nothing else. {kind} No text, no lettering.")
+CAST_PERSON = ("None of the man's gear: no conical hat, no cloak, no katana, no red armband, no ear cuff, "
+               "and no hat at all unless the description below gives one.")
 CAST_ANIMAL = "An animal, not a person: no people, no clothes, no hat; only the animal itself, in a natural pose for it."
 CAST_VEHICLE = "A vehicle on its own: no people in or around it; the whole vehicle in a three-quarter view from the front."
 VEHICLE = re.compile(r'\b(suv|car|truck|motorbike|boat|ship|plane|train)\b', re.I)
@@ -678,8 +676,9 @@ def build(slug, number, resume=None, parts_dir=None, seam=None):
 
     cast_pic = {}
     for i, (key, label, desc, rx) in enumerate(cast):
-        cast_pic[key] = pic_pass(g, S, proto, title=f'Sheet: {label.title()}', text=desc + '\n' + CAST_FRAME.format(label=label, kind=CAST_ANIMAL if ANIMAL.search(label) else CAST_VEHICLE if VEHICLE.search(label) else CAST_PERSON)
-                                 + '\nTHE FILM\'S STYLE: ' + film['style'],
+        cast_pic[key] = pic_pass(g, S, proto, title=f'Sheet: {label.title()}', text=film['style'] + '\n' + CAST_FRAME.format(   # the style first, as the sheets the user liked (2026-12-12)
+                                     label=label, kind=CAST_ANIMAL if ANIMAL.search(label) else CAST_VEHICLE if VEHICLE.search(label) else CAST_PERSON)
+                                 + '\n' + desc,
                                  seed_key=f'sound-color/{slug}/cast/{key}', prefix=f'sound-color/{slug}/{num}-sheet/{key}',
                                  x=sheet_x + (n_views + i) * 620, y=sheet_y,
                                  size=None if ANIMAL.search(label) or VEHICLE.search(label) else SHEET_SIZE,   # an animal or a vehicle: landscape, like the film

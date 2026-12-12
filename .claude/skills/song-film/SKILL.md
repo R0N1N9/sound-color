@@ -131,10 +131,15 @@ This file is the memory of how the films are made. During any session:
   false` turns its sheet off); a song adds its
   own creatures or enemies with `"sheets": [cast regex, ...]`. Crowds and "each a
   different" people never get one: they must vary. A sheet's prompt puts the
-  character's own description first, says none of the man's gear (hat, cloak,
+  film's style first, then the framing, then the character's description (with
+  the description first and the style last the sheets lost the look the user
+  liked, 2026-12-12), says none of the man's gear (hat, cloak,
   katana, armband) unless described, and an animal is only the animal: an
   early version borrowed "from the hat to the boots" and gave the Artist a hat
   and turned her dog into a man (user, 2026-12-11).
+- Name his hat as little as possible outside `hat`: extra "the man in the wide
+  conical hat" phrases in every shot's look made the hat render too big (user,
+  2026-12-12). To say whose gear it is, say "the man" or "him".
 - Side and back views don't render reliably from a 5-frame H3 pass (user,
   2026-12-11): don't rely on them; a sheet is one front three-quarter view.
 - Mix clean cuts and unbroken takes (user, 2026-12-11). A segment is a clean cut
