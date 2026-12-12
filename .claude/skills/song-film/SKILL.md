@@ -83,6 +83,23 @@ This file is the memory of how the films are made. During any session:
   Mix the pace: running, walking, crouching, turning, standing still while the
   world moves. Never constant running. The camera keeps moving and cuts on the
   beat.
+- A car is parked and still whenever someone walks up to it, gets in or gets
+  out; it moves only with everyone inside and the doors shut (user,
+  2026-12-12: the SUV drove off while he ran beside it). He drives from the
+  front left seat (left-hand drive, in the series' `suv`).
+- Nobody messages someone who is standing next to them, and a character named
+  only in a message or a photo must not match the cast regex, or they appear
+  in the shot (user, 2026-12-12).
+- Every attack gets a reaction from him: a block, a dodge, a counter, or a hit
+  that knocks him back (user, 2026-12-12). No empty filler shots: each one
+  carries the story or the song's themes.
+- Smooth, motivated transitions between shots (match cuts on movement, whip
+  pans, wipes past the lens), and side-profile tracking shots of him walking
+  (user, 2026-12-12).
+- Only faces are in shadow: ears, neck and any bare skin keep their own skin
+  tone (user, 2026-12-12, series `skin` key). Keep the hat a modest size and
+  his ear cuff single and small; when a render drifts, check for extra wording
+  about them before adding more.
 - Never a shot of him simply standing in the middle of the frame (that is the
   character sheet's pose leaking in).
 - Objects only appear where they belong (no car inside a room); if he lies down
@@ -180,7 +197,7 @@ It prints the segment count; match `segments` to it. It stops with a message if
 the motif is missing or a segment would be too long for H3.
 
 Series-level keys the script reads: `man`, `hero_label`, `keep`, `hat`,
-`boots`, `ear_cuff`, `armband`, `stature` (each added to every shot's look
+`boots`, `ear_cuff`, `armband`, `stature`, `skin` (each added to every shot's look
 after `man`, kept apart from the user's own words), `suv` (added only to
 segments that say "SUV"), `dance_hat` (added only to segments where someone
 dances or embraces: his hat hangs on his back or is off, never on his head), `agent` (who he was before the Rōnin: swapped in for

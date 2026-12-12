@@ -86,7 +86,7 @@ CAST_FRAME = ("THIS PICTURE: a character reference picture for this film, drawn 
               "{label}'s look easy to read, the whole body in frame with space around it, in a calm natural three-quarter view, "
               "on a plain empty background in the film's palette. Only {label}, nobody and nothing else. {kind} No text, no lettering.")
 CAST_PERSON = ("None of the man's gear: no conical hat, no cloak, no katana, no red armband, no ear cuff, "
-               "and no hat at all unless the description below gives one.")
+               "and no hat at all unless the description below gives one. Only the face is in shadow: ears, neck and any bare skin keep their own natural skin tone.")
 CAST_ANIMAL = "An animal, not a person: no people, no clothes, no hat; only the animal itself, in a natural pose for it."
 CAST_VEHICLE = "A vehicle on its own: no people in or around it; the whole vehicle in a three-quarter view from the front."
 VEHICLE = re.compile(r'\b(suv|car|truck|motorbike|boat|ship|plane|train)\b', re.I)
@@ -458,6 +458,8 @@ def look_of(plan, film):
         lines.append(f"HIS ARMBAND: {plan['armband']}")
     if plan.get('stature'):
         lines.append(f"HIS HEIGHT: {plan['stature']}")
+    if plan.get('skin'):   # user, 2026-12-12: only the face is in shadow; head, ears and neck keep their skin tone
+        lines.append(f"SKIN: {plan['skin']}")
     return '\n'.join(lines)
 
 
