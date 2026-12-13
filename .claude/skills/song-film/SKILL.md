@@ -100,6 +100,10 @@ This file is the memory of how the films are made. During any session:
   tone (user, 2026-12-12, series `skin` key). Keep the hat a modest size and
   his ear cuff single and small; when a render drifts, check for extra wording
   about them before adding more.
+- Don't pile up diminutive words (tiny, thin, small, modest, snug) on the
+  lead's gear: in Dec 2026 they made the Rōnin render petite (user,
+  2026-12-13). He is short but a grown man with a fighter's frame; prefer his
+  older wording when in doubt.
 - Never a shot of him simply standing in the middle of the frame (that is the
   character sheet's pose leaking in).
 - Objects only appear where they belong (no car inside a room); if he lies down
