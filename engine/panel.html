@@ -1,0 +1,140 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Work engine</title>
+<style>
+  :root { --bg:#111214; --card:#1a1c20; --line:#2a2d33; --text:#e8e6e3; --dim:#9a9a9f; --red:#b3242c; --red2:#e04a52; --ok:#5fae7a; --warn:#d9a441; }
+  * { box-sizing:border-box }
+  body { margin:0; font:15px/1.45 system-ui, -apple-system, "Segoe UI", sans-serif; background:var(--bg); color:var(--text) }
+  header { display:flex; flex-wrap:wrap; gap:16px; align-items:center; padding:14px 20px; border-bottom:1px solid var(--line); position:sticky; top:0; background:var(--bg); z-index:2 }
+  h1 { font-size:18px; margin:0; letter-spacing:.02em }
+  h2 { font-size:13px; text-transform:uppercase; letter-spacing:.08em; color:var(--dim); margin:0 0 10px }
+  .seg { display:inline-flex; border:1px solid var(--line); border-radius:8px; overflow:hidden }
+  .seg button { background:none; border:0; color:var(--dim); padding:6px 12px; cursor:pointer; font:inherit }
+  .seg button.on { background:var(--text); color:var(--bg) }
+  .label { color:var(--dim); font-size:13px; margin-right:6px }
+  .badge { margin-left:auto; display:flex; align-items:center; gap:8px; font-weight:600 }
+  .badge .n { min-width:28px; height:28px; border-radius:14px; display:grid; place-items:center; background:var(--line); padding:0 8px }
+  .badge.hot .n { background:var(--red); color:#fff }
+  main { display:grid; grid-template-columns: minmax(0,1.3fr) minmax(0,1fr); gap:20px; padding:20px; max-width:1300px; margin:auto }
+  @media (max-width: 900px) { main { grid-template-columns: 1fr } }
+  section { background:var(--card); border:1px solid var(--line); border-radius:12px; padding:16px; margin-bottom:20px }
+  #approvals { border-color:var(--red); display:none }
+  #approvals.show { display:block }
+  #approvals h2 { color:var(--red2) }
+  .task { border-top:1px solid var(--line); padding:10px 0 }
+  .task:first-of-type { border-top:0 }
+  .t-title { font-weight:600 }
+  .t-cause { color:var(--dim); font-size:13px }
+  .chips { margin-top:4px; display:flex; gap:6px; flex-wrap:wrap }
+  .chip { font-size:11px; border:1px solid var(--line); border-radius:10px; padding:1px 8px; color:var(--dim) }
+  .chip.gated { border-color:var(--red); color:var(--red2) }
+  .actions { margin-top:8px; display:flex; gap:8px }
+  .actions button, .btn { font:inherit; font-size:13px; border-radius:6px; padding:5px 12px; cursor:pointer; border:1px solid var(--line); background:none; color:var(--text) }
+  .actions .approve { background:var(--red); border-color:var(--red); color:#fff }
+  .bar { height:10px; background:var(--line); border-radius:5px; overflow:hidden; margin:6px 0 }
+  .bar > div { height:100%; background:var(--ok); transition:width .4s }
+  .meters { display:grid; grid-template-columns:repeat(4,1fr); gap:10px; margin-top:10px }
+  .meter { font-size:12px; color:var(--dim) }
+  .meter b { display:block; font-size:16px; color:var(--text) }
+  .muted { color:var(--dim) }
+  details pre { white-space:pre-wrap; font-size:12px; background:#0c0d0f; padding:10px; border-radius:6px; max-height:320px; overflow:auto }
+  .log { font:12px/1.5 ui-monospace, Consolas, monospace; max-height:360px; overflow:auto }
+  .log div { border-top:1px solid var(--line); padding:3px 0 }
+  .status-done { color:var(--ok) } .status-failed { color:var(--red2) } .status-dropped { color:var(--warn) }
+  form { display:flex; gap:8px } input[type=text] { flex:1; font:inherit; padding:6px 10px; border-radius:6px; border:1px solid var(--line); background:#0c0d0f; color:var(--text) }
+</style>
+</head>
+<body>
+<header>
+  <h1>Work engine</h1>
+  <div><span class="label">Mode</span><span class="seg" id="mode"></span></div>
+  <div><span class="label">How hard</span><span class="seg" id="hard"></span></div>
+  <div class="badge" id="badge"><span class="n" id="count">0</span> waiting for you</div>
+</header>
+<main>
+  <div>
+    <section id="approvals"><h2>Waiting for your approval</h2><div id="drafts"></div></section>
+    <section><h2>Doing now</h2><div id="now"></div></section>
+    <section><h2>Queue</h2><div id="queue"></div>
+      <div class="actions"><button class="btn" onclick="post('/api/propose').then(load)">Look for work now</button></div></section>
+    <section><h2>Recent results</h2><div id="recent"></div></section>
+  </div>
+  <div>
+    <section><h2>Capacity</h2><div id="cap"></div></section>
+    <section><h2>Tell it what matters</h2>
+      <form onsubmit="event.preventDefault(); const i=this.note; post('/api/notes',{note:i.value}).then(()=>{i.value=''; load()})">
+        <input type="text" name="note" placeholder="e.g. Morena next, then Wo Noor"><button class="btn">Add</button></form>
+      <p class="muted" style="font-size:12px">Notes guide what it proposes. It never treats a note as approval.</p></section>
+    <section><h2>Online model</h2><div id="online"></div></section>
+    <section><h2>Log</h2><div class="log" id="log"></div></section>
+  </div>
+</main>
+<script>
+const TOKEN = '__TOKEN__';
+const GATED = ['publish','deploy','spend','message','delete'];
+const MODES = [['off','Off'],['suggest','Suggest'],['safe','Safe'],['nonstop','Nonstop']];
+const HARD = [['25','25%'],['50','50%'],['100','100%'],['auto','Auto']];
+const esc = s => String(s ?? '').replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const pct = v => v == null ? '–' : Math.round(v * 100) + '%';
+const ago = ts => { const s = Date.now()/1000 - ts; return s < 90 ? Math.round(s) + ' s' : s < 5400 ? Math.round(s/60) + ' min' : Math.round(s/3600) + ' h'; };
+function post(url, body) { return fetch(url, {method:'POST', headers:{'X-Engine-Token':TOKEN,'Content-Type':'application/json'}, body: JSON.stringify(body || {})}); }
+function seg(el, items, cur, key) {
+  el.innerHTML = items.map(([v,l]) => `<button class="${v===cur?'on':''}" data-v="${v}">${l}</button>`).join('');
+  el.querySelectorAll('button').forEach(b => b.onclick = () => post('/api/settings', {[key]: b.dataset.v}).then(load));
+}
+function chips(t) {
+  return `<div class="chips"><span class="chip">${esc(t.kind)}</span><span class="chip">${esc(t.weight)}</span><span class="chip">risk ${esc(t.risk)}</span>`
+    + (t.est_tokens ? `<span class="chip">~${t.est_tokens.toLocaleString()} tokens</span>` : '')
+    + (t.est_gpu_s ? `<span class="chip">~${Math.round(t.est_gpu_s/60)} min GPU</span>` : '')
+    + t.effects.filter(e => GATED.includes(e)).map(e => `<span class="chip gated">${esc(e)}</span>`).join('')
+    + `<span class="chip">${esc(t.source)}</span></div>`;
+}
+function act(t, list) {
+  return `<div class="actions">` + list.map(a => `<button class="${a}" onclick="post('/api/tasks/${t.id}/${a}').then(load)">${a[0].toUpperCase()+a.slice(1)}</button>`).join('') + `</div>`;
+}
+function funds(t) {
+  const p = t.payload;
+  return t.kind === 'request_funds' ? `<div class="t-cause">What it buys: ${esc(p._buys)}<br>Expected use: ${esc(p._expected_use)}<br>Approving raises today's online cap only. Nothing is paid by the engine.</div>` : '';
+}
+function task(t, actions) {
+  return `<div class="task"><div class="t-title">${esc(t.title)}</div><div class="t-cause">Why: ${esc(t.cause)}</div>${funds(t)}${chips(t)}${actions ? act(t, actions) : ''}</div>`;
+}
+function result(t) {
+  let text = t.result; try { const o = JSON.parse(t.result); text = o.text + (o.file ? `\n\nSaved to ${o.file}` : ''); } catch (e) {}
+  return `<div class="task"><details><summary><span class="status-${t.status}">${t.status}</span> · ${esc(t.title)} <span class="muted">${t.finished_at ? ago(t.finished_at) + ' ago' : ''}</span></summary><pre>${esc(text)}</pre></details></div>`;
+}
+async function load() {
+  const r = await fetch('/api/state', {headers:{'X-Engine-Token':TOKEN}});
+  if (!r.ok) return;
+  const s = await r.json();
+  seg(document.getElementById('mode'), MODES, s.mode, 'mode');
+  seg(document.getElementById('hard'), HARD, s.how_hard, 'how_hard');
+  const n = s.drafts.length;
+  document.getElementById('count').textContent = n;
+  document.getElementById('badge').classList.toggle('hot', n > 0);
+  document.title = (n ? `(${n}) ` : '') + 'Work engine';
+  document.getElementById('approvals').classList.toggle('show', n + s.approved.length > 0);
+  document.getElementById('drafts').innerHTML = s.drafts.map(t => task(t, ['approve','run','dismiss'])).join('')
+    + s.approved.map(t => task(t, ['run','dismiss']).replace('class="t-title">', 'class="t-title">Approved, waiting for capacity: ')).join('');
+  document.getElementById('now').innerHTML = s.running.length ? s.running.map(t => `<div class="task"><div class="t-title">${esc(t.title)}</div><div class="t-cause">started ${ago(t.started_at)} ago · ${esc(t.cause)}</div></div>`).join('')
+    : `<p class="muted">${s.mode === 'off' ? 'Off.' : s.mode === 'suggest' ? 'Suggest mode: it proposes, you start.' : 'Resting between tasks.'}</p>`;
+  document.getElementById('queue').innerHTML = s.queue.length ? s.queue.map(t => task(t, ['run','dismiss'])).join('') : '<p class="muted">Empty. It looks for work when the queue runs low.</p>';
+  document.getElementById('recent').innerHTML = s.recent.map(result).join('') || '<p class="muted">Nothing yet.</p>';
+  const c = s.capacity || {fraction:0, workers:0, rest_s:0, allow_heavy:false, reason:''}, m = s.machine;
+  document.getElementById('cap').innerHTML = `<div><b>${pct(c.fraction)}</b> of the machine · ${c.workers} at a time · rests ${Math.round(c.rest_s)} s · renders ${c.allow_heavy ? 'allowed' : 'held'}</div>
+    <div class="bar"><div style="width:${pct(c.fraction)}"></div></div><div class="muted" style="font-size:13px">${esc(c.reason)}</div>
+    <div class="meters"><div class="meter">CPU<b>${pct(m.cpu)}</b></div><div class="meter">RAM<b>${pct(m.ram)}</b></div><div class="meter">GPU<b>${pct(m.gpu)}</b></div><div class="meter">VRAM free<b>${m.vram_free_mb == null ? '–' : (m.vram_free_mb/1024).toFixed(1) + ' GB'}</b></div></div>
+    ${m.busy_apps.length ? `<p class="muted">You're using: ${esc(m.busy_apps.join(', '))}</p>` : ''}`;
+  const o = s.online;
+  document.getElementById('online').innerHTML = o.opt_in && o.token_cap && o.usd_cap
+    ? `On, capped at ${o.token_cap.toLocaleString()} tokens and $${(o.usd_cap + o.granted).toFixed(2)} a day.<br>Today: ${s.spend_today.tokens.toLocaleString()} tokens, $${s.spend_today.usd.toFixed(2)}.`
+    : `Off. Everything runs on your local model. To allow Claude for some tasks, set <code>online_opt_in</code>, both daily caps and <code>routes</code> in <code>engine/state/settings.json</code>.`;
+  document.getElementById('log').innerHTML = s.log.map(l => `<div><span class="muted">${new Date(l.ts*1000).toLocaleTimeString()}</span> ${esc(l.action)}${l.task_id ? ' #' + l.task_id : ''}: ${esc(l.cause)}${l.detail ? ' <span class="muted">· ' + esc(l.detail.slice(0,160)) + '</span>' : ''}</div>`).join('');
+}
+load(); setInterval(load, 3000);
+</script>
+</body>
+</html>
