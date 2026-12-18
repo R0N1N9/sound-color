@@ -217,6 +217,9 @@ in `data/comfy/characters.json`; for Rosa Deserti, mirror every change in
 `keep`, `man`, `land` ("end" = segment 1 lands on a pinned scene picture),
 `chain`, `credit_title`, `credit_by`, `file` (the song's file name for its
 workflows and mp3, so a Spotify rename doesn't change them: Morena has `"file": "morena"`).
+An outfit for one film only (user, 2026-12-18: One More Rush's mission kit) never touches the series characters: the song's
+`kit` adds a "HIS KIT IN THIS FILM" line to every shot's look, and `sheet_extra` (`{"alchemist": "..."}`) adds a
+series character's outfit for this song to their reference sheet; say the same in the song's `cast` and `picture`.
 
 What a film workflow holds: HIS REFERENCE SHEET (far left: three 5-frame H3
 passes, front from his text, side and back copying the front, then one per

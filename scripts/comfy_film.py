@@ -115,6 +115,8 @@ def cast_sheets(plan, film):
         if named:
             key = named[0]
             text = fill(plan, film, plan[key])
+            if film.get('sheet_extra', {}).get(key):   # what they wear or carry in this song only (One More Rush: mission kit)
+                text += ' ' + fill(plan, film, film['sheet_extra'][key])
         elif rx in film.get('sheets', []):
             key = re.sub(r'[^a-z]+', '-', label_of(desc).lower()).strip('-')
             text = fill(plan, film, desc)
@@ -458,6 +460,8 @@ def look_of(plan, film):
         lines.append(f"HIS ARMBAND: {plan['armband']}")
     if plan.get('stature'):
         lines.append(f"HIS HEIGHT: {plan['stature']}")
+    if film.get('kit'):   # what he wears over his usual look in this song only (user, 2026-12-18: One More Rush's mission kit)
+        lines.append(f"HIS KIT IN THIS FILM: {film['kit']}")
     if plan.get('skin'):   # user, 2026-12-12: only the face is in shadow; head, ears and neck keep their skin tone
         lines.append(f"SKIN: {plan['skin']}")
     return '\n'.join(lines)
