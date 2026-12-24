@@ -126,6 +126,27 @@ This file is the memory of how the films are made. During any session:
   in a few segments, never in every shot and never in the shared look. The script
   refuses to build a song without it (`must_show`, or `red` for Jaga Jaga).
 
+**Fights, lenses and continuity (user, 2026-12-24, after the first One More Rush render)**
+- Nobody walks or runs toward the camera as a default: people cross the frame side-on, go away into depth,
+  climb or drop, or are seen from above or behind. Say the direction in the text ("toward screen left").
+  The character sheet's pose leaks into shots, so THE PICTURE shows people standing in a relaxed
+  three-quarter view, never walking.
+- Every hit connects. Choreograph a fight one exchange per segment, side-on, and write each blow as wind-up,
+  the exact point of contact ("his left jab lands square on the visor and cracks it"), then the reaction from
+  that spot in the direction of the hit. Nobody falls untouched. Fighters keep their sides of the frame.
+- Direct every shot: a lens in mm plus what it looks like (14/24 mm low and close for power, 35/50 mm profile
+  for exchanges, 85 mm close-ups, 135/200 mm flattened and layered), an angle, a shot size and a composition
+  that tells the story (who is big, who is small, what is empty). Screen direction can carry the story too
+  (going in = right, getting out = left).
+- Continuous films: `"start": "flow"`. Each segment gets the last 22 frames of the one before as its opening
+  (trimmed off again), so motion carries through the join, and ends on a `LAND:` line, a key drawing made as a
+  storyboard still and pinned to its last frame (it also pulls the look back to the sheets, so chaining doesn't
+  drift). The text must end in the LAND picture's moment: put what happens after a hit in the next segment.
+  Few or no CUTs inside a segment: the camera travels (through a window, down a cable, along a vapour trail).
+- Start a segment with `FIGHT:` to film it at the full 20 steps without the turbo LoRA (4-step turbo smears
+  fast motion first); the switch "Film the FIGHTS at full quality" turns that off.
+- Shorter segments follow choreography better: `"bars": 3` (or 2) sets a song's segment length.
+
 **Output**
 - One finished mp4 per song (`NN-FILM`); the `NN-parts` folder only holds safety
   copies.
@@ -208,15 +229,19 @@ dances or embraces: his hat hangs on his back or is off, never on his head), `ag
 any segment that says "early flashback" or "the Agent", without the hat, cloak,
 katana, armband or ear cuff; a plain "flashback" keeps the Rōnin),
 `demons`, `must_show` / `red`, `film_by`, `film_by_mark`, `start` ("still", the
-default, or "chain"), `sheet` (false = no reference sheet), `no_sheet` (a regex of
+default, "chain" or "flow"), `sheet` (false = no reference sheet), `no_sheet` (a regex of
 segments that leave the sheet out; the default catches early flashbacks, the Agent
 and bare-body shots), `sheet_cast` (the series characters that get a sheet).
 Song-level `sheets`: the song's own cast regexes that get a sheet. Shared characters live
 in `data/comfy/characters.json`; for Rosa Deserti, mirror every change in
 `R0N1N9/rosadeserti` (see `CLAUDE.md`). Song-level: `style`, `picture`, `segments`, `cast`, `demons`,
 `keep`, `man`, `land` ("end" = segment 1 lands on a pinned scene picture),
-`chain`, `credit_title`, `credit_by`, `file` (the song's file name for its
+`chain`, `start`, `bars` (bars per segment), `cut` (a letter added to the film's number, so a re-filmed song's parts
+and film don't mix with the earlier render's: `08b-FILM`), `credit_title`, `credit_by`, `file` (the song's file name for its
 workflows and mp3, so a Spotify rename doesn't change them: Morena has `"file": "morena"`).
+An outfit for one film only (user, 2026-12-18: One More Rush's mission kit) never touches the series characters: the song's
+`kit` adds a "HIS KIT IN THIS FILM" line to every shot's look, and `sheet_extra` (`{"alchemist": "..."}`) adds a
+series character's outfit for this song to their reference sheet; say the same in the song's `cast` and `picture`.
 
 What a film workflow holds: HIS REFERENCE SHEET (far left: three 5-frame H3
 passes, front from his text, side and back copying the front, then one per
