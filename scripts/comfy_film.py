@@ -89,7 +89,7 @@ CAST_PERSON = ("None of the man's gear: no conical hat, no cloak, no katana, no 
                "and no hat at all unless the description below gives one. Only the face is in shadow: ears, neck and any bare skin keep their own natural skin tone.")
 CAST_ANIMAL = "An animal, not a person: no people, no clothes, no hat; only the animal itself, in a natural pose for it."
 CAST_VEHICLE = "A vehicle on its own: no people in or around it; the whole vehicle in a three-quarter view from the front."
-VEHICLE = re.compile(r'\b(suv|car|truck|motorbike|boat|ship|plane|train)\b', re.I)
+VEHICLE = re.compile(r'\b(suv|car|truck|motorbike|boat|ship|plane|train|drone)\b', re.I)
 ANIMAL = re.compile(r'\b(dog|cat|owl|bird|horse|fox|wolf|animal|creature|kraken)\b', re.I)
 MAX_REFS = 9               # H3 takes up to 9 reference pictures
 # series characters (data/comfy/characters.json) that get a reference sheet whenever a song's cast uses them
